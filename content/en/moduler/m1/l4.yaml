@@ -1,0 +1,103 @@
+# English version of content/moduler/m1/l4.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m1.l4
+modul: m1
+titel: "The BAS chart of accounts and the account classes"
+status: utkast
+kompetenser: [A3]
+vad: >-
+  BAS-kontoplanen (the BAS chart of accounts) is the kontoplan (chart of accounts) that
+  almost all Swedish companies use. Each account has four digits. The first digit is the
+  kontoklass (account class) and shows what kind of account it is.
+varfor: >-
+  With a common chart of accounts every company books the same thing on the same account.
+  That makes the books easy to understand for auditors, banks and new colleagues. It also
+  means each account can be carried to the right item in the årsredovisning.
+hur: >-
+  Kontoklass 1 is assets and kontoklass 2 is equity and liabilities. Kontoklass 3 is
+  operating income. Kontoklass 4 to 7 are operating expenses: 4 for goods and materials,
+  5 and 6 for other external expenses and 7 for staff and depreciation. Kontoklass 8 is
+  financial items, for example interest, and tax.
+nar: >-
+  A company does not need to use every account. It chooses the accounts that suit the
+  business. Accounts that start with the same two digits belong to the same account
+  group, for example 19 for cash and bank.
+regler: [bfl.4.2, arl.3.1]
+exempel:
+  text: >-
+    The company receives an invoice for IT services. The expense is booked in kontoklass 6.
+    The moms and the debt to the supplier are booked in kontoklass 2.
+  recept: leverantorsfaktura_kostnad
+  datum: 2026-04-14
+  parametrar: {netto_ore: 300000, kostnad: it_tjanster}
+ovningar:
+  - id: m1.l4.e1
+    typ: klassificering
+    kompetens: A3
+    niva: grund
+    uppgift: "State the kontoklass of each account."
+    kategorier:
+      - "1 Assets"
+      - "2 Equity and liabilities"
+      - "3 Operating income"
+      - "4 to 7 Operating expenses"
+      - "8 Financial items and tax"
+    poster:
+      - {text: "1930 Företagskonto", kategori: "1 Assets", konto: 1930}
+      - {text: "2440 Leverantörsskulder", kategori: "2 Equity and liabilities", konto: 2440}
+      - {text: "3001 Försäljning inom Sverige, 25 % moms", kategori: "3 Operating income", konto: 3001}
+      - {text: "6110 Kontorsmateriel", kategori: "4 to 7 Operating expenses", konto: 6110}
+      - {text: "8410 Räntekostnader för långfristiga skulder", kategori: "8 Financial items and tax", konto: 8410}
+      - {text: "7210 Löner till tjänstemän", kategori: "4 to 7 Operating expenses", konto: 7210}
+    regel: arl.3.1
+    tips: "Look at the first digit of the account number."
+  - id: m1.l4.e2
+    typ: kontering
+    kompetens: A3
+    niva: grund
+    uppgift: "Book the supplier invoice."
+    recept: leverantorsfaktura_kostnad
+    parametrar:
+      kostnad: [it_tjanster, annonsering]
+    regel: bfl.5.6
+    tips: "Choose an expense account in kontoklass 5 or 6 that fits what the invoice is for."
+  - id: m1.l4.e3
+    typ: kontering
+    kompetens: A3
+    niva: medel
+    uppgift: "Book the supplier invoice."
+    recept: leverantorsfaktura_varor
+    regel: bfl.5.6
+    tips: "Goods for resale are booked in kontoklass 4."
+  - id: m1.l4.e4
+    typ: resonemang
+    kompetens: A3
+    niva: grund
+    fraga: "Which account fits money on the company's bank account?"
+    alternativ:
+      - "1930 Företagskonto"
+      - "2440 Leverantörsskulder"
+      - "3001 Försäljning inom Sverige, 25 % moms"
+    ratt: 0
+    regel: arl.3.1
+    tips: "Money in the bank is an asset. Assets are in kontoklass 1."
+kontroll:
+  - id: m1.l4.k1
+    typ: kontering
+    kompetens: A3
+    niva: medel
+    uppgift: "Book the supplier invoice."
+    recept: leverantorsfaktura_kostnad
+    parametrar:
+      kostnad: [redovisning, kontorsmateriel]
+    regel: bfl.5.6
+    tips: "Read what the invoice is for and choose the expense account from that."
+  - id: m1.l4.k2
+    typ: resonemang
+    kompetens: A3
+    niva: grund
+    fraga: "Which kontoklass is used for salaries?"
+    alternativ: ["Kontoklass 7", "Kontoklass 3", "Kontoklass 2"]
+    ratt: 0
+    regel: arl.3.1
+    tips: "Salaries are a staff expense."

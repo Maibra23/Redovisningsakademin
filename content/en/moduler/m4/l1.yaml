@@ -1,0 +1,112 @@
+# English version of content/moduler/m4/l1.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m4.l1
+modul: m4
+titel: "The basic principle and the moms rates"
+status: utkast
+kompetenser: [C2]
+vad: >-
+  Moms (value added tax) is a tax on consumption. The company charges moms when it sells
+  and deducts the moms on its purchases. The difference is paid to the state. The
+  momssats (VAT rate) is 25, 12 or 6 percent depending on what is sold.
+varfor: >-
+  In the end the moms is paid by the consumer. Each company in the chain pays moms only on
+  the value it adds itself. That is why the company may deduct the ingående moms and pays
+  in the difference.
+hur: >-
+  Calculate the moms on the amount without moms, the beskattningsunderlag (taxable
+  amount). 25 percent applies to most goods and services. 12 percent applies, for example,
+  to hotel rooms and to restaurant and catering services. 6 percent applies, for example,
+  to passenger transport, books and newspapers. Food has 6 percent from 1 April 2026
+  until 31 December 2027 and 12 percent otherwise. If you start from a total with
+  25 percent moms, the moms is 20 percent of the total.
+nar: >-
+  The rate is decided by what is sold and, for food, by the delivery date. Some goods and
+  services are exempt from moms. They are not part of this course.
+regler: [ml.16.5, ml.9.2]
+exempel:
+  text: >-
+    The company delivers food to a customer's staff restaurant in June 2026. The temporary
+    rate of 6 percent then applies.
+  recept: forsaljning_faktura
+  datum: 2026-06-10
+  parametrar: {netto_ore: 1000000, momskod: livsmedel}
+ovningar:
+  - id: m4.l1.e1
+    typ: berakning
+    kompetens: C2
+    niva: grund
+    uppgift: "Calculate the moms on the invoice."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [moms_25]
+    svar: moms
+    regel: ml.9.2
+    tips: "The moms is 25 percent of the amount without moms."
+  - id: m4.l1.e2
+    typ: berakning
+    kompetens: C2
+    niva: medel
+    uppgift: "Calculate the moms on the invoice. Check which rate applies."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [moms_12, moms_6]
+    svar: moms
+    regel: ml.9.2
+    tips: "The invoice shows the moms rate. Apply it to the amount without moms."
+  - id: m4.l1.e3
+    typ: klassificering
+    kompetens: C2
+    niva: grund
+    uppgift: "State the moms rate for each sale."
+    kategorier: ["25 percent", "12 percent", "6 percent"]
+    poster:
+      - {text: "Office chairs", kategori: "25 percent"}
+      - {text: "Hotel room", kategori: "12 percent"}
+      - {text: "Catering for a conference", kategori: "12 percent"}
+      - {text: "A train journey", kategori: "6 percent"}
+      - {text: "Non fiction books", kategori: "6 percent"}
+      - {text: "A consulting service", kategori: "25 percent"}
+    regel: ml.9.2
+    tips: "25 percent is the main rule. Think about which goods and services have a lower rate."
+  - id: m4.l1.e4
+    typ: kontering
+    kompetens: C2
+    niva: medel
+    uppgift: "Book the sales invoice for the food. Check the invoice date."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [livsmedel]
+    regel: ml.9.2
+    tips: "Food has 6 percent from 1 April 2026. Before that date 12 percent applies."
+  - id: m4.l1.e5
+    typ: berakning
+    kompetens: C2
+    niva: grund
+    uppgift: "Calculate the moms included in the total on the receipt."
+    recept: kortkop_kvitto
+    svar: moms
+    regel: ml.9.2
+    tips: "At 25 percent moms, the moms is 20 percent of the total."
+kontroll:
+  - id: m4.l1.k1
+    typ: berakning
+    kompetens: C2
+    niva: medel
+    uppgift: "Calculate the moms on the invoice."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [moms_12, moms_6]
+    svar: moms
+    regel: ml.9.2
+    tips: "Read the moms rate on the invoice."
+  - id: m4.l1.k2
+    typ: kontering
+    kompetens: C2
+    niva: medel
+    uppgift: "Book the sales invoice for the food."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [livsmedel]
+    regel: ml.9.2
+    tips: "The invoice date decides the rate."

@@ -1,0 +1,111 @@
+# English version of content/moduler/m2/l1.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m2.l1
+modul: m2
+titel: "The obligation to keep accounts and what a verifikation contains"
+status: utkast
+kompetenser: [A4]
+vad: >-
+  An aktiebolag is bokföringsskyldigt (obliged to keep accounts). This means every
+  business transaction must be booked on an ongoing basis and there must be a
+  verifikation (voucher) for each entry. The verifikation shows that the transaction took
+  place and how it was booked.
+varfor: >-
+  The books must be possible to check. With a verifikation for each entry, an auditor or
+  Skatteverket can follow every amount from the report back to the underlag (source
+  document). Without source documents it is impossible to show that the books are right.
+hur: >-
+  Check that the source document shows when the transaction took place, what it is for,
+  the amount and the counterparty. Then book the transaction in time. Cash receipts and
+  payments are booked by the following working day at the latest and other business
+  transactions as soon as possible. When you book, the verifikation gets a
+  verifikationsnummer (voucher number). In an accounting system you attach the source
+  document, for example a scanned invoice, to the verifikation.
+nar: >-
+  The requirements apply to every business transaction, even small ones. Several similar
+  events, such as a day of cash sales, may be gathered in one shared verifikation. If a
+  received source document is missing, you make your own document with the same details.
+regler: [bfl.2.1, bfl.4.1, bfl.5.2, bfl.5.6, bfl.5.7]
+exempel:
+  text: >-
+    An employee buys office supplies with the company's payment card. The receipt shows the
+    date, what was bought, the amount, the moms and the seller. It becomes the verifikation
+    when the purchase is booked.
+  recept: kortkop_kvitto
+  datum: 2026-05-08
+  parametrar: {brutto_ore: 62500}
+ovningar:
+  - id: m2.l1.e1
+    typ: resonemang
+    kompetens: A4
+    niva: grund
+    fraga: "Which detail must a verifikation contain?"
+    alternativ:
+      - "The counterparty, that is who the transaction was made with"
+      - "The name of the person who made the company's budget"
+      - "The company's result for the year"
+    ratt: 0
+    regel: bfl.5.7
+    tips: "The act requires the date, what the transaction is for, the amount, the counterparty and a verifikationsnummer."
+  - id: m2.l1.e2
+    typ: resonemang
+    kompetens: A4
+    niva: medel
+    fraga: "The company makes a cash sale on a Monday. When must the sale be booked at the latest?"
+    alternativ:
+      - "On Tuesday, the following working day"
+      - "At the end of the month"
+      - "When the annual report is made"
+    ratt: 0
+    regel: bfl.5.2
+    tips: "Cash receipts and payments have the shortest deadline."
+  - id: m2.l1.e3
+    typ: kontering
+    kompetens: A4
+    niva: grund
+    uppgift: "Book the card purchase."
+    recept: kortkop_kvitto
+    regel: bfl.5.6
+    tips: "The receipt shows the total and the moms. The expense is the difference between them."
+  - id: m2.l1.e4
+    typ: kontering
+    kompetens: A4
+    niva: medel
+    uppgift: "Book the out of pocket expense (utlägg)."
+    recept: utlagg
+    regel: bfl.5.6
+    tips: "The employee has paid with their own money, so the company owes the employee."
+  - id: m2.l1.e5
+    typ: klassificering
+    kompetens: A4
+    niva: medel
+    uppgift: "Decide whether the document is enough as a verifikation or must be completed."
+    kategorier: ["Enough", "Must be completed"]
+    poster:
+      - {text: "An invoice with date, seller, what was bought, amount and moms", kategori: "Enough"}
+      - {text: "A receipt that shows the amount but not what was bought", kategori: "Must be completed"}
+      - {text: "A note with only an amount", kategori: "Must be completed"}
+      - {text: "A receipt with date, shop, goods, amount and moms", kategori: "Enough"}
+    regel: bfl.5.7
+    tips: "Go through the requirements: when, what, amount and counterparty."
+kontroll:
+  - id: m2.l1.k1
+    typ: kontering
+    kompetens: A4
+    niva: medel
+    uppgift: "Book the out of pocket expense (utlägg)."
+    recept: utlagg
+    regel: bfl.5.6
+    tips: "The company owes the employee the whole amount on the receipt."
+  - id: m2.l1.k2
+    typ: resonemang
+    kompetens: A4
+    niva: medel
+    fraga: "There is no receipt for a purchase made for the company. What do you do?"
+    alternativ:
+      - "Make your own document with the date, amount, counterparty and what the purchase was for"
+      - "Book the purchase without a document"
+      - "Leave the purchase unbooked"
+    ratt: 0
+    regel: bfl.5.6
+    tips: "Every business transaction must have a verifikation."

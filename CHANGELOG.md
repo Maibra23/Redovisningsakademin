@@ -5,6 +5,11 @@ until then entries collect under "Unreleased", grouped by task.
 
 ## Unreleased
 
+### Day 7: review, English, polish and presentation (D7.1 to D7.5)
+
+Added
+* English content under `content/en`: all 20 lessons, the rule entries, the feedback texts, the exams, the modules, the skills and the märken. Swedish accounting terms, account names, law names and document contents stay in Swedish with the English meaning beside them. `scripts/validate_content.py` now checks every English file against its Swedish source, not only the lessons: the same structure, ids, recipes, parameters, answers and status, with only the text fields free to differ (D7.3).
+
 ### Day 6: AI layer, prov, dashboard and profile (D6.1 to D6.6)
 
 Added

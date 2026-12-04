@@ -1,0 +1,94 @@
+# English version of content/moduler/m5/l1.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m5.l1
+modul: m5
+titel: "The payroll verifikation"
+status: utkast
+kompetenser: [L1]
+vad: >-
+  Bruttolön (gross salary) is the salary before tax. The employer takes skatteavdrag (tax
+  withheld) from the bruttolön and pays out nettolön (net salary) to the employee. The
+  lönespecifikation (payslip) is the source document for the payroll verifikation.
+varfor: >-
+  The whole bruttolön is an expense for the company. The skatteavdrag belongs to the
+  employee but is paid to Skatteverket by the employer. That is why the skatteavdrag is a
+  liability until it has been paid.
+hur: >-
+  Book the bruttolön in debet on 7210 Löner till tjänstemän. Book the skatteavdrag in
+  kredit on 2710 Personalskatt and the nettolön in kredit on 1930 when the salary is paid
+  out. The nettolön is the bruttolön minus the skatteavdrag. In a payroll system the
+  program calculates the tax and creates the verifikation. You check it against the
+  payslip before it is booked.
+nar: >-
+  This is how you book on the pay day. Wages for manual workers are booked the same way
+  but on 7010 Löner till kollektivanställda. In reality the skatteavdrag is decided by the
+  employee's tax table.
+regler: [skv.arbetsgivardeklaration, bfl.5.6]
+forenkling: >-
+  The skatteavdrag is given on the payslip and is not calculated from a tax table.
+  Holiday pay, benefits and pension are not included.
+exempel:
+  text: >-
+    A salaried employee is paid on 25 February. The payslip shows the bruttolön, the
+    skatteavdrag and the nettolön. The nettolön is paid from the business account.
+  recept: loneverifikation
+  datum: 2026-02-25
+  parametrar: {bruttolon_ore: 3800000, skatt_procent: 30}
+ovningar:
+  - id: m5.l1.e1
+    typ: kontering
+    kompetens: L1
+    niva: grund
+    uppgift: "Book the salary."
+    recept: loneverifikation
+    regel: bfl.5.6
+    tips: "The bruttolön is the expense. It is split into skatteavdrag and nettolön."
+  - id: m5.l1.e2
+    typ: berakning
+    kompetens: L1
+    niva: grund
+    uppgift: "Calculate the nettolön."
+    recept: loneverifikation
+    svar: nettolon
+    regel: skv.arbetsgivardeklaration
+    tips: "The nettolön is the bruttolön minus the skatteavdrag."
+  - id: m5.l1.e3
+    typ: kontering
+    kompetens: L1
+    niva: medel
+    uppgift: "Book the salary."
+    recept: loneverifikation
+    parametrar:
+      bruttolon_ore: {min: 4000000, max: 5500000, steg: 10000}
+    regel: bfl.5.6
+    tips: "Three rows: bruttolön in debet, skatteavdrag and nettolön in kredit."
+  - id: m5.l1.e4
+    typ: resonemang
+    kompetens: L1
+    niva: grund
+    fraga: "Why is the skatteavdrag booked as a liability?"
+    alternativ:
+      - "The company must pay the skatteavdrag to Skatteverket"
+      - "The skatteavdrag is the company's own tax on its profit"
+      - "The employee must pay the amount back"
+    ratt: 0
+    regel: skv.arbetsgivardeklaration
+    tips: "The money has been taken from the salary but has not yet been paid to the state."
+kontroll:
+  - id: m5.l1.k1
+    typ: kontering
+    kompetens: L1
+    niva: medel
+    uppgift: "Book the salary."
+    recept: loneverifikation
+    regel: bfl.5.6
+    tips: "Check that debet and kredit are equal."
+  - id: m5.l1.k2
+    typ: berakning
+    kompetens: L1
+    niva: grund
+    uppgift: "Calculate the nettolön."
+    recept: loneverifikation
+    svar: nettolon
+    regel: skv.arbetsgivardeklaration
+    tips: "Bruttolön minus skatteavdrag."

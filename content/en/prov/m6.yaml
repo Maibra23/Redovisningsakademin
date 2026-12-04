@@ -1,0 +1,8 @@
+# English version of content/prov/m6.yaml: title translated, the rest unchanged.
+id: prov.m6
+titel: "Exam: Month end and reports"
+modul: m6
+antal: 8
+godkant_procent: 80
+kompetenser: [D1, D2, D3, E1]
+status: utkast

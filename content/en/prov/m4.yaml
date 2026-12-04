@@ -1,0 +1,8 @@
+# English version of content/prov/m4.yaml: title translated, the rest unchanged.
+id: prov.m4
+titel: "Exam: Moms (VAT)"
+modul: m4
+antal: 8
+godkant_procent: 80
+kompetenser: [C1, C2, C3, C4]
+status: utkast

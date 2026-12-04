@@ -1,0 +1,106 @@
+# English version of content/moduler/m5/l2.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish;
+# numbers keep the Swedish format.
+id: m5.l2
+modul: m5
+titel: "Arbetsgivaravgifter, the skattekonto and the arbetsgivardeklaration"
+status: utkast
+kompetenser: [L2]
+vad: >-
+  Arbetsgivaravgifter (employer's social security contributions) are paid by the employer
+  on top of the bruttolön. The full contribution is 31,42 percent of the bruttolön in 2026.
+  Salaries, skatteavdrag and contributions are reported every month in the
+  arbetsgivardeklaration (employer's tax return) and paid through the skattekonto (tax
+  account).
+varfor: >-
+  The contributions are a staff expense for the company and a debt to the state until
+  they are paid. When you book them in the same month as the salary, the expense ends up
+  in the right period.
+hur: >-
+  Book the contributions in debet on 7510 and in kredit on 2731 Avräkning lagstadgade
+  sociala avgifter. File the arbetsgivardeklaration by the 12th of the month after the
+  salary payment, the 17th in January and August. Pay the skatteavdrag and the
+  contributions to the skattekonto by the same day: 1630 in debet and 1930 in kredit. When
+  Skatteverket takes the amounts from the skattekonto you book 2710 and 2731 in debet and
+  1630 in kredit. A payroll system creates both the payroll verifikation and the basis for
+  the return.
+nar: >-
+  The contributions are paid on all salaries and on benefits. File a zero return if the
+  company has paid no salary during the month. Companies with more than 40 million kronor
+  in taxable amount for moms have other filing dates.
+regler: [skv.arbetsgivardeklaration, skv.skattekonto]
+forenkling: >-
+  The contribution is the full arbetsgivaravgift. Lower contributions for certain age
+  groups are not included. The skatteavdrag is given, and holiday pay, benefits and
+  pension are not included.
+exempel:
+  text: >-
+    In the same month as the salary you book the arbetsgivaravgifter on the bruttolön. The
+    expense increases, and the debt to the state increases by the same amount.
+  recept: arbetsgivaravgifter
+  datum: 2026-02-25
+  parametrar: {bruttolon_ore: 3800000, skatt_procent: 30}
+ovningar:
+  - id: m5.l2.e1
+    typ: kontering
+    kompetens: L2
+    niva: grund
+    uppgift: "Book the arbetsgivaravgifter."
+    recept: arbetsgivaravgifter
+    regel: skv.arbetsgivardeklaration
+    tips: "The contributions are an expense and a debt to the state."
+  - id: m5.l2.e2
+    typ: berakning
+    kompetens: L2
+    niva: grund
+    uppgift: "Calculate the arbetsgivaravgifter."
+    recept: arbetsgivaravgifter
+    svar: arbetsgivaravgifter
+    regel: skv.arbetsgivardeklaration
+    tips: "The contribution rate is on the source document. Apply it to the bruttolön and round to whole öre."
+  - id: m5.l2.e3
+    typ: kontering
+    kompetens: L2
+    niva: medel
+    uppgift: "Book the payment to the skattekonto."
+    recept: betalning_skattekonto
+    regel: skv.skattekonto
+    tips: "The money moves from the business account to the skattekonto."
+  - id: m5.l2.e4
+    typ: resonemang
+    kompetens: L2
+    niva: grund
+    fraga: "The salary was paid on 25 February. When must the arbetsgivardeklaration be filed at the latest?"
+    alternativ:
+      - "On 12 March"
+      - "On 25 March"
+      - "On 12 February"
+    ratt: 0
+    regel: skv.arbetsgivardeklaration
+    tips: "Most companies file on the 12th of the month after the salary payment."
+  - id: m5.l2.e5
+    typ: berakning
+    kompetens: L2
+    niva: medel
+    uppgift: "Calculate the amount to pay to the skattekonto."
+    recept: betalning_skattekonto
+    svar: summa
+    regel: skv.skattekonto
+    tips: "The skatteavdrag and the arbetsgivaravgifter are paid together."
+kontroll:
+  - id: m5.l2.k1
+    typ: kontering
+    kompetens: L2
+    niva: medel
+    uppgift: "Book the payment to the skattekonto."
+    recept: betalning_skattekonto
+    regel: skv.skattekonto
+    tips: "The skattekonto is an asset on 1630."
+  - id: m5.l2.k2
+    typ: kontering
+    kompetens: L2
+    niva: grund
+    uppgift: "Book the arbetsgivaravgifter."
+    recept: arbetsgivaravgifter
+    regel: skv.arbetsgivardeklaration
+    tips: "The expense is booked on 7510."

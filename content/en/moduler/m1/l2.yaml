@@ -1,0 +1,98 @@
+# English version of content/moduler/m1/l2.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m1.l2
+modul: m1
+titel: "The accounting equation"
+status: utkast
+kompetenser: [A1]
+vad: >-
+  Bokföringsekvationen (the accounting equation) says that the assets are always equal to
+  equity plus liabilities. Tillgångarna (assets) are what the company owns. Skulderna
+  (liabilities) and eget kapital (equity) show how the assets are financed.
+varfor: >-
+  The equation is the basis of dubbel bokföring (double-entry bookkeeping). Every business
+  transaction changes at least two items, so the equation still holds afterwards. If it
+  does not hold, something has been booked wrong.
+hur: >-
+  Ask yourself which items change and in which direction. If the company buys equipment
+  on invoice, the assets and the liabilities increase by the same amount. If the company
+  pays a debt, both the assets and the liabilities decrease. A revenue increases equity
+  and an expense decreases it.
+nar: >-
+  The equation holds after every business transaction and at every point in time. During
+  the year the period's result stays on the result accounts. In the balansräkning it is
+  therefore counted as part of equity, as the profit or loss for the year.
+regler: [arl.3.1, bfl.5.1]
+exempel:
+  text: >-
+    The company buys office furniture on invoice. The assets increase by the furniture and
+    by the moms that may be deducted. The debt to the supplier increases by the same
+    amount, so the equation holds.
+  recept: inkop_inventarie
+  datum: 2026-02-05
+  parametrar: {netto_ore: 4000000}
+ovningar:
+  - id: m1.l2.e1
+    typ: klassificering
+    kompetens: A1
+    niva: grund
+    uppgift: "State whether the account is an asset, a liability or equity."
+    kategorier: ["Tillgång (asset)", "Skuld (liability)", "Eget kapital (equity)"]
+    poster:
+      - {text: "1510 Kundfordringar", kategori: "Tillgång (asset)", konto: 1510}
+      - {text: "2440 Leverantörsskulder", kategori: "Skuld (liability)", konto: 2440}
+      - {text: "2081 Aktiekapital", kategori: "Eget kapital (equity)", konto: 2081}
+      - {text: "1930 Företagskonto", kategori: "Tillgång (asset)", konto: 1930}
+      - {text: "1220 Inventarier, verktyg och installationer", kategori: "Tillgång (asset)", konto: 1220}
+      - {text: "2710 Personalskatt", kategori: "Skuld (liability)", konto: 2710}
+    regel: arl.3.1
+    tips: "An asset is something the company owns or has a right to. A liability is something it must pay. Equity is the owners' share."
+  - id: m1.l2.e2
+    typ: resonemang
+    kompetens: A1
+    niva: grund
+    fraga: "The company pays a supplier debt from the business account. What happens in the accounting equation?"
+    alternativ:
+      - "The assets and the liabilities decrease by the same amount"
+      - "The assets decrease and equity increases by the same amount"
+      - "The liabilities decrease and the assets increase by the same amount"
+    ratt: 0
+    regel: arl.3.1
+    tips: "The money in the bank is an asset. What happens to the debt when it is paid?"
+  - id: m1.l2.e3
+    typ: kontering
+    kompetens: A1
+    niva: grund
+    uppgift: "Book the invoice for the office furniture."
+    recept: inkop_inventarie
+    regel: bfl.5.6
+    tips: "The furniture is an asset without moms. The moms is booked separately, and the whole invoice amount is a liability."
+  - id: m1.l2.e4
+    typ: kontering
+    kompetens: A1
+    niva: medel
+    uppgift: "Book the payment of the supplier invoice."
+    recept: utbetalning_leverantor
+    regel: bfl.5.6
+    tips: "Both the debt and the money in the bank decrease."
+kontroll:
+  - id: m1.l2.k1
+    typ: resonemang
+    kompetens: A1
+    niva: medel
+    fraga: "The company sends a sales invoice with moms. How is the accounting equation affected?"
+    alternativ:
+      - "The assets increase by the receivable, and equity and the liabilities together increase by the same amount"
+      - "Only the assets increase"
+      - "The liabilities decrease by the invoice amount"
+    ratt: 0
+    regel: arl.3.1
+    tips: "The revenue increases equity and the moms is a liability. Together they equal the receivable."
+  - id: m1.l2.k2
+    typ: kontering
+    kompetens: A1
+    niva: grund
+    uppgift: "Book the customer's payment."
+    recept: inbetalning_kund
+    regel: bfl.5.6
+    tips: "One asset increases and another asset decreases by the same amount."

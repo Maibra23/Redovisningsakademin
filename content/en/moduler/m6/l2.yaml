@@ -1,0 +1,95 @@
+# English version of content/moduler/m6/l2.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m6.l2
+modul: m6
+titel: "Accruals (periodiseringar)"
+status: utkast
+kompetenser: [D1]
+vad: >-
+  A periodisering (accrual) moves a revenue or an expense to the period it belongs to. A
+  förutbetald kostnad (prepaid expense) is paid in advance for a later period. An upplupen
+  kostnad (accrued expense) belongs to the period but has not yet been invoiced or paid.
+varfor: >-
+  The result for a month must show the month's revenue and expenses, regardless of when
+  they are paid. Without accruals a month that pays two rents can look worse than it is,
+  and the next month better.
+hur: >-
+  If you have paid and expensed next month's rent, you move it to the balansräkning: 1710
+  Förutbetalda hyreskostnader in debet and 5010 in kredit. If the company has received a
+  service that is not yet invoiced, you book the expense: 6530 in debet and 2990 Övriga
+  upplupna kostnader och förutbetalda intäkter in kredit. The next month the accrual is
+  reversed, when the expense belongs to the period or the invoice arrives. In an
+  accounting system you can often mark an accrual to be reversed automatically the next
+  month.
+nar: >-
+  Accrue amounts that noticeably affect the result. A company that follows K2 does not
+  need to accrue items under 7 000 kronor, from financial years beginning after
+  31 December 2025. The moms is booked when the invoice arrives, so an accrued expense is
+  booked without moms.
+regler: [arl.2.4, bfnar.2016.10]
+exempel:
+  text: >-
+    On 31 March the April rent is already paid and booked as an expense. You move it to
+    prepaid expenses, so that March carries only its own rent.
+  recept: forutbetald_kostnad
+  datum: 2026-03-31
+  parametrar: {belopp_ore: 2000000}
+ovningar:
+  - id: m6.l2.e1
+    typ: kontering
+    kompetens: D1
+    niva: medel
+    uppgift: "Book the accrual of next month's rent."
+    recept: forutbetald_kostnad
+    regel: arl.2.4
+    tips: "The expense must decrease this month. Instead the amount becomes an asset."
+  - id: m6.l2.e2
+    typ: kontering
+    kompetens: D1
+    niva: medel
+    uppgift: "Book the accrued expense for the accounting services."
+    recept: upplupen_kostnad
+    regel: arl.2.4
+    tips: "The expense belongs to the month even though the invoice has not arrived. Book it without moms."
+  - id: m6.l2.e3
+    typ: klassificering
+    kompetens: D1
+    niva: grund
+    uppgift: "State which kind of accrual is needed at the turn of the month."
+    kategorier: ["Förutbetald kostnad (prepaid expense)", "Upplupen kostnad (accrued expense)"]
+    poster:
+      - {text: "The rent for April was paid in March", kategori: "Förutbetald kostnad (prepaid expense)"}
+      - {text: "The electricity for March is invoiced in April", kategori: "Upplupen kostnad (accrued expense)"}
+      - {text: "An insurance for next year was paid in December", kategori: "Förutbetald kostnad (prepaid expense)"}
+      - {text: "A consultant worked in March but invoices in April", kategori: "Upplupen kostnad (accrued expense)"}
+    regel: arl.2.4
+    tips: "Paid for a later period is prepaid. Used but not invoiced is accrued."
+  - id: m6.l2.e4
+    typ: resonemang
+    kompetens: D1
+    niva: medel
+    fraga: "Why is an accrued expense booked without moms?"
+    alternativ:
+      - "The moms is booked when the invoice arrives"
+      - "Expenses never have moms"
+      - "Accrued expenses are always free of moms"
+    ratt: 0
+    regel: arl.2.4
+    tips: "Ingående moms is deducted on the basis of the invoice."
+kontroll:
+  - id: m6.l2.k1
+    typ: kontering
+    kompetens: D1
+    niva: avancerad
+    uppgift: "Book the accrual of next month's rent."
+    recept: forutbetald_kostnad
+    regel: arl.2.4
+    tips: "Move the amount from the resultaträkning to the balansräkning."
+  - id: m6.l2.k2
+    typ: kontering
+    kompetens: D1
+    niva: medel
+    uppgift: "Book the accrued expense for the accounting services."
+    recept: upplupen_kostnad
+    regel: arl.2.4
+    tips: "Expense in debet and a liability in kredit."

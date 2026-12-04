@@ -1,0 +1,117 @@
+# English version of content/moduler/m4/l3.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms, account names and the invoice
+# wording required by law stay in Swedish.
+id: m4.l3
+modul: m4
+titel: "Trade within the EU and reverse charge"
+status: utkast
+kompetenser: [C4]
+vad: >-
+  When companies in different EU countries trade goods and services with each other,
+  omvänd betalningsskyldighet (reverse charge) applies to the purchases. The seller does
+  not charge moms. The buyer calculates the moms itself in its own country.
+varfor: >-
+  The moms must be paid in the country where the goods or services are used. When the
+  buyer reports the moms, it ends up in the right country without the seller having to
+  register for moms there.
+hur: >-
+  A purchase of goods from a company in another EU country is booked in debet on 4075 and
+  2645 and in kredit on 2614 and 2440. A purchase of services is booked the same way but
+  with 4535 instead of 4075. The utgående and the ingående moms are equal, so the net is
+  zero when the purchase is deductible. A sale of goods to a moms registered company in
+  another EU country is booked in debet on 1510 and in kredit on 3108, without moms. A
+  sale of services under the main rule is booked in debet on 1510 and in kredit on 3308,
+  without moms. The invoice must state the buyer's moms registration number and why moms
+  is missing, for goods for example Undantagen från skatteplikt and for services Omvänd
+  betalningsskyldighet.
+nar: >-
+  The rules apply when both seller and buyer are moms registered companies in different EU
+  countries and, for goods, when the goods are transported between the countries. In the
+  moms return, purchases of goods are reported in box 20, purchases of services in box 21,
+  the moms on the purchases in box 30 and the deduction in box 48. Sales of goods are
+  reported in box 35 and sales of services in box 39, and both also in an EC sales list
+  (periodisk sammanställning). Import and export outside the EU, sales to private persons
+  and triangular trade are not covered here.
+regler: [ml.16.17, ml.13.6]
+exempel:
+  text: >-
+    The company buys office chairs from a German supplier to sell them on. The invoice has
+    no moms. The company itself books both utgående and ingående moms.
+  recept: eu_inkop_varor
+  datum: 2026-04-08
+  parametrar: {netto_ore: 2000000}
+ovningar:
+  - id: m4.l3.e1
+    typ: kontering
+    kompetens: C4
+    niva: medel
+    uppgift: "Book the invoice from the German supplier."
+    recept: eu_inkop_varor
+    regel: ml.16.17
+    tips: "Book the purchase without moms, and then calculate the moms as both utgående and ingående moms."
+  - id: m4.l3.e2
+    typ: kontering
+    kompetens: C4
+    niva: medel
+    uppgift: "Book the invoice from the Danish consultant."
+    recept: eu_inkop_tjanst
+    regel: ml.16.17
+    tips: "Services from another EU country are booked on 4535. The moms is handled as for a purchase of goods."
+  - id: m4.l3.e3
+    typ: kontering
+    kompetens: C4
+    niva: grund
+    uppgift: "Book the sales invoice to the Finnish company."
+    recept: eu_forsaljning_varor
+    regel: ml.16.17
+    tips: "No moms is charged. Sales of goods to another EU country have an account of their own."
+  - id: m4.l3.e4
+    typ: kontering
+    kompetens: C4
+    niva: grund
+    uppgift: "Book the sales invoice to the German company."
+    recept: eu_forsaljning_tjanst
+    regel: ml.16.17
+    tips: "The buyer reports the moms in its own country. Sales of services to another EU country have an account of their own."
+  - id: m4.l3.e5
+    typ: resonemang
+    kompetens: C4
+    niva: medel
+    fraga: "An invoice from a Danish consultant has no moms and is marked Reverse charge. What do you do?"
+    alternativ:
+      - "Book both utgående and ingående moms on the purchase"
+      - "Book the purchase without moms, since the invoice has no moms"
+      - "Ask the consultant to add Danish moms"
+    ratt: 0
+    regel: ml.16.17
+    tips: "With reverse charge it is the buyer who reports the moms."
+  - id: m4.l3.e6
+    typ: berakning
+    kompetens: C4
+    niva: medel
+    uppgift: "Calculate the moms the company itself must report on the purchase."
+    recept: eu_inkop_varor
+    svar: moms
+    regel: ml.16.17
+    tips: "Calculate 25 percent of the invoice amount, which has no moms."
+kontroll:
+  - id: m4.l3.k1
+    typ: kontering
+    kompetens: C4
+    niva: avancerad
+    uppgift: "Book the invoice from the Danish consultant."
+    recept: eu_inkop_tjanst
+    regel: ml.16.17
+    tips: "Four rows: the service, calculated ingående moms, utgående moms and the supplier debt."
+  - id: m4.l3.k2
+    typ: resonemang
+    kompetens: C4
+    niva: medel
+    fraga: "Besides the usual details, what must an invoice for a service to a moms registered company in another EU country state?"
+    alternativ:
+      - "The buyer's moms registration number and the text Omvänd betalningsskyldighet"
+      - "Swedish moms at 25 percent"
+      - "The buyer's bank account number"
+    ratt: 0
+    regel: ml.16.17
+    tips: "The invoice must show who is to report the moms."

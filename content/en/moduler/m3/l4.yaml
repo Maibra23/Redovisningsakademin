@@ -1,0 +1,109 @@
+# English version of content/moduler/m3/l4.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m3.l4
+modul: m3
+titel: "Equipment, low value equipment and depreciation"
+status: utkast
+kompetenser: [B4]
+vad: >-
+  Inventarier (equipment) are furniture, machines and other equipment used for several
+  years. They are booked as an anläggningstillgång (fixed asset), and the cost is spread
+  over the nyttjandeperiod (useful life) through avskrivning (depreciation).
+  Förbrukningsinventarier (low value equipment) have a low value or a short life and are
+  expensed at once.
+varfor: >-
+  An expensive machine is used for several years. If the whole outlay became an expense
+  at once, the result would be too low in the first year and too high in the following
+  years. Depreciation spreads the cost over the years in which the company benefits from
+  the asset.
+hur: >-
+  Book an inventarie in debet on 1220 with the amount without moms, the moms in debet on
+  2641 and the total in kredit on 2440. Each month you book the depreciation in debet on
+  7832 and in kredit on 1229. With straight line depreciation, the month's depreciation is
+  the anskaffningsvärde (acquisition cost) divided by the number of months in the useful
+  life. Förbrukningsinventarier are booked directly in debet on 5410. In an accounting
+  system you register the equipment with its acquisition cost and useful life, and the
+  system then suggests the depreciation each month.
+nar: >-
+  The tax rules let the company expense equipment at once if the acquisition cost without
+  moms is below half a prisbasbelopp (price base amount), or if the life is at most three
+  years. The prisbasbelopp for 2026 is 59 200 kronor, so the limit is 29 600 kronor.
+  Equipment that belongs together is counted together. If the value is above the limit you
+  book an inventarie and depreciate it.
+regler: [il.18.4, arl.2.4, bfnar.2016.10]
+forenkling: >-
+  The depreciation is straight line per month and starts in the month of purchase.
+  Residual value and other depreciation plans are not included.
+exempel:
+  text: >-
+    The company buys office furniture for its own premises. The value is above the limit
+    for low value equipment, so the furniture is booked as an asset and depreciated.
+  recept: inkop_inventarie
+  datum: 2026-01-15
+  parametrar: {netto_ore: 6000000}
+ovningar:
+  - id: m3.l4.e1
+    typ: kontering
+    kompetens: B4
+    niva: grund
+    uppgift: "Book the invoice for the office furniture."
+    recept: inkop_inventarie
+    regel: il.18.4
+    tips: "The furniture will be used for several years and costs more than half a prisbasbelopp. It is an asset."
+  - id: m3.l4.e2
+    typ: kontering
+    kompetens: B4
+    niva: grund
+    uppgift: "Book the invoice for the lamps and shelves."
+    recept: inkop_forbrukningsinventarie
+    regel: il.18.4
+    tips: "The value is below half a prisbasbelopp, so the purchase is expensed at once."
+  - id: m3.l4.e3
+    typ: kontering
+    kompetens: B4
+    niva: medel
+    uppgift: "Book the month's depreciation."
+    recept: manadsavskrivning
+    regel: arl.2.4
+    tips: "The depreciation is an expense. It reduces the value of the asset through the account for accumulated depreciation."
+  - id: m3.l4.e4
+    typ: berakning
+    kompetens: B4
+    niva: medel
+    uppgift: "Calculate the month's depreciation."
+    recept: manadsavskrivning
+    parametrar:
+      anskaffning_ore: {min: 3600000, max: 14400000, steg: 360000}
+    svar: avskrivning
+    regel: arl.2.4
+    tips: "Divide the acquisition cost by the number of months. Three years is 36 months and five years is 60 months."
+  - id: m3.l4.e5
+    typ: klassificering
+    kompetens: B4
+    niva: medel
+    uppgift: "Decide how the purchase should be booked. All amounts are without moms."
+    kategorier: ["Inventarie to depreciate", "Förbrukningsinventarie (expensed at once)"]
+    poster:
+      - {text: "Office furniture for 80 000 kronor to be used for ten years", kategori: "Inventarie to depreciate"}
+      - {text: "A desk lamp for 900 kronor", kategori: "Förbrukningsinventarie (expensed at once)"}
+      - {text: "A coffee maker for 2 500 kronor", kategori: "Förbrukningsinventarie (expensed at once)"}
+      - {text: "A server for 60 000 kronor with a life of five years", kategori: "Inventarie to depreciate"}
+    regel: il.18.4
+    tips: "Compare with the limit of 29 600 kronor and ask yourself how long the item will be used."
+kontroll:
+  - id: m3.l4.k1
+    typ: kontering
+    kompetens: B4
+    niva: medel
+    uppgift: "Book the month's depreciation."
+    recept: manadsavskrivning
+    regel: arl.2.4
+    tips: "Expense in debet, accumulated depreciation in kredit."
+  - id: m3.l4.k2
+    typ: kontering
+    kompetens: B4
+    niva: grund
+    uppgift: "Book the invoice for the office furniture."
+    recept: inkop_inventarie
+    regel: il.18.4
+    tips: "Should the furniture be expensed at once or booked as an asset?"

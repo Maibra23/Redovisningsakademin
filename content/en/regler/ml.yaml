@@ -1,0 +1,99 @@
+# English version of content/regler/ml.yaml: explanations translated. The law name and
+# lagrum stay in Swedish with an English gloss; ids, sources and dates are unchanged.
+regler:
+  - id: ml.16.5
+    namn: "Mervärdesskattelag (2023:200), the Swedish VAT Act"
+    lagrum: "3 kap. 1 § och 16 kap. 5 §"
+    normtyp: lag
+    titel: "Who must pay the moms"
+    forklaring: >-
+      Moms (VAT) is charged when a company sells goods or services for consideration in
+      Sweden, when a company buys goods from another EU country, and on import. The main
+      rule is that the company selling the goods or services must pay the moms to the
+      state.
+    exempel: >-
+      The company sells desks for 10 000 kronor plus moms. The company charges the moms
+      to the customer and must then pay it to Skatteverket (the Swedish Tax Agency).
+    i_praktiken: >-
+      The moms you charge the customer is not the company's money. It is booked as a
+      liability, utgående moms (output VAT), until it is reported and paid.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: ml.9.2
+    namn: "Mervärdesskattelag (2023:200), the Swedish VAT Act"
+    lagrum: "9 kap. 2, 4, 5, 8 och 19 §§"
+    normtyp: lag
+    titel: "Moms rates"
+    forklaring: >-
+      The standard rate is 25 percent. 12 percent applies, for example, to hotel rooms
+      and to restaurant and catering services. 6 percent applies, for example, to
+      passenger transport, books and newspapers. Food temporarily has 6 percent instead
+      of 12 percent, from 1 April 2026 until 31 December 2027.
+    exempel: >-
+      An invoice for office furniture gets 25 percent moms. An invoice for catering at a
+      customer's conference gets 12 percent. Food delivered in June 2026 gets 6 percent.
+    i_praktiken: >-
+      Find out what is being sold before you choose the moms rate and the account. For
+      food, the delivery date decides which rate applies.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: ml.13.6
+    namn: "Mervärdesskattelag (2023:200), the Swedish VAT Act"
+    lagrum: "13 kap. 6 §"
+    normtyp: lag
+    titel: "Deduction of ingående moms"
+    forklaring: >-
+      A company may deduct the ingående moms (input VAT) on its purchases to the extent
+      the purchases are used in the business that is subject to moms. The deduction is
+      made from the moms the company must pay.
+    exempel: >-
+      The company buys office supplies for 4 000 kronor plus 1 000 kronor in moms. The
+      1 000 kronor reduce the moms the company must pay for the period.
+    i_praktiken: >-
+      Book the moms on a purchase on 2641 Debiterad ingående moms. If the purchase is not
+      used in the business that is subject to moms, the moms belongs to the expense
+      instead.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: ml.16.17
+    namn: "Mervärdesskattelag (2023:200), the Swedish VAT Act"
+    lagrum: "16 kap. 9 och 17 §§"
+    normtyp: lag
+    titel: "Reverse charge on purchases from another EU country"
+    forklaring: >-
+      When a Swedish company buys goods from a company in another EU country, the buyer
+      must pay the moms in Sweden (omvänd betalningsskyldighet, reverse charge). The same
+      applies when a foreign company sells services under the main rule to a Swedish
+      company. The buyer calculates the moms itself and may deduct it as ingående moms.
+    exempel: >-
+      The company buys office chairs from Germany for 20 000 kronor without moms. The
+      company books 5 000 kronor as utgående moms and the same amount as ingående moms.
+    i_praktiken: >-
+      An invoice without moms from another EU country does not mean the transaction is
+      free of moms. You book both utgående and ingående moms, and the net is zero when
+      the purchase is deductible.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: ml.7.14
+    namn: "Mervärdesskattelag (2023:200), the Swedish VAT Act"
+    lagrum: "7 kap. 14 §"
+    normtyp: lag
+    titel: "When utgående moms must be reported"
+    forklaring: >-
+      Utgående moms shall be reported for the reporting period in which the sale was
+      booked or should have been booked under god redovisningssed. With
+      faktureringsmetoden (the invoice method) a sales invoice is booked when it is sent,
+      so the moms belongs to that period's moms return.
+    exempel: >-
+      A sales invoice is sent on 28 June and the customer pays in July. With
+      faktureringsmetoden the moms must be reported for June.
+    i_praktiken: >-
+      The moms follows the books. If the invoices are booked in the right month, the moms
+      return is also right.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-11-14
+    status: publicerad

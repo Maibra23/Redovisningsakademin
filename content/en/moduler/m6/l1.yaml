@@ -1,0 +1,82 @@
+# English version of content/moduler/m6/l1.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m6.l1
+modul: m6
+titel: "Bank reconciliation"
+status: utkast
+kompetenser: [D3]
+vad: >-
+  In a bankavstämning (bank reconciliation) you compare the balance on 1930 Företagskonto
+  in the huvudbok with the balance on the bank's kontoutdrag (bank statement). When
+  everything is booked correctly the balances are equal.
+varfor: >-
+  The bank reconciliation finds events that are not booked and errors that have crept in.
+  It is one of the most important checks in the month end close, because the bank is a
+  source outside the company that is easy to check against.
+hur: >-
+  Go through the bank statement row by row and tick off each row against the huvudbok.
+  Rows that only appear on the statement are often bank fees or payments that have not
+  been booked. If the difference between two amounts is evenly divisible by 9, it may be
+  caused by two swapped digits. Book what is missing and correct what is wrong with a new
+  verifikation. In an accounting system many bank events are matched automatically, but
+  you must check the rows that are not matched yourself.
+nar: >-
+  Do the reconciliation at least every month, before you produce the reports. A
+  difference caused only by timing, for example a payment the bank registers the day
+  after, must be explained but not booked a second time.
+regler: [bfl.5.1, bfl.4.1, bfl.5.5]
+exempel:
+  text: >-
+    The bank statement shows the month's bank fee, but it is not in the huvudbok. You book
+    the fee so that the balance on 1930 agrees with the bank.
+  recept: bankavgift
+  datum: 2026-03-31
+  parametrar: {belopp_ore: 12500}
+ovningar:
+  - id: m6.l1.e1
+    typ: avstamning
+    kompetens: D3
+    niva: medel
+    regel: bfl.5.1
+    tips: "Tick off the rows with the same amount. What remains is a missing event or a wrong amount."
+  - id: m6.l1.e2
+    typ: avstamning
+    kompetens: D3
+    niva: avancerad
+    regel: bfl.5.5
+    tips: "A wrong amount is corrected with the difference between the right and the wrong amount. A missing fee is booked as a new expense."
+  - id: m6.l1.e3
+    typ: kontering
+    kompetens: D3
+    niva: grund
+    uppgift: "The bank fee is missing from the huvudbok. Book it."
+    recept: bankavgift
+    regel: bfl.5.1
+    tips: "The expense increases and the money in the bank decreases."
+  - id: m6.l1.e4
+    typ: resonemang
+    kompetens: D3
+    niva: medel
+    fraga: "The bank statement shows 1 593 kronor and the huvudbok 1 539 kronor for the same payment. What is the likely cause?"
+    alternativ:
+      - "Two digits were swapped when the payment was booked"
+      - "The bank has charged a fee"
+      - "The payment has been booked twice"
+    ratt: 0
+    regel: bfl.5.5
+    tips: "Compare the digits in the two amounts."
+kontroll:
+  - id: m6.l1.k1
+    typ: avstamning
+    kompetens: D3
+    niva: medel
+    regel: bfl.5.1
+    tips: "Mark the rows that differ and book what is missing."
+  - id: m6.l1.k2
+    typ: kontering
+    kompetens: D3
+    niva: grund
+    uppgift: "The payment from the customer is missing from the huvudbok. Book it."
+    recept: inbetalning_kund
+    regel: bfl.5.1
+    tips: "The money in the bank increases and the receivable from the customer decreases."

@@ -1,0 +1,93 @@
+# English version of content/moduler/m3/l3.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m3.l3
+modul: m3
+titel: "Bank, card and out of pocket expenses"
+status: utkast
+kompetenser: [B3]
+vad: >-
+  Many business transactions show up first at the bank: card purchases, bank fees and
+  rent taken from the business account. An utlägg (out of pocket expense) is a purchase
+  for the company that an employee pays with their own money and is paid back for later.
+varfor: >-
+  The bank account in the books must agree with the bank's kontoutdrag (bank statement),
+  so every event at the bank needs to be booked. An utlägg is a debt to the employee until
+  the company pays it back, and the moms on the receipt may be deducted as ingående moms.
+hur: >-
+  For a card purchase the receipt is the source document. Book the expense without moms
+  in debet, the moms in debet on 2641 and the total in kredit on 1930. For an utlägg you
+  instead credit 2890 Övriga kortfristiga skulder. 2820 Kortfristiga skulder till
+  anställda is also accepted. A bank fee is booked in debet on 6570 and in kredit on 1930.
+  In an accounting system you often fetch the bank events directly from the bank and link
+  each event to its receipt before you book it.
+nar: >-
+  The receipt must show that the purchase was for the business. Rent for premises has no
+  moms when the landlord has not opted to tax the premises. Then the whole amount is booked
+  as an expense. Bank fees have no moms.
+regler: [bfl.5.2, bfl.5.6, ml.13.6]
+exempel:
+  text: >-
+    An employee buys binders and paper with the company's payment card. The receipt shows
+    the total and the moms. The money is taken directly from the business account.
+  recept: kortkop_kvitto
+  datum: 2026-06-03
+  parametrar: {brutto_ore: 125000}
+ovningar:
+  - id: m3.l3.e1
+    typ: kontering
+    kompetens: B3
+    niva: grund
+    uppgift: "Book the card purchase."
+    recept: kortkop_kvitto
+    regel: bfl.5.6
+    tips: "The total is taken from the business account. Split it into the expense and the ingående moms."
+  - id: m3.l3.e2
+    typ: kontering
+    kompetens: B3
+    niva: grund
+    uppgift: "Book the bank fee."
+    recept: bankavgift
+    regel: bfl.5.2
+    tips: "Bank fees have no moms."
+  - id: m3.l3.e3
+    typ: kontering
+    kompetens: B3
+    niva: medel
+    uppgift: "Book the out of pocket expense (utlägg)."
+    recept: utlagg
+    regel: bfl.5.6
+    tips: "The money has not left the business account. Instead the company owes the employee."
+  - id: m3.l3.e4
+    typ: kontering
+    kompetens: B3
+    niva: grund
+    uppgift: "Book the rent."
+    recept: hyra
+    regel: bfl.5.6
+    tips: "The landlord does not charge moms, so the whole amount is an expense."
+  - id: m3.l3.e5
+    typ: berakning
+    kompetens: B3
+    niva: medel
+    uppgift: "Calculate the moms included in the total on the receipt."
+    recept: kortkop_kvitto
+    svar: moms
+    regel: ml.13.6
+    tips: "At 25 percent moms, the moms is 20 percent of the total."
+kontroll:
+  - id: m3.l3.k1
+    typ: kontering
+    kompetens: B3
+    niva: medel
+    uppgift: "Book the out of pocket expense (utlägg)."
+    recept: utlagg
+    regel: bfl.5.6
+    tips: "Who has paid, and who does the company owe money to?"
+  - id: m3.l3.k2
+    typ: kontering
+    kompetens: B3
+    niva: grund
+    uppgift: "Book the bank fee."
+    recept: bankavgift
+    regel: bfl.5.2
+    tips: "An expense increases and the money in the bank decreases."

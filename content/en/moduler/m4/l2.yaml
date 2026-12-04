@@ -1,0 +1,102 @@
+# English version of content/moduler/m4/l2.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m4.l2
+modul: m4
+titel: "Moms in the books"
+status: utkast
+kompetenser: [C1]
+vad: >-
+  Utgående moms (output VAT) is the moms on the company's sales. Ingående moms (input
+  VAT) is the moms on the company's purchases. Both are booked on accounts of their own in
+  kontoklass 2: utgående moms on 2611, 2621 or 2631 depending on the rate and ingående
+  moms on 2641.
+varfor: >-
+  Moms is neither a revenue nor an expense for the company. Utgående moms is a debt to the
+  state and ingående moms reduces that debt. When the moms is booked on accounts of its
+  own, it is possible to see exactly how much must be reported.
+hur: >-
+  On a sale you book the moms in kredit on the account for utgående moms with the right
+  rate. On a purchase you book the moms in debet on 2641 Debiterad ingående moms. Always
+  calculate the moms on the amount without moms. In an accounting system you choose a
+  moms code on the row, and the system calculates the moms and chooses the moms account.
+  Check that the code matches the invoice.
+nar: >-
+  Ingående moms may be deducted only when the purchase is used in the business that is
+  subject to moms. Some purchases have no moms to book, for example rent when the landlord
+  does not charge moms.
+regler: [ml.16.5, ml.13.6]
+exempel:
+  text: >-
+    The company receives an invoice from the accounting firm. The moms on the invoice is
+    ingående moms and is booked on 2641. It reduces the moms the company must pay.
+  recept: leverantorsfaktura_kostnad
+  datum: 2026-05-20
+  parametrar: {netto_ore: 800000, kostnad: redovisning}
+ovningar:
+  - id: m4.l2.e1
+    typ: kontering
+    kompetens: C1
+    niva: grund
+    uppgift: "Book the sales invoice."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [moms_25, moms_12]
+    regel: ml.16.5
+    tips: "Utgående moms is booked in kredit on the account with the same rate as the invoice."
+  - id: m4.l2.e2
+    typ: kontering
+    kompetens: C1
+    niva: grund
+    uppgift: "Book the supplier invoice."
+    recept: leverantorsfaktura_kostnad
+    regel: ml.13.6
+    tips: "The moms on a purchase is ingående moms and is booked in debet."
+  - id: m4.l2.e3
+    typ: resonemang
+    kompetens: C1
+    niva: grund
+    fraga: "On which account do you book the moms on a supplier invoice?"
+    alternativ:
+      - "2641 Debiterad ingående moms"
+      - "2611 Utgående moms på försäljning inom Sverige, 25 %"
+      - "2650 Redovisningskonto för moms"
+    ratt: 0
+    regel: ml.13.6
+    tips: "Moms on purchases is ingående moms."
+  - id: m4.l2.e4
+    typ: kontering
+    kompetens: C1
+    niva: medel
+    uppgift: "Book the card purchase."
+    recept: kortkop_kvitto
+    regel: ml.13.6
+    tips: "The moms is included in the total. It is booked as ingående moms."
+  - id: m4.l2.e5
+    typ: kontering
+    kompetens: C1
+    niva: avancerad
+    uppgift: "Book the credit note (kreditfaktura)."
+    recept: kreditfaktura
+    parametrar:
+      momskod: [moms_25, moms_12]
+    regel: ml.16.5
+    tips: "A credit note reduces the utgående moms. Book it in debet."
+kontroll:
+  - id: m4.l2.k1
+    typ: kontering
+    kompetens: C1
+    niva: medel
+    uppgift: "Book the sales invoice."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [moms_6, moms_12]
+    regel: ml.16.5
+    tips: "Choose the account for utgående moms from the rate on the invoice."
+  - id: m4.l2.k2
+    typ: kontering
+    kompetens: C1
+    niva: grund
+    uppgift: "Book the supplier invoice."
+    recept: leverantorsfaktura_varor
+    regel: ml.13.6
+    tips: "Moms on purchases is booked in debet."

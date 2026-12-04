@@ -710,7 +710,8 @@ Findings:
 Done when: all checks pass. Report the results.
 ```
 
-### [ ] D7.3 English as an alternative language
+### [x] D7.3 English as an alternative language
+Result: `content/en` holds all 20 lessons, the rules, feedback, exams, modules, skills and märken; the validator now mirror checks every English file against its Swedish source. Checked headlessly: every page loads in English, and an Övningar exercise goes from task to the five part feedback with no untranslated interface string. Simulator story and dates stay Swedish (LIMITATIONS).
 ```text
 Read DEVELOPMENT.md (section 8), then docs/PRD.md section 4.
 Task D7.3: English.

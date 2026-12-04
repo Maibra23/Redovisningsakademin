@@ -1,0 +1,118 @@
+# English version of content/moduler/m6/l4.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and report item names stay in
+# Swedish with the English meaning beside them.
+id: m6.l4
+modul: m6
+titel: "Reading the resultaträkning and the balansräkning"
+status: utkast
+kompetenser: [E1]
+vad: >-
+  The resultaträkning (income statement) shows the period's revenue and expenses and how
+  large the result was. The balansräkning (balance sheet) shows assets, equity and
+  liabilities at the end of the period. Both are produced directly from the books.
+varfor: >-
+  The reports answer two questions: did the company make money, and what does it own and
+  owe? An ekonomiassistent (finance assistant) should be able to explain what affects the
+  items and see when something is not reasonable.
+hur: >-
+  Start with the nettoomsättning (net turnover) and follow the expenses down to the
+  rörelseresultat (operating profit). Check in the balansräkning that total assets equal
+  total equity and liabilities. Compare with the previous month: an item that has changed
+  a lot should be explained by the verifikationer behind it. In an accounting system you
+  produce the reports for the chosen period once the books are reconciled.
+nar: >-
+  During the year the period's result stays on the result accounts. In the balansräkning
+  it is therefore shown as the profit or loss for the year within equity until the books
+  are closed. The reports in the app follow the K2 format for smaller companies.
+regler: [arl.3.1, arl.2.1, bfnar.2016.10]
+exempel:
+  text: >-
+    The company pays the month's rent. In the resultaträkning, other external expenses
+    increase. In the balansräkning, cash and bank decrease, and the profit for the year
+    decreases by the same amount.
+  recept: hyra
+  datum: 2026-04-01
+  parametrar: {belopp_ore: 1800000}
+ovningar:
+  - id: m6.l4.e1
+    typ: klassificering
+    kompetens: E1
+    niva: grund
+    uppgift: "State which report each item is in."
+    kategorier: ["Resultaträkning (income statement)", "Balansräkning (balance sheet)"]
+    poster:
+      - {text: "Nettoomsättning (net turnover)", kategori: "Resultaträkning (income statement)"}
+      - {text: "Personalkostnader (staff costs)", kategori: "Resultaträkning (income statement)"}
+      - {text: "Kundfordringar (trade receivables)", kategori: "Balansräkning (balance sheet)"}
+      - {text: "Leverantörsskulder (trade payables)", kategori: "Balansräkning (balance sheet)"}
+      - {text: "Av- och nedskrivningar av materiella och immateriella anläggningstillgångar (depreciation)", kategori: "Resultaträkning (income statement)"}
+      - {text: "Kassa och bank (cash and bank)", kategori: "Balansräkning (balance sheet)"}
+    regel: arl.3.1
+    tips: "The resultaträkning describes a period. The balansräkning describes a point in time."
+  - id: m6.l4.e2
+    typ: resonemang
+    kompetens: E1
+    niva: grund
+    fraga: "The company books an expense that is paid from the bank. How is the balansräkning affected?"
+    alternativ:
+      - "Cash and bank decrease, and the profit for the year decreases by the same amount"
+      - "Cash and bank increase"
+      - "The balansräkning is not affected"
+    ratt: 0
+    regel: arl.3.1
+    tips: "The expense reduces the result, which is part of equity."
+  - id: m6.l4.e3
+    typ: kontering
+    kompetens: E1
+    niva: grund
+    uppgift: "Book the rent."
+    recept: hyra
+    regel: arl.3.1
+    tips: "The rent increases other external expenses and reduces cash and bank."
+  - id: m6.l4.e4
+    typ: resonemang
+    kompetens: E1
+    niva: grund
+    fraga: "What does the rörelseresultat (operating profit) show?"
+    alternativ:
+      - "The result of the ordinary business before financial items and tax"
+      - "The money in the bank at the end of the period"
+      - "The total of all assets"
+    ratt: 0
+    regel: arl.3.1
+    tips: "Rörelsen is the company's ordinary business."
+  - id: m6.l4.e5
+    typ: klassificering
+    kompetens: E1
+    niva: medel
+    uppgift: "State how the business transaction affects the profit for the year."
+    kategorier: ["Increases the result", "Decreases the result", "Does not affect the result"]
+    poster:
+      - {text: "A sales invoice for goods sold", kategori: "Increases the result"}
+      - {text: "The month's depreciation", kategori: "Decreases the result"}
+      - {text: "A customer pays an invoice booked earlier", kategori: "Does not affect the result"}
+      - {text: "Payment of a supplier debt", kategori: "Does not affect the result"}
+      - {text: "The month's salaries", kategori: "Decreases the result"}
+    regel: arl.3.1
+    tips: "Only revenue and expenses affect the result. Payments move money between balance sheet items."
+kontroll:
+  - id: m6.l4.k1
+    typ: resonemang
+    kompetens: E1
+    niva: medel
+    fraga: "Which relation always holds in the balansräkning?"
+    alternativ:
+      - "Total assets equal total equity and liabilities"
+      - "Total revenue equals total expenses"
+      - "Cash and bank equal equity"
+    ratt: 0
+    regel: arl.3.1
+    tips: "Think of the accounting equation."
+  - id: m6.l4.k2
+    typ: kontering
+    kompetens: E1
+    niva: grund
+    uppgift: "Book the rent."
+    recept: hyra
+    regel: arl.3.1
+    tips: "An expense in debet and the business account in kredit."

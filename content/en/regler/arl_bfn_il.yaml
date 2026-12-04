@@ -1,0 +1,105 @@
+# English version of content/regler/arl_bfn_il.yaml: explanations translated. Law and
+# norm names and lagrum stay in Swedish with an English gloss; ids, sources and dates
+# are unchanged.
+regler:
+  - id: arl.2.1
+    namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
+    lagrum: "2 kap. 1 §"
+    normtyp: lag
+    titel: "The parts of the annual report"
+    forklaring: >-
+      An årsredovisning (annual report) consists of a balansräkning (balance sheet), a
+      resultaträkning (income statement), notes and a directors' report
+      (förvaltningsberättelse). A larger company must also have a cash flow statement.
+      This is how financial accounting reaches owners, banks, Skatteverket and other
+      readers.
+    exempel: >-
+      A small aktiebolag files its årsredovisning with Bolagsverket (the Swedish
+      Companies Registration Office). The bank reads the resultaträkning and the
+      balansräkning before it grants a loan.
+    i_praktiken: >-
+      Everything you book during the year ends up in the årsredovisning. That is why
+      every account and every amount matters to the people who read the reports.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: arl.2.4
+    namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
+    lagrum: "2 kap. 4 § första stycket 4"
+    normtyp: lag
+    titel: "Revenue and expenses belong to the right period"
+    forklaring: >-
+      Revenue and expenses that belong to the financial year shall be included
+      regardless of when they are paid. This is the basis of accruals
+      (periodiseringar): the expense shall be charged to the period in which the
+      company benefits from it.
+    exempel: >-
+      The rent for January is paid already in December. It is an expense for January,
+      so in December it is booked as a prepaid expense (förutbetald kostnad).
+    i_praktiken: >-
+      At the turn of the month you ask: are there expenses or revenue that belong to the
+      month but are not booked, or that are booked but belong to another month?
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: arl.3.1
+    namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
+    lagrum: "3 kap. 1, 2 och 3 §§ samt bilaga 1 och 2"
+    normtyp: lag
+    titel: "Balance sheet and income statement"
+    forklaring: >-
+      The balansräkning summarises the company's assets, equity and liabilities on the
+      balance sheet date. The resultaträkning summarises the company's revenue and
+      expenses during the financial year. Both shall be set out in the formats given in
+      the appendices to the act.
+    exempel: >-
+      Kundfordringar (trade receivables) and kassa och bank (cash and bank) are items in
+      the balansräkning. Nettoomsättning (net turnover) and övriga externa kostnader
+      (other external expenses) are items in the resultaträkning.
+    i_praktiken: >-
+      Every account in the BAS chart of accounts belongs to an item in one of the
+      reports. So when you choose an account you also decide where the amount shows in
+      the årsredovisning.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: bfnar.2016.10
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2016:10) om årsredovisning i mindre företag, the general guidance on annual reports in smaller companies"
+    lagrum: "K2, i översikt"
+    normtyp: allmänt råd
+    titel: "The K2 framework for smaller companies"
+    forklaring: >-
+      K2 is a simplified framework that many smaller companies may choose instead of the
+      main framework K3. It has ready made solutions and little room for own judgement.
+      From financial years beginning after 31 December 2025, items under 7 000 kronor
+      need not be accrued.
+    exempel: >-
+      A small aktiebolag that follows K2 values its assets at acquisition cost
+      (anskaffningsvärde) and sets out its årsredovisning using the K2 templates.
+    i_praktiken: >-
+      Find out whether the company follows K2 or K3. The choice affects, for example,
+      which accruals are needed at the closing of the accounts.
+    kalla: "https://www.bfn.se/redovisningsregler/beslutade-redovisningsregler/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: il.18.4
+    namn: "Inkomstskattelag (1999:1229), the Swedish Income Tax Act"
+    lagrum: "18 kap. 4 §"
+    normtyp: lag
+    titel: "Low value equipment"
+    forklaring: >-
+      The cost of equipment of low value, or with an economic life of at most three
+      years, may be deducted at once. Low value means that the acquisition cost without
+      moms is below half a prisbasbelopp (price base amount). Equipment that belongs
+      together is counted together. The rule applies to income taxation.
+    exempel: >-
+      The prisbasbelopp for 2026 is 59 200 kronor according to Skatteverket, so the limit
+      is 29 600 kronor. Desk lamps for 8 000 kronor without moms may be expensed at once
+      as förbrukningsinventarier (low value equipment).
+    i_praktiken: >-
+      Check the acquisition cost without moms and whether the equipment belongs together
+      with other purchases. If the value is above the limit you book an inventarie and
+      depreciate it.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
+    kontrollerad: 2026-11-14
+    status: publicerad

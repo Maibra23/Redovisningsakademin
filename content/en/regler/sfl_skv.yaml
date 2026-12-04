@@ -1,0 +1,65 @@
+# English version of content/regler/sfl_skv.yaml: explanations translated. Law and
+# authority names and lagrum stay in Swedish with an English gloss; ids, sources and
+# dates are unchanged.
+regler:
+  - id: sfl.26.10
+    namn: "Skatteförfarandelag (2011:1244), the Swedish Tax Procedures Act"
+    lagrum: "26 kap. 10, 11, 13, 26 och 27 §§ samt 62 kap. 3 §"
+    normtyp: lag
+    titel: "Moms return: period and due date"
+    forklaring: >-
+      Moms is reported in a moms return (momsdeklaration) for each reporting period. A
+      company with at most 40 million kronor in taxable amount reports quarterly as the
+      main rule but may ask to report monthly. With monthly reporting the return must
+      arrive by the 12th of the second month after the period, or the 17th when that
+      month is January or August. The moms must be paid on the same day.
+    exempel: >-
+      The moms for March must be declared and paid by 12 May. The moms for June must be
+      declared and paid by 17 August.
+    i_praktiken: >-
+      Do the moms reconciliation when the month's bookkeeping is complete, so that the
+      return can be filed and the money is on the tax account (skattekonto) on the
+      right day.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/skatteforfarandelag-20111244_sfs-2011-1244/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: skv.arbetsgivardeklaration
+    namn: "Skatteverket, the Swedish Tax Agency"
+    lagrum: "Skatteförfarandelag (2011:1244) 26 kap. 3 § och 62 kap. 3 §"
+    normtyp: myndighetsinformation
+    titel: "The employer's tax return"
+    forklaring: >-
+      A company that pays salaries reports the salaries, the skatteavdrag (tax withheld)
+      and the arbetsgivaravgifter (employer's social security contributions) in an
+      arbetsgivardeklaration for each month. Most companies must file it by the 12th of
+      the month after the salary payment. The tax and contributions must be paid on the
+      same day. If there is nothing to report, the company files a zero return.
+    exempel: >-
+      Salary paid on 25 February is reported in the arbetsgivardeklaration that must
+      arrive by 12 March. The skatteavdrag and the arbetsgivaravgifter are paid to the
+      skattekonto by the same day.
+    i_praktiken: >-
+      Reconcile 2710 Personalskatt and 2731 Avräkning lagstadgade sociala avgifter
+      against the return. The balances must match what is declared and paid.
+    kalla: "https://www.skatteverket.se/foretag/arbetsgivare/lamnaarbetsgivardeklaration/narskajaglamnaarbetsgivardeklaration.4.361dc8c15312eff6fd13c11.html"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: skv.skattekonto
+    namn: "Skatteverket, the Swedish Tax Agency"
+    lagrum: "Skatteförfarandelag (2011:1244) 61 kap. 1 § och 62 kap. 3 §"
+    normtyp: myndighetsinformation
+    titel: "The tax account"
+    forklaring: >-
+      Every company has a skattekonto (tax account) with Skatteverket. It records the
+      taxes and contributions to be paid, for example moms, skatteavdrag and
+      arbetsgivaravgifter, and the company's payments. The company pays money into the
+      account, and Skatteverket deducts the taxes when they fall due.
+    exempel: >-
+      The company transfers money from the bank to the skattekonto. When the moms and the
+      arbetsgivaravgifter fall due, Skatteverket deducts them from the skattekonto.
+    i_praktiken: >-
+      The skattekonto is booked on 1630 Avräkning för skatter och avgifter (skattekonto).
+      The balance on 1630 must agree with the statement from Skatteverket.
+    kalla: "https://www.skatteverket.se/foretag/skatterochavdrag/skattekontobetalaochfatillbaka.4.6a6688231259309ff1f800029122.html"
+    kontrollerad: 2026-11-14
+    status: publicerad

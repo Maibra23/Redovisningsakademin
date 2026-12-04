@@ -1,0 +1,28 @@
+# English version of content/kompetenser.yaml: names translated, ids unchanged.
+kompetenser:
+  - {id: A1, namn: "The accounting equation", modul: m1}
+  - {id: A2, namn: "Debet and kredit", modul: m1}
+  - {id: A3, namn: "The BAS chart of accounts", modul: m1}
+  - {id: A4, namn: "The verifikation and day to day bookkeeping", modul: m2}
+  - {id: B5, namn: "Corrections (rättelser)", modul: m2}
+  - {id: B1, namn: "Sales invoices (kundfakturor)", modul: m3}
+  - {id: B2, namn: "Supplier invoices (leverantörsfakturor)", modul: m3}
+  - {id: B3, namn: "Bank, card and out of pocket expenses", modul: m3}
+  - {id: B4, namn: "Equipment and depreciation", modul: m3}
+  - {id: C1, namn: "Utgående and ingående moms", modul: m4}
+  - {id: C2, namn: "Moms rates", modul: m4}
+  - {id: C3, namn: "Moms reconciliation", modul: m4}
+  - {id: C4, namn: "Moms on trade within the EU", modul: m4}
+  - {id: L1, namn: "The payroll verifikation", modul: m5}
+  - {id: L2, namn: "Arbetsgivaravgifter and the tax account", modul: m5}
+  - {id: D1, namn: "Accruals (periodiseringar)", modul: m6}
+  - {id: D2, namn: "Råbalans and finding errors", modul: m6}
+  - {id: D3, namn: "Bank reconciliation", modul: m6}
+  - {id: E1, namn: "Resultaträkning and balansräkning", modul: m6}
+roller:
+  - id: ekonomiassistent
+    namn: "Ekonomiassistent (finance assistant)"
+    kompetenser: [A1, A2, A3, A4, B1, B2, B3, C1, C2, D3]
+  - id: redovisningsassistent
+    namn: "Redovisningsassistent (accounting assistant)"
+    kompetenser: [A1, A2, A3, A4, B5, B1, B2, B3, B4, C1, C2, C3, C4, L1, L2, D1, D2, D3, E1]

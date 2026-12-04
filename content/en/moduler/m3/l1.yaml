@@ -1,0 +1,106 @@
+# English version of content/moduler/m3/l1.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m3.l1
+modul: m3
+titel: "Sales on invoice and customer payment"
+status: utkast
+kompetenser: [B1]
+vad: >-
+  A kundfaktura (sales invoice) is sent when the company has sold goods or services on
+  credit. The company then has a kundfordran (trade receivable), a right to be paid
+  later. When the customer pays, the receivable is exchanged for money in the bank.
+varfor: >-
+  With faktureringsmetoden (the invoice method) the sale is booked when the invoice is
+  sent. The revenue then shows in the right period and the receivable is included in the
+  balansräkning. The moms on the sale is utgående moms (output VAT), a debt to the state.
+hur: >-
+  The business transaction is a sale and the source document is the sales invoice. Book
+  the invoice total in debet on 1510 Kundfordringar, the amount without moms in kredit on
+  a sales account, for example 3001, and the moms in kredit on the account for utgående
+  moms with the same rate, for example 2611. When the customer pays, book 1930 in debet
+  and 1510 in kredit. In an accounting system you create the invoice in the invoicing
+  part of the system or register it as a verifikation. The system suggests accounts from
+  the moms code, but you are responsible for checking them.
+nar: >-
+  This is how you book when the company uses faktureringsmetoden. If the customer receives
+  a kreditfaktura (credit note), you book the sale in reverse with the same accounts. If
+  the company sells at another moms rate, other accounts are used for the sale and the
+  utgående moms.
+regler: [bfl.5.6, ml.16.5, ml.7.14]
+exempel:
+  text: >-
+    The company delivers desks and office chairs and sends an invoice. The revenue shows in
+    the resultaträkning. In the balansräkning the trade receivables increase, and the
+    utgående moms is a liability.
+  recept: forsaljning_faktura
+  datum: 2026-03-16
+  parametrar: {netto_ore: 2500000, momskod: moms_25}
+ovningar:
+  - id: m3.l1.e1
+    typ: kontering
+    kompetens: B1
+    niva: grund
+    uppgift: "Book the sales invoice."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [moms_25]
+    regel: ml.16.5
+    tips: "The customer owes the whole invoice amount. The revenue is the amount without moms and the moms is utgående moms."
+  - id: m3.l1.e2
+    typ: kontering
+    kompetens: B1
+    niva: grund
+    uppgift: "Book the customer's payment."
+    recept: inbetalning_kund
+    regel: bfl.5.6
+    tips: "The moms was booked already when the invoice was sent. Now the receivable is exchanged for money in the bank."
+  - id: m3.l1.e3
+    typ: kontering
+    kompetens: B1
+    niva: medel
+    uppgift: "Book the sales invoice. Check the moms rate."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [moms_12, moms_6]
+    regel: ml.9.2
+    tips: "Each moms rate has its own sales account and its own account for utgående moms."
+  - id: m3.l1.e4
+    typ: kontering
+    kompetens: B1
+    niva: avancerad
+    uppgift: "Book the credit note (kreditfaktura)."
+    recept: kreditfaktura
+    parametrar:
+      momskod: [moms_25, moms_12]
+    regel: bfl.5.6
+    tips: "A credit note reduces the sale, the moms and the receivable. Use the same accounts as for the invoice but reverse the sides."
+  - id: m3.l1.e5
+    typ: berakning
+    kompetens: B1
+    niva: grund
+    uppgift: "Calculate the moms on the invoice."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [moms_25]
+    svar: moms
+    regel: ml.9.2
+    tips: "The moms is the moms rate times the amount without moms."
+kontroll:
+  - id: m3.l1.k1
+    typ: kontering
+    kompetens: B1
+    niva: medel
+    uppgift: "Book the sales invoice."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [moms_25, moms_12]
+    regel: ml.16.5
+    tips: "Check the moms rate on the invoice."
+  - id: m3.l1.k2
+    typ: kontering
+    kompetens: B1
+    niva: grund
+    uppgift: "Book the customer's payment."
+    recept: inbetalning_kund
+    regel: bfl.5.6
+    tips: "The payment only affects the balansräkning."

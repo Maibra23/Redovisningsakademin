@@ -1,0 +1,90 @@
+# English version of content/moduler/m1/l3.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m1.l3
+modul: m1
+titel: "Debet and kredit"
+status: utkast
+kompetenser: [A2]
+vad: >-
+  Every account has two sides. Debet (debit) is the left side and kredit (credit) is the
+  right side. A T-konto (T-account) draws the account as a T with debet on the left and
+  kredit on the right.
+varfor: >-
+  The side shows whether an account increases or decreases. With fixed rules for the
+  sides every verifikation balances: the total in debet equals the total in kredit. That
+  is how the accounting equation stays in balance.
+hur: >-
+  Assets and expenses increase in debet and decrease in kredit. Liabilities, equity and
+  revenue increase in kredit and decrease in debet. First decide which accounts are
+  affected, then whether they increase or decrease, and choose the side from that.
+  Finally check that debet and kredit are equal.
+nar: >-
+  The rules apply to every account in the BAS chart of accounts. An account can sometimes
+  have a balance on the other side, for example an overdrawn bank account. That is
+  unusual and usually means something should be checked.
+regler: [bfl.5.1]
+exempel:
+  text: >-
+    The bank takes the monthly fee from the business account. The expense increases and is
+    booked in debet. The money on the business account decreases and is booked in kredit.
+  recept: bankavgift
+  datum: 2026-01-30
+  parametrar: {belopp_ore: 15000}
+ovningar:
+  - id: m1.l3.e1
+    typ: klassificering
+    kompetens: A2
+    niva: grund
+    uppgift: "State on which side the account increases."
+    kategorier: ["Debet (debit)", "Kredit (credit)"]
+    poster:
+      - {text: "1510 Kundfordringar", kategori: "Debet (debit)", konto: 1510}
+      - {text: "2440 Leverantörsskulder", kategori: "Kredit (credit)", konto: 2440}
+      - {text: "3001 Försäljning inom Sverige, 25 % moms", kategori: "Kredit (credit)", konto: 3001}
+      - {text: "5010 Lokalhyra", kategori: "Debet (debit)", konto: 5010}
+      - {text: "2081 Aktiekapital", kategori: "Kredit (credit)", konto: 2081}
+      - {text: "1930 Företagskonto", kategori: "Debet (debit)", konto: 1930}
+    regel: bfl.5.1
+    tips: "Assets and expenses increase in debet. Liabilities, equity and revenue increase in kredit."
+  - id: m1.l3.e2
+    typ: kontering
+    kompetens: A2
+    niva: grund
+    uppgift: "Book the bank fee."
+    recept: bankavgift
+    regel: bfl.5.6
+    tips: "The expense increases and the money in the bank decreases."
+  - id: m1.l3.e3
+    typ: kontering
+    kompetens: A2
+    niva: grund
+    uppgift: "Book the rent."
+    recept: hyra
+    regel: bfl.5.6
+    tips: "The rent is an expense paid from the business account. The landlord does not charge moms."
+  - id: m1.l3.e4
+    typ: kontering
+    kompetens: A2
+    niva: medel
+    uppgift: "Book the card purchase."
+    recept: kortkop_kvitto
+    regel: bfl.5.6
+    tips: "The expense and the moms increase in debet. The whole amount is taken from the business account."
+kontroll:
+  - id: m1.l3.k1
+    typ: resonemang
+    kompetens: A2
+    niva: grund
+    fraga: "A liability decreases. On which side do you book the decrease?"
+    alternativ: ["Debet (debit)", "Kredit (credit)"]
+    ratt: 0
+    regel: bfl.5.1
+    tips: "Liabilities increase in kredit. A decrease is booked on the opposite side."
+  - id: m1.l3.k2
+    typ: kontering
+    kompetens: A2
+    niva: medel
+    uppgift: "Book the customer's payment."
+    recept: inbetalning_kund
+    regel: bfl.5.6
+    tips: "The money in the bank increases and the receivable from the customer decreases."

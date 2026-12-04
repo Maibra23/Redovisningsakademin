@@ -1,0 +1,113 @@
+# English version of content/moduler/m1/l1.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m1.l1
+modul: m1
+titel: "What financial accounting is"
+status: utkast
+kompetenser: [A1]
+vad: >-
+  Extern redovisning (financial accounting) is the accounting a company provides to readers
+  outside the company. It is built on the bookkeeping and summarised each year in an
+  årsredovisning (annual report) with, among other things, a resultaträkning and a
+  balansräkning.
+varfor: >-
+  Owners, banks, suppliers and Skatteverket need to know how the company is doing. They
+  cannot see inside the company, so they depend on reports that follow the same rules
+  for everyone. That is why financial accounting is governed by law and by god
+  redovisningssed (generally accepted accounting practice).
+hur: >-
+  Each affärshändelse (business transaction) is booked on accounts, with a verifikation
+  (voucher) as the record. The accounts are then summed up in two reports. The
+  resultaträkning (income statement) shows the period's revenue and expenses. The
+  balansräkning (balance sheet) shows assets, equity and liabilities at the end of the
+  period.
+nar: >-
+  Financial accounting applies to every company that must keep accounts, for example an
+  aktiebolag (limited company). Management accounting, such as budgets and costings, is
+  done for the company's own control and does not follow the same rules. It is not part
+  of this course.
+regler: [arl.2.1, arl.3.1, bfl.4.1]
+exempel:
+  text: >-
+    The company sells desks to a customer on invoice. The sale shows at once in both
+    reports: the revenue in the resultaträkning and the receivable from the customer in
+    the balansräkning.
+  recept: forsaljning_faktura
+  datum: 2026-03-10
+  parametrar: {netto_ore: 1000000, momskod: moms_25}
+ovningar:
+  - id: m1.l1.e1
+    typ: resonemang
+    kompetens: A1
+    niva: grund
+    fraga: "Who is an external reader of the company's accounts?"
+    alternativ:
+      - "The bank that will assess a loan application from the company"
+      - "The sales manager planning next month's campaign"
+      - "The stock manager who orders new goods"
+    ratt: 0
+    regel: arl.2.1
+    tips: "External means outside the company. Who is outside and needs to trust the figures?"
+  - id: m1.l1.e2
+    typ: klassificering
+    kompetens: A1
+    niva: grund
+    uppgift: "State which report each item belongs to."
+    kategorier: ["Resultaträkning (income statement)", "Balansräkning (balance sheet)"]
+    poster:
+      - {text: "Nettoomsättning (net turnover)", kategori: "Resultaträkning (income statement)"}
+      - {text: "Kundfordringar (trade receivables)", kategori: "Balansräkning (balance sheet)", konto: 1510}
+      - {text: "Lokalhyra (rent of premises)", kategori: "Resultaträkning (income statement)", konto: 5010}
+      - {text: "Kassa och bank (cash and bank)", kategori: "Balansräkning (balance sheet)", konto: 1930}
+      - {text: "Leverantörsskulder (trade payables)", kategori: "Balansräkning (balance sheet)", konto: 2440}
+      - {text: "Löner till tjänstemän (salaries)", kategori: "Resultaträkning (income statement)", konto: 7210}
+    regel: arl.3.1
+    tips: "Revenue and expenses belong to the resultaträkning. What the company owns and owes belongs to the balansräkning."
+  - id: m1.l1.e3
+    typ: kontering
+    kompetens: A1
+    niva: grund
+    uppgift: "Book the sales invoice."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [moms_25]
+    regel: bfl.5.6
+    tips: "The customer owes the whole invoice amount. The revenue is the amount without moms, and the moms is a liability."
+  - id: m1.l1.e4
+    typ: resonemang
+    kompetens: A1
+    niva: grund
+    fraga: "What does the balansräkning show?"
+    alternativ:
+      - "Assets, equity and liabilities at a certain point in time"
+      - "Revenue and expenses during a period"
+      - "All verifikationer in number order"
+    ratt: 0
+    regel: arl.3.1
+    tips: "The balansräkning is a snapshot. The resultaträkning describes a period."
+kontroll:
+  - id: m1.l1.k1
+    typ: resonemang
+    kompetens: A1
+    niva: grund
+    fraga: "Why does financial accounting follow common rules?"
+    alternativ:
+      - "Readers outside the company must be able to trust the reports and compare them"
+      - "The company should be able to choose the figures that look best"
+      - "The rules only apply to large listed companies"
+    ratt: 0
+    regel: bfl.4.2
+    tips: "Think about who reads the reports and what they need."
+  - id: m1.l1.k2
+    typ: klassificering
+    kompetens: A1
+    niva: grund
+    uppgift: "State which report each item belongs to."
+    kategorier: ["Resultaträkning (income statement)", "Balansräkning (balance sheet)"]
+    poster:
+      - {text: "Inventarier (equipment)", kategori: "Balansräkning (balance sheet)", konto: 1220}
+      - {text: "Bankkostnader (bank charges)", kategori: "Resultaträkning (income statement)", konto: 6570}
+      - {text: "Aktiekapital (share capital)", kategori: "Balansräkning (balance sheet)", konto: 2081}
+      - {text: "Annonsering (advertising)", kategori: "Resultaträkning (income statement)", konto: 5910}
+    regel: arl.3.1
+    tips: "Ask yourself whether the item is something the company owns or owes, or a revenue or an expense."

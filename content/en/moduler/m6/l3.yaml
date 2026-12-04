@@ -1,0 +1,98 @@
+# English version of content/moduler/m6/l3.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m6.l3
+modul: m6
+titel: "Råbalans and finding errors"
+status: utkast
+kompetenser: [D2]
+vad: >-
+  A råbalans (trial balance) is a list of all accounts with their balances. The total of
+  the balances in debet must equal the total in kredit. The råbalans is the starting
+  point when you look for errors before the reports are produced.
+varfor: >-
+  A råbalans that does not balance shows that something is wrong. A råbalans that balances
+  can still contain errors, for example a wrong account or reversed sides in a whole
+  verifikation. That is why you also review the accounts one at a time.
+hur: >-
+  Go through the accounts and ask whether each balance is reasonable. A trade receivable
+  in kredit, a negative bank account or moms on the wrong account are signs of errors.
+  Find the verifikation causing the error in the huvudbok and correct it with a new
+  verifikation. In an accounting system you can produce the råbalans at any time and drill
+  down to the verifikationer behind a balance.
+nar: >-
+  Produce a råbalans every month before you reconcile accounts and book accruals. An
+  accounting system does not accept a verifikation that does not balance, so the errors
+  you look for are usually a wrong account, a wrong side or a wrong amount.
+regler: [bfl.5.1, bfl.5.5]
+exempel:
+  text: >-
+    A supplier invoice for goods for resale is booked correctly. Had it been booked with
+    debet and kredit reversed, the råbalans would still have balanced, but the supplier
+    debt would have ended up on the wrong side.
+  recept: leverantorsfaktura_varor
+  datum: 2026-03-12
+  parametrar: {netto_ore: 1500000}
+ovningar:
+  - id: m6.l3.e1
+    typ: hitta_felet
+    kompetens: D2
+    niva: medel
+    recept: leverantorsfaktura_varor
+    regel: bfl.5.5
+    tips: "Compare each row with the invoice: account, side and amount."
+  - id: m6.l3.e2
+    typ: hitta_felet
+    kompetens: D2
+    niva: medel
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [moms_25]
+    regel: bfl.5.5
+    tips: "Check the moms account in particular, and that the receivable is in debet."
+  - id: m6.l3.e3
+    typ: hitta_felet
+    kompetens: D2
+    niva: avancerad
+    recept: kortkop_kvitto
+    regel: bfl.5.5
+    tips: "Recalculate the moms from the total on the receipt and compare with the amounts in the verifikation."
+  - id: m6.l3.e4
+    typ: kontering
+    kompetens: D2
+    niva: grund
+    uppgift: "Book the supplier invoice correctly from the start."
+    recept: leverantorsfaktura_kostnad
+    regel: bfl.5.1
+    tips: "Check the account, side and amount before you book."
+  - id: m6.l3.e5
+    typ: resonemang
+    kompetens: D2
+    niva: medel
+    fraga: "The råbalans balances. Which error can still exist?"
+    alternativ:
+      - "An expense is booked on the wrong expense account"
+      - "The total in debet is larger than the total in kredit"
+      - "A verifikation has no rows in kredit"
+    ratt: 0
+    regel: bfl.5.1
+    tips: "An error that does not change the totals does not show in the balance between debet and kredit."
+kontroll:
+  - id: m6.l3.k1
+    typ: hitta_felet
+    kompetens: D2
+    niva: medel
+    recept: leverantorsfaktura_kostnad
+    regel: bfl.5.5
+    tips: "Compare the verifikation with the source document."
+  - id: m6.l3.k2
+    typ: resonemang
+    kompetens: D2
+    niva: medel
+    fraga: "1510 Kundfordringar has a balance in kredit in the råbalans. What do you do first?"
+    alternativ:
+      - "Look up the verifikationer on 1510 and check whether one is booked wrong"
+      - "Nothing, the balance may just as well be in kredit"
+      - "Remove the account from the råbalans"
+    ratt: 0
+    regel: bfl.5.5
+    tips: "An asset normally has its balance in debet."

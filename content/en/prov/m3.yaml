@@ -1,0 +1,8 @@
+# English version of content/prov/m3.yaml: title translated, the rest unchanged.
+id: prov.m3
+titel: "Exam: Day to day bookkeeping"
+modul: m3
+antal: 8
+godkant_procent: 80
+kompetenser: [B1, B2, B3, B4]
+status: utkast

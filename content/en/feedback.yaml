@@ -1,0 +1,85 @@
+# English version of content/feedback.yaml: texts translated, codes and {placeholders} unchanged.
+koder:
+  OBALANS:
+    rubrik: "The verifikation does not balance"
+    vad: "The total in debet is not the same as the total in kredit in your verifikation."
+    varfor: >-
+      Every business transaction affects at least two accounts with equal amounts in debet
+      and kredit. An accounting system does not accept a verifikation that does not balance.
+  FEL_SIDA:
+    rubrik: "Debet and kredit have swapped places"
+    vad: "You have booked at least one account on the wrong side. The amount is right, but debet and kredit are reversed."
+    varfor: >-
+      The side decides whether the account increases or decreases. Assets and expenses
+      increase in debet. Liabilities, equity and revenue increase in kredit.
+  MOMS_PA_BRUTTO:
+    rubrik: "The moms is calculated on the wrong amount"
+    vad: "You have calculated the moms on the amount including moms."
+    varfor: >-
+      The moms rate applies to the amount without moms. If you calculate it on the total,
+      the moms becomes too high. At 25 percent moms, the moms is 20 percent of the total.
+  MOMS_FEL_SATS:
+    rubrik: "Wrong moms rate"
+    vad: "You have used a different moms rate from the one that applies to the transaction."
+    varfor: >-
+      The moms rate depends on what is sold or bought. Each rate has its own account for
+      utgående moms, so both the amount and the account change with the rate.
+  MOMS_FEL_RIKTNING:
+    rubrik: "Utgående and ingående moms have been mixed up"
+    vad: "You have booked the moms on an account for utgående moms instead of ingående moms, or the other way round."
+    varfor: >-
+      Utgående moms (output VAT) is moms on sales that the company must pay to the tax
+      agency. Ingående moms (input VAT) is moms on purchases that the company may deduct.
+      The account decides where the moms ends up in the moms return.
+  MOMS_SAKNAS:
+    rubrik: "The moms is missing"
+    vad: "The verifikation has no row for the moms."
+    varfor: >-
+      The moms must be booked on an account of its own. Otherwise the expense or the
+      revenue becomes too large and the moms is left out of the moms return.
+  FEL_KONTOKLASS:
+    rubrik: "The account is of the wrong kind"
+    vad: "You have used an account of the wrong kind, for example an asset account where there should be an expense account."
+    varfor: >-
+      The kind of account decides whether the amount ends up in the balansräkning or in
+      the resultaträkning. An error here gives the wrong result for the period.
+  FEL_KONTO:
+    rubrik: "Wrong account"
+    vad: "You have chosen an account of the right kind, but it does not fit the business transaction."
+    varfor: >-
+      The right account makes the reports show what the money was spent on. Read the
+      source document and choose the account that describes the transaction best.
+  FEL_BELOPP:
+    rubrik: "Wrong amount"
+    vad: "At least one row has the right account but the wrong amount."
+    varfor: >-
+      The amounts must come from the source document. Check the amount without moms, the
+      moms and the total one at a time.
+  RAD_SAKNAS:
+    rubrik: "A row is missing"
+    vad: "The verifikation lacks at least one account that the business transaction affects."
+    varfor: >-
+      Every account that is affected must be included. Otherwise the huvudbok shows the
+      wrong balance on the missing account.
+  EXTRA_RAD:
+    rubrik: "One row too many"
+    vad: "The verifikation contains an account that the business transaction does not affect."
+    varfor: >-
+      An extra row changes the balance of an account that is not involved. That gives
+      errors in both the huvudbok and the reports.
+allmant:
+  rubrik: "The answer is not right"
+  vad: "Your answer does not match the answer key."
+  varfor: >-
+    Compare your answer with the correct treatment below. Then read the rule and the tip
+    before you try again.
+texter:
+  ratt: "Correct."
+  ratt_kontering: "This is what the correct verifikation looks like."
+  ratt_belopp: "The correct answer is {belopp}."
+  ratt_val: "The correct answer is: {svar}"
+  ratt_klassificering: "This is where the items belong."
+  alternativt_konto: "Account {alternativ} is also accepted instead of account {konto}."
+  fler_fel: "The answer also has more errors: {fel}."
+  ratt_rattelse: "This correcting verifikation removes the error. You may also first reverse the whole incorrect verifikation and then book it correctly."
+  ratt_avstamning: "The rows below on the bank statement have no match in the huvudbok. The verifikation shows what to book so that the balances agree."

@@ -1,0 +1,8 @@
+# English version of content/prov/m5.yaml: title translated, the rest unchanged.
+id: prov.m5
+titel: "Exam: Payroll"
+modul: m5
+antal: 8
+godkant_procent: 80
+kompetenser: [L1, L2]
+status: utkast

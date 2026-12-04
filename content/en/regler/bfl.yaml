@@ -1,0 +1,180 @@
+# English version of content/regler/bfl.yaml: explanations translated. The law name and
+# lagrum stay in Swedish with an English gloss; ids, sources and dates are unchanged.
+regler:
+  - id: bfl.2.1
+    namn: "Bokföringslag (1999:1078), the Swedish Bookkeeping Act"
+    lagrum: "2 kap. 1 §"
+    normtyp: lag
+    titel: "Who must keep accounts"
+    forklaring: >-
+      A legal person is obliged to keep accounts (bokföringsskyldig) unless the act makes
+      an exception. An aktiebolag (limited company) is a legal person and is therefore
+      always obliged to keep accounts from the start. The exceptions in sections 2 to 5
+      apply, for example, to non-profit associations with small assets.
+    exempel: >-
+      A newly started aktiebolag has not sold anything yet. It is still obliged to keep
+      accounts and must book, for example, the payment of the share capital.
+    i_praktiken: >-
+      When you work with an aktiebolag you never need to ask whether it must keep
+      accounts. The only question is how and when each business transaction is booked.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: bfl.4.1
+    namn: "Bokföringslag (1999:1078), the Swedish Bookkeeping Act"
+    lagrum: "4 kap. 1 §"
+    normtyp: lag
+    titel: "What the obligation to keep accounts means"
+    forklaring: >-
+      A company that must keep accounts shall book all business transactions on an
+      ongoing basis, have a verifikation (voucher) for each entry and keep all accounting
+      records. It shall also close the books for each financial year, for an aktiebolag
+      with an annual report (årsredovisning).
+    exempel: >-
+      The company buys office supplies. The purchase is booked, the receipt becomes the
+      verifikation and the receipt is kept with the other accounting records.
+    i_praktiken: >-
+      Keeping accounts is more than entering figures. The source documents must exist,
+      be easy to find and be kept, and the year must end with a closing of the accounts
+      (bokslut).
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: bfl.4.2
+    namn: "Bokföringslag (1999:1078), the Swedish Bookkeeping Act"
+    lagrum: "4 kap. 2 §"
+    normtyp: lag
+    titel: "Generally accepted accounting practice"
+    forklaring: >-
+      The books shall be kept in line with god redovisningssed (generally accepted
+      accounting practice). The act sets the framework. How the rules apply in detail
+      is mainly found in the general guidance and guides of Bokföringsnämnden (the
+      Swedish Accounting Standards Board).
+    exempel: >-
+      The act does not say which account an expense should be booked on. The BAS chart
+      of accounts and the guides of Bokföringsnämnden show how it is usually done in
+      practice.
+    i_praktiken: >-
+      When the act gives no direct answer, look in the general guidance and guides of
+      Bokföringsnämnden. That is where god redovisningssed is described.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: bfl.5.1
+    namn: "Bokföringslag (1999:1078), the Swedish Bookkeeping Act"
+    lagrum: "5 kap. 1 §"
+    normtyp: lag
+    titel: "Chronological and systematic bookkeeping"
+    forklaring: >-
+      Business transactions shall be booked so that they can be shown in the order they
+      were registered (grundbokföring) and ordered by account (huvudbokföring). It must be
+      possible to check that nothing is missing and to see the course of the business,
+      its position and its result.
+    exempel: >-
+      The voucher list shows all verifikationer in number order. The huvudbok (general
+      ledger) shows the same entries sorted by account, for example all events on 1930
+      Företagskonto.
+    i_praktiken: >-
+      An accounting system creates both orders when you book a verifikation. When you
+      reconcile an account you use the huvudbok. When you look for a particular
+      verifikation you use the voucher list.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: bfl.5.2
+    namn: "Bokföringslag (1999:1078), the Swedish Bookkeeping Act"
+    lagrum: "5 kap. 2 §"
+    normtyp: lag
+    titel: "When business transactions must be booked"
+    forklaring: >-
+      Cash receipts and payments shall be booked no later than the following working
+      day. Other business transactions shall be booked as soon as possible. Later
+      booking is allowed if there is reason for it and it agrees with god
+      redovisningssed.
+    exempel: >-
+      A cash sale on Monday must be booked by Tuesday at the latest. A supplier invoice
+      that arrives on Monday is booked as soon as you have time.
+    i_praktiken: >-
+      Book receipts and payments every day or on the next working day. Invoices are
+      booked on an ongoing basis, and at the latest at the month end close.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: bfl.5.5
+    namn: "Bokföringslag (1999:1078), the Swedish Bookkeeping Act"
+    lagrum: "5 kap. 5 §"
+    normtyp: lag
+    titel: "Correcting an entry"
+    forklaring: >-
+      When an entry is corrected, it must be clear when the correction was made and who
+      made it. If the entry is corrected with a separate correcting entry, it must be
+      easy to see the correction when the original entry is examined.
+    exempel: >-
+      An invoice has been booked on the wrong account. You book a new verifikation that
+      moves the amount to the right account and refers to the incorrect verifikation.
+    i_praktiken: >-
+      A posted verifikation is never deleted or changed. You correct it with a new
+      verifikation with a date, your signature and a reference to the old one.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: bfl.5.6
+    namn: "Bokföringslag (1999:1078), the Swedish Bookkeeping Act"
+    lagrum: "5 kap. 6 §"
+    normtyp: lag
+    titel: "One verifikation for each business transaction"
+    forklaring: >-
+      There shall be a verifikation for each business transaction. If the company has
+      received a document from someone else, for example an invoice, it shall be used as
+      the verifikation. Several similar business transactions may be documented with one
+      shared verifikation.
+    exempel: >-
+      A supplier invoice is the received document and becomes the verifikation for the
+      purchase. A day of cash sales may be reported with one shared verifikation from
+      the till.
+    i_praktiken: >-
+      Never book anything without a source document. If a receipt is missing, you draw
+      up your own document that shows what the transaction was for, the amount, the date
+      and the counterparty.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: bfl.5.7
+    namn: "Bokföringslag (1999:1078), the Swedish Bookkeeping Act"
+    lagrum: "5 kap. 7 §"
+    normtyp: lag
+    titel: "What a verifikation must contain"
+    forklaring: >-
+      A verifikation shall show when it was compiled, when the business transaction took
+      place, what it concerns, which amount it is for and who the counterparty is. It
+      shall also have a voucher number (verifikationsnummer) or another id, so that it
+      can be linked to the books.
+    exempel: >-
+      A supplier invoice shows the invoice date, what the company has bought, the amount
+      and the supplier's name. When you book the invoice it gets a verifikationsnummer.
+    i_praktiken: >-
+      Before you book a source document, check that the date, amount, counterparty and
+      what the transaction concerns are shown. If something is missing, complete the
+      document before you book it.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/"
+    kontrollerad: 2026-11-14
+    status: publicerad
+  - id: bfl.7.2
+    namn: "Bokföringslag (1999:1078), the Swedish Bookkeeping Act"
+    lagrum: "7 kap. 2 §"
+    normtyp: lag
+    titel: "Retention of accounting records"
+    forklaring: >-
+      The accounting records (räkenskapsinformation) shall be kept until the end of the
+      seventh year after the end of the calendar year in which the financial year ended.
+      They shall be stored in Sweden, be durable and easy to access, and be kept in
+      order.
+    exempel: >-
+      The financial year 2026 ends on 31 December 2026. The verifikationer from that year
+      must then be kept until 31 December 2033.
+    i_praktiken: >-
+      Keep invoices, receipts, bank statements and the books so that they can be shown
+      in an audit. A digital archive must remain readable for the whole period.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/"
+    kontrollerad: 2026-11-14
+    status: publicerad

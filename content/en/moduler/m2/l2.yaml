@@ -1,0 +1,125 @@
+# English version of content/moduler/m2/l2.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m2.l2
+modul: m2
+titel: "Corrections, retention and which rules apply"
+status: utkast
+kompetenser: [B5]
+vad: >-
+  A rättelse (correction) is a new verifikation that removes the effect of an error in an
+  earlier verifikation. The räkenskapsinformation (accounting records) must be kept for
+  seven years. The rules for bookkeeping exist at several levels: acts, ordinances,
+  general guidance and guides.
+varfor: >-
+  The books must show what happened, even when something went wrong. That is why no
+  posted verifikation is ever deleted or changed. A reviewer must be able to see both the
+  error and the correction. Keeping the records means the books can be checked
+  afterwards.
+hur: >-
+  Book a correcting verifikation with a date and a signature, and refer to the incorrect
+  verifikation. You can reverse the whole incorrect verifikation and then book it
+  correctly, or book only the difference. Keep all source documents in order until the
+  end of the seventh year after the calendar year in which the financial year ended. In
+  an accounting system posted verifikationer are locked, and the system creates the
+  correction as a new verifikation.
+nar: >-
+  Correct an error as soon as you find it. When you are unsure what applies, the act
+  comes first, then ordinances and then the general guidance and guides of
+  Bokföringsnämnden, which describe god redovisningssed. Skatteverket's information
+  explains the tax rules.
+regler: [bfl.5.5, bfl.7.2, bfl.4.2, bfnar.2016.10]
+exempel:
+  text: >-
+    Here is the correct verifikation for a supplier invoice. Had the invoice been booked
+    with debet and kredit reversed, the correction would have been to first reverse the
+    incorrect verifikation and then book this one.
+  recept: leverantorsfaktura_kostnad
+  datum: 2026-06-18
+  parametrar: {netto_ore: 250000, kostnad: kontorsmateriel}
+ovningar:
+  - id: m2.l2.e1
+    typ: hitta_felet
+    kompetens: B5
+    niva: medel
+    uppgift: "The verifikation below contains an error. Compare it with the source document and book a correcting verifikation."
+    recept: leverantorsfaktura_kostnad
+    regel: bfl.5.5
+    tips: "Compare each row with the source document. Then book what removes the error, for example by reversing the whole verifikation and booking it correctly."
+  - id: m2.l2.e2
+    typ: hitta_felet
+    kompetens: B5
+    niva: medel
+    uppgift: "The verifikation below contains an error. Compare it with the source document and book a correcting verifikation."
+    recept: forsaljning_faktura
+    parametrar:
+      momskod: [moms_25]
+    regel: bfl.5.5
+    tips: "Check the sides, the moms account and the amounts against the sales invoice."
+  - id: m2.l2.e3
+    typ: resonemang
+    kompetens: B5
+    niva: grund
+    fraga: "A posted verifikation has the wrong account. How do you correct it?"
+    alternativ:
+      - "Book a new verifikation that refers to the incorrect one"
+      - "Change the account directly in the posted verifikation"
+      - "Delete the verifikation and book it again with the same number"
+    ratt: 0
+    regel: bfl.5.5
+    tips: "A posted verifikation must never be changed or deleted."
+  - id: m2.l2.e4
+    typ: resonemang
+    kompetens: B5
+    niva: grund
+    fraga: "The financial year 2026 ends on 31 December 2026. How long must the verifikationer be kept?"
+    alternativ:
+      - "Until 31 December 2033"
+      - "Until 31 December 2028"
+      - "Until the annual report has been filed"
+    ratt: 0
+    regel: bfl.7.2
+    tips: "Count seven years after the calendar year in which the financial year ended."
+  - id: m2.l2.e5
+    typ: kontering
+    kompetens: B5
+    niva: medel
+    uppgift: "The customer has received a kreditfaktura (credit note) that reduces an earlier sale. Book the credit note."
+    recept: kreditfaktura
+    parametrar:
+      momskod: [moms_25]
+    regel: bfl.5.5
+    tips: "A credit note is booked like the original invoice but with the sides reversed."
+  - id: m2.l2.e6
+    typ: klassificering
+    kompetens: B5
+    niva: grund
+    uppgift: "State what kind of rule it is."
+    kategorier: ["Act (lag)", "General guidance (allmänt råd)", "Authority information (myndighetsinformation)"]
+    poster:
+      - {text: "Bokföringslagen (the Bookkeeping Act)", kategori: "Act (lag)"}
+      - {text: "Mervärdesskattelagen (the VAT Act)", kategori: "Act (lag)"}
+      - {text: "Bokföringsnämnden's rules on annual reports in smaller companies (K2)", kategori: "General guidance (allmänt råd)"}
+      - {text: "Skatteverket's page on the arbetsgivardeklaration", kategori: "Authority information (myndighetsinformation)"}
+    regel: bfl.4.2
+    tips: "Acts are passed by the Riksdag. Bokföringsnämnden issues general guidance. Skatteverket informs about the tax rules."
+kontroll:
+  - id: m2.l2.k1
+    typ: hitta_felet
+    kompetens: B5
+    niva: medel
+    uppgift: "The verifikation below contains an error. Book a correcting verifikation."
+    recept: leverantorsfaktura_varor
+    regel: bfl.5.5
+    tips: "Compare each row with the source document."
+  - id: m2.l2.k2
+    typ: resonemang
+    kompetens: B5
+    niva: medel
+    fraga: "The act does not say how a certain item should be reported. Where do you look first?"
+    alternativ:
+      - "In the general guidance and guides of Bokföringsnämnden"
+      - "In another company's annual report"
+      - "Nowhere, you may choose freely"
+    ratt: 0
+    regel: bfl.4.2
+    tips: "God redovisningssed is mainly described by Bokföringsnämnden."

@@ -1,0 +1,103 @@
+# English version of content/moduler/m4/l4.yaml: text translated, identifiers, recipes and
+# parameters copied unchanged. Swedish accounting terms and account names stay in Swedish.
+id: m4.l4
+modul: m4
+titel: "Moms reconciliation and the moms return"
+status: utkast
+kompetenser: [C3]
+vad: >-
+  In the momsavstämning (VAT reconciliation) the period's utgående and ingående moms are
+  moved to 2650 Redovisningskonto för moms. The balance on 2650 is the amount reported in
+  the momsdeklaration (VAT return) and paid through the skattekonto (tax account).
+varfor: >-
+  The transfer gathers the period's moms on one account and clears the moms accounts. The
+  books then agree with the return, and it is clear at once what the company must pay or
+  will get back.
+hur: >-
+  Book the accounts for utgående moms in debet with their balances and 2641 and 2645 in
+  kredit with their balances. The difference is booked on 2650. If the utgående moms is
+  larger, the difference ends up in kredit on 2650, as a liability. In the moms return,
+  sales within Sweden are reported in box 05, the utgående moms in boxes 10 to 12, the
+  ingående moms in box 48 and the amount to pay or get back in box 49. When Skatteverket
+  takes the moms from the skattekonto you book 2650 in debet and 1630 in kredit. The money
+  is first transferred from the bank: 1630 in debet and 1930 in kredit.
+nar: >-
+  With monthly reporting the transfer is made every month. The moms return must arrive and
+  the moms be paid by the 12th of the second month after the period, the 17th in January
+  and August. If the ingående moms is larger, the company gets money back. The amount can
+  then stay in debet on 2650 or be moved to 1650 Momsfordran.
+regler: [sfl.26.10, ml.7.14, skv.skattekonto]
+exempel:
+  text: >-
+    At the end of the month you move the month's utgående and ingående moms to 2650. The
+    balance on 2650 is the moms to pay for the month.
+  recept: momsomforing
+  datum: 2026-03-31
+  parametrar: {forsaljning_netto_ore: 8000000, inkop_netto_ore: 2000000}
+ovningar:
+  - id: m4.l4.e1
+    typ: kontering
+    kompetens: C3
+    niva: medel
+    uppgift: "Book the month's moms transfer."
+    recept: momsomforing
+    regel: ml.7.14
+    tips: "Clear the accounts for utgående and ingående moms. The difference ends up on 2650."
+  - id: m4.l4.e2
+    typ: berakning
+    kompetens: C3
+    niva: grund
+    uppgift: "Calculate the moms to pay for the period."
+    recept: momsomforing
+    svar: moms_att_betala
+    regel: sfl.26.10
+    tips: "Utgående moms minus ingående moms."
+  - id: m4.l4.e3
+    typ: kontering
+    kompetens: C3
+    niva: medel
+    uppgift: "Book Skatteverket taking the moms from the skattekonto."
+    recept: momsbetalning
+    regel: skv.skattekonto
+    tips: "The debt on 2650 decreases and the balance on the skattekonto decreases."
+  - id: m4.l4.e4
+    typ: resonemang
+    kompetens: C3
+    niva: grund
+    fraga: "The company reports moms monthly. When must the moms for March be declared and paid at the latest?"
+    alternativ:
+      - "On 12 May"
+      - "On 12 April"
+      - "On 31 March"
+    ratt: 0
+    regel: sfl.26.10
+    tips: "Count to the 12th of the second month after the period."
+  - id: m4.l4.e5
+    typ: resonemang
+    kompetens: C3
+    niva: medel
+    fraga: "After the transfer, 2650 has a balance in kredit. What does that mean?"
+    alternativ:
+      - "The company must pay moms to Skatteverket"
+      - "The company will get moms back"
+      - "The moms has already been paid"
+    ratt: 0
+    regel: ml.7.14
+    tips: "A balance in kredit on an account in kontoklass 2 is a liability."
+kontroll:
+  - id: m4.l4.k1
+    typ: kontering
+    kompetens: C3
+    niva: avancerad
+    uppgift: "Book the month's moms transfer."
+    recept: momsomforing
+    regel: ml.7.14
+    tips: "Every moms account must have a zero balance after the transfer."
+  - id: m4.l4.k2
+    typ: kontering
+    kompetens: C3
+    niva: medel
+    uppgift: "Book Skatteverket taking the moms from the skattekonto."
+    recept: momsbetalning
+    regel: skv.skattekonto
+    tips: "The money is already on the skattekonto."

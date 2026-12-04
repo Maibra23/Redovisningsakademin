@@ -4,7 +4,8 @@ Checks: schema errors, unknown skill, rule, recipe, template or account, a
 lesson missing one of the four fields, fewer than three exercises, every
 recipe executed on sampled parameters with its key validated against the
 kontoplan, the simulator scenario (loader checks and the reference month
-on sampled seeds), and the Swedish spelling guard from DEVELOPMENT.md section 8.
+on sampled seeds), every English file under content/en against its Swedish
+source, and the Swedish spelling guard from DEVELOPMENT.md section 8.
 
 Usage: python scripts/validate_content.py [--root PATH]
 """
@@ -54,6 +55,13 @@ IDENTIFIER_KEYS = frozenset({
     "niva", "status", "kalla", "svar", "belopp", "modul", "parametrar", "kategori",
     "kind", "normal_side", "report_line", "moms_role", "code", "url", "source", "key",
     "unit", "ovningar", "dolda", "figur", "fran", "avser", "motpart", "handelse",
+})
+
+# Keys whose values are learner facing text and may differ in an English file.
+MIRROR_TEXT_KEYS = frozenset({
+    "titel", "beskrivning", "namn", "vad", "varfor", "hur", "nar", "forenkling", "text",
+    "uppgift", "tips", "fraga", "alternativ", "kategorier", "kategori", "forklaring",
+    "exempel", "i_praktiken", "rubrik",
 })
 
 
@@ -156,29 +164,38 @@ def check_example(ctx: recipes.RecipeContext, lesson: Lesson) -> list[str]:
     return [f"{where}: key {issue.code.value}" for issue in validate(ctx.chart, result.voucher)]
 
 
-def check_english_mirror(root: Path) -> list[str]:
-    """Every English lesson must keep the ids, recipes and parameters of its Swedish source."""
-    if not (root / ENGLISH_DIR).is_dir():
+def _mirror_diffs(english: Any, swedish: Any, where: str, text: bool) -> list[str]:
+    if isinstance(swedish, dict):
+        if not isinstance(english, dict) or set(english) != set(swedish):
+            return [f"{where}: keys differ from the Swedish source"]
+        return [diff for key, value in swedish.items()
+                for diff in _mirror_diffs(english[key], value, f"{where}.{key}",
+                                          key in MIRROR_TEXT_KEYS or where.endswith("texter"))]
+    if isinstance(swedish, list):
+        if not isinstance(english, list) or len(english) != len(swedish):
+            return [f"{where}: list length differs from the Swedish source"]
+        return [diff for index, (ours, theirs) in enumerate(zip(english, swedish, strict=True))
+                for diff in _mirror_diffs(ours, theirs, f"{where}[{index}]", text)]
+    if text and isinstance(english, str) and isinstance(swedish, str):
         return []
-    swedish = {lesson.id: lesson for lesson in read_content(root, "sv")[0].lessons}
+    return [] if english == swedish else [f"{where}: differs from the Swedish source"]
+
+
+def check_english_mirror(root: Path) -> list[str]:
+    """Every English file keeps the structure, ids, recipes and parameters of its Swedish
+    source; only the text fields may differ."""
+    english_root = root / ENGLISH_DIR
     errors = []
-    for lesson in read_content(root, ENGLISH_DIR)[0].lessons:
-        source = swedish.get(lesson.id)
-        if source is None:
-            errors.append(f"content/en: lesson {lesson.id} has no Swedish source")
+    for path in sorted(english_root.rglob("*.yaml")):
+        relative = path.relative_to(english_root)
+        source = root / relative
+        where = f"content/en/{relative.as_posix()}"
+        if not source.exists():
+            errors.append(f"{where}: has no Swedish source")
             continue
-        pairs = ((lesson.ovningar, source.ovningar), (lesson.kontroll, source.kontroll))
-        for ours, theirs in pairs:
-            mine = [(e.id, e.recept, e.typ, e.kompetens, e.niva, e.regel, e.parametrar, e.svar)
-                    for e in ours]
-            same = [(e.id, e.recept, e.typ, e.kompetens, e.niva, e.regel, e.parametrar, e.svar)
-                    for e in theirs]
-            if mine != same:
-                errors.append(f"content/en: lesson {lesson.id} exercises differ from the Swedish "
-                              f"source in id, recipe, type, skill, level, rule, parameters or svar")
-        if (lesson.exempel.recept, lesson.exempel.parametrar, lesson.exempel.datum) != (
-                source.exempel.recept, source.exempel.parametrar, source.exempel.datum):
-            errors.append(f"content/en: lesson {lesson.id} example differs from the Swedish source")
+        english = yaml.safe_load(path.read_text(encoding="utf-8"))
+        swedish = yaml.safe_load(source.read_text(encoding="utf-8"))
+        errors += _mirror_diffs(english, swedish, where, False)
     return errors
 
 

@@ -1,0 +1,20 @@
+# English version of content/moduler.yaml: text translated, ids unchanged.
+moduler:
+  - id: m1
+    titel: "The basics"
+    beskrivning: "What financial accounting (extern redovisning) is, the accounting equation, debet and kredit and the BAS chart of accounts (BAS-kontoplanen)."
+  - id: m2
+    titel: "Rules for bookkeeping"
+    beskrivning: "The obligation to keep accounts, what a verifikation must contain, corrections, retention of records and which rules apply."
+  - id: m3
+    titel: "Day to day bookkeeping"
+    beskrivning: "Sales, purchases, bank, card, out of pocket expenses, equipment and depreciation."
+  - id: m4
+    titel: "Moms (VAT)"
+    beskrivning: "Moms rates, moms in the books, trade with other EU countries and the moms return."
+  - id: m5
+    titel: "Payroll"
+    beskrivning: "The payroll verifikation, arbetsgivaravgifter, the tax account and the employer's tax return."
+  - id: m6
+    titel: "Month end and reports"
+    beskrivning: "Bank reconciliation, accruals, the råbalans, finding errors and reading the reports."

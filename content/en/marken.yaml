@@ -1,0 +1,30 @@
+# English version of content/marken.yaml: names and descriptions translated, rules unchanged.
+marken:
+  - id: forsta_verifikationen
+    namn: "First balanced verifikation"
+    beskrivning: "You have booked a verifikation that balances and is correct."
+    villkor: {typ: ratt_kontering}
+  - id: momsen_stammer
+    namn: "The moms adds up"
+    beskrivning: "You have reconciled the moms and moved it to the moms settlement account correctly."
+    villkor: {typ: ratt_svar, kompetenser: [C3]}
+  - id: lonen_bokford
+    namn: "Payroll booked"
+    beskrivning: "You have booked a payroll verifikation with bruttolön, skatteavdrag and nettolön correctly."
+    villkor: {typ: ratt_svar, kompetenser: [L1]}
+  - id: banken_avstamd
+    namn: "Bank reconciled"
+    beskrivning: "You have reconciled the bank account against the bank statement and booked the differences correctly."
+    villkor: {typ: ratt_svar, kompetenser: [D3]}
+  - id: felet_rattat
+    namn: "Error corrected"
+    beskrivning: "You have found an error in a posted verifikation and fixed it with a correction."
+    villkor: {typ: ratt_svar, kompetenser: [B5]}
+  - id: manaden_avslutad
+    namn: "Month closed"
+    beskrivning: "You have booked, reconciled and closed a whole month in the bookkeeping simulator."
+    villkor: {typ: manaden_avslutad}
+  - id: godkant_slutprov
+    namn: "Final exam passed"
+    beskrivning: "You have passed the final exam with at least 80 percent correct."
+    villkor: {typ: godkant_prov, prov: prov.slutprov}
