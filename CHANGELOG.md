@@ -1,14 +1,28 @@
 # Changelog
 
-Notable changes, newest first. Version 1.0 is written at the end of the week (D7);
-until then entries collect under "Unreleased", grouped by task.
+Notable changes, newest first, grouped by day and task.
 
-## Unreleased
+## 1.0.0 (4 December 2026)
+
+The first version, built in one week. A Swedish language Streamlit app for extern
+redovisning with BAS-kontoplanen 2026: an accounting engine in integer öre with
+moms by date, EU trade, payroll, depreciation, bankavstämning and reports; 25
+recipes that compute every answer key; a deterministic grader with eleven error
+codes and feedback in five parts; 20 lessons in six modules with 94 övningar and 39
+kontroll items; a simulator month for Nordvik Kontorsmiljö AB; six module exams and
+a slutprov; mastery, repetition, XP, nivåer and märken; 22 rule entries checked at
+their official sources; an optional AI tutor behind a guard; and English as an
+alternative language. Lessons and exams keep status utkast until the owner's review.
+Known gaps are in `docs/LIMITATIONS.md`.
 
 ### Day 7: review, English, polish and presentation (D7.1 to D7.5)
 
 Added
 * English content under `content/en`: all 20 lessons, the rule entries, the feedback texts, the exams, the modules, the skills and the märken. Swedish accounting terms, account names, law names and document contents stay in Swedish with the English meaning beside them. `scripts/validate_content.py` now checks every English file against its Swedish source, not only the lessons: the same structure, ids, recipes, parameters, answers and status, with only the text fields free to differ (D7.3).
+* README in Swedish with an English summary, places for four screenshots, the architecture diagram, how keys are computed, how the AI guard works, the source checking routine and how to run the app. `docs/LIMITATIONS.md` rewritten for version 1.0 from PRD sections 15 and 16 and the gaps found during the week. Version 1.0.0 in `pyproject.toml` (D7.5).
+
+Changed
+* `docs/ARCHITECTURE.md` brought in line with the build: Streamlit 1.60 or later, the directory tree, Inställningar without a "Byt enhet" button, and the cleanup script for inactive learners marked as not built (D7.5).
 
 ### Day 6: AI layer, prov, dashboard and profile (D6.1 to D6.6)
 
@@ -30,37 +44,6 @@ Added
 * Uppdrag, bankavstämning and month summary with the badge "Månaden avslutad"; missions in `content/scenario_nordvik/uppdrag.yaml`; `scripts/simulate_month.py` now also reconciles the bank and checks the summary (D5.5).
 * Simulator reports: verifikationslista, huvudbok per konto, råbalans, resultaträkning, balansräkning and momsrapport with balance indicators (D5.4).
 * `practice.record_graded`: the attempt, XP, mastery and svit writes moved out of `practice.submit` unchanged, so the simulator follows the same rules. `format_date` moved to `core/formatting.py` (still exported from `services/formatting.py`). Storage queries for the run seed in the learner's settings and for adding and reading simulator verifikationer (D5.2).
-
-### Day 1: foundation (D1.1 to D1.5)
-
-Added
-* Repository, project scaffold, CI (ruff and pytest on every push) and the MIT licence (D1.1, D1.2).
-* PostgreSQL driver `psycopg[binary]` as a dependency. It is required for SQLAlchemy to reach Supabase; recorded in `DEVELOPMENT.md` and `docs/ARCHITECTURE.md` section 3 (D1.2).
-* Design system `ui/theme.py`, `t()` and the language switch in `ui/i18n.py`, English texts, self-hosted fonts, and `core/formatting.format_ore` with one test (D1.3).
-* Six tables, database engine, queries and the anonymous learner with a hashed sparkod in `?kod=` (D1.4).
-* Grouped navigation, start view, "Om appen och integritet", "Rapportera fel" link, `keep_warm.yml` and `requirements.txt` for Streamlit Community Cloud (D1.5).
-
-Fixed during day 1
-* The learner was lost on page switches: Streamlit can drop query parameters when the page changes, and a missing `kod` created a new learner. `get_or_create` now writes the code from session state back into the address (D1.5).
-* Fonts: the Streamlit widgets and headings used Streamlit's own font. The self-hosted Inter and IBM Plex Mono are now registered as `[[theme.fontFaces]]` in `.streamlit/config.toml` (D1.5).
-* The "Rapportera fel" button in the sidebar showed white text on white; it now has a transparent background with a light border (D1.5).
-* The sidebar label style also capitalised the radio options; it is now limited to the widget heading (D1.3).
-* Licence metadata in `pyproject.toml` moved to the current SPDX form, which removed a setuptools warning (D1.2).
-
-### Day 2: accounting engine (D2.1 to D2.8)
-
-Added
-* `core/money.py` and `core/voucher.py`: integer öre, percent half up, Swedish parsing, verifikation validation (D2.1).
-* `content/kontoplan.yaml` with 58 accounts copied by script from BAS 2026 v 1.1, and `core/chart.py` (D2.2).
-* `core/ledger.py`: append only journal, numbering per series, rättelser, huvudbok and råbalans (D2.3).
-* `content/momssatser.yaml` and `core/vat.py`: rates by date including livsmedel 6 procent from 1 April 2026 to 31 December 2027, report and momsomföring (D2.4).
-* Omvänd betalningsskyldighet for EU purchases and moms free EU sales, with their own report lines (D2.5).
-* `content/parametrar.yaml` (arbetsgivaravgift 31,42 procent), `core/parameters.py`, `core/payroll.py` and `core/depreciation.py` (D2.6).
-* `core/reconciliation.py` for bankavstämning (D2.7).
-* `core/reports.py` and the hand calculated month in `tests/hand_calculated_month.md` (D2.8).
-
-Changed
-* `Money.percent` now computes with exact fractions instead of Decimal division. The rounding rule is unchanged (half up to whole öre, halves away from zero). Reason: moms inside a gross amount at 12 procent uses the rate 12/112, which Decimal cannot hold exactly, so a true half öre (for example 14 öre gross) rounded down. Found while writing `vat.split` (D2.4).
 
 ### Day 4: content (D4.1 to D4.7)
 
@@ -100,3 +83,34 @@ Changed after the day 3 review
 * The smoke test now loads every page in both languages and checks that every interface string has an English text; CI also runs the content validator. Streamlit minimum raised to 1.60 for `width="stretch"` and right aligned grid columns.
 * Engine: `vat.report` and `vat.settlement` take optional period bounds by date, so a second month's momsomföring no longer counts the first month's moms. `settlement` can book a net to get back on 1650 Momsfordran through `refund_account`; the default is still 2650. Approved by the owner in the day 3 review; one test for each.
 * Recipes: `forsaljning_faktura` and `kreditfaktura` accept the dated `livsmedel` code, so exercises can show the 6 procent rate that applies from 1 April 2026.
+
+### Day 2: accounting engine (D2.1 to D2.8)
+
+Added
+* `core/money.py` and `core/voucher.py`: integer öre, percent half up, Swedish parsing, verifikation validation (D2.1).
+* `content/kontoplan.yaml` with 58 accounts copied by script from BAS 2026 v 1.1, and `core/chart.py` (D2.2).
+* `core/ledger.py`: append only journal, numbering per series, rättelser, huvudbok and råbalans (D2.3).
+* `content/momssatser.yaml` and `core/vat.py`: rates by date including livsmedel 6 procent from 1 April 2026 to 31 December 2027, report and momsomföring (D2.4).
+* Omvänd betalningsskyldighet for EU purchases and moms free EU sales, with their own report lines (D2.5).
+* `content/parametrar.yaml` (arbetsgivaravgift 31,42 procent), `core/parameters.py`, `core/payroll.py` and `core/depreciation.py` (D2.6).
+* `core/reconciliation.py` for bankavstämning (D2.7).
+* `core/reports.py` and the hand calculated month in `tests/hand_calculated_month.md` (D2.8).
+
+Changed
+* `Money.percent` now computes with exact fractions instead of Decimal division. The rounding rule is unchanged (half up to whole öre, halves away from zero). Reason: moms inside a gross amount at 12 procent uses the rate 12/112, which Decimal cannot hold exactly, so a true half öre (for example 14 öre gross) rounded down. Found while writing `vat.split` (D2.4).
+
+### Day 1: foundation (D1.1 to D1.5)
+
+Added
+* Repository, project scaffold, CI (ruff and pytest on every push) and the MIT licence (D1.1, D1.2).
+* PostgreSQL driver `psycopg[binary]` as a dependency. It is required for SQLAlchemy to reach Supabase; recorded in `DEVELOPMENT.md` and `docs/ARCHITECTURE.md` section 3 (D1.2).
+* Design system `ui/theme.py`, `t()` and the language switch in `ui/i18n.py`, English texts, self-hosted fonts, and `core/formatting.format_ore` with one test (D1.3).
+* Six tables, database engine, queries and the anonymous learner with a hashed sparkod in `?kod=` (D1.4).
+* Grouped navigation, start view, "Om appen och integritet", "Rapportera fel" link, `keep_warm.yml` and `requirements.txt` for Streamlit Community Cloud (D1.5).
+
+Fixed during day 1
+* The learner was lost on page switches: Streamlit can drop query parameters when the page changes, and a missing `kod` created a new learner. `get_or_create` now writes the code from session state back into the address (D1.5).
+* Fonts: the Streamlit widgets and headings used Streamlit's own font. The self-hosted Inter and IBM Plex Mono are now registered as `[[theme.fontFaces]]` in `.streamlit/config.toml` (D1.5).
+* The "Rapportera fel" button in the sidebar showed white text on white; it now has a transparent background with a light border (D1.5).
+* The sidebar label style also capitalised the radio options; it is now limited to the widget heading (D1.3).
+* Licence metadata in `pyproject.toml` moved to the current SPDX form, which removed a setuptools warning (D1.2).

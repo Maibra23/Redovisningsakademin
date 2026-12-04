@@ -740,7 +740,8 @@ Done when: a first time visitor can go from the start page to a finished
 exercise without a confusing moment.
 ```
 
-### [ ] D7.5 Presentation for employers
+### [x] D7.5 Presentation for employers
+Result: README in Swedish with an English summary, four screenshot places in `docs/bilder`, the architecture and AI guard diagrams, sections on keys, the guard, source checking and running locally, and links to the documents; LIMITATIONS rewritten by theme for 1.0; CHANGELOG 1.0.0 with the days in order; ARCHITECTURE corrected where the build differs. The live link waits for the owner's deployment.
 ```text
 Read DEVELOPMENT.md, then all three documents in docs.
 Task D7.5: repository front page and release.

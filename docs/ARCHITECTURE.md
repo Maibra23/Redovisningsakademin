@@ -1,7 +1,7 @@
 # ARCHITECTURE: Redovisningsakademin
 
-**Version:** 0.3 (one week scope)
-**Date:** 10 November 2026
+**Version:** 1.0 (as built at the end of the week)
+**Date:** 4 December 2026 (first version 10 November 2026)
 **Read together with:** `docs/PRD.md`, `docs/TASKS.md`, `DEVELOPMENT.md`.
 
 Each section gives the decision and the reason.
@@ -51,7 +51,7 @@ flowchart TB
 
 ## 3. Technology stack
 
-* Python 3.12 and Streamlit 1.50 or later (`st.navigation`, `st.data_editor`, `st.fragment`).
+* Python 3.12 and Streamlit 1.60 or later (`st.navigation`, `st.data_editor`, `st.fragment`, and `width="stretch"` with right aligned grid columns).
 * SQLAlchemy 2. PostgreSQL in production (Supabase free tier) through the psycopg 3 driver (`psycopg[binary]`, address prefix `postgresql+psycopg://`), SQLite locally. Tables are created with `create_all` at start; a migration tool is added only when the schema first has to change after launch.
 * Pydantic 2 and PyYAML for content.
 * Plotly for the few charts.
@@ -77,6 +77,8 @@ redovisningsakademin/
         TASKS.md
         KALLKONTROLL.md         log of checked sources (laws, rates, accounts)
         LIMITATIONS.md
+        REVIEW_DAY1_3.md        the owner's review after day 3 and its fixes
+        bilder/                 the four README screenshots, added by the owner
     src/
         ra/
             core/
@@ -152,7 +154,7 @@ redovisningsakademin/
             m1/ ... m6/
         regler/
         prov/
-        en/                     English versions of lessons, feedback, rules, exams
+        en/                     English versions of lessons, rules, feedback, exams, modules, skills and märken
         scenario_nordvik/
         feedback.yaml
         marken.yaml
@@ -162,8 +164,10 @@ redovisningsakademin/
         test_guard.py
         test_content.py
         test_smoke.py
+        hand_calculated_month.md   the month calculated by hand for test_core.py
     scripts/
         validate_content.py
+        simulate_month.py       books the reference month through the service and checks it
     .github/
         workflows/
             ci.yml
@@ -191,7 +195,7 @@ Seven tables.
 
 XP total is the sum of `attempt.xp`; badges are derived from attempts and vouchers when the page loads. Reason: fewer tables and nothing that can drift out of step.
 
-Limits: 500 verifikationer per learner and simulator run; learners inactive for 18 months are removed by a script.
+Limits: 500 verifikationer per learner and simulator run (`services/simulator.MAX_VOUCHERS`). A script that removes learners inactive for 18 months was planned and not built in version 1.0; see `docs/LIMITATIONS.md`.
 
 ## 6. Identity without accounts
 
@@ -199,7 +203,7 @@ Limits: 500 verifikationer per learner and simulator run; learners inactive for 
 2. Return visit: the code in the address is hashed and the learner is loaded.
 
 Implementation: the address parameter is `kod` (22 URL safe characters from `secrets.token_urlsafe(16)`); a missing, malformed or unknown code creates a new learner. `services/learner.py` offers `get_or_create`, `reset_simulator` and `delete_all`. `storage/db.py` reads `DATABASE_URL` from the environment or Streamlit secrets, rewrites a plain `postgresql://` address to the psycopg driver, turns off prepared statements for the Supabase transaction pooler, and falls back to `ra_local.db` (SQLite). Streamlit can drop query parameters on a page switch, so `get_or_create` writes the code kept in session state back into the address instead of creating a new learner; a different valid code in the address loads that learner.
-3. Settings shows the code, a copy button, "Byt enhet" (the same link works anywhere), "Återställ simulatorn" and "Radera min progression".
+3. Settings shows the link with the code and a copy button (the same link works on any device), "Återställ simulatorn" and "Radera min progression", as described below.
 
 The Inställningar page (D6.6) shows the language choice, the address with `?kod=` built from the address the browser used (`st.context.url`) in a code box with Streamlit's copy button and the sentence that the link gives access to the progress, then "Återställ simulatorn" and "Radera min progression", each behind a confirmation box. "Återställ simulatorn" calls `simulator.reset`, a new seed, so the old run's verifikationer stay stored and still count for the badge "Månaden avslutad"; `learner.reset_simulator`, which removes them, is not used by the interface. "Radera min progression" calls `learner.delete_all` and the next run creates a new learner and sparkod.
 

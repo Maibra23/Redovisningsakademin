@@ -2,40 +2,136 @@
 
 [![CI](https://github.com/Maibra23/Redovisningsakademin/actions/workflows/ci.yml/badge.svg)](https://github.com/Maibra23/Redovisningsakademin/actions/workflows/ci.yml)
 
-A free, open Swedish language training app for extern redovisning. You book realistic documents for a simulated aktiebolag with BAS-kontoplanen, and the app tells you exactly what was wrong, why, and which rule applies.
+**Öva svensk bokföring så som den görs på jobbet, med BAS-kontoplanen, moms och löner, och med återkoppling som lär dig något.**
 
-**Practise Swedish bookkeeping the way it is done at work, with BAS, moms and löner, and with feedback that teaches.**
+Redovisningsakademin är en gratis app på svenska för dig som vill lära dig extern redovisning. Du bokför verklighetstrogna underlag för ett påhittat aktiebolag. Appen säger exakt vad som blev fel, varför det blev fel och vilken regel som gäller. Du behöver ingen inloggning, och appen sparar inga personuppgifter.
 
-The app is built in one week; this README grows with it. The plan is in `docs/TASKS.md`, the product in `docs/PRD.md` and the design in `docs/ARCHITECTURE.md`.
+**Prova appen:** adressen läggs in vid lanseringen.
 
-## How it works
+## In English
 
-* A pure Python accounting engine (`src/ra/core`) with integer öre, an append only journal, moms by date, payroll, depreciation, bank reconciliation and reports. Every figure a learner sees comes from it.
-* Exercises are recipes: sampled parameters in, document figures and the answer key out, so every attempt has new numbers and the key always agrees with the engine.
-* A deterministic grader classifies mistakes (debet and kredit swapped, moms on the gross, wrong momskonto, and more) and builds feedback in five parts with the rule and its official source.
-* Mastery is shown, not granted: skill states change only through graded attempts, with spaced repetition after 1, 3 and 7 days.
-* No login and no personal data: progress lives under a random sparkod in the page address.
+Redovisningsakademin is a free training app for Swedish financial accounting. Learners book realistic documents for a fictional limited company using the official BAS chart of accounts, and get precise feedback in five parts: what was wrong, why, the correct entry, the rule with its official source, and a tip. A pure Python accounting engine computes every answer key and amount, so the feedback is always consistent with the books. An optional language model only rephrases feedback and writes story text, behind a guard that rejects any amount, account or legal reference the engine did not supply. The interface and lessons are also available in English. The project was built in one week as a portfolio piece, with a small, targeted test suite and every legal reference checked against its official source.
 
-## Run it
+## Skärmbilder
+
+| | |
+|---|---|
+| ![En konteringsövning med återkoppling i fem delar](docs/bilder/ovning.png) | ![Bokföringssimulatorns inkorg och verifikation](docs/bilder/simulator.png) |
+| *Övning: återkoppling i fem delar* | *Simulatorn: inkorg och verifikation* |
+| ![Rapporter beräknade från dina egna verifikationer](docs/bilder/rapporter.png) | ![Kompetensprofil med rollmålen](docs/bilder/kompetensprofil.png) |
+| *Rapporter från dina egna verifikationer* | *Kompetensprofil mot två rollmål* |
+
+## Vad appen innehåller
+
+* **20 lektioner i sex moduler:** grunderna, regler för bokföringen, löpande bokföring, moms, löner samt månadsbokslut och rapporter. Varje lektion förklarar vad, varför, hur och när, visar ett genomräknat exempel och slutar med en kontroll.
+* **94 övningar och 39 kontrollfrågor** av sex typer: kontering, beräkning, klassificering, hitta felet, avstämning och resonemang. Övningar som bygger på ett recept får nya siffror varje gång.
+* **Bokföringssimulatorn:** du är redovisningsansvarig för Nordvik Kontorsmiljö AB i januari 2026. Du bokför 23 underlag, rättar fel med nya verifikationer, stämmer av banken och gör månadens avslut. Huvudbok, råbalans, resultaträkning, balansräkning och momsrapport räknas fram ur dina egna verifikationer.
+* **Prov:** ett prov per modul och ett slutprov, utan ledtrådar. Godkänt kräver 80 procent.
+* **Regelbibliotek och kontoplan:** 22 regelposter med officiell källa och kontrolldatum, och 59 konton ur BAS-kontoplanen 2026.
+* **Kompetensprofil:** 19 kompetenser mot två rollmål, ekonomiassistent och redovisningsassistent. En kompetens blir Kompetent först efter rättade försök, och repetition kommer tillbaka efter en, tre och sju dagar.
+* **Engelska som alternativt språk.** Kontonamn, underlag och svenska facktermer står kvar på svenska med en engelsk förklaring bredvid.
+
+## Arkitektur
+
+```mermaid
+flowchart TB
+    Browser["Webbläsare (sparkod i adressen)"]
+    UI["ui: sidor och komponenter i Streamlit"]
+    SVC["services: användningsfall"]
+    LRN["learning: innehåll, recept, rättning, kompetens, XP"]
+    SIM["simulator: företag, underlag, uppdrag"]
+    CORE["core: bokföringsmotor i ren Python"]
+    LLM["llm: Qwen, promptar, vakt, budget"]
+    DB["storage: modeller och frågor"]
+    PG[("PostgreSQL (SQLite lokalt)")]
+    CONTENT[("content: YAML-filer")]
+    HF["Hugging Face Inference Providers"]
+
+    Browser ==> UI
+    UI ==> SVC
+    SVC ==> LRN
+    SVC ==> SIM
+    SVC ==> LLM
+    SVC ==> DB
+    LRN ==> CORE
+    SIM ==> LRN
+    SIM ==> CORE
+    LRN ==> CONTENT
+    SIM ==> CONTENT
+    DB ==> PG
+    LLM ==> HF
+```
+
+Beroenden pekar inåt. Gränssnittet anropar bara `services`, och bokföringsmotorn i `core` importerar ingenting från resten av projektet. Lektioner, övningar, regler, momssatser, kontoplanen och simulatorns företag är data i YAML. Detaljerna finns i [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Så räknas facit fram
+
+Inget facit är inskrivet för hand. Varje övning pekar på ett **recept** i `src/ra/learning/recipes.py`. Receptet drar parametrar från ett slumpfrö, anropar bokföringsmotorn och får tillbaka underlagets belopp, den godkända verifikationen och eventuella alternativa konton som också godtas. Därför stämmer facit alltid med motorn, och varje försök får nya siffror.
+
+* **Belopp** lagras som heltal i öre. Procent räknas bara genom `Money.percent` och avrundas till hela öre, där hälften avrundas uppåt.
+* **Momssatser och avgifter** läses efter transaktionens datum ur `content/momssatser.yaml` och `content/parametrar.yaml`. Den tillfälliga momsen på 6 procent för livsmedel från 1 april 2026 till 31 december 2027 är därför en datarad och ingen kod.
+* **Konton** finns bara i `content/kontoplan.yaml`, med nummer och namn kopierade med ett skript från BAS publicerade fil.
+* **Kontrollen:** `scripts/validate_content.py` kör varje recept på fem slumpfrön och prövar facit mot kontoplanen. Varje recept har ett test med handräknade siffror, och motorn har en hel månad som är räknad för hand i `tests/hand_calculated_month.md`.
+* **Rättningen** är deterministisk. Den slår ihop rader, bortser från ordningen och känner igen elva vanliga fel, till exempel debet och kredit omkastade, moms räknad på bruttobeloppet och fel momskonto. Felet styr de två första delarna av återkopplingen.
+
+## Så fungerar AI-vakten
+
+En språkmodell (Qwen3-14B via Hugging Face) gör tre saker: förklarar återkopplingen med andra ord, svarar på frågor om den aktuella övningen och skriver berättelsen kring en ny övning. Modellen rättar aldrig, räknar aldrig, väljer aldrig konton och citerar aldrig regler.
+
+```mermaid
+flowchart LR
+    F["Fakta från motorn"] ==> P["Prompt med ordlistan"]
+    P ==> Q["Qwen"]
+    Q ==> C["Rensning"]
+    C ==> G{"Vakt"}
+    G == "godkänd" ==> OK["Visas, märkt som AI"]
+    G == "underkänd eller ingen modell" ==> FB["Appens egen förklaring"]
+```
+
+* **Vakten** (`src/ra/llm/guard.py`) godkänner bara ett svar där varje belopp och varje kontonummer finns i de fakta modellen fick. Lagnamn, kapitel och paragrafer som inte fanns i fakta stoppas, liksom för långa svar och svar på fel språk.
+* **Underkänt svar:** appen visar sin egen förklaring och loggar felet. Den inbyggda återkopplingen visas alltid, och AI-texten står under den med etiketten "Förklaring skapad av AI. Facit och belopp kommer från appens bokföringsmotor."
+* **Berättelser** till nya övningar kommer som JSON och prövas mot ett strikt schema som stoppar siffror, belopp, kontonummer och kända företagsnamn. Belopp och konton fyller receptet i efteråt.
+* **Budget:** 30 anrop per session, ett tak per dag för hela appen och en cache för identiska frågor. Utan token fungerar appen fullt ut, och AI-knapparna döljs.
+
+## Källkontroll
+
+Varje lag, momssats, gränsvärde och BAS-konto kontrolleras mot den officiella källan i samma uppgift som inför det. Kontrollen loggas i [docs/KALLKONTROLL.md](docs/KALLKONTROLL.md) med datum, vad som kontrollerades, var och resultatet. Källorna är riksdagen.se, skatteverket.se, bfn.se och bas.se. Kontoplanens fil loggas med sin kontrollsumma (SHA 256). Det som inte kan kontrolleras får status utkast och väntar på ägarens granskning. Satser, parametrar och regelposter kontrolleras igen varje januari och juli.
+
+## Kör lokalt
+
+Kräver Python 3.12.
 
 ```
 pip install .[dev]
 streamlit run app.py
+```
+
+Kontrollerna som CI kör vid varje push:
+
+```
 pytest
 ruff check .
 python scripts/validate_content.py
 ```
 
-Without `DATABASE_URL` the app uses a local SQLite file. Content with status utkast is shown only with `RA_SHOW_DRAFTS=1`.
+Utan `DATABASE_URL` sparar appen i en lokal SQLite-fil. Utan `HF_TOKEN` körs appen utan AI. Inställningarna finns i `.streamlit/secrets.toml.example`. Innehåll med status utkast visas bara med `RA_SHOW_DRAFTS=1`. `python scripts/simulate_month.py` bokför simulatorns hela månad genom tjänstelagret och kontrollerar resultatet.
 
-## Stack
+**Teknik:** Python 3.12, Streamlit, SQLAlchemy 2 med PostgreSQL (Supabase) i produktion, Pydantic 2, PyYAML, Plotly, huggingface_hub, pytest och ruff.
 
-Python 3.12, Streamlit, SQLAlchemy 2 with PostgreSQL (Supabase) in production, Pydantic 2, YAML content, pytest and ruff.
+## Dokument
 
-## Sources and limits
+* [docs/PRD.md](docs/PRD.md): produkten, målgruppen och kursplanen.
+* [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): lager, databas, motor, rättning, simulator och AI.
+* [docs/TASKS.md](docs/TASKS.md): veckans plan, uppgift för uppgift.
+* [docs/KALLKONTROLL.md](docs/KALLKONTROLL.md): logg över kontrollerade källor.
+* [docs/LIMITATIONS.md](docs/LIMITATIONS.md): kända begränsningar och förenklingar.
+* [CHANGELOG.md](CHANGELOG.md): ändringar per dag och version.
+* [DEVELOPMENT.md](DEVELOPMENT.md): arbetsreglerna för koden och språket.
 
-Account numbers and names come from the official BAS 2026 kontoplan (copyright BAS). Every rate, law and account used is logged in `docs/KALLKONTROLL.md` with the date it was checked. Known gaps are listed honestly in `docs/LIMITATIONS.md`. The material is educational and not professional advice.
+## Ansvar och rättigheter
 
-## Licence
+Materialet är till för utbildning och är inte professionell rådgivning. Kontonummer och kontonamn kommer från BAS-kontoplanen 2026, och upphovsrätten till kontoplanen tillhör BAS. Kända luckor står i [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Har du hittat ett fel? [Rapportera det här](https://github.com/Maibra23/Redovisningsakademin/issues).
 
-MIT, see `LICENSE`.
+## Licens
+
+MIT, se [LICENSE](LICENSE).
