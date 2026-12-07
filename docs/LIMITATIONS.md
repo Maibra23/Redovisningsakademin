@@ -12,7 +12,7 @@ Version 1.0. What the app does not do, what it simplifies, and the risks of runn
 
 ## Content status
 
-* **Drafts until the owner's review.** All 20 lessons and the seven exams have status utkast until the owner's review, so Lektioner, Övningar, Repetition, Prov and Dagens utmaning show them only when `RA_SHOW_DRAFTS=1` is set. Until content is published these pages show their empty states. The rule entries are published because each was checked at its source.
+* **Review.** The 20 lessons and the seven exams were reviewed and published on 7 December 2026 (`docs/REVIEW_D7.md`). The review was done by the assistant acting as the owner, at the owner's request, not by a qualified accountant. Content added later starts with status utkast and is shown only when `RA_SHOW_DRAFTS=1` is set.
 * **Fixed items without new numbers.** Klassificering and resonemang items are written in the content files and give the same question every time; only recipe based exercises get new numbers. Their illustrative amounts (for example in the förbrukningsinventarier classification) are not keys computed by the engine.
 * **Dated figures in lesson text.** The arbetsgivaravgift 31,42 procent, the prisbasbelopp 59 200 kronor and the K2 periodisering limit of 7 000 kronor are written in lesson and rule text for 2026. The engine reads rates from the dated content files, but this text has to be updated by hand when the figures change.
 
@@ -41,7 +41,7 @@ Version 1.0. What the app does not do, what it simplifies, and the risks of runn
 * **Lesson completion.** A lesson counts as done when every Kontroll item has been answered correctly at least once, in any attempt. Reading the lesson or doing the Gör exercises does not mark it done.
 * **Prov.** Only the score and pass or fail are stored, not the answers per item. Answers typed during an exam live in the browser session; a reload starts the same exam again with empty answers, and leaving with "Avbryt provet" stores nothing. An exam can be taken any number of times; only a passed attempt counts for mastery, and the best result is shown.
 * **Översikt and profile.** The weakest skills are the practised skills below Kompetent with the lowest share right among the latest eight, so a skill tried once can count as weak or strong after a single answer. Activity counts every graded answer in every context, including prov and the simulator.
-* **Märken and Dagens utmaning.** Märken are derived from right answers per skill, so "Felet är rättat" comes from a right answer in B5 (Hitta felet and the lessons on rättelser); a rättelse in the simulator is graded under the document's own skill and does not count for it. A märke has no date, because it is derived and not stored. Dagens utmaning draws from the published exercises, so it stays empty while the lessons have status utkast; an item answered in an earlier browser session is answered again as a new attempt without XP.
+* **Märken and Dagens utmaning.** Märken are derived from right answers per skill, so "Felet är rättat" comes from a right answer in B5 (Hitta felet and the lessons on rättelser); a rättelse in the simulator is graded under the document's own skill and does not count for it. A märke has no date, because it is derived and not stored. Dagens utmaning draws from the published exercises; an item answered in an earlier browser session is answered again as a new attempt without XP.
 
 ## Interface and language
 

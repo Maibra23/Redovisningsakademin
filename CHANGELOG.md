@@ -2,7 +2,7 @@
 
 Notable changes, newest first, grouped by day and task.
 
-## 1.0.0 (4 December 2026)
+## 1.0.0 (7 December 2026)
 
 The first version, built in one week. A Swedish language Streamlit app for extern
 redovisning with BAS-kontoplanen 2026: an accounting engine in integer öre with
@@ -12,16 +12,19 @@ codes and feedback in five parts; 20 lessons in six modules with 94 övningar an
 kontroll items; a simulator month for Nordvik Kontorsmiljö AB; six module exams and
 a slutprov; mastery, repetition, XP, nivåer and märken; 22 rule entries checked at
 their official sources; an optional AI tutor behind a guard; and English as an
-alternative language. Lessons and exams keep status utkast until the owner's review.
+alternative language. Lessons and exams were reviewed and published on 7 December 2026.
 Known gaps are in `docs/LIMITATIONS.md`.
 
 ### Day 7: review, English, polish and presentation (D7.1 to D7.5)
 
 Added
+* `docs/REVIEW_D7.md`: the content and accounting review, done by the assistant acting as the owner. Every recipe on five seeds checked by hand, every exercise answered with its key in both languages, every worked example rendered, all Swedish text read; nine findings, none in the engine or the recipes (D7.1).
 * English content under `content/en`: all 20 lessons, the rule entries, the feedback texts, the exams, the modules, the skills and the märken. Swedish accounting terms, account names, law names and document contents stay in Swedish with the English meaning beside them. `scripts/validate_content.py` now checks every English file against its Swedish source, not only the lessons: the same structure, ids, recipes, parameters, answers and status, with only the text fields free to differ (D7.3).
 * README in Swedish with an English summary, places for four screenshots, the architecture diagram, how keys are computed, how the AI guard works, the source checking routine and how to run the app. `docs/LIMITATIONS.md` rewritten for version 1.0 from PRD sections 15 and 16 and the gaps found during the week. Version 1.0.0 in `pyproject.toml` (D7.5).
 
 Changed
+* The nine review findings fixed in Swedish and English: the m1.l2 example text now matches its report effect (deductible moms reduces the debt to the state, not an asset); the livsmedel tips say the delivery date decides the rate; the upplupen kostnad exercises draw amounts of at least 7 000 kronor, the K2 limit the lesson names; four märken describe what their condition checks; five wording fixes. All 20 lessons and the seven exams set to status publicerad (D7.2).
+* D7.4: with content published, Lektioner, Övningar, Prov and Dagens utmaning have content for a first time visitor. The verifikation grid on a phone stays a documented limitation; no form was built (D7.4).
 * `docs/ARCHITECTURE.md` brought in line with the build: Streamlit 1.60 or later, the directory tree, Inställningar without a "Byt enhet" button, and the cleanup script for inactive learners marked as not built (D7.5).
 
 ### Day 6: AI layer, prov, dashboard and profile (D6.1 to D6.6)

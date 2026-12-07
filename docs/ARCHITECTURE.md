@@ -78,6 +78,7 @@ redovisningsakademin/
         KALLKONTROLL.md         log of checked sources (laws, rates, accounts)
         LIMITATIONS.md
         REVIEW_DAY1_3.md        the owner's review after day 3 and its fixes
+        REVIEW_D7.md            the content and accounting review of day 7 and its fixes
         bilder/                 the four README screenshots, added by the owner
     src/
         ra/

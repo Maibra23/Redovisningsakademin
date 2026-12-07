@@ -686,7 +686,8 @@ Done when: finishing the simulator month awards "Månaden avslutad".
 
 ## Day 7. Review, English, polish and presentation
 
-### [ ] D7.1 Content and accounting review (Ägare, 3 h)
+### [x] D7.1 Content and accounting review (Ägare, 3 h)
+Result: done by the assistant acting as the owner at the owner's request; nine findings in `docs/REVIEW_D7.md`, none in the engine or the recipes.
 No prompt. Do this yourself:
 1. Go through every lesson as a learner.
 2. Generate five variants of every recipe on the Övningar page and check each verifikation against a textbook or official guidance.
@@ -695,7 +696,8 @@ No prompt. Do this yourself:
 
 **Done when:** the list is complete.
 
-### [ ] D7.2 Fix pass and smoke test
+### [x] D7.2 Fix pass and smoke test
+Result: all nine findings fixed in Swedish and English; no accounting error, so no new test. `tests/test_smoke.py` already loads every page with AppTest in both languages. All lessons and exams set to publicerad; checks pass.
 ```text
 Read DEVELOPMENT.md (rules 1 to 3 and section 10).
 Task D7.2: fix the review findings below, one by one. For each finding say
@@ -728,7 +730,8 @@ English with no untranslated interface string, and the validator passes for
 both languages.
 ```
 
-### [ ] D7.4 Polish
+### [x] D7.4 Polish
+Result: no raw identifiers, English leftovers or missing å, ä, ö in Swedish mode; lessons read well at phone width. With content published a first time visitor reaches lessons, an exercise, Dagens utmaning and the exams (checked headlessly without drafts). The verifikation grid on a phone stays a limitation: a form would be a new feature.
 ```text
 Read DEVELOPMENT.md (section 11).
 Task D7.4: polish without new features.
