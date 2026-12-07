@@ -1,11 +1,11 @@
 id: m5.l1
 modul: m5
 titel: "Löneverifikationen"
-status: utkast
+status: publicerad
 kompetenser: [L1]
 vad: >-
-  Bruttolön (gross salary) är lönen före skatt. Arbetsgivaren drar skatteavdrag (tax
-  withheld) från bruttolönen och betalar ut nettolön (net salary) till den anställde.
+  Bruttolön (gross salary) är lönen före skatt. Arbetsgivaren gör skatteavdrag (tax
+  withheld) på bruttolönen och betalar ut nettolön (net salary) till den anställde.
   Lönespecifikationen (payslip) är underlaget för löneverifikationen.
 varfor: >-
   Hela bruttolönen är en kostnad för företaget. Skatteavdraget tillhör den anställde men

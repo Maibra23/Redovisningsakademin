@@ -5,4 +5,4 @@ modul: m1
 antal: 8
 godkant_procent: 80
 kompetenser: [A1, A2, A3]
-status: utkast
+status: publicerad

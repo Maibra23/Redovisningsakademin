@@ -1,7 +1,7 @@
 id: m6.l2
 modul: m6
 titel: "Periodiseringar"
-status: utkast
+status: publicerad
 kompetenser: [D1]
 vad: >-
   En periodisering (accrual) flyttar en intäkt eller kostnad till den period den hör
@@ -48,6 +48,8 @@ ovningar:
     niva: medel
     uppgift: "Bokför den upplupna kostnaden för redovisningstjänsterna."
     recept: upplupen_kostnad
+    parametrar:
+      belopp_ore: {min: 700000, max: 1500000, steg: 10000}
     regel: arl.2.4
     tips: "Kostnaden hör till månaden fast fakturan inte har kommit. Bokför den utan moms."
   - id: m6.l2.e3
@@ -90,5 +92,7 @@ kontroll:
     niva: medel
     uppgift: "Bokför den upplupna kostnaden för redovisningstjänsterna."
     recept: upplupen_kostnad
+    parametrar:
+      belopp_ore: {min: 700000, max: 1500000, steg: 10000}
     regel: arl.2.4
     tips: "Kostnad i debet och en skuld i kredit."

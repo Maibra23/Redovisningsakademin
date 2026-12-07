@@ -3,7 +3,7 @@
 id: m3.l1
 modul: m3
 titel: "Sales on invoice and customer payment"
-status: utkast
+status: publicerad
 kompetenser: [B1]
 vad: >-
   A kundfaktura (sales invoice) is sent when the company has sold goods or services on
@@ -23,7 +23,7 @@ hur: >-
   the moms code, but you are responsible for checking them.
 nar: >-
   This is how you book when the company uses faktureringsmetoden. If the customer receives
-  a kreditfaktura (credit note), you book the sale in reverse with the same accounts. If
+  a kreditfaktura (credit note), you book the sale with the same accounts and the sides reversed. If
   the company sells at another moms rate, other accounts are used for the sale and the
   utgående moms.
 regler: [bfl.5.6, ml.16.5, ml.7.14]

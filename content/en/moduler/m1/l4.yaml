@@ -3,11 +3,11 @@
 id: m1.l4
 modul: m1
 titel: "The BAS chart of accounts and the account classes"
-status: utkast
+status: publicerad
 kompetenser: [A3]
 vad: >-
   BAS-kontoplanen (the BAS chart of accounts) is the kontoplan (chart of accounts) that
-  almost all Swedish companies use. Each account has four digits. The first digit is the
+  most Swedish companies use. Each account has four digits. The first digit is the
   kontoklass (account class) and shows what kind of account it is.
 varfor: >-
   With a common chart of accounts every company books the same thing on the same account.

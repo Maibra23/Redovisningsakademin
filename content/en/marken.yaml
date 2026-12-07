@@ -6,19 +6,19 @@ marken:
     villkor: {typ: ratt_kontering}
   - id: momsen_stammer
     namn: "The moms adds up"
-    beskrivning: "You have reconciled the moms and moved it to the moms settlement account correctly."
+    beskrivning: "You have answered a task on moms reconciliation correctly, for example the transfer to the moms settlement account."
     villkor: {typ: ratt_svar, kompetenser: [C3]}
   - id: lonen_bokford
     namn: "Payroll booked"
-    beskrivning: "You have booked a payroll verifikation with bruttolön, skatteavdrag and nettolön correctly."
+    beskrivning: "You have answered a task on the payroll verifikation with bruttolön, skatteavdrag and nettolön correctly."
     villkor: {typ: ratt_svar, kompetenser: [L1]}
   - id: banken_avstamd
     namn: "Bank reconciled"
-    beskrivning: "You have reconciled the bank account against the bank statement and booked the differences correctly."
+    beskrivning: "You have answered a task on bank reconciliation correctly, where the bank account is checked against the bank statement."
     villkor: {typ: ratt_svar, kompetenser: [D3]}
   - id: felet_rattat
     namn: "Error corrected"
-    beskrivning: "You have found an error in a posted verifikation and fixed it with a correction."
+    beskrivning: "You have answered a task on corrections correctly, for example correcting a wrong verifikation."
     villkor: {typ: ratt_svar, kompetenser: [B5]}
   - id: manaden_avslutad
     namn: "Month closed"

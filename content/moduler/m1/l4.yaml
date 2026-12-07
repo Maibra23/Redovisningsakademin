@@ -1,11 +1,11 @@
 id: m1.l4
 modul: m1
 titel: "Baskontoplanen och kontoklasserna"
-status: utkast
+status: publicerad
 kompetenser: [A3]
 vad: >-
   BAS-kontoplanen (the BAS chart of accounts) är den kontoplan (chart of accounts) som
-  nästan alla svenska företag använder. Varje konto har fyra siffror. Den första siffran
+  de flesta svenska företag använder. Varje konto har fyra siffror. Den första siffran
   är kontoklassen (account class) och visar vilken sorts konto det är.
 varfor: >-
   Med en gemensam kontoplan bokför alla företag samma sak på samma konto. Det gör

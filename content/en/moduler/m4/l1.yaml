@@ -3,7 +3,7 @@
 id: m4.l1
 modul: m4
 titel: "The basic principle and the moms rates"
-status: utkast
+status: publicerad
 kompetenser: [C2]
 vad: >-
   Moms (value added tax) is a tax on consumption. The company charges moms when it sells
@@ -73,12 +73,12 @@ ovningar:
     typ: kontering
     kompetens: C2
     niva: medel
-    uppgift: "Book the sales invoice for the food. Check the invoice date."
+    uppgift: "Book the sales invoice for the food. Check the date."
     recept: forsaljning_faktura
     parametrar:
       momskod: [livsmedel]
     regel: ml.9.2
-    tips: "Food has 6 percent from 1 April 2026. Before that date 12 percent applies."
+    tips: "Food delivered from 1 April 2026 has 6 percent. Before that date 12 percent applies. Here the invoice is sent on the day of delivery."
   - id: m4.l1.e5
     typ: berakning
     kompetens: C2
@@ -109,4 +109,4 @@ kontroll:
     parametrar:
       momskod: [livsmedel]
     regel: ml.9.2
-    tips: "The invoice date decides the rate."
+    tips: "The delivery date decides the rate. Here it is the same as the date of the invoice."

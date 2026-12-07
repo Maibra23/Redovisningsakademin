@@ -1,7 +1,7 @@
 id: m3.l1
 modul: m3
 titel: "Försäljning mot faktura och inbetalning"
-status: utkast
+status: publicerad
 kompetenser: [B1]
 vad: >-
   En kundfaktura (sales invoice) skickas när företaget har sålt varor eller tjänster på
@@ -21,7 +21,7 @@ hur: >-
   men du ansvarar för att de stämmer.
 nar: >-
   Så bokför du när företaget använder faktureringsmetoden. Får kunden en kreditfaktura
-  (credit note) bokför du försäljningen baklänges med samma konton. Säljer företaget med
+  (credit note) bokför du försäljningen med samma konton och omvända sidor. Säljer företaget med
   en annan momssats används andra konton för försäljning och utgående moms.
 regler: [bfl.5.6, ml.16.5, ml.7.14]
 exempel:

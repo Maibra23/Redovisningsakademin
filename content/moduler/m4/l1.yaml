@@ -1,7 +1,7 @@
 id: m4.l1
 modul: m4
 titel: "Grundprincipen och skattesatserna"
-status: utkast
+status: publicerad
 kompetenser: [C2]
 vad: >-
   Moms (value added tax) är en skatt på konsumtion. Företaget tar ut moms när det säljer
@@ -71,12 +71,12 @@ ovningar:
     typ: kontering
     kompetens: C2
     niva: medel
-    uppgift: "Bokför kundfakturan på livsmedlen. Kontrollera fakturadatumet."
+    uppgift: "Bokför kundfakturan på livsmedlen. Kontrollera datumet."
     recept: forsaljning_faktura
     parametrar:
       momskod: [livsmedel]
     regel: ml.9.2
-    tips: "Livsmedel har 6 procent från 1 april 2026. Före det datumet gäller 12 procent."
+    tips: "Livsmedel som levereras från 1 april 2026 har 6 procent. Före det datumet gäller 12 procent. Här skickas fakturan samma dag som leveransen."
   - id: m4.l1.e5
     typ: berakning
     kompetens: C2
@@ -107,4 +107,4 @@ kontroll:
     parametrar:
       momskod: [livsmedel]
     regel: ml.9.2
-    tips: "Fakturadatumet avgör satsen."
+    tips: "Leveransdatumet avgör satsen. Här är det samma som fakturans datum."

@@ -3,7 +3,7 @@
 id: m1.l2
 modul: m1
 titel: "The accounting equation"
-status: utkast
+status: publicerad
 kompetenser: [A1]
 vad: >-
   Bokföringsekvationen (the accounting equation) says that the assets are always equal to
@@ -25,9 +25,10 @@ nar: >-
 regler: [arl.3.1, bfl.5.1]
 exempel:
   text: >-
-    The company buys office furniture on invoice. The assets increase by the furniture and
-    by the moms that may be deducted. The debt to the supplier increases by the same
-    amount, so the equation holds.
+    The company buys office furniture on invoice. The assets increase by the furniture. The
+    debt to the supplier increases by the whole invoice amount, and the moms that may be
+    deducted reduces the debt to the state by the same amount. That is why the equation
+    holds.
   recept: inkop_inventarie
   datum: 2026-02-05
   parametrar: {netto_ore: 4000000}

@@ -1,7 +1,7 @@
 id: m1.l2
 modul: m1
 titel: "Bokföringsekvationen"
-status: utkast
+status: publicerad
 kompetenser: [A1]
 vad: >-
   Bokföringsekvationen (the accounting equation) säger att tillgångarna alltid är lika
@@ -24,9 +24,9 @@ nar: >-
 regler: [arl.3.1, bfl.5.1]
 exempel:
   text: >-
-    Företaget köper kontorsmöbler på faktura. Tillgångarna ökar med möblerna och med
-    momsen som får dras av. Skulden till leverantören ökar med lika mycket, så
-    ekvationen stämmer.
+    Företaget köper kontorsmöbler på faktura. Tillgångarna ökar med möblerna. Skulden
+    till leverantören ökar med hela fakturabeloppet, och momsen som får dras av minskar
+    skulden till staten lika mycket. Därför stämmer ekvationen.
   recept: inkop_inventarie
   datum: 2026-02-05
   parametrar: {netto_ore: 4000000}

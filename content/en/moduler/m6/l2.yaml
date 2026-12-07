@@ -3,7 +3,7 @@
 id: m6.l2
 modul: m6
 titel: "Accruals (periodiseringar)"
-status: utkast
+status: publicerad
 kompetenser: [D1]
 vad: >-
   A periodisering (accrual) moves a revenue or an expense to the period it belongs to. A
@@ -49,6 +49,8 @@ ovningar:
     niva: medel
     uppgift: "Book the accrued expense for the accounting services."
     recept: upplupen_kostnad
+    parametrar:
+      belopp_ore: {min: 700000, max: 1500000, steg: 10000}
     regel: arl.2.4
     tips: "The expense belongs to the month even though the invoice has not arrived. Book it without moms."
   - id: m6.l2.e3
@@ -91,5 +93,7 @@ kontroll:
     niva: medel
     uppgift: "Book the accrued expense for the accounting services."
     recept: upplupen_kostnad
+    parametrar:
+      belopp_ore: {min: 700000, max: 1500000, steg: 10000}
     regel: arl.2.4
     tips: "Expense in debet and a liability in kredit."

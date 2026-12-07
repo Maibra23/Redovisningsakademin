@@ -1,7 +1,7 @@
 id: m6.l3
 modul: m6
 titel: "Råbalans och felsökning"
-status: utkast
+status: publicerad
 kompetenser: [D2]
 vad: >-
   En råbalans (trial balance) är en lista över alla konton med deras saldon. Summan av
@@ -88,7 +88,7 @@ kontroll:
     niva: medel
     fraga: "1510 Kundfordringar har ett saldo i kredit i råbalansen. Vad gör du först?"
     alternativ:
-      - "Letar upp verifikationerna på 1510 och kontrollerar om någon är felbokad"
+      - "Letar upp verifikationerna på 1510 och kontrollerar om någon är felbokförd"
       - "Ingenting, saldot kan lika gärna ligga i kredit"
       - "Tar bort kontot ur råbalansen"
     ratt: 0

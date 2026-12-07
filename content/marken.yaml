@@ -13,19 +13,19 @@ marken:
     villkor: {typ: ratt_kontering}
   - id: momsen_stammer
     namn: "Momsen stämmer"
-    beskrivning: "Du har stämt av momsen och fört den till momsredovisningskontot rätt."
+    beskrivning: "Du har svarat rätt på en uppgift om momsavstämning, till exempel omföringen till momsredovisningskontot."
     villkor: {typ: ratt_svar, kompetenser: [C3]}
   - id: lonen_bokford
     namn: "Lönen är bokförd"
-    beskrivning: "Du har bokfört en löneverifikation med bruttolön, skatteavdrag och nettolön rätt."
+    beskrivning: "Du har svarat rätt på en uppgift om löneverifikationen med bruttolön, skatteavdrag och nettolön."
     villkor: {typ: ratt_svar, kompetenser: [L1]}
   - id: banken_avstamd
     namn: "Banken är avstämd"
-    beskrivning: "Du har stämt av bankkontot mot kontoutdraget och bokfört skillnaderna rätt."
+    beskrivning: "Du har svarat rätt på en uppgift om bankavstämning, där bankkontot stäms av mot kontoutdraget."
     villkor: {typ: ratt_svar, kompetenser: [D3]}
   - id: felet_rattat
     namn: "Felet är rättat"
-    beskrivning: "Du har hittat ett fel i en bokförd verifikation och rättat det med en rättelse."
+    beskrivning: "Du har svarat rätt på en uppgift om rättelser, till exempel att rätta en felaktig verifikation."
     villkor: {typ: ratt_svar, kompetenser: [B5]}
   - id: manaden_avslutad
     namn: "Månaden avslutad"
