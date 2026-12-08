@@ -923,7 +923,8 @@ passes.
 
 ### Wave 3. Larger improvements (several days each)
 
-### [ ] W3.1 Phone form for the verifikation grid (1 day)
+### [x] W3.1 Phone form for the verifikation grid (1 day)
+Result: `voucher_grid` offers Tabell or Formulär (konto, debet, kredit, Lägg till rad, Ta bort) with the same `RowInput` rows for grading; checked at 390 pixels on a kontering: no horizontal scroll, graded right.
 ```text
 Read DEVELOPMENT.md (section 11), then docs/LIMITATIONS.md.
 Task W3.1: on narrow screens, offer a form with one row at a time (konto,

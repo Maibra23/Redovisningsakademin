@@ -31,6 +31,11 @@ Changed
 Fixed
 * The right alternativ was the first one in all 28 resonemang exercises, in practice and in exams. The order is now drawn from the instance seed; grading uses the content index, so it is unchanged (W1.6).
 
+### Wave 3: larger improvements (W3.1 to W3.8)
+
+Added
+* Phone form for the verifikation: every grid offers "Tabell" or "Formulär, en rad i taget". The form has konto, debet and kredit with "Lägg till rad" and "Ta bort", gives the same rows to grading, and the row being written counts when the learner answers. The choice holds for every grid in the session (W3.1).
+
 ## 1.0.0 (7 December 2026)
 
 The first version, built in one week. A Swedish language Streamlit app for extern

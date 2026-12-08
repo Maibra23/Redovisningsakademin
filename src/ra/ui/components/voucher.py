@@ -1,8 +1,9 @@
 """The shared verifikation component: konto, kontonamn, debet, kredit, totals, balance.
 
-``voucher_grid`` is the editable grid (st.data_editor); the account column
-offers every account as "1930 Företagskonto", so the learner can search by
-number or by name. Amounts are typed as text and read by the service.
+``voucher_grid`` is the editable grid (st.data_editor), or for narrow screens a
+form with one row at a time; the account field offers every account as
+"1930 Företagskonto", so the learner can search by number or by name. Amounts
+are typed as text and read by the service.
 ``voucher_table_html`` renders a verifikation read only. All text is escaped.
 """
 
@@ -18,6 +19,9 @@ from ra.ui.i18n import t
 
 EMPTY_ROWS = 1
 COLUMNS = ("konto", "debet", "kredit")
+MODE_KEY = "radinmatning"  # grid or form, chosen once for every grid in the session
+GRID, FORM = "tabell", "formular"
+MODE_LABELS = {GRID: "Tabell", FORM: "Formulär, en rad i taget"}
 
 
 def balance_html(view: VoucherView) -> str:
@@ -60,8 +64,77 @@ def _text(value: Any) -> str:
     return value.strip() if isinstance(value, str) else ""
 
 
+def _remember_mode(mode_key: str) -> None:
+    st.session_state[MODE_KEY] = st.session_state[mode_key]
+
+
 def voucher_grid(key: str, options: Sequence[AccountOption]) -> list[RowInput]:
-    """Editable verifikation with running totals; returns the rows as typed."""
+    """Editable verifikation with running totals; returns the rows as typed.
+
+    The learner writes the rows in a grid or, on a narrow screen, in a form with one row
+    at a time. Both give the same rows; the choice holds for every grid in the session.
+    """
+    mode_key = f"{key}_inmatning"
+    st.session_state[mode_key] = st.session_state.get(MODE_KEY, GRID)
+    mode = st.radio(t("Skriv raderna i"), (GRID, FORM), key=mode_key, horizontal=True,
+                    format_func=lambda m: t(MODE_LABELS[m]), on_change=_remember_mode,
+                    args=(mode_key,))
+    rows = _form_rows(key, options) if mode == FORM else _grid_rows(key, options)
+    st.html(balance_html(practice.totals(rows)))
+    return rows
+
+
+def _row_html(number: int, row: RowInput) -> str:
+    """One added row as escaped text: the amounts are shown as the learner typed them."""
+    parts = [row.account or t("inget konto")]
+    if row.debet:
+        parts.append(t("debet {0}", row.debet))
+    if row.kredit:
+        parts.append(t("kredit {0}", row.kredit))
+    return f'<div class="ra-form-row">{escape(t("Rad {0}: {1}", number, ", ".join(parts)))}</div>'
+
+
+def _add_row(key: str) -> None:
+    state = st.session_state
+    row = RowInput(state.get(f"{key}_konto"), _text(state.get(f"{key}_debet")),
+                   _text(state.get(f"{key}_kredit")))
+    if row.account or row.debet or row.kredit:
+        state.setdefault(f"{key}_rader", []).append(row)
+    state[f"{key}_konto"] = None
+    state[f"{key}_debet"] = ""
+    state[f"{key}_kredit"] = ""
+
+
+def _remove_row(key: str, index: int) -> None:
+    st.session_state[f"{key}_rader"].pop(index)
+
+
+def _form_rows(key: str, options: Sequence[AccountOption]) -> list[RowInput]:
+    """One row at a time: konto, debet and kredit, then "Lägg till rad". The row being
+    written counts too, so a learner who answers without adding it is graded on it."""
+    added: list[RowInput] = st.session_state.setdefault(f"{key}_rader", [])
+    for index, row in enumerate(added):
+        text, remove = st.columns([5, 1], vertical_alignment="center")
+        with text:
+            st.html(_row_html(index + 1, row))
+        remove.button(t("Ta bort"), key=f"{key}_bort_{index}", on_click=_remove_row,
+                      args=(key, index), icon=":material/delete:")
+    account = st.selectbox(t("Konto och kontonamn"), [o.label for o in options], index=None,
+                           key=f"{key}_konto", placeholder=t("Skriv kontonummer eller kontonamn"))
+    debet_column, kredit_column = st.columns(2)
+    debet = debet_column.text_input(t("Debet"), key=f"{key}_debet",
+                                    placeholder=t("Till exempel 1 250,50"))
+    kredit = kredit_column.text_input(t("Kredit"), key=f"{key}_kredit",
+                                      placeholder=t("Till exempel 1 250,50"))
+    st.button(t("Lägg till rad"), key=f"{key}_lagg_till", on_click=_add_row, args=(key,),
+              icon=":material/add:")
+    st.caption(t("Skriv en rad i taget och tryck Lägg till rad. Raden du skriver på räknas "
+                 "med när du svarar, även om du inte har lagt till den."))
+    pending = RowInput(account, debet.strip(), kredit.strip())
+    return [*added, pending] if pending.account or pending.debet or pending.kredit else [*added]
+
+
+def _grid_rows(key: str, options: Sequence[AccountOption]) -> list[RowInput]:
     initial = [{"konto": "", "debet": "", "kredit": ""} for _ in range(EMPTY_ROWS)]
     edited = st.data_editor(
         initial,
@@ -86,5 +159,4 @@ def voucher_grid(key: str, options: Sequence[AccountOption]) -> list[RowInput]:
             for r in edited]
     st.caption(t("Markera en cell och tryck Enter för att skriva. Skriv kontonumret för att "
                  "hitta kontot. Lägg till rader med plustecknet."))
-    st.html(balance_html(practice.totals(rows)))
     return rows

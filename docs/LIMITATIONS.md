@@ -6,7 +6,7 @@ Version 1.0. What the app does not do, what it simplifies, and the risks of runn
 
 * **Outside the curriculum.** Import and export outside the EU, omvänd betalningsskyldighet for byggtjänster, kundreskontra and leverantörsreskontra, kassaflödesanalys and nyckeltal, a diagnostic test, a second company with bokslutsmetoden and SIE export are on the roadmap (PRD section 15). Bokslut, årsredovisning, inkomstdeklaration and K3 are not covered.
 * **Cut during the week.** "Nytt scenario" in the simulator was cut; the simulator keeps its own counterparties. The AI controls are under practice feedback only (Övningar, lessons, Repetition), not in the simulator or the exams.
-* **Phone form for the verifikation grid.** `st.data_editor` is hard to use on a phone: at 390 pixels only the account column is visible, and Debet and Kredit need a horizontal scroll inside the grid. No form for narrow screens was built. Lessons, feedback and the reference pages read well on a phone.
+* **Phone form for the verifikation grid.** `st.data_editor` is hard to use on a phone, so every grid offers a form with one row at a time. The app cannot detect the screen width, so the learner chooses the form once per session. Rows typed in one mode are not carried over when the learner switches to the other.
 * **Cleanup of inactive learners.** The architecture names a script that removes learners inactive for 18 months; it was not built. The 500 verifikationer limit per learner and simulator run is enforced.
 * **Error reports.** "Rapportera fel" opens the GitHub issues page, so reporting needs a GitHub account.
 

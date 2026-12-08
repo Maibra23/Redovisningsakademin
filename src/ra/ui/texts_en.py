@@ -147,6 +147,20 @@ EN: dict[str, str] = {
     "Lägg till rader med plustecknet.":
         "Select a cell and press Enter to type. Type the account number to find the account. "
         "Add rows with the plus sign.",
+    "Skriv raderna i": "Write the rows in",
+    "Tabell": "Table",
+    "Formulär, en rad i taget": "Form, one row at a time",
+    "inget konto": "no account",
+    "debet {0}": "debet {0}",
+    "kredit {0}": "kredit {0}",
+    "Rad {0}: {1}": "Row {0}: {1}",
+    "Ta bort": "Remove",
+    "Skriv kontonummer eller kontonamn": "Type an account number or name",
+    "Lägg till rad": "Add row",
+    "Skriv en rad i taget och tryck Lägg till rad. Raden du skriver på räknas med när du "
+    "svarar, även om du inte har lagt till den.":
+        "Write one row at a time and press Add row. The row you are writing counts when you "
+        "answer, even if you have not added it.",
     "Ny uppgift": "New exercise",
     "Visa tips": "Show hint",
     "Ett belopp kunde inte läsas. Skriv beloppet med siffror, till exempel 1 250,50.":
