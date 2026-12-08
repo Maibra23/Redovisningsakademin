@@ -146,6 +146,7 @@ class Instance:
     planted: hitta_felet.PlantedError | None = None
     task: avstamning.ReconciliationTask | None = None
     chain: tuple[recipes.Generated, ...] = ()
+    lang: str = "sv"  # the language dates in its views and feedback are written in
 
 
 def instance(lang: str, exercise_id: str, seed: int) -> Instance:
@@ -154,19 +155,21 @@ def instance(lang: str, exercise_id: str, seed: int) -> Instance:
         raise PracticeError(f"Unknown exercise {exercise_id}")
     ctx = _context()
     if exercise.typ == "avstamning":
-        return Instance(exercise, seed, task=avstamning.generate(ctx, seed))
+        return Instance(exercise, seed, task=avstamning.generate(ctx, seed), lang=lang)
     if exercise.typ == "kedja":
-        return Instance(exercise, seed, chain=chains.generate(ctx, exercise.steg, seed))
+        return Instance(exercise, seed, chain=chains.generate(ctx, exercise.steg, seed),
+                        lang=lang)
     generated = (recipes.generate(ctx, exercise.recept, seed, exercise.parametrar)
                  if exercise.recept else None)
     planted = (hitta_felet.plant(ctx.chart, generated.result.voucher, seed)
                if generated is not None and exercise.typ == "hitta_felet" else None)
-    return Instance(exercise, seed, generated, planted)
+    return Instance(exercise, seed, generated, planted, lang=lang)
 
 
-def _statement_views(lines: Sequence[StatementLine]) -> tuple[StatementLineView, ...]:
-    return tuple(StatementLineView(i, format_date(ln.date), ln.text, format_ore(ln.amount.ore))
-                 for i, ln in enumerate(lines))
+def _statement_views(lines: Sequence[StatementLine],
+                     lang: str) -> tuple[StatementLineView, ...]:
+    return tuple(StatementLineView(i, format_date(ln.date, lang), ln.text,
+                                   format_ore(ln.amount.ore)) for i, ln in enumerate(lines))
 
 
 @dataclass(frozen=True)
@@ -228,7 +231,7 @@ def _exercise_view(lang: str, inst: Instance) -> ExerciseView:
         template = lib.templates[exercise.dokument or exercise.recept or ""]
         hidden = {exercise.svar} if exercise.svar else set()
         document = document_view(documents.render(template, inst.generated.result.figures,
-                                                  inst.generated.on_date, hidden))
+                                                  inst.generated.on_date, hidden), lang)
         if story is not None:
             document = with_story(document, story)
     return ExerciseView(
@@ -238,12 +241,12 @@ def _exercise_view(lang: str, inst: Instance) -> ExerciseView:
         option_order=_option_order(exercise.id, inst.seed, len(exercise.alternativ)),
         chain_documents=tuple(
             document_view(documents.render(lib.templates[step.recept], generated.result.figures,
-                                           generated.on_date))
+                                           generated.on_date), lang)
             for step, generated in zip(exercise.steg, inst.chain, strict=True)),
         categories=exercise.kategorier, items=tuple(p.text for p in exercise.poster),
         booked=voucher_view(chart, inst.planted.booked.lines) if inst.planted else None,
-        statement=_statement_views(inst.task.statement) if inst.task else (),
-        ledger=_statement_views(inst.task.ledger) if inst.task else (),
+        statement=_statement_views(inst.task.statement, lang) if inst.task else (),
+        ledger=_statement_views(inst.task.ledger, lang) if inst.task else (),
         story_by_ai=story is not None and story.by_ai,
     )
 
@@ -291,7 +294,7 @@ def skill_view_of(lang: str, skill_id: str, progress: mastery.SkillProgress) -> 
         skill_id=skill_id, name=skill.namn if skill else skill_id, state=progress.state,
         total=progress.total,
         recent_percent=round(share * 100) if progress.recent else None,
-        due_on=format_date(progress.due_on) if progress.due_on else None)
+        due_on=format_date(progress.due_on, lang) if progress.due_on else None)
 
 
 def skill_view(learner_id: uuid.UUID, skill_id: str, lang: str) -> SkillView:
@@ -400,7 +403,8 @@ def _treatment(texts: FeedbackTexts, inst: Instance) -> feedback.Treatment:
     if exercise.typ == "kedja":
         return feedback.chain_treatment(texts, chart, tuple(g.result for g in inst.chain))
     task = _required(inst.task, inst)
-    differing = tuple(f"{format_date(ln.date)}, {ln.text}, {format_ore(ln.amount.ore)}"
+    differing = tuple(f"{format_date(ln.date, inst.lang)}, {ln.text}, "
+                      f"{format_ore(ln.amount.ore)}"
                       for i, ln in enumerate(task.statement) if i in task.differing)
     return feedback.reconciliation_treatment(texts, task.key.lines, differing)
 
@@ -572,7 +576,8 @@ def answer_lines(inst: Instance, answer: Answer) -> tuple[str, ...]:
         found = [f"{ln.account} {chart[ln.account].name if ln.account in chart else ''} "
                  f"{ln.side.value} {format_ore(ln.amount.ore)}" for ln in lines]
         if isinstance(answer, AvstamningInput) and inst.task is not None:
-            found += [f"Markerad rad på kontoutdraget: {format_date(ln.date)}, {ln.text}, "
+            found += [f"Markerad rad på kontoutdraget: {format_date(ln.date, inst.lang)}, "
+                      f"{ln.text}, "
                       f"{format_ore(ln.amount.ore)}"
                       for i, ln in enumerate(inst.task.statement) if i in answer.marked]
         return tuple(found)

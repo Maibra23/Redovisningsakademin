@@ -50,7 +50,7 @@ Version 1.0. What the app does not do, what it simplifies, and the risks of runn
 ## Interface and language
 
 * **Exercise grid placeholder.** An empty account cell in the verifikation grid shows Streamlit's grey placeholder "None", which cannot be changed in Streamlit 1.67; the grid therefore starts with one row and a caption explains how to type.
-* **English mode.** Lessons, rules, feedback, exams, modules, skills and märken have English versions. The simulator's story, missions and documents stay in Swedish, and so do the kontoplan, account names and law names. Dates are written in the Swedish format with Swedish month names ("5 december 2026") in English mode too, because the services format them before the language is known; the month names in the activity chart are Swedish as well. A classification answer is graded against the categories of the language it is submitted in, so switching language with an exercise open and then submitting it counts the answer as wrong.
+* **English mode.** Lessons, rules, feedback, exams, modules, skills and märken have English versions. The simulator's story, missions and documents stay in Swedish, and so do the kontoplan, account names and law names. Dates follow the chosen language ("5 December 2026" in English), except inside the simulator's documents, whose texts and dates stay Swedish like the rest of the scenario. A classification answer is graded against the categories of the language it is submitted in, so switching language with an exercise open and then submitting it counts the answer as wrong.
 
 ## AI layer
 

@@ -997,7 +997,8 @@ personal data.
 Done when: a learner without a GitHub account can report an error.
 ```
 
-### [ ] W3.8 English dates in English mode (3 h)
+### [x] W3.8 English dates in English mode (3 h)
+Result: `services/formatting.format_date(day, lang)`, `month_label` and `short_month`; the language is passed from every page to every service that formats a date. A scan of every date producing view in English mode (exercises, lesson, overview, profile, achievements, challenge, rules, guide, kontoplan source, exam attempts and review, simulator company, months, inbox, bankavstämning and reports) found no Swedish month name; simulator documents keep theirs, as the task allows.
 ```text
 Read DEVELOPMENT.md (section 8), then docs/LIMITATIONS.md (Interface and language).
 Task W3.8: pass the language to the date formatting so English mode shows

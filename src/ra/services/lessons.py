@@ -211,7 +211,7 @@ def lesson(learner_id: uuid.UUID, lang: str, lesson_id: str) -> LessonView:
     example = found.exempel
     result = recipes.run(ctx, example.recept, example.datum, example.parametrar)
     document = document_view(documents.render(lib.templates[example.recept], result.figures,
-                                              example.datum))
+                                              example.datum), lang)
     module = lib.modules.get(found.modul)
     exercise_ids = tuple(e.id for e in found.ovningar)
     check_ids = tuple(e.id for e in found.kontroll)

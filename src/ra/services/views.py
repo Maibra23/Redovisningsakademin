@@ -679,12 +679,13 @@ def voucher_view(chart: Chart, lines: Iterable[VoucherLine]) -> VoucherView:
     )
 
 
-def document_view(document: Document) -> DocumentView:
+def document_view(document: Document, lang: str = "sv") -> DocumentView:
+    """An underlag for the viewer; its date follows ``lang``, its contents stay Swedish."""
     def rows(items: Iterable) -> tuple[tuple[str, str | None], ...]:
         return tuple((r.text, format_ore(r.amount.ore) if r.amount else None) for r in items)
 
     return DocumentView(document.kind, document.title, document.counterparty,
-                        format_date(document.date), document.text, rows(document.rows),
+                        format_date(document.date, lang), document.text, rows(document.rows),
                         rows(document.totals))
 
 

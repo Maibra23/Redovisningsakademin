@@ -11,13 +11,12 @@ import datetime as dt
 import uuid
 from collections import Counter
 
-from ra.core.formatting import MONTHS
 from ra.learning import badges, gamification
 from ra.learning import exams as exam_logic
 from ra.learning.loader import natural_key
 from ra.learning.mastery import KONTERING_TYPES, SkillLevel, SkillProgress
 from ra.services import lessons, placement, practice, simulator
-from ra.services.formatting import format_date
+from ra.services.formatting import format_date, short_month
 from ra.services.views import (
     AchievementsView,
     ActivityDayView,
@@ -110,7 +109,7 @@ def _next_step(learner_id: uuid.UUID, lang: str, due: tuple[SkillView, ...],
     return NextStepView(NextStep.SIMULATOR)
 
 
-def _activity(learner_id: uuid.UUID) -> tuple[ActivityDayView, ...]:
+def _activity(learner_id: uuid.UUID, lang: str) -> tuple[ActivityDayView, ...]:
     today = practice.today()
     first = today - dt.timedelta(days=ACTIVITY_DAYS - 1)
     since = dt.datetime.combine(first, dt.time.min, tzinfo=practice.TIMEZONE)
@@ -119,8 +118,8 @@ def _activity(learner_id: uuid.UUID) -> tuple[ActivityDayView, ...]:
     right = Counter(_local_date(at) for at, ok in rows if ok)
     wrong = Counter(_local_date(at) for at, ok in rows if not ok)
     days = (first + dt.timedelta(days=i) for i in range(ACTIVITY_DAYS))
-    return tuple(ActivityDayView(day, f"{day.day} {MONTHS[day.month - 1][:3]}", right[day],
-                                 wrong[day]) for day in days)
+    return tuple(ActivityDayView(day, short_month(day, lang), right[day], wrong[day])
+                 for day in days)
 
 
 def overview(learner_id: uuid.UUID, lang: str) -> OverviewView:
@@ -137,7 +136,7 @@ def overview(learner_id: uuid.UUID, lang: str) -> OverviewView:
         next_step=_next_step(learner_id, lang, due, weakest),
         due_count=len(due), streak=streak, longest_streak=longest,
         level=_level(lang, xp, _competent(progress)), weakest=weakest,
-        activity=_activity(learner_id))
+        activity=_activity(learner_id, lang))
 
 
 def _passed_exams(learner_id: uuid.UUID, lang: str) -> tuple[PassedExamView, ...]:
@@ -153,7 +152,7 @@ def _passed_exams(learner_id: uuid.UUID, lang: str) -> tuple[PassedExamView, ...
         best = max(passed, key=lambda r: r.score)
         score = exam_logic.ExamScore(best.score, exam.antal, exam.godkant_procent)
         views.append(PassedExamView(exam.titel, score.correct, score.total, score.percent,
-                                    format_date(_local_date(passed[0].created_at))))
+                                    format_date(_local_date(passed[0].created_at), lang)))
     return tuple(views)
 
 
@@ -170,7 +169,7 @@ def competence_profile(learner_id: uuid.UUID, lang: str) -> ProfileView:
         skills.append(ProfileSkillView(
             skill.id, skill.namn, module.titel if module else skill.modul, own.state,
             view.recent_percent, own.total,
-            format_date(_local_date(last[skill.id])) if skill.id in last else None))
+            format_date(_local_date(last[skill.id]), lang) if skill.id in last else None))
     competent = _competent(progress)
     roles = tuple(RoleProgressView(role.namn, len(set(role.kompetenser) & competent),
                                    len(role.kompetenser),
@@ -221,7 +220,7 @@ def challenge(learner_id: uuid.UUID, lang: str) -> ChallengeView:
     with new_session() as session:
         results = [queries.first_result(session, learner_id, i.exercise_id, i.seed)
                    for i in items]
-    return ChallengeView(format_date(on_date), tuple(
+    return ChallengeView(format_date(on_date, lang), tuple(
         ChallengeItemView(i.exercise_id, i.seed,
                           library.skills[library.exercises[i.exercise_id].kompetens].namn, right)
         for i, right in zip(items, results, strict=True)))

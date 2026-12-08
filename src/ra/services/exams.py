@@ -193,7 +193,7 @@ def attempts(learner_id: uuid.UUID, lang: str, exam_id: str) -> tuple[ExamAttemp
     views = []
     for result in reversed(results):
         score = exams.ExamScore(result.score, exam.antal, exam.godkant_procent)
-        views.append(ExamAttemptView(result.id, format_date(result.created_at.date()),
+        views.append(ExamAttemptView(result.id, format_date(result.created_at.date(), lang),
                                      score.correct, score.total, score.percent, result.passed,
                                      result.id in reviewable))
     return tuple(views)
@@ -220,4 +220,4 @@ def review(learner_id: uuid.UUID, lang: str, result_id: int) -> ExamResultView:
         percent=score.percent, pass_percent=exam.godkant_procent, passed=passed,
         items=_item_views(lang, items, answers, graded),
         badge=FINAL_BADGE if passed and exam.id == FINAL_EXAM else None,
-        taken_on=format_date(taken_on))
+        taken_on=format_date(taken_on, lang))

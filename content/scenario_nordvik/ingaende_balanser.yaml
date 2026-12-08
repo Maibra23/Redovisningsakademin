@@ -4,7 +4,7 @@
 # 2 000 kr depreciation); 1710 is January's rent, paid in December.
 verifikation:
   datum: 2026-01-01
-  text: "Ingående balanser 1 januari 2026"
+  text: "Ingående balanser"
   rader:
     - {konto: 1220, debet_ore: 12000000}
     - {konto: 1229, kredit_ore: 2400000}

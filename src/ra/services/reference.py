@@ -97,10 +97,10 @@ class ChartSource:
     checked_on: str
 
 
-def _rule_view(rule: Rule) -> RuleView:
+def _rule_view(rule: Rule, lang: str) -> RuleView:
     return RuleView(rule.id, rule.namn, rule.lagrum, rule_reference(rule), rule.normtyp,
                     rule.titel, rule.forklaring, rule.exempel, rule.i_praktiken, rule.kalla,
-                    format_date(rule.kontrollerad))
+                    format_date(rule.kontrollerad, lang))
 
 
 def _matches(query: str, *texts: str) -> bool:
@@ -121,7 +121,8 @@ def rules(lang: str, query: str = "", types: Collection[str] = ()) -> tuple[Rule
     found = [r for r in practice.library(lang).rules.values()
              if (not types or r.normtyp in types)
              and _matches(query, r.id, r.namn, r.lagrum, r.titel, r.forklaring, r.exempel)]
-    return tuple(_rule_view(r) for r in sorted(found, key=lambda r: (r.namn, natural_key(r.id))))
+    ordered = sorted(found, key=lambda r: (r.namn, natural_key(r.id)))
+    return tuple(_rule_view(r, lang) for r in ordered)
 
 
 def accounts(query: str = "") -> tuple[AccountClassView, ...]:
@@ -169,15 +170,16 @@ def guide(lang: str, query: str = "") -> tuple[GuideGroupView, ...]:
             continue
         voucher = recipes.run(ctx, entry.recept, entry.datum, entry.parametrar).voucher
         groups.setdefault(entry.grupp, []).append(GuideEntryView(
-            entry.id, entry.titel, entry.text, format_date(entry.datum),
+            entry.id, entry.titel, entry.text, format_date(entry.datum, lang),
             voucher_view(ctx.chart, voucher.lines), lesson.id, lesson.titel, rule.id,
             f"{rule_reference(rule)}: {rule.titel}"))
     return tuple(GuideGroupView(name, tuple(entries)) for name, entries in groups.items())
 
 
-@lru_cache(maxsize=1)
-def chart_source() -> ChartSource:
+@lru_cache(maxsize=2)
+def chart_source(lang: str = "sv") -> ChartSource:
     """Publication, address and check date of the BAS file the kontoplan was copied from."""
     source = load_chart_source(content_root() / CHART_FILE)
     checked = dt.date.fromisoformat(source.checked_on) if source.checked_on else None
-    return ChartSource(source.publication, source.url, format_date(checked) if checked else "")
+    return ChartSource(source.publication, source.url,
+                       format_date(checked, lang) if checked else "")

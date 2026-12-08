@@ -90,7 +90,7 @@ def _switch_month(learner_id: uuid.UUID) -> None:
 
 
 def _month_choice(learner_id: uuid.UUID, company: CompanyView) -> None:
-    choices = simulator.month_choices(learner_id)
+    choices = simulator.month_choices(learner_id, get_lang())
     if len(choices) > 1:
         labels = {c.key: c.label for c in choices}
         st.session_state[MONTH_KEY] = next(c.key for c in choices if c.current)
@@ -238,7 +238,8 @@ def _workspace(learner_id: uuid.UUID, item: InboxItemView, next_new: str | None,
             st.subheader(t("Bokför"), anchor=False)
             _book(learner_id, item, company, lang)
             return
-        booked = [v for v in simulator.vouchers(learner_id) if v.event_id == item.event_id]
+        booked = [v for v in simulator.vouchers(learner_id, lang)
+                  if v.event_id == item.event_id]
         for view in booked:
             _voucher_card(view)
         result = st.session_state.get(RESULT_KEY, {}).get(item.event_id)
@@ -251,7 +252,7 @@ def _workspace(learner_id: uuid.UUID, item: InboxItemView, next_new: str | None,
 
 
 def _inbox(learner_id: uuid.UUID, company: CompanyView, lang: str) -> None:
-    inbox = simulator.inbox(learner_id)
+    inbox = simulator.inbox(learner_id, lang)
     if inbox.done:
         info_box(t("Alla dokument för {0} är bokförda. Fortsätt med rapporterna och "
                    "månadens avslut.", company.month))
@@ -337,7 +338,7 @@ def _missions(learner_id: uuid.UUID, lang: str) -> None:
 
 
 def _reconciliation(learner_id: uuid.UUID, company: CompanyView, lang: str) -> None:
-    view = simulator.reconciliation(learner_id)
+    view = simulator.reconciliation(learner_id, lang)
     if not view.ready:
         info_box(t("Bokför först alla dokument som rör företagskontot. Sedan kan du jämföra "
                    "kontoutdraget med bankkontot."))
@@ -381,7 +382,7 @@ def _reconciliation(learner_id: uuid.UUID, company: CompanyView, lang: str) -> N
 
 
 def _reports(learner_id: uuid.UUID) -> None:
-    reports = simulator.reports(learner_id)
+    reports = simulator.reports(learner_id, get_lang())
     tabs = st.tabs([t("Verifikationslista"), t("Huvudbok"), t("Råbalans"),
                     t("Resultaträkning"), t("Balansräkning"), t("Momsrapport")])
     with tabs[0]:
@@ -408,7 +409,7 @@ def render() -> None:
     page_title(t("Praktik"), t("Bokföringssimulatorn"),
                t("Du är redovisningsansvarig på Nordvik Kontorsmiljö AB och bokför en hel "
                  "månad."))
-    company = simulator.start(learner_id)
+    company = simulator.start(learner_id, lang)
     _month_choice(learner_id, company)
     _company(company)
     st.session_state.setdefault(VIEW_KEY, MISSIONS_VIEW)

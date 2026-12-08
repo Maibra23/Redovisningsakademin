@@ -30,7 +30,7 @@ SIDE_NAMES = {"debet": "Debet", "kredit": "Kredit"}
 
 
 def _credit() -> None:
-    source = reference.chart_source()
+    source = reference.chart_source(get_lang())
     text = t("Kontonummer och kontonamn kommer från {0}, utgiven av BAS. Upphovsrätten till "
              "kontoplanen tillhör BAS. Appen visar bara de konton som lektionerna och "
              "övningarna använder. Kontrollerad mot källan {1}.",

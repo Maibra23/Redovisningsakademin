@@ -38,7 +38,7 @@ from ra.learning.recipes import RecipeResult
 from ra.learning.schemas import Exercise
 from ra.paths import content_root
 from ra.services import practice
-from ra.services.formatting import format_date, format_ore
+from ra.services.formatting import format_date, format_ore, month_label
 from ra.services.views import (
     BalanceSheetView,
     CompanyView,
@@ -205,31 +205,29 @@ def _run(learner_id: uuid.UUID) -> tuple[Scenario, int, list[Stored]]:
     return sc, seed, stored
 
 
-def _month_label(sc: Scenario) -> str:
-    return format_date(sc.month_start).split(" ", 1)[1]
-
-
-def company(sc: Scenario | None = None) -> CompanyView:
+def company(sc: Scenario | None = None, lang: str = "sv") -> CompanyView:
     sc = sc or scenario()
     profile = sc.company
     return CompanyView(profile.namn, profile.orgnr, profile.momsnr, profile.verksamhet,
-                       _month_label(sc), format_date(sc.month_start), format_date(sc.month_end),
+                       month_label(sc.month_start, lang), format_date(sc.month_start, lang),
+                       format_date(sc.month_end, lang),
                        profile.redovisningsval, sc.month_start, sc.month_end, sc.key,
                        sc.previous is not None)
 
 
-def start(learner_id: uuid.UUID) -> CompanyView:
+def start(learner_id: uuid.UUID, lang: str = "sv") -> CompanyView:
     """Make sure the learner has a run, and describe the company in the chosen month."""
     with new_session() as session, session.begin():
         sc, _ = _current(session, learner_id)
-    return company(sc)
+    return company(sc, lang)
 
 
-def month_choices(learner_id: uuid.UUID) -> tuple[SimMonthView, ...]:
+def month_choices(learner_id: uuid.UUID, lang: str = "sv") -> tuple[SimMonthView, ...]:
     """The months the learner can keep the books for, with the current one marked."""
     with new_session() as session, session.begin():
         current, _ = _current(session, learner_id)
-    return tuple(SimMonthView(m.key, _month_label(m), m.key == current.key) for m in _months())
+    return tuple(SimMonthView(m.key, month_label(m.month_start, lang), m.key == current.key)
+                 for m in _months())
 
 
 def choose_month(learner_id: uuid.UUID, key: str) -> None:
@@ -257,7 +255,7 @@ def _grade(sc: Scenario, month: Month, event: Event, group: Sequence[Stored],
 
 
 def _item(sc: Scenario, month: Month, event: Event, groups: dict[str, list[Stored]],
-          stored: Sequence[Stored]) -> InboxItemView:
+          stored: Sequence[Stored], lang: str) -> InboxItemView:
     group = groups.get(event.id, [])
     if not group:
         status, correct = STATUS_NEW, None
@@ -266,20 +264,20 @@ def _item(sc: Scenario, month: Month, event: Event, groups: dict[str, list[Store
         status = STATUS_CORRECTED if corrected else STATUS_BOOKED
         correct = _grade(sc, month, event, group, stored)[0].correct
     party = sc.party(event.motpart) if event.motpart else None
-    return InboxItemView(event.id, format_date(event.datum), event.titel, event.dokument,
+    return InboxItemView(event.id, format_date(event.datum, lang), event.titel, event.dokument,
                          party.namn if party else sc.company.namn, status, correct,
                          tuple(_label(g.voucher) for g in group), event.datum)
 
 
-def inbox(learner_id: uuid.UUID) -> InboxView:
+def inbox(learner_id: uuid.UUID, lang: str = "sv") -> InboxView:
     """The documents that have arrived, in date order, with their status."""
     sc, seed, stored = _run(learner_id)
     month = _month(sc, seed)
     groups = _groups(stored)
     shown = documents.visible(sc, set(groups))
     return InboxView(
-        current_day=format_date(documents.current_day(sc, set(groups))),
-        items=tuple(_item(sc, month, e, groups, stored) for e in shown),
+        current_day=format_date(documents.current_day(sc, set(groups)), lang),
+        items=tuple(_item(sc, month, e, groups, stored, lang) for e in shown),
         waiting=len(sc.events) - len(shown),
         done=all(e.id in groups for e in sc.events))
 
@@ -438,7 +436,8 @@ def _reconciliation_grade(lang: str, sc: Scenario, month: Month, stored: Sequenc
     booking = evaluate.grade_reconciliation(chart, sc, month, [g.voucher.lines for g in group])
     marks_right = marked is None or set(marked) == set(expected)
     grade = Grade(True) if booking.correct and marks_right else Grade(False, booking.codes)
-    differing = tuple(f"{format_date(row.on_date)}, {row.text}, {format_ore(row.amount.ore)}"
+    differing = tuple(f"{format_date(row.on_date, lang)}, {row.text}, "
+                      f"{format_ore(row.amount.ore)}"
                       for i, row in enumerate(month.statement) if i in expected)
     treatment = feedback.reconciliation_treatment(practice.feedback_texts(lang),
                                                   solution.voucher.lines, differing)
@@ -477,31 +476,31 @@ def reconcile(learner_id: uuid.UUID, marked: frozenset[int], rows: Sequence[RowI
     return _result(lang, exercise, grade, treatment, _label(numbered), recorded)
 
 
-def _bank_entries(journal: Journal) -> tuple[StatementLineView, ...]:
+def _bank_entries(journal: Journal, lang: str) -> tuple[StatementLineView, ...]:
     entries: list[StatementLineView] = []
     for voucher in journal.vouchers:
         moved = sum((ln.amount.ore if ln.side is Side.DEBET else -ln.amount.ore)
                     for ln in voucher.lines if ln.account == BANK)
         if moved:
-            entries.append(StatementLineView(len(entries), format_date(voucher.date),
+            entries.append(StatementLineView(len(entries), format_date(voucher.date, lang),
                                              f"{_label(voucher)} {voucher.text}",
                                              format_ore(moved)))
     return tuple(entries)
 
 
-def reconciliation(learner_id: uuid.UUID) -> ReconciliationView:
+def reconciliation(learner_id: uuid.UUID, lang: str = "sv") -> ReconciliationView:
     """The kontoutdrag beside the bank account in the huvudbok, with both balances."""
     sc, seed, stored = _run(learner_id)
     month = _month(sc, seed)
     journal = _journal(month, stored)
     closing = ledger(journal)[BANK].closing
-    statement = tuple(StatementLineView(i, format_date(row.on_date), row.text,
+    statement = tuple(StatementLineView(i, format_date(row.on_date, lang), row.text,
                                         format_ore(row.amount.ore))
                       for i, row in enumerate(month.statement))
-    booked = tuple(v for v in _voucher_views(sc, month, stored)
+    booked = tuple(v for v in _voucher_views(sc, month, stored, lang)
                    if v.event_id == sc.reconciliation_id)
     return ReconciliationView(
-        statement=statement, ledger=_bank_entries(journal),
+        statement=statement, ledger=_bank_entries(journal, lang),
         statement_opening=format_ore(month.statement_opening.ore),
         statement_closing=format_ore(month.statement_closing.ore),
         ledger_closing=format_ore(closing.ore),
@@ -593,38 +592,39 @@ def _opening_voucher(sc: Scenario, month: Month) -> Voucher:
         return sc.opening_voucher()
     lines = tuple(VoucherLine(n, Side.DEBET if m.ore > 0 else Side.KREDIT, Money(abs(m.ore)))
                   for n, m in sorted(month.journal.opening.items()))
-    return Voucher(sc.company.serie, sc.month_start,
-                   f"Ingående balanser {format_date(sc.month_start)}", lines)
+    return Voucher(sc.company.serie, sc.month_start, "Ingående balanser", lines)
 
 
-def _voucher_views(sc: Scenario, month: Month,
-                   stored: Sequence[Stored]) -> tuple[SimVoucherView, ...]:
+def _voucher_views(sc: Scenario, month: Month, stored: Sequence[Stored],
+                   lang: str = "sv") -> tuple[SimVoucherView, ...]:
     chart = practice.recipe_context().chart
     opening = _opening_voucher(sc, month)
-    views = [SimVoucherView(None, OPENING_LABEL, format_date(opening.date), opening.text, None,
+    views = [SimVoucherView(None, OPENING_LABEL, format_date(opening.date, lang), opening.text,
+                            None,
                             None, (), voucher_view(chart, opening.lines))]
     labels = {s.row_id: _label(s.voucher) for s in stored}
     for item in stored:
         corrected_by = tuple(labels[s.row_id] for s in stored if s.corrects_id == item.row_id)
         views.append(SimVoucherView(
-            item.row_id, labels[item.row_id], format_date(item.voucher.date), item.voucher.text,
+            item.row_id, labels[item.row_id], format_date(item.voucher.date, lang),
+            item.voucher.text,
             item.document_id, labels.get(item.corrects_id) if item.corrects_id else None,
             corrected_by, voucher_view(chart, item.voucher.lines)))
     return tuple(views)
 
 
-def vouchers(learner_id: uuid.UUID) -> tuple[SimVoucherView, ...]:
+def vouchers(learner_id: uuid.UUID, lang: str = "sv") -> tuple[SimVoucherView, ...]:
     """The month's verifikationer after the ingående balanser, with rättelse links both ways."""
     sc, seed, stored = _run(learner_id)
-    return _voucher_views(sc, _month(sc, seed), stored)
+    return _voucher_views(sc, _month(sc, seed), stored, lang)
 
 
-def _ledger_views(journal: Journal) -> tuple[LedgerAccountView, ...]:
+def _ledger_views(journal: Journal, lang: str) -> tuple[LedgerAccountView, ...]:
     chart = journal.chart
     views = []
     for number, account in ledger(journal).items():
         entries = tuple(
-            LedgerEntryView(format_date(v.date), _label(v), v.text,
+            LedgerEntryView(format_date(v.date, lang), _label(v), v.text,
                             _amount(ln.amount) if ln.side is Side.DEBET else "",
                             _amount(ln.amount) if ln.side is Side.KREDIT else "")
             for v in journal.vouchers for ln in v.lines if ln.account == number)
@@ -681,15 +681,15 @@ def _balance_view(journal: Journal) -> BalanceSheetView:
         balance.total_assets == balance.total_equity_and_liabilities)
 
 
-def reports(learner_id: uuid.UUID) -> SimReportsView:
+def reports(learner_id: uuid.UUID, lang: str = "sv") -> SimReportsView:
     """Verifikationslista, huvudbok, råbalans, resultaträkning, balansräkning and momsrapport,
     all computed by core from the learner's stored verifikationer for the month."""
     sc, seed, stored = _run(learner_id)
     month = _month(sc, seed)
     journal = _journal(month, stored)
     return SimReportsView(
-        vouchers=_voucher_views(sc, month, stored),
-        ledger=_ledger_views(journal),
+        vouchers=_voucher_views(sc, month, stored, lang),
+        ledger=_ledger_views(journal, lang),
         trial_balance=_trial_balance_view(journal),
         income=_income_view(journal),
         balance=_balance_view(journal),
