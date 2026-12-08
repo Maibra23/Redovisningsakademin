@@ -72,6 +72,16 @@ class EffectLine:
 
 
 @dataclass(frozen=True)
+class RowReason:
+    """Why one row of the worked example is on its side."""
+
+    account: int
+    name: str
+    side: str  # "debet" or "kredit"
+    text: str
+
+
+@dataclass(frozen=True)
 class ExampleView:
     text: str
     document: DocumentView
@@ -81,6 +91,7 @@ class ExampleView:
     balance_equity_liabilities: tuple[EffectLine, ...]
     total_assets: str
     total_equity_liabilities: str
+    reasons: tuple[RowReason, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -94,6 +105,7 @@ class LessonView:
     hur: str
     nar: str
     simplification: str | None
+    key_points: tuple[str, ...]
     rules: tuple[RuleRef, ...]
     example: ExampleView
     exercise_ids: tuple[str, ...]
@@ -165,7 +177,15 @@ def _signed(amount: Money) -> str:
     return text if amount.ore < 0 else f"+{text}"
 
 
-def _example(chart: Chart, voucher: Voucher, text: str, document: DocumentView) -> ExampleView:
+def _reasons(chart: Chart, voucher: Voucher, motivering: dict[int, str]) -> tuple[RowReason, ...]:
+    """One reason per row, in the verifikation's order; rows without a reason are left out."""
+    return tuple(RowReason(line.account, chart[line.account].name, line.side.value,
+                           motivering[line.account])
+                 for line in voucher.lines if line.account in motivering)
+
+
+def _example(chart: Chart, voucher: Voucher, text: str, document: DocumentView,
+             motivering: dict[int, str]) -> ExampleView:
     journal = post(open_journal(chart), voucher)
     income = income_statement(chart, journal)
     balance = balance_sheet(chart, journal)
@@ -178,6 +198,7 @@ def _example(chart: Chart, voucher: Voucher, text: str, document: DocumentView) 
         balance_equity_liabilities=_effect_lines(balance.equity_and_liabilities),
         total_assets=_signed(balance.total_assets),
         total_equity_liabilities=_signed(balance.total_equity_and_liabilities),
+        reasons=_reasons(chart, voucher, motivering),
     )
 
 
@@ -201,8 +222,8 @@ def lesson(learner_id: uuid.UUID, lang: str, lesson_id: str) -> LessonView:
         lesson_id=found.id, module_id=found.modul,
         module_title=module.titel if module else found.modul, title=found.titel,
         vad=found.vad, varfor=found.varfor, hur=found.hur, nar=found.nar,
-        simplification=found.forenkling, rules=rules,
-        example=_example(ctx.chart, result.voucher, example.text, document),
+        simplification=found.forenkling, key_points=found.sammanfattning, rules=rules,
+        example=_example(ctx.chart, result.voucher, example.text, document, example.motivering),
         exercise_ids=exercise_ids, check_ids=check_ids,
         done=all(e in correct for e in check_ids), correct_ids=correct,
         next_lesson=_next_lesson(lib, found.id), practice_skill=_practice_skill(lang, found),

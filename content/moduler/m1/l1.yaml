@@ -22,6 +22,10 @@ nar: >-
   Intern redovisning, som budgetar och kalkyler, görs för företagets egen styrning och
   följer inte samma regler. Den ingår inte i den här kursen.
 regler: [arl.2.1, arl.3.1, bfl.4.1]
+sammanfattning:
+  - "Extern redovisning är till för läsare utanför företaget, som ägare, banker, leverantörer och Skatteverket."
+  - "Varje affärshändelse bokförs med en verifikation och summeras i resultaträkningen och balansräkningen."
+  - "Resultaträkningen visar en period. Balansräkningen visar ställningen vid periodens slut."
 exempel:
   text: >-
     Företaget säljer skrivbord till en kund på faktura. Försäljningen syns direkt i båda
@@ -29,6 +33,10 @@ exempel:
   recept: forsaljning_faktura
   datum: 2026-03-10
   parametrar: {netto_ore: 1000000, momskod: moms_25}
+  motivering:
+    1510: "Kunden är skyldig företaget pengar. Fordran är en tillgång, och tillgångar ökar i debet."
+    3001: "Försäljningen är en intäkt utan moms. Intäkter ökar i kredit."
+    2611: "Momsen på försäljningen är en skuld till staten. Skulder ökar i kredit."
 ovningar:
   - id: m1.l1.e1
     typ: resonemang

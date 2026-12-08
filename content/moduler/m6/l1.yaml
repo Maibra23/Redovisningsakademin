@@ -23,6 +23,10 @@ nar: >-
   beror på tidpunkten, till exempel en betalning som banken registrerar dagen efter, ska
   förklaras men inte bokföras en gång till.
 regler: [bfl.5.1, bfl.4.1, bfl.5.5]
+sammanfattning:
+  - "Saldot på 1930 i huvudboken ska vara lika stort som saldot på kontoutdraget."
+  - "Rader som bara finns på kontoutdraget är ofta bankavgifter eller betalningar som inte har bokförts."
+  - "En skillnad som är jämnt delbar med 9 kan bero på två omkastade siffror."
 exempel:
   text: >-
     Kontoutdraget visar månadens bankavgift, men den finns inte i huvudboken. Du bokför
@@ -30,6 +34,9 @@ exempel:
   recept: bankavgift
   datum: 2026-03-31
   parametrar: {belopp_ore: 12500}
+  motivering:
+    6570: "Avgiften är en kostnad. Kostnader ökar i debet."
+    1930: "Pengarna på företagskontot minskar. En tillgång minskar i kredit."
 ovningar:
   - id: m6.l1.e1
     typ: avstamning

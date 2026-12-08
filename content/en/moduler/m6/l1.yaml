@@ -25,6 +25,10 @@ nar: >-
   difference caused only by timing, for example a payment the bank registers the day
   after, must be explained but not booked a second time.
 regler: [bfl.5.1, bfl.4.1, bfl.5.5]
+sammanfattning:
+  - "The balance on 1930 in the huvudbok must equal the balance on the bank statement."
+  - "Rows found only on the bank statement are often bank fees or payments that have not been booked."
+  - "A difference that is evenly divisible by 9 may come from two swapped digits."
 exempel:
   text: >-
     The bank statement shows the month's bank fee, but it is not in the huvudbok. You book
@@ -32,6 +36,9 @@ exempel:
   recept: bankavgift
   datum: 2026-03-31
   parametrar: {belopp_ore: 12500}
+  motivering:
+    6570: "The fee is an expense. Expenses increase in debet."
+    1930: "The money on the business account decreases. An asset decreases in kredit."
 ovningar:
   - id: m6.l1.e1
     typ: avstamning

@@ -28,6 +28,10 @@ nar: >-
   Bokföringsnämnden, which describe god redovisningssed. Skatteverket's information
   explains the tax rules.
 regler: [bfl.5.5, bfl.7.2, bfl.4.2, bfnar.2016.10]
+sammanfattning:
+  - "A posted verifikation is never changed or deleted. An error is corrected with a new verifikation."
+  - "The accounting records are kept until the end of the seventh year after the calendar year in which the financial year ended."
+  - "The law comes first, then ordinances and then Bokföringsnämnden's general guidance and guides."
 exempel:
   text: >-
     Here is the correct verifikation for a supplier invoice. Had the invoice been booked
@@ -36,6 +40,10 @@ exempel:
   recept: leverantorsfaktura_kostnad
   datum: 2026-06-18
   parametrar: {netto_ore: 250000, kostnad: kontorsmateriel}
+  motivering:
+    6110: "The office supplies are used up in the business and are an expense. Expenses increase in debet."
+    2641: "The moms on the purchase is deductible and reduces the liability to the state. That is why it is booked in debet."
+    2440: "The company owes the supplier the full amount. Liabilities increase in kredit."
 ovningar:
   - id: m2.l2.e1
     typ: hitta_felet

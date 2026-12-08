@@ -885,7 +885,8 @@ figures come from the verifikation the engine built.
 Done when: the T-konton match the table for every lesson example.
 ```
 
-### [ ] W2.4 Row reasons in worked examples (4 h, content)
+### [x] W2.4 Row reasons in worked examples (4 h, content)
+Result: `motivering` on all 20 worked examples in Swedish and English, listed under the verifikation as "Varför varje rad"; the validator checks the accounts match the example and that no reason holds a figure.
 ```text
 Read DEVELOPMENT.md (sections 2, 7 and 8).
 Task W2.4: add an optional one line reason per row to the lesson worked example
@@ -896,7 +897,8 @@ Done when: every row in every worked example has a reason and the validator
 checks that each reason names an account that is in the example.
 ```
 
-### [ ] W2.5 Summary at the end of each lesson (3 h, content)
+### [x] W2.5 Summary at the end of each lesson (3 h, content)
+Result: `sammanfattning` with three points on all 20 lessons in Swedish and English, built only from the lesson's own text; shown as "Det viktigaste i lektionen" at the end of the Kontroll step. The validator requires three.
 ```text
 Read DEVELOPMENT.md (sections 2 and 8).
 Task W2.5: add a field with three short key points to each lesson, shown after

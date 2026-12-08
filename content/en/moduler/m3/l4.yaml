@@ -34,6 +34,10 @@ regler: [il.18.4, arl.2.4, bfnar.2016.10]
 forenkling: >-
   The depreciation is straight line per month and starts in the month of purchase.
   Residual value and other depreciation plans are not included.
+sammanfattning:
+  - "Equipment used for several years is booked as an asset on 1220 and depreciated each month."
+  - "With straight line depreciation, the month's depreciation is the acquisition cost divided by the number of months."
+  - "Below half a prisbasbelopp (price base amount), or with a life of three years at most, the equipment may be expensed at once."
 exempel:
   text: >-
     The company buys office furniture for its own premises. The value is above the limit
@@ -41,6 +45,10 @@ exempel:
   recept: inkop_inventarie
   datum: 2026-01-15
   parametrar: {netto_ore: 6000000}
+  motivering:
+    1220: "The equipment will be used for several years and is booked as an asset, not as an expense. Assets increase in debet."
+    2641: "The moms on the purchase is deductible and reduces the liability to the state. That is why it is booked in debet."
+    2440: "The company owes the supplier the full amount. Liabilities increase in kredit."
 ovningar:
   - id: m3.l4.e1
     typ: kontering

@@ -657,4 +657,9 @@ EN: dict[str, str] = {
     "Varje konto som en T: debet till vänster och kredit till höger.":
         "Each account as a T: debet on the left and kredit on the right.",
     "Samma verifikation som T-konton:": "The same verifikation as T-konton (T-accounts):",
+    # Row reasons
+    "Varför varje rad": "Why each row",
+    "debet": "debet (debit)",
+    "kredit": "kredit (credit)",
+    "Det viktigaste i lektionen": "Key points of the lesson",
 }

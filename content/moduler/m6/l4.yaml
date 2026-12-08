@@ -23,6 +23,10 @@ nar: >-
   det därför som årets resultat i eget kapital tills bokslutet är gjort. Rapporterna i
   appen följer uppställningen i K2 för mindre företag.
 regler: [arl.3.1, arl.2.1, bfnar.2016.10]
+sammanfattning:
+  - "Resultaträkningen visar om företaget tjänade pengar, och balansräkningen vad det äger och är skyldigt."
+  - "Summa tillgångar är alltid lika med summa eget kapital och skulder."
+  - "En post som har ändrats mycket ska gå att förklara med verifikationerna bakom den."
 exempel:
   text: >-
     Företaget betalar månadens hyra. I resultaträkningen ökar övriga externa kostnader. I
@@ -30,6 +34,9 @@ exempel:
   recept: hyra
   datum: 2026-04-01
   parametrar: {belopp_ore: 1800000}
+  motivering:
+    5010: "Hyran är månadens kostnad för lokalen. Kostnader ökar i debet."
+    1930: "Hyran betalas från företagskontot. En tillgång minskar i kredit."
 ovningar:
   - id: m6.l4.e1
     typ: klassificering

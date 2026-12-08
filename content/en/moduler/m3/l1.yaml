@@ -27,6 +27,10 @@ nar: >-
   the company sells at another moms rate, other accounts are used for the sale and the
   utgående moms.
 regler: [bfl.5.6, ml.16.5, ml.7.14]
+sammanfattning:
+  - "With the faktureringsmetoden (invoice method) the sale is booked when the invoice is sent."
+  - "The total is booked in debet on 1510, and the sale and the utgående moms are booked in kredit."
+  - "When the customer pays, you book 1930 in debet and 1510 in kredit."
 exempel:
   text: >-
     The company delivers desks and office chairs and sends an invoice. The revenue shows in
@@ -35,6 +39,10 @@ exempel:
   recept: forsaljning_faktura
   datum: 2026-03-16
   parametrar: {netto_ore: 2500000, momskod: moms_25}
+  motivering:
+    1510: "The customer owes the company money. The receivable is an asset, and assets increase in debet."
+    3001: "The sale is revenue without moms. Revenue increases in kredit."
+    2611: "The moms on the sale is a liability to the state. Liabilities increase in kredit."
 ovningar:
   - id: m3.l1.e1
     typ: kontering

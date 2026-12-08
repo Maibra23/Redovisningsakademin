@@ -23,6 +23,10 @@ nar: >-
   business. Accounts that start with the same two digits belong to the same account
   group, for example 19 for cash and bank.
 regler: [bfl.4.2, arl.3.1]
+sammanfattning:
+  - "The first digit of an account is the kontoklass and shows what kind of account it is."
+  - "Kontoklass 1 is assets, 2 equity and liabilities, 3 revenue, 4 to 7 expenses and 8 financial items and tax."
+  - "With a shared chart of accounts, every company books the same thing on the same account."
 exempel:
   text: >-
     The company receives an invoice for IT services. The expense is booked in kontoklass 6.
@@ -30,6 +34,10 @@ exempel:
   recept: leverantorsfaktura_kostnad
   datum: 2026-04-14
   parametrar: {netto_ore: 300000, kostnad: it_tjanster}
+  motivering:
+    6540: "The IT service is used up in the business and is an expense. Expenses increase in debet."
+    2641: "The moms on the purchase is deductible and reduces the liability to the state. That is why it is booked in debet."
+    2440: "The company owes the supplier the full amount. Liabilities increase in kredit."
 ovningar:
   - id: m1.l4.e1
     typ: klassificering

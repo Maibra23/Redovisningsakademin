@@ -25,6 +25,10 @@ nar: >-
   subject to moms. Some purchases have no moms to book, for example rent when the landlord
   does not charge moms.
 regler: [ml.16.5, ml.13.6]
+sammanfattning:
+  - "Moms is neither revenue nor an expense for the company."
+  - "Utgående moms is booked in kredit on the account for the right rate and ingående moms in debet on 2641."
+  - "Ingående moms may only be deducted when the purchase is used in the business that is subject to moms."
 exempel:
   text: >-
     The company receives an invoice from the accounting firm. The moms on the invoice is
@@ -32,6 +36,10 @@ exempel:
   recept: leverantorsfaktura_kostnad
   datum: 2026-05-20
   parametrar: {netto_ore: 800000, kostnad: redovisning}
+  motivering:
+    6530: "The accounting service is used up in the business and is an expense. Expenses increase in debet."
+    2641: "The moms on the purchase is deductible and reduces the liability to the state. That is why it is booked in debet."
+    2440: "The company owes the supplier the full amount. Liabilities increase in kredit."
 ovningar:
   - id: m4.l2.e1
     typ: kontering

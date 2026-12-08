@@ -26,6 +26,10 @@ nar: >-
   events, such as a day of cash sales, may be gathered in one shared verifikation. If a
   received source document is missing, you make your own document with the same details.
 regler: [bfl.2.1, bfl.4.1, bfl.5.2, bfl.5.6, bfl.5.7]
+sammanfattning:
+  - "Every bookkeeping entry must have a verifikation showing the date, what the transaction is for, the amount and the counterparty."
+  - "Cash receipts and payments are booked by the following working day at the latest, other transactions as soon as possible."
+  - "If a document is missing, you make your own with the same details."
 exempel:
   text: >-
     An employee buys office supplies with the company's payment card. The receipt shows the
@@ -34,6 +38,10 @@ exempel:
   recept: kortkop_kvitto
   datum: 2026-05-08
   parametrar: {brutto_ore: 62500}
+  motivering:
+    6110: "The office supplies are used up in the business and are an expense. Expenses increase in debet."
+    2641: "The moms included in the receipt's amount is deductible and reduces the liability to the state. That is why it is booked in debet."
+    1930: "The card purchase is taken from the business account with the full amount. An asset decreases in kredit."
 ovningar:
   - id: m2.l1.e1
     typ: resonemang

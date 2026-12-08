@@ -29,6 +29,7 @@ SELECTED_KEY = "lektion_vald"
 SLOT_PREFIX = "lektion_instans_"
 RULE_PARAM = "regel"
 FIELDS = (("vad", "Vad"), ("varfor", "Varför"), ("hur", "Hur"), ("nar", "När"))
+SIDE_NAMES = {"debet": "debet", "kredit": "kredit"}
 
 
 def _paragraph(text: str) -> None:
@@ -93,6 +94,12 @@ def _show(view: LessonView) -> None:
     document_viewer(example.document)
     st.subheader(t("Verifikation"), anchor=False)
     voucher_table(example.voucher, with_balance=True)
+    if example.reasons:
+        st.subheader(t("Varför varje rad"), anchor=False)
+        st.html('<ul class="ra-reasons">' + "".join(
+            f"<li><strong>{reason.account} {escape(reason.name)}, "
+            f"{escape(t(SIDE_NAMES[reason.side]))}:</strong> {escape(reason.text)}</li>"
+            for reason in example.reasons) + "</ul>")
     st.subheader(t("Som T-konton"), anchor=False)
     st.caption(t("Varje konto som en T: debet till vänster och kredit till höger."))
     t_accounts(example.voucher)
@@ -173,6 +180,12 @@ def _check(learner_id: uuid.UUID, lang: str, view: LessonView, practice_page: st
         if len(view.check_ids) > 1:
             st.subheader(_mark(t("Fråga {0}", number), right), anchor=False)
         _slot(learner_id, lang, exercise_id, False, lessons.KONTROLL, right)
+    if view.key_points:
+        with st.container(border=True):
+            st.subheader(t("Det viktigaste i lektionen"), anchor=False)
+            st.html('<ul class="ra-reasons">'
+                    + "".join(f"<li>{escape(point)}</li>" for point in view.key_points)
+                    + "</ul>")
     if view.done:
         _next_steps(view, practice_page)
 

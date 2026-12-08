@@ -26,6 +26,10 @@ nar: >-
   7 000 kronor. Momsen bokförs när fakturan kommer, så en upplupen kostnad bokförs utan
   moms.
 regler: [arl.2.4, bfnar.2016.10]
+sammanfattning:
+  - "En periodisering flyttar en intäkt eller kostnad till den period den hör till."
+  - "En förutbetald kostnad är en tillgång och en upplupen kostnad är en skuld."
+  - "En upplupen kostnad bokförs utan moms, eftersom momsen bokförs när fakturan kommer."
 exempel:
   text: >-
     Den 31 mars är aprilhyran redan betald och bokförd som kostnad. Du flyttar den till
@@ -33,6 +37,9 @@ exempel:
   recept: forutbetald_kostnad
   datum: 2026-03-31
   parametrar: {belopp_ore: 2000000}
+  motivering:
+    1710: "Hyran för nästa månad är en förutbetald kostnad, alltså en tillgång. Tillgångar ökar i debet."
+    5010: "Hyran hör inte till den här månaden och tas bort från månadens kostnader. En kostnad minskar i kredit."
 ovningar:
   - id: m6.l2.e1
     typ: kontering

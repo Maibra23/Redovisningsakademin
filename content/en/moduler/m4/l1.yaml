@@ -24,6 +24,10 @@ nar: >-
   The rate is decided by what is sold and, for food, by the delivery date. Some goods and
   services are exempt from moms. They are not part of this course.
 regler: [ml.16.5, ml.9.2]
+sammanfattning:
+  - "The company charges moms on its sales, deducts the moms on its purchases and pays the difference to the state."
+  - "The moms rate is 25, 12 or 6 percent depending on what is sold."
+  - "Moms is calculated on the amount without moms. At 25 percent, the moms is 20 percent of the total."
 exempel:
   text: >-
     The company delivers food to a customer's staff restaurant in June 2026. The temporary
@@ -31,6 +35,10 @@ exempel:
   recept: forsaljning_faktura
   datum: 2026-06-10
   parametrar: {netto_ore: 1000000, momskod: livsmedel}
+  motivering:
+    1510: "The customer owes the company money. The receivable is an asset, and assets increase in debet."
+    3003: "The sale is revenue without moms. The account is chosen by the moms rate for food on the day of the sale. Revenue increases in kredit."
+    2631: "The moms on the sale is a liability to the state, on the account for the rate that applies. Liabilities increase in kredit."
 ovningar:
   - id: m4.l1.e1
     typ: berakning

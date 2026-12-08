@@ -21,6 +21,10 @@ nar: >-
   verksamheten. Konton som börjar med samma två siffror hör till samma kontogrupp, till
   exempel 19 för kassa och bank.
 regler: [bfl.4.2, arl.3.1]
+sammanfattning:
+  - "Den första siffran i ett konto är kontoklassen och visar vilken sorts konto det är."
+  - "Kontoklass 1 är tillgångar, 2 eget kapital och skulder, 3 intäkter, 4 till 7 kostnader och 8 finansiella poster och skatt."
+  - "Med en gemensam kontoplan bokför alla företag samma sak på samma konto."
 exempel:
   text: >-
     Företaget får en faktura för IT-tjänster. Kostnaden bokförs i kontoklass 6. Momsen och
@@ -28,6 +32,10 @@ exempel:
   recept: leverantorsfaktura_kostnad
   datum: 2026-04-14
   parametrar: {netto_ore: 300000, kostnad: it_tjanster}
+  motivering:
+    6540: "IT-tjänsten förbrukas i verksamheten och är en kostnad. Kostnader ökar i debet."
+    2641: "Momsen på inköpet får dras av och minskar skulden till staten. Därför bokförs den i debet."
+    2440: "Företaget är skyldigt leverantören hela beloppet. Skulder ökar i kredit."
 ovningar:
   - id: m1.l4.e1
     typ: klassificering

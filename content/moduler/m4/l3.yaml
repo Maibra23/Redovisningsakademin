@@ -28,6 +28,10 @@ nar: >-
   Import och export utanför EU, försäljning till privatpersoner och trepartshandel
   ingår inte här.
 regler: [ml.16.17, ml.13.6]
+sammanfattning:
+  - "Vid handel mellan momsregistrerade företag i olika EU-länder tar säljaren inte ut moms."
+  - "Köparen bokför momsen både som utgående och som ingående moms, så nettot blir noll när köpet är avdragsgillt."
+  - "Fakturan ska ange köparens momsregistreringsnummer och varför moms saknas."
 exempel:
   text: >-
     Företaget köper kontorsstolar från en tysk leverantör för att sälja dem vidare.
@@ -35,6 +39,11 @@ exempel:
   recept: eu_inkop_varor
   datum: 2026-04-08
   parametrar: {netto_ore: 2000000}
+  motivering:
+    4075: "Varorna är köpta för att säljas vidare, och inköpet utan moms är en kostnad. Kostnader ökar i debet."
+    2645: "Momsen som företaget själv räknar fram får dras av som ingående moms. Därför bokförs den i debet."
+    2614: "Företaget redovisar själv momsen på köpet, och den är en skuld till staten. Skulder ökar i kredit."
+    2440: "Säljaren tar inte ut moms, så företaget är skyldigt säljaren beloppet utan moms. Skulder ökar i kredit."
 ovningar:
   - id: m4.l3.e1
     typ: kontering

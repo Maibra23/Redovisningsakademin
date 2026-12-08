@@ -27,6 +27,10 @@ nar: >-
   31 December 2025. The moms is booked when the invoice arrives, so an accrued expense is
   booked without moms.
 regler: [arl.2.4, bfnar.2016.10]
+sammanfattning:
+  - "A periodisering moves revenue or an expense to the period it belongs to."
+  - "A prepaid expense is an asset and an accrued expense is a liability."
+  - "An accrued expense is booked without moms, because the moms is booked when the invoice arrives."
 exempel:
   text: >-
     On 31 March the April rent is already paid and booked as an expense. You move it to
@@ -34,6 +38,9 @@ exempel:
   recept: forutbetald_kostnad
   datum: 2026-03-31
   parametrar: {belopp_ore: 2000000}
+  motivering:
+    1710: "Next month's rent is a prepaid expense, that is an asset. Assets increase in debet."
+    5010: "The rent does not belong to this month and is taken off the month's expenses. An expense decreases in kredit."
 ovningar:
   - id: m6.l2.e1
     typ: kontering

@@ -23,6 +23,10 @@ nar: >-
   hyresvärden inte har valt frivillig beskattning för lokalen. Då bokförs hela beloppet
   som kostnad. Bankavgifter har ingen moms.
 regler: [bfl.5.2, bfl.5.6, ml.13.6]
+sammanfattning:
+  - "Varje händelse på banken ska bokföras, så att bankkontot stämmer med kontoutdraget."
+  - "Ett kortköp krediteras på 1930. Ett utlägg krediteras som en skuld till den anställde."
+  - "Bankavgifter har ingen moms, och hyra har ingen moms när hyresvärden inte har valt frivillig beskattning."
 exempel:
   text: >-
     En anställd köper pärmar och papper med företagets betalkort. Kvittot visar
@@ -30,6 +34,10 @@ exempel:
   recept: kortkop_kvitto
   datum: 2026-06-03
   parametrar: {brutto_ore: 125000}
+  motivering:
+    6110: "Kontorsmaterialet förbrukas i verksamheten och är en kostnad. Kostnader ökar i debet."
+    2641: "Momsen som ingår i kvittots belopp får dras av och minskar skulden till staten. Därför bokförs den i debet."
+    1930: "Kortköpet dras från företagskontot med hela beloppet. En tillgång minskar i kredit."
 ovningar:
   - id: m3.l3.e1
     typ: kontering

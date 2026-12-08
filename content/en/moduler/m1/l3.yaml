@@ -23,6 +23,10 @@ nar: >-
   have a balance on the other side, for example an overdrawn bank account. That is
   unusual and usually means something should be checked.
 regler: [bfl.5.1]
+sammanfattning:
+  - "Assets and expenses increase in debet. Liabilities, equity and revenue increase in kredit."
+  - "First decide which accounts are affected and whether they increase or decrease. Then choose the side."
+  - "In every verifikation the total in debet equals the total in kredit."
 exempel:
   text: >-
     The bank takes the monthly fee from the business account. The expense increases and is
@@ -30,6 +34,9 @@ exempel:
   recept: bankavgift
   datum: 2026-01-30
   parametrar: {belopp_ore: 15000}
+  motivering:
+    6570: "The fee is an expense. Expenses increase in debet."
+    1930: "The money on the business account decreases. An asset decreases in kredit."
 ovningar:
   - id: m1.l3.e1
     typ: klassificering

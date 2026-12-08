@@ -25,6 +25,10 @@ nar: >-
   it is therefore shown as the profit or loss for the year within equity until the books
   are closed. The reports in the app follow the K2 format for smaller companies.
 regler: [arl.3.1, arl.2.1, bfnar.2016.10]
+sammanfattning:
+  - "The resultaträkning shows whether the company made money, and the balansräkning what it owns and owes."
+  - "Total assets always equal total equity and liabilities."
+  - "An item that has changed a lot should be explainable by the verifikationer behind it."
 exempel:
   text: >-
     The company pays the month's rent. In the resultaträkning, other external expenses
@@ -33,6 +37,9 @@ exempel:
   recept: hyra
   datum: 2026-04-01
   parametrar: {belopp_ore: 1800000}
+  motivering:
+    5010: "The rent is the month's expense for the premises. Expenses increase in debet."
+    1930: "The rent is paid from the business account. An asset decreases in kredit."
 ovningar:
   - id: m6.l4.e1
     typ: klassificering

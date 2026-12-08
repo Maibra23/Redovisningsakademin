@@ -24,6 +24,10 @@ nar: >-
   accounting system does not accept a verifikation that does not balance, so the errors
   you look for are usually a wrong account, a wrong side or a wrong amount.
 regler: [bfl.5.1, bfl.5.5]
+sammanfattning:
+  - "In the råbalans, the total in debet equals the total in kredit."
+  - "A råbalans that balances can still hold errors, for example a wrong account."
+  - "A balance on the wrong side, such as a receivable in kredit, is a sign of an error."
 exempel:
   text: >-
     A supplier invoice for goods for resale is booked correctly. Had it been booked with
@@ -32,6 +36,10 @@ exempel:
   recept: leverantorsfaktura_varor
   datum: 2026-03-12
   parametrar: {netto_ore: 1500000}
+  motivering:
+    4010: "The purchase of goods for resale without moms is an expense. Expenses increase in debet."
+    2641: "The moms on the purchase is deductible and reduces the liability to the state. That is why it is booked in debet."
+    2440: "The company owes the supplier the full amount. Liabilities increase in kredit."
 ovningar:
   - id: m6.l3.e1
     typ: hitta_felet

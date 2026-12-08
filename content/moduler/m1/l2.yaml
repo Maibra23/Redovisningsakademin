@@ -22,6 +22,10 @@ nar: >-
   periodens resultat kvar på resultatkontona. I balansräkningen räknas det därför in i
   eget kapital som årets resultat.
 regler: [arl.3.1, bfl.5.1]
+sammanfattning:
+  - "Tillgångarna är alltid lika stora som eget kapital plus skulderna."
+  - "Varje affärshändelse ändrar minst två poster, så att ekvationen fortfarande stämmer."
+  - "En intäkt ökar eget kapital och en kostnad minskar det."
 exempel:
   text: >-
     Företaget köper kontorsmöbler på faktura. Tillgångarna ökar med möblerna. Skulden
@@ -30,6 +34,10 @@ exempel:
   recept: inkop_inventarie
   datum: 2026-02-05
   parametrar: {netto_ore: 4000000}
+  motivering:
+    1220: "Inventarierna ska användas i flera år och bokförs som en tillgång, inte som en kostnad. Tillgångar ökar i debet."
+    2641: "Momsen på inköpet får dras av och minskar skulden till staten. Därför bokförs den i debet."
+    2440: "Företaget är skyldigt leverantören hela beloppet. Skulder ökar i kredit."
 ovningar:
   - id: m1.l2.e1
     typ: klassificering

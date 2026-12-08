@@ -33,6 +33,10 @@ forenkling: >-
   The contribution is the full arbetsgivaravgift. Lower contributions for certain age
   groups are not included. The skatteavdrag is given, and holiday pay, benefits and
   pension are not included.
+sammanfattning:
+  - "The employer contributions are an expense on top of the gross salary and a liability to the state until they are paid."
+  - "The contributions are booked in the same month as the salary, in debet on 7510 and in kredit on 2731."
+  - "The arbetsgivardeklaration is filed and paid by the 12th of the month after the salary payment, the 17th in January and August."
 exempel:
   text: >-
     In the same month as the salary you book the arbetsgivaravgifter on the bruttolön. The
@@ -40,6 +44,9 @@ exempel:
   recept: arbetsgivaravgifter
   datum: 2026-02-25
   parametrar: {bruttolon_ore: 3800000, skatt_procent: 30}
+  motivering:
+    7510: "The employer contributions are an expense on top of the salary. Expenses increase in debet."
+    2731: "The contributions must be paid to Skatteverket and are a liability. Liabilities increase in kredit."
 ovningar:
   - id: m5.l2.e1
     typ: kontering

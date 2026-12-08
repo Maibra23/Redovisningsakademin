@@ -21,6 +21,10 @@ nar: >-
   den andra sidan, till exempel ett bankkonto som är övertrasserat. Det är ovanligt och
   betyder oftast att något bör kontrolleras.
 regler: [bfl.5.1]
+sammanfattning:
+  - "Tillgångar och kostnader ökar i debet. Skulder, eget kapital och intäkter ökar i kredit."
+  - "Bestäm först vilka konton som påverkas och om de ökar eller minskar. Välj sedan sida."
+  - "I varje verifikation är summan i debet lika stor som summan i kredit."
 exempel:
   text: >-
     Banken drar månadsavgiften från företagskontot. Kostnaden ökar och bokförs i debet.
@@ -28,6 +32,9 @@ exempel:
   recept: bankavgift
   datum: 2026-01-30
   parametrar: {belopp_ore: 15000}
+  motivering:
+    6570: "Avgiften är en kostnad. Kostnader ökar i debet."
+    1930: "Pengarna på företagskontot minskar. En tillgång minskar i kredit."
 ovningar:
   - id: m1.l3.e1
     typ: klassificering

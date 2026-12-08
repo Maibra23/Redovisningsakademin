@@ -141,12 +141,17 @@ class Exercise(_Content):
 
 
 class WorkedExample(_Content):
-    """Visa: a worked example computed by a recipe with fixed parameters."""
+    """Visa: a worked example computed by a recipe with fixed parameters.
+
+    ``motivering`` gives, per account in the example, one line on why the row is on its
+    side; the validator checks it names exactly the example's accounts and holds no amount.
+    """
 
     text: NonEmpty
     recept: NonEmpty
     datum: dt.date
     parametrar: dict[str, str | int] = Field(default_factory=dict)
+    motivering: dict[int, NonEmpty] = Field(default_factory=dict)
 
 
 class Lesson(_Content):
@@ -167,6 +172,7 @@ class Lesson(_Content):
     nar: NonEmpty
     regler: tuple[NonEmpty, ...] = Field(min_length=1)
     forenkling: str | None = None
+    sammanfattning: tuple[NonEmpty, ...] = ()
     exempel: WorkedExample
     ovningar: tuple[Exercise, ...] = Field(min_length=MIN_EXERCISES_PER_LESSON)
     kontroll: tuple[Exercise, ...] = Field(min_length=1)

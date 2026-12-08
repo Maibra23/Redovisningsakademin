@@ -38,6 +38,7 @@ from ra.simulator.scenario import (
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[1] / "content"
 SAMPLED_SEEDS = range(5)
+KEY_POINTS = 3
 
 # Common ASCII misspellings of Swedish words (å, ä, ö written as a or o, or as aa, ae, oe).
 MISSPELLINGS = re.compile(
@@ -61,7 +62,7 @@ IDENTIFIER_KEYS = frozenset({
 MIRROR_TEXT_KEYS = frozenset({
     "titel", "beskrivning", "namn", "vad", "varfor", "hur", "nar", "forenkling", "text",
     "uppgift", "tips", "fraga", "alternativ", "kategorier", "kategori", "forklaring",
-    "exempel", "i_praktiken", "rubrik", "definition", "grupp",
+    "exempel", "i_praktiken", "rubrik", "definition", "grupp", "sammanfattning",
 })
 
 
@@ -185,7 +186,15 @@ def check_example(ctx: recipes.RecipeContext, lesson: Lesson) -> list[str]:
         result = recipes.run(ctx, example.recept, example.datum, example.parametrar)
     except (recipes.RecipeError, ValueError) as error:
         return [f"{where}: recipe failed: {error}"]
-    return [f"{where}: key {issue.code.value}" for issue in validate(ctx.chart, result.voucher)]
+    errors = [f"{where}: key {issue.code.value}" for issue in validate(ctx.chart, result.voucher)]
+    accounts = {line.account for line in result.voucher.lines}
+    if set(example.motivering) != accounts:
+        errors.append(f"{where}: motivering must give a reason for exactly the accounts "
+                      f"{sorted(accounts)}, not {sorted(example.motivering)}")
+    errors += [f"{where}: the reason for {account} holds a figure; reasons name no amounts"
+               for account, text in example.motivering.items()
+               if any(char.isdigit() for char in text)]
+    return errors
 
 
 def check_guide(ctx: recipes.RecipeContext, library: ContentLibrary) -> list[str]:
@@ -214,7 +223,7 @@ def _mirror_diffs(english: Any, swedish: Any, where: str, text: bool) -> list[st
                 for diff in _mirror_diffs(english[key], value, f"{where}.{key}",
                                           key in MIRROR_TEXT_KEYS
                                           or where.endswith(("texter", "berakningssteg",
-                                                             "forklaringar")))]
+                                                             "forklaringar", "motivering")))]
     if isinstance(swedish, list):
         if not isinstance(english, list) or len(english) != len(swedish):
             return [f"{where}: list length differs from the Swedish source"]
@@ -287,6 +296,8 @@ def validate_content(root: Path) -> tuple[list[str], str]:
     errors += check_english_mirror(root)
     for lesson in library.lessons.values():
         errors += check_example(ctx, lesson)
+        if len(lesson.sammanfattning) != KEY_POINTS:
+            errors.append(f"lesson {lesson.id}: sammanfattning needs {KEY_POINTS} key points")
         for exercise in lesson.ovningar + lesson.kontroll:
             errors += check_exercise(ctx, library, exercise)
     errors += check_simulator(root, ctx, library)

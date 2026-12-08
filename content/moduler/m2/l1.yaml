@@ -23,6 +23,10 @@ nar: >-
   kontantförsäljning, får samlas i en gemensam verifikation. Saknas ett mottaget
   underlag gör du ett eget underlag med samma uppgifter.
 regler: [bfl.2.1, bfl.4.1, bfl.5.2, bfl.5.6, bfl.5.7]
+sammanfattning:
+  - "Varje bokföringspost ska ha en verifikation som visar datum, vad affären gäller, belopp och motpart."
+  - "Kontanta in- och utbetalningar bokförs senast påföljande arbetsdag, andra affärshändelser så snart det kan ske."
+  - "Saknas ett underlag gör du ett eget med samma uppgifter."
 exempel:
   text: >-
     En anställd köper kontorsmateriel med företagets betalkort. Kvittot visar datum, vad
@@ -30,6 +34,10 @@ exempel:
   recept: kortkop_kvitto
   datum: 2026-05-08
   parametrar: {brutto_ore: 62500}
+  motivering:
+    6110: "Kontorsmaterialet förbrukas i verksamheten och är en kostnad. Kostnader ökar i debet."
+    2641: "Momsen som ingår i kvittots belopp får dras av och minskar skulden till staten. Därför bokförs den i debet."
+    1930: "Kortköpet dras från företagskontot med hela beloppet. En tillgång minskar i kredit."
 ovningar:
   - id: m2.l1.e1
     typ: resonemang

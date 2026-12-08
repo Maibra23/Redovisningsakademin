@@ -25,6 +25,10 @@ nar: >-
   moms when the landlord has not opted to tax the premises. Then the whole amount is booked
   as an expense. Bank fees have no moms.
 regler: [bfl.5.2, bfl.5.6, ml.13.6]
+sammanfattning:
+  - "Every event at the bank must be booked, so that the bank account agrees with the bank statement."
+  - "A card purchase is credited on 1930. An utlägg is credited as a liability to the employee."
+  - "Bank fees have no moms, and rent has no moms when the landlord has not chosen voluntary taxation."
 exempel:
   text: >-
     An employee buys binders and paper with the company's payment card. The receipt shows
@@ -32,6 +36,10 @@ exempel:
   recept: kortkop_kvitto
   datum: 2026-06-03
   parametrar: {brutto_ore: 125000}
+  motivering:
+    6110: "The office supplies are used up in the business and are an expense. Expenses increase in debet."
+    2641: "The moms included in the receipt's amount is deductible and reduces the liability to the state. That is why it is booked in debet."
+    1930: "The card purchase is taken from the business account with the full amount. An asset decreases in kredit."
 ovningar:
   - id: m3.l3.e1
     typ: kontering

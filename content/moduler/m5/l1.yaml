@@ -25,6 +25,10 @@ regler: [skv.arbetsgivardeklaration, bfl.5.6]
 forenkling: >-
   Skatteavdraget är givet på lönespecifikationen och räknas inte fram ur en
   skattetabell. Semester, förmåner och pension ingår inte.
+sammanfattning:
+  - "Hela bruttolönen är en kostnad för företaget."
+  - "Skatteavdraget är en skuld till Skatteverket tills det har betalats."
+  - "Nettolönen är bruttolönen minus skatteavdraget och betalas ut från företagskontot."
 exempel:
   text: >-
     En tjänsteman får sin lön den 25 februari. Lönespecifikationen visar bruttolön,
@@ -32,6 +36,10 @@ exempel:
   recept: loneverifikation
   datum: 2026-02-25
   parametrar: {bruttolon_ore: 3800000, skatt_procent: 30}
+  motivering:
+    7210: "Bruttolönen är en kostnad för företaget. Kostnader ökar i debet."
+    2710: "Skatteavdraget ska betalas till Skatteverket och är en skuld. Skulder ökar i kredit."
+    1930: "Nettolönen betalas ut från företagskontot. En tillgång minskar i kredit."
 ovningar:
   - id: m5.l1.e1
     typ: kontering

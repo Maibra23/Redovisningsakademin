@@ -25,6 +25,10 @@ nar: >-
   och augusti. Är den ingående momsen störst får företaget pengar tillbaka. Beloppet kan
   då ligga kvar i debet på 2650 eller föras till 1650 Momsfordran.
 regler: [sfl.26.10, ml.7.14, skv.skattekonto]
+sammanfattning:
+  - "Vid momsavstämningen förs periodens utgående och ingående moms över till 2650."
+  - "Saldot på 2650 är det som redovisas i momsdeklarationen och betalas via skattekontot."
+  - "Med månadsredovisning ska momsen vara deklarerad och betald senast den 12 i andra månaden efter perioden, den 17 i januari och augusti."
 exempel:
   text: >-
     Vid månadens slut flyttar du månadens utgående och ingående moms till 2650. Saldot på
@@ -32,6 +36,10 @@ exempel:
   recept: momsomforing
   datum: 2026-03-31
   parametrar: {forsaljning_netto_ore: 8000000, inkop_netto_ore: 2000000}
+  motivering:
+    2611: "Den utgående momsen förs bort från sitt konto. Skulden på kontot minskar i debet."
+    2641: "Den ingående momsen förs bort från sitt konto. Saldot i debet minskar i kredit."
+    2650: "Skillnaden är det företaget ska betala till Skatteverket. Skulden samlas på redovisningskontot i kredit."
 ovningar:
   - id: m4.l4.e1
     typ: kontering

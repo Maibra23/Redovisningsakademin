@@ -23,6 +23,10 @@ nar: >-
   the year the period's result stays on the result accounts. In the balansräkning it is
   therefore counted as part of equity, as the profit or loss for the year.
 regler: [arl.3.1, bfl.5.1]
+sammanfattning:
+  - "The assets are always equal to equity plus the liabilities."
+  - "Every business transaction changes at least two items, so that the equation still holds."
+  - "Revenue increases equity and an expense decreases it."
 exempel:
   text: >-
     The company buys office furniture on invoice. The assets increase by the furniture. The
@@ -32,6 +36,10 @@ exempel:
   recept: inkop_inventarie
   datum: 2026-02-05
   parametrar: {netto_ore: 4000000}
+  motivering:
+    1220: "The equipment will be used for several years and is booked as an asset, not as an expense. Assets increase in debet."
+    2641: "The moms on the purchase is deductible and reduces the liability to the state. That is why it is booked in debet."
+    2440: "The company owes the supplier the full amount. Liabilities increase in kredit."
 ovningar:
   - id: m1.l2.e1
     typ: klassificering

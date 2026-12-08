@@ -27,6 +27,10 @@ regler: [skv.arbetsgivardeklaration, bfl.5.6]
 forenkling: >-
   The skatteavdrag is given on the payslip and is not calculated from a tax table.
   Holiday pay, benefits and pension are not included.
+sammanfattning:
+  - "The whole bruttolön (gross salary) is an expense for the company."
+  - "The skatteavdrag (tax withheld) is a liability to Skatteverket until it has been paid."
+  - "The nettolön (net salary) is the gross salary minus the tax withheld and is paid from the business account."
 exempel:
   text: >-
     A salaried employee is paid on 25 February. The payslip shows the bruttolön, the
@@ -34,6 +38,10 @@ exempel:
   recept: loneverifikation
   datum: 2026-02-25
   parametrar: {bruttolon_ore: 3800000, skatt_procent: 30}
+  motivering:
+    7210: "The bruttolön (gross salary) is an expense for the company. Expenses increase in debet."
+    2710: "The skatteavdrag (tax withheld) must be paid to Skatteverket and is a liability. Liabilities increase in kredit."
+    1930: "The nettolön (net salary) is paid from the business account. An asset decreases in kredit."
 ovningar:
   - id: m5.l1.e1
     typ: kontering

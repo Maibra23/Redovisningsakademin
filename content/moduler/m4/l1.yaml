@@ -22,6 +22,10 @@ nar: >-
   Satsen bestäms av vad som säljs och, för livsmedel, av datumet för leveransen. Vissa
   varor och tjänster är undantagna från moms. De ingår inte i den här kursen.
 regler: [ml.16.5, ml.9.2]
+sammanfattning:
+  - "Företaget tar ut moms på försäljningen, drar av momsen på inköpen och betalar skillnaden till staten."
+  - "Momssatsen är 25, 12 eller 6 procent beroende på vad som säljs."
+  - "Momsen räknas på beloppet utan moms. Vid 25 procent är momsen 20 procent av totalbeloppet."
 exempel:
   text: >-
     Företaget levererar livsmedel till en kunds personalrestaurang i juni 2026. Då gäller
@@ -29,6 +33,10 @@ exempel:
   recept: forsaljning_faktura
   datum: 2026-06-10
   parametrar: {netto_ore: 1000000, momskod: livsmedel}
+  motivering:
+    1510: "Kunden är skyldig företaget pengar. Fordran är en tillgång, och tillgångar ökar i debet."
+    3003: "Försäljningen är en intäkt utan moms. Kontot väljs efter den momssats som gäller för livsmedel på försäljningsdagen. Intäkter ökar i kredit."
+    2631: "Momsen på försäljningen är en skuld till staten, på kontot för den momssats som gäller. Skulder ökar i kredit."
 ovningar:
   - id: m4.l1.e1
     typ: berakning

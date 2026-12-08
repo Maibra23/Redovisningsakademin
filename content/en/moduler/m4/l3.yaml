@@ -33,6 +33,10 @@ nar: >-
   (periodisk sammanställning). Import and export outside the EU, sales to private persons
   and triangular trade are not covered here.
 regler: [ml.16.17, ml.13.6]
+sammanfattning:
+  - "In trade between moms registered companies in different EU countries, the seller charges no moms."
+  - "The buyer books the moms both as utgående and as ingående moms, so the net is zero when the purchase is deductible."
+  - "The invoice must state the buyer's moms registration number and why there is no moms."
 exempel:
   text: >-
     The company buys office chairs from a German supplier to sell them on. The invoice has
@@ -40,6 +44,11 @@ exempel:
   recept: eu_inkop_varor
   datum: 2026-04-08
   parametrar: {netto_ore: 2000000}
+  motivering:
+    4075: "The goods are bought to be sold on, and the purchase without moms is an expense. Expenses increase in debet."
+    2645: "The moms the company calculates itself is deductible as ingående moms. That is why it is booked in debet."
+    2614: "The company reports the moms on the purchase itself, and it is a liability to the state. Liabilities increase in kredit."
+    2440: "The seller charges no moms, so the company owes the seller the amount without moms. Liabilities increase in kredit."
 ovningar:
   - id: m4.l3.e1
     typ: kontering

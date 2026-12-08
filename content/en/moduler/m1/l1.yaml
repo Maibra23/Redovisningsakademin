@@ -27,6 +27,10 @@ nar: >-
   done for the company's own control and does not follow the same rules. It is not part
   of this course.
 regler: [arl.2.1, arl.3.1, bfl.4.1]
+sammanfattning:
+  - "Extern redovisning (financial accounting) is for readers outside the company, such as owners, banks, suppliers and Skatteverket."
+  - "Every business transaction is booked with a verifikation and summed up in the resultaträkning and the balansräkning."
+  - "The resultaträkning shows a period. The balansräkning shows the position at the end of the period."
 exempel:
   text: >-
     The company sells desks to a customer on invoice. The sale shows at once in both
@@ -35,6 +39,10 @@ exempel:
   recept: forsaljning_faktura
   datum: 2026-03-10
   parametrar: {netto_ore: 1000000, momskod: moms_25}
+  motivering:
+    1510: "The customer owes the company money. The receivable is an asset, and assets increase in debet."
+    3001: "The sale is revenue without moms. Revenue increases in kredit."
+    2611: "The moms on the sale is a liability to the state. Liabilities increase in kredit."
 ovningar:
   - id: m1.l1.e1
     typ: resonemang

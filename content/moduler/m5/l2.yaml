@@ -26,6 +26,10 @@ regler: [skv.arbetsgivardeklaration, skv.skattekonto]
 forenkling: >-
   Avgiften är den fulla arbetsgivaravgiften. Lägre avgifter för vissa åldersgrupper
   ingår inte. Skatteavdraget är givet, och semester, förmåner och pension ingår inte.
+sammanfattning:
+  - "Arbetsgivaravgifterna är en kostnad utöver bruttolönen och en skuld till staten tills de betalas."
+  - "Avgifterna bokförs samma månad som lönen, i debet på 7510 och i kredit på 2731."
+  - "Arbetsgivardeklarationen lämnas och betalas senast den 12 i månaden efter löneutbetalningen, den 17 i januari och augusti."
 exempel:
   text: >-
     Samma månad som lönen bokför du arbetsgivaravgifterna på bruttolönen. Kostnaden ökar,
@@ -33,6 +37,9 @@ exempel:
   recept: arbetsgivaravgifter
   datum: 2026-02-25
   parametrar: {bruttolon_ore: 3800000, skatt_procent: 30}
+  motivering:
+    7510: "Arbetsgivaravgifterna är en kostnad utöver lönen. Kostnader ökar i debet."
+    2731: "Avgifterna ska betalas till Skatteverket och är en skuld. Skulder ökar i kredit."
 ovningar:
   - id: m5.l2.e1
     typ: kontering

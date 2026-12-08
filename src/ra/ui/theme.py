@@ -229,6 +229,11 @@ section[data-testid="stSidebar"] [data-testid^="stBaseLinkButton"] {
 .ra-balance.ok { color: %(success)s; border-color: %(success)s; background: #ECFDF5; }
 .ra-balance.off { color: %(danger)s; border-color: %(danger)s; background: #FEF2F2; }
 
+/* --- Row reasons under a worked example --- */
+.ra-reasons { margin: 4px 0 12px 0; padding-left: 20px; font-size: 15px; line-height: 1.6;
+              color: %(text_primary)s; }
+.ra-reasons li { margin-bottom: 6px; }
+
 /* --- T-konton: debet left, kredit right --- */
 .ra-t-grid { display: flex; flex-wrap: wrap; gap: 16px 24px; margin: 12px 0 16px 0; }
 .ra-t { flex: 1 1 220px; max-width: 320px; font-size: 14px; }

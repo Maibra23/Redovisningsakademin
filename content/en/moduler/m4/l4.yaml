@@ -27,6 +27,10 @@ nar: >-
   and August. If the ingående moms is larger, the company gets money back. The amount can
   then stay in debet on 2650 or be moved to 1650 Momsfordran.
 regler: [sfl.26.10, ml.7.14, skv.skattekonto]
+sammanfattning:
+  - "At the momsavstämning, the period's utgående and ingående moms are moved to 2650."
+  - "The balance on 2650 is what is reported in the momsdeklaration and paid through the skattekonto."
+  - "With monthly reporting, the moms must be declared and paid by the 12th of the second month after the period, the 17th in January and August."
 exempel:
   text: >-
     At the end of the month you move the month's utgående and ingående moms to 2650. The
@@ -34,6 +38,10 @@ exempel:
   recept: momsomforing
   datum: 2026-03-31
   parametrar: {forsaljning_netto_ore: 8000000, inkop_netto_ore: 2000000}
+  motivering:
+    2611: "The utgående moms is moved off its account. The liability on the account decreases in debet."
+    2641: "The ingående moms is moved off its account. The balance in debet decreases in kredit."
+    2650: "The difference is what the company must pay to Skatteverket. The liability is gathered on the settlement account in kredit."
 ovningar:
   - id: m4.l4.e1
     typ: kontering

@@ -24,6 +24,10 @@ nar: This is how you book when the company uses faktureringsmetoden and the invo
 regler:
 - bfl.5.7
 - ml.13.6
+sammanfattning:
+  - "A supplier invoice is booked when it arrives, with the total in kredit on 2440."
+  - "The amount without moms is booked on an expense account and the moms in debet on 2641."
+  - "When the invoice is paid, you book 2440 in debet and 1930 in kredit."
 exempel:
   text: The company buys office supplies on invoice. The invoice is the source document and becomes a
     verifikation when you book it.
@@ -32,6 +36,10 @@ exempel:
   parametrar:
     netto_ore: 400000
     kostnad: kontorsmateriel
+  motivering:
+    6110: "The office supplies are used up in the business and are an expense. Expenses increase in debet."
+    2641: "The moms on the purchase is deductible and reduces the liability to the state. That is why it is booked in debet."
+    2440: "The company owes the supplier the full amount. Liabilities increase in kredit."
 ovningar:
 - id: m3.l2.e1
   typ: kontering
