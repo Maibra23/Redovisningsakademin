@@ -41,6 +41,7 @@ Added
 
 Changed
 * Simulator: Förklara med andra ord under the feedback of a wrong booking or rättelse, with the same guard, budget and cache as in Övningar, shown only when the model is available (W3.4).
+* Prov: every submitted attempt stores its answers in a new table `exam_answer`; under each exam the learner can open an earlier attempt and read every item with the answer given and the five part feedback, also after a reload (W3.5).
 * Accounting engine: `reports.balance_sheet` takes Årets resultat from the result accounts' utgående balanser (`reports.result_to_date`) instead of the period's movements, so a month that opens with earlier months' results on the result accounts still balances. With no ingående balanser on the result accounts, as in January and in the D2.8 hand calculated month, the figure is the same as before. One new test in `tests/test_core.py` (W3.3).
 * Simulator: the balansräkning caption says that Årets resultat is the result so far this year (W3.3).
 

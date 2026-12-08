@@ -1,7 +1,7 @@
 """Basic reads and writes. No business rules; callers own the transaction."""
 
 import uuid
-from collections.abc import Collection
+from collections.abc import Collection, Sequence
 from datetime import date, datetime
 from typing import Any
 
@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from ra.storage.models import (
     Attempt,
+    ExamAnswer,
     ExamResult,
     Learner,
     LlmUsage,
@@ -60,6 +61,8 @@ def delete_learner(session: Session, learner_id: uuid.UUID) -> None:
     CASCADE unless foreign keys are switched on per connection.
     """
     delete_sim_vouchers(session, learner_id)
+    results = select(ExamResult.id).where(ExamResult.learner_id == learner_id)
+    session.execute(delete(ExamAnswer).where(ExamAnswer.exam_result_id.in_(results)))
     for table in (Attempt, SkillState, ExamResult):
         session.execute(delete(table).where(table.learner_id == learner_id))
     session.execute(delete(Learner).where(Learner.id == learner_id))
@@ -214,8 +217,33 @@ def has_exam_result(session: Session, learner_id: uuid.UUID, exam_id: str, seed:
         ExamResult.seed == seed)) > 0
 
 
-def add_exam_result(session: Session, values: dict[str, Any]) -> None:
-    session.add(ExamResult(**values))
+def add_exam_result(session: Session, values: dict[str, Any],
+                    answers: Sequence[dict[str, Any]] = ()) -> None:
+    """Store an exam result and the answer to each of its items, in item order."""
+    result = ExamResult(**values)
+    session.add(result)
+    session.flush()
+    session.add_all(ExamAnswer(exam_result_id=result.id, item_no=number, answer=answer)
+                    for number, answer in enumerate(answers, start=1))
+
+
+def exam_result(session: Session, learner_id: uuid.UUID, result_id: int) -> ExamResult | None:
+    """One of the learner's exam results, or None when it is not theirs."""
+    return session.scalar(select(ExamResult).where(
+        ExamResult.id == result_id, ExamResult.learner_id == learner_id))
+
+
+def exam_answers(session: Session, result_id: int) -> list[dict[str, Any]]:
+    """The stored answers of one exam result, in item order."""
+    return list(session.scalars(select(ExamAnswer.answer).where(
+        ExamAnswer.exam_result_id == result_id).order_by(ExamAnswer.item_no)))
+
+
+def reviewable_results(session: Session, learner_id: uuid.UUID) -> set[int]:
+    """Ids of the learner's exam results that have stored answers."""
+    return set(session.scalars(select(ExamAnswer.exam_result_id).distinct().join(
+        ExamResult, ExamResult.id == ExamAnswer.exam_result_id).where(
+        ExamResult.learner_id == learner_id)))
 
 
 def attempts_since(session: Session, learner_id: uuid.UUID,

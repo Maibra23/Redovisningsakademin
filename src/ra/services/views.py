@@ -215,6 +215,20 @@ class ExamItemResultView:
     correct: bool
     feedback: FeedbackView
     problems: tuple[InputProblem, ...]
+    answer: tuple[str, ...] = ()  # the answer given, as text lines
+
+
+@dataclass(frozen=True)
+class ExamAttemptView:
+    """One submitted attempt of an exam, for the list of earlier attempts."""
+
+    result_id: int
+    taken_on: str
+    correct: int
+    total: int
+    percent: int
+    passed: bool
+    reviewable: bool  # False for attempts stored before answers were kept
 
 
 @dataclass(frozen=True)
@@ -230,6 +244,7 @@ class ExamResultView:
     passed: bool
     items: tuple[ExamItemResultView, ...]
     badge: str | None
+    taken_on: str = ""  # set when an earlier attempt is reviewed
 
 
 @dataclass(frozen=True)

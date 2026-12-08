@@ -139,6 +139,20 @@ class ExamResult(Base):
     created_at: Mapped[datetime] = _created_at()
 
 
+class ExamAnswer(Base):
+    """The answer given to one item of a submitted exam, as JSON, so the attempt can be
+    reviewed later. Typed text is cut to a short length; no identifier is stored here."""
+
+    __tablename__ = "exam_answer"
+
+    id: Mapped[int] = mapped_column(ROW_ID, primary_key=True)
+    exam_result_id: Mapped[int] = mapped_column(
+        ROW_ID, ForeignKey("exam_result.id", ondelete="CASCADE"), index=True
+    )
+    item_no: Mapped[int] = mapped_column(Integer)
+    answer: Mapped[dict] = mapped_column(JSON)
+
+
 class LlmUsage(Base):
     """Model calls per day for the whole app; no learner identifier (architecture section 10)."""
 

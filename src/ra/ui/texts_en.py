@@ -717,6 +717,15 @@ EN: dict[str, str] = {
     "Gör placeringstestet. Tio uppgifter visar vilken lektion du ska börja med.":
         "Take the placement test. Ten items show which lesson to start with.",
     "Till placeringstestet": "To the placement test",
+    # Prov review
+    "Tidigare försök": "Earlier attempts",
+    "{0}: {1} av {2} rätt ({3} %). {4}.": "{0}: {1} of {2} right ({3} %). {4}.",
+    "Inte godkänt": "Not passed",
+    "Granska": "Review",
+    "Svaren sparades inte.": "The answers were not saved.",
+    "Ditt svar": "Your answer",
+    "Inget svar.": "No answer.",
+    "Försöket gjordes {0}.": "The attempt was made on {0}.",
     # Simulator months
     "Månad": "Month",
     "{0} börjar där förra månaden slutade. De ingående balanserna är appens facit för förra "

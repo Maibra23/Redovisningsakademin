@@ -3,13 +3,17 @@
 Layout and widgets only; drawing, grading and storing are in services.exams.
 During an exam there are no tips, no AI controls and no feedback; the page
 keeps only the exam id and its seed. After submission the result is kept in
-session state until the learner goes back to the list.
+session state until the learner goes back to the list. Earlier attempts are
+listed under each exam and can be opened again, also after a reload, because
+their answers are stored.
 """
+
+from html import escape
 
 import streamlit as st
 
 from ra.services import exams, learner
-from ra.services.views import ExamResultView, ExamSummaryView, ExamView
+from ra.services.views import ExamAttemptView, ExamResultView, ExamSummaryView, ExamView
 from ra.ui.components.exercise import PROBLEM_TEXTS, exercise_question
 from ra.ui.components.feedback_panel import feedback_panel
 from ra.ui.i18n import get_lang, t
@@ -17,6 +21,7 @@ from ra.ui.theme import info_box, kpi_tile, page_title
 
 ACTIVE_KEY = "prov_aktivt"
 RESULT_KEY = "prov_resultat"
+REVIEW_KEY = "prov_granska"
 
 
 def _start(exam_id: str, lang: str) -> None:
@@ -25,8 +30,32 @@ def _start(exam_id: str, lang: str) -> None:
 
 
 def _leave() -> None:
-    st.session_state.pop(ACTIVE_KEY, None)
-    st.session_state.pop(RESULT_KEY, None)
+    for key in (ACTIVE_KEY, RESULT_KEY, REVIEW_KEY):
+        st.session_state.pop(key, None)
+
+
+def _open_attempt(result_id: int) -> None:
+    st.session_state[REVIEW_KEY] = result_id
+
+
+def _attempts(view: ExamSummaryView, lang: str) -> None:
+    if not view.attempts:
+        return
+    with st.expander(t("Tidigare försök")):
+        for attempt in exams.attempts(learner.get_or_create(), lang, view.exam_id):
+            _attempt_row(attempt)
+
+
+def _attempt_row(attempt: ExamAttemptView) -> None:
+    text, action = st.columns([3, 1], vertical_alignment="center")
+    status = t("Godkänt") if attempt.passed else t("Inte godkänt")
+    text.write(t("{0}: {1} av {2} rätt ({3} %). {4}.", attempt.taken_on, attempt.correct,
+                 attempt.total, attempt.percent, status))
+    if attempt.reviewable:
+        action.button(t("Granska"), key=f"granska_{attempt.result_id}", width="stretch",
+                      on_click=_open_attempt, args=(attempt.result_id,))
+    else:
+        action.caption(t("Svaren sparades inte."))
 
 
 def _summary(view: ExamSummaryView, lang: str) -> None:
@@ -45,6 +74,7 @@ def _summary(view: ExamSummaryView, lang: str) -> None:
                              view.attempts))
         action.button(t("Starta provet"), key=f"starta_{view.exam_id}", width="stretch",
                       type="primary", on_click=_start, args=(view.exam_id, lang))
+        _attempts(view, lang)
 
 
 def _exam(view: ExamView, lang: str) -> None:
@@ -66,8 +96,16 @@ def _exam(view: ExamView, lang: str) -> None:
     cancel.button(t("Avbryt provet"), width="stretch", on_click=_leave)
 
 
+def _answer(lines: tuple[str, ...]) -> None:
+    """The answer given, as escaped text lines."""
+    body = "<br>".join(escape(line) for line in lines) or escape(t("Inget svar."))
+    st.html(f'<p class="ra-muted"><strong>{escape(t("Ditt svar"))}:</strong><br>{body}</p>')
+
+
 def _result(result: ExamResultView) -> None:
     st.subheader(result.title, anchor=False)
+    if result.taken_on:
+        st.caption(t("Försöket gjordes {0}.", result.taken_on))
     score, verdict = st.columns(2)
     with score:
         kpi_tile(t("Resultat"), t("{0} av {1} rätt ({2} %)", result.correct, result.total,
@@ -79,11 +117,14 @@ def _result(result: ExamResultView) -> None:
     if result.badge:
         st.success(t("Märke: {0}. Du har klarat slutprovet.", result.badge),
                    icon=":material/workspace_premium:")
-    st.caption(t("Provet är godkänt och räknas in i din nivå för varje färdighet.")
-               if result.passed else
-               t("Resultatet är sparat. Ett prov räknas in i din nivå först när det är godkänt."))
+    if not result.taken_on:
+        st.caption(t("Provet är godkänt och räknas in i din nivå för varje färdighet.")
+                   if result.passed else
+                   t("Resultatet är sparat. Ett prov räknas in i din nivå först när det är "
+                     "godkänt."))
     for item in result.items:
         st.markdown(f"**{t('Uppgift {0}', item.number)}**")
+        _answer(item.answer)
         for problem in item.problems:
             st.warning(t(PROBLEM_TEXTS[problem]), icon=":material/edit:")
         feedback_panel(item.feedback)
@@ -98,6 +139,10 @@ def render() -> None:
     result = st.session_state.get(RESULT_KEY)
     if result is not None:
         _result(result)
+        return
+    review = st.session_state.get(REVIEW_KEY)
+    if review is not None:
+        _result(exams.review(learner_id, lang, review))
         return
     active = st.session_state.get(ACTIVE_KEY)
     if active is not None:

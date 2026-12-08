@@ -966,7 +966,8 @@ Done when: the control appears in the simulator only when the model is
 available and its text passes the guard.
 ```
 
-### [ ] W3.5 Review of exam answers (1 day)
+### [x] W3.5 Review of exam answers (1 day)
+Result: table `exam_answer` (answer JSON per item, typed text cut to 64 characters); Tidigare försök with Granska on the Prov page. On 15 slutprov seeds the review from the database equals the submitted result on every item; checked in the browser after a reload.
 ```text
 Read DEVELOPMENT.md (sections 2 and 4), then docs/ARCHITECTURE.md section 5.
 Task W3.5: store the answers per item of a submitted exam (one new table, no
