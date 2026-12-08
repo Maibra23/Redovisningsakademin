@@ -40,6 +40,7 @@ Added
 * Second simulator month, February 2026, as utkast until the owner has read `docs/HAND_CALCULATED_FEBRUARY.md`: 23 documents and a bankavstämning. February opens from January's reference solution for the same run, with a planted January misbooking to correct; January's skatteavdrag, arbetsgivaravgifter and moms are paid to the skattekonto and charged by Skatteverket. The learner chooses the month in the simulator. New recipes `insattning_skattekonto`, `dragning_arbetsgivardeklaration` and `rattelse_kostnadskonto`, one test each. Nordvik's redovisningsval now states the earlier moms date, the 26th in the month after the period (W3.3).
 
 Changed
+* Simulator: Förklara med andra ord under the feedback of a wrong booking or rättelse, with the same guard, budget and cache as in Övningar, shown only when the model is available (W3.4).
 * Accounting engine: `reports.balance_sheet` takes Årets resultat from the result accounts' utgående balanser (`reports.result_to_date`) instead of the period's movements, so a month that opens with earlier months' results on the result accounts still balances. With no ingående balanser on the result accounts, as in January and in the D2.8 hand calculated month, the figure is the same as before. One new test in `tests/test_core.py` (W3.3).
 * Simulator: the balansräkning caption says that Årets resultat is the result so far this year (W3.3).
 

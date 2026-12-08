@@ -956,7 +956,8 @@ Done when: the February month can be booked from start to finish and its
 reports match a hand calculation.
 ```
 
-### [ ] W3.4 AI tutor in the simulator (4 h)
+### [x] W3.4 AI tutor in the simulator (4 h)
+Result: `booking_explanation` under a wrong booking or rättelse of a document, through `tutor.explain_booking` and the same `ai.ask` (guard, budget, cache). Checked without a model: the facts for a wrong booking are complete and the button is hidden; the live model text needs a token and was not tried locally.
 ```text
 Read DEVELOPMENT.md (section 9).
 Task W3.4: add "Förklara med andra ord" under the simulator feedback, with the

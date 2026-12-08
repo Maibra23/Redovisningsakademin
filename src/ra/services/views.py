@@ -478,6 +478,9 @@ class SimSubmitResult:
     xp: int = 0
     total_xp: int = 0
     attempt_no: int = 0
+    document_id: str = ""  # the event booked, for the AI explanation; empty for the avstämning
+    rule_id: str = ""
+    answer: tuple[str, ...] = ()  # the booked rows as text, the original and its rättelser
 
 
 @dataclass(frozen=True)

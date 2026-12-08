@@ -1,16 +1,18 @@
-"""AI controls under the feedback: Förklara med andra ord and Fråga handledaren.
+"""AI controls under the feedback: Förklara med andra ord and Fråga handledaren, and
+Förklara med andra ord under a booking's feedback in the simulator.
 
 Shown only when services.tutor is available. Model text and the learner's
 question are escaped and labelled as AI; when the tutor has no text the page
 words the reason and the built in feedback above stays the answer.
 """
 
+import uuid
 from html import escape
 
 import streamlit as st
 
 from ra.services import tutor
-from ra.services.views import SubmitResult, TutorReply, TutorStatus
+from ra.services.views import SimSubmitResult, SubmitResult, TutorReply, TutorStatus
 from ra.ui.i18n import t
 
 STATE_PREFIX = "handledare_"
@@ -38,6 +40,24 @@ def _show(reply: TutorReply) -> None:
     paragraphs = "".join(f"<p>{escape(part)}</p>" for part in reply.text.split("\n") if part)
     st.html(f'<div class="ra-ai">{paragraphs}'
             f'<p class="ra-ai-label">{escape(t(AI_LABEL))}</p></div>')
+
+
+def booking_explanation(learner_id: uuid.UUID, result: SimSubmitResult, lang: str) -> None:
+    """Förklara med andra ord under a wrong booking in the simulator."""
+    if (result.feedback is None or result.feedback.correct or not result.document_id
+            or not tutor.available()):
+        return
+    key = f"{STATE_PREFIX}sim_{result.voucher_label}"
+    state = st.session_state.get(key)
+    if state is None or state["result"] is not result:
+        state = {"result": result, "explanation": None}
+        st.session_state[key] = state
+    if state["explanation"] is None and st.button(
+            t("Förklara med andra ord"), key=f"forklara_{key}", icon=":material/auto_awesome:"):
+        with st.spinner(t("Handledaren skriver ett svar.")):
+            state["explanation"] = tutor.explain_booking(lang, learner_id, result)
+    if state["explanation"] is not None:
+        _show(state["explanation"])
 
 
 def tutor_controls(instance_key: str, exercise_id: str, seed: int, result: SubmitResult,

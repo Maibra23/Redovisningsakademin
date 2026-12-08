@@ -1,6 +1,8 @@
 """Förklara med andra ord and Fråga handledaren (PRD section 10, architecture section 10).
 
-Both work on an exercise the grader has already decided. The facts are the
+Both work on an exercise the grader has already decided; Förklara med andra ord
+also works on a booking in the simulator (``explain_booking``), with the
+document, the booked verifikationer and the same feedback as facts. The facts are the
 exercise as the learner saw it, the learner's answer, the grade with its error
 codes, the feedback's correct treatment, the rule entry and the tip, all as the
 engine and the content wrote them. The model only rewords; ``services.ai`` runs
@@ -8,10 +10,13 @@ the guard, and on any failure the page keeps the built in feedback alone.
 """
 
 import re
+import uuid
 
-from ra.services import ai, practice
+from ra.services import ai, practice, simulator
 from ra.services.views import (
     DocumentView,
+    FeedbackView,
+    SimSubmitResult,
     SubmitResult,
     TutorReply,
     TutorStatus,
@@ -101,17 +106,34 @@ def facts(lang: str, exercise_id: str, seed: int, result: SubmitResult) -> str:
               for s in view.ledger]
     lines += ["Elevens svar:", *(result.answer or ("inget svar",))]
     if feedback is not None:
-        lines.append(f"Bedömning: {'rätt' if feedback.correct else 'fel'}")
-        if feedback.codes:
-            lines.append(f"Felkoder: {', '.join(feedback.codes)}")
-        lines += [f"Vad som blev fel: {feedback.what}", f"Varför: {feedback.why}"]
-        lines.append(f"Rätt hantering: {feedback.treatment}")
-        if feedback.treatment_voucher is not None:
-            lines += _voucher_lines(feedback.treatment_voucher)
-        for title, voucher in feedback.treatment_steps:
-            lines += [f"{title}:", *_voucher_lines(voucher)]
-        lines += list(feedback.notes)
-        lines.append(f"Tips: {feedback.tip}")
+        lines += _feedback_lines(feedback)
+    lines.append(f"Regel: {rule.namn} {rule.lagrum}, {rule.titel}. {rule.forklaring}")
+    return "\n".join(lines)
+
+
+def _feedback_lines(feedback: FeedbackView) -> list[str]:
+    lines = [f"Bedömning: {'rätt' if feedback.correct else 'fel'}"]
+    if feedback.codes:
+        lines.append(f"Felkoder: {', '.join(feedback.codes)}")
+    lines += [f"Vad som blev fel: {feedback.what}", f"Varför: {feedback.why}"]
+    lines.append(f"Rätt hantering: {feedback.treatment}")
+    if feedback.treatment_voucher is not None:
+        lines += _voucher_lines(feedback.treatment_voucher)
+    for title, voucher in feedback.treatment_steps:
+        lines += [f"{title}:", *_voucher_lines(voucher)]
+    lines += list(feedback.notes)
+    lines.append(f"Tips: {feedback.tip}")
+    return lines
+
+
+def booking_facts(lang: str, learner_id: uuid.UUID, result: SimSubmitResult) -> str:
+    """The simulator document, the learner's verifikationer and the feedback, as text."""
+    rule = practice.library(lang).rules[result.rule_id]
+    lines = ["Uppgiftstyp: kontering i bokföringssimulatorn",
+             *_document_lines(simulator.document(learner_id, result.document_id)),
+             "Elevens bokförda verifikationer:", *(result.answer or ("inget svar",))]
+    if result.feedback is not None:
+        lines += _feedback_lines(result.feedback)
     lines.append(f"Regel: {rule.namn} {rule.lagrum}, {rule.titel}. {rule.forklaring}")
     return "\n".join(lines)
 
@@ -129,6 +151,15 @@ def explain(lang: str, exercise_id: str, seed: int, result: SubmitResult) -> Tut
     task = EXPLAIN_TASK.get(lang, EXPLAIN_TASK["sv"]).format(words=EXPLAIN_WORDS)
     return _reply(ai.ask(task, facts(lang, exercise_id, seed, result), max_words=EXPLAIN_WORDS,
                          language=lang))
+
+
+def explain_booking(lang: str, learner_id: uuid.UUID, result: SimSubmitResult) -> TutorReply:
+    """Förklara med andra ord for a wrong booking of a simulator document."""
+    if result.feedback is None or result.feedback.correct or not result.document_id:
+        return TutorReply(None, TutorStatus.NOT_AVAILABLE)
+    task = EXPLAIN_TASK.get(lang, EXPLAIN_TASK["sv"]).format(words=EXPLAIN_WORDS)
+    return _reply(ai.ask(task, booking_facts(lang, learner_id, result),
+                         max_words=EXPLAIN_WORDS, language=lang))
 
 
 def clean_question(question: str) -> str:

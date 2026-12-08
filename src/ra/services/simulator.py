@@ -321,14 +321,26 @@ def _store(session: Session, learner_id: uuid.UUID, seed: int, voucher: Voucher,
          "credit_ore": ln.amount.ore if ln.side is Side.KREDIT else 0} for ln in voucher.lines])
 
 
+def _answer(group: Sequence[Stored]) -> tuple[str, ...]:
+    """The booked rows as text, every verifikation of the document in order."""
+    chart = practice.recipe_context().chart
+    return tuple(
+        f"{item.voucher.series} {item.voucher.number}: {ln.account} "
+        f"{chart[ln.account].name if ln.account in chart else ''} {ln.side.value} "
+        f"{format_ore(ln.amount.ore)}"
+        for item in group for ln in item.voucher.lines)
+
+
 def _result(lang: str, exercise: Exercise, grade: Grade, treatment: feedback.Treatment,
-            label: str, recorded: practice.Recorded) -> SimSubmitResult:
+            label: str, recorded: practice.Recorded, document_id: str = "",
+            group: Sequence[Stored] = ()) -> SimSubmitResult:
     chart, texts = practice.recipe_context().chart, practice.feedback_texts(lang)
     built = feedback.build(grade, exercise, practice.library(lang).rules[exercise.regel], texts,
                            treatment)
     return SimSubmitResult(feedback=feedback_view(chart, built), voucher_label=label,
                            xp=recorded.xp, total_xp=recorded.total_xp,
-                           attempt_no=recorded.attempt_no)
+                           attempt_no=recorded.attempt_no, document_id=document_id,
+                           rule_id=exercise.regel, answer=_answer(group))
 
 
 def _kontering(lang: str, solution: RecipeResult) -> feedback.Treatment:
@@ -358,13 +370,13 @@ def submit(learner_id: uuid.UUID, event_id: str, rows: Sequence[RowInput],
         if refusal:
             return SimSubmitResult(problems=refusal, totals=voucher_view(chart, lines))
         numbered = replace(voucher, number=_next_number(everything, voucher.series))
-        grade, solution = _grade(sc, _month(sc, seed), event,
-                                 [Stored(0, numbered, event.id, None)], stored)
+        booked = [Stored(0, numbered, event.id, None)]
+        grade, solution = _grade(sc, _month(sc, seed), event, booked, stored)
         _store(session, learner_id, seed, numbered, event.id, None)
         recorded = practice.record_graded(session, learner_id, evaluate.as_exercise(event),
                                           seed, grade, 0, CONTEXT, practice.today())
     return _result(lang, evaluate.as_exercise(event), grade, _kontering(lang, solution),
-                   _label(numbered), recorded)
+                   _label(numbered), recorded, event.id, booked)
 
 
 def correct(learner_id: uuid.UUID, voucher_id: int, rows: Sequence[RowInput],
@@ -405,7 +417,8 @@ def correct(learner_id: uuid.UUID, voucher_id: int, rows: Sequence[RowInput],
         _store(session, learner_id, seed, numbered, group_id, target.row_id)
         recorded = practice.record_graded(session, learner_id, exercise, seed, grade, 0,
                                           CONTEXT, practice.today())
-    return _result(lang, exercise, grade, treatment, _label(numbered), recorded)
+    return _result(lang, exercise, grade, treatment, _label(numbered), recorded,
+                   event.id if event is not None else "", group)
 
 
 def _bank_ready(month: Month, groups: dict[str, list[Stored]]) -> bool:

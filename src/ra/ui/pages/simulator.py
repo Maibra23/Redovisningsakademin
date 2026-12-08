@@ -35,6 +35,7 @@ from ra.ui.components import sim_reports
 from ra.ui.components.document_viewer import KIND_NAMES, document_viewer
 from ra.ui.components.feedback_panel import feedback_panel
 from ra.ui.components.statement import statement_marker, statement_table
+from ra.ui.components.tutor import booking_explanation
 from ra.ui.components.voucher import voucher_grid, voucher_table
 from ra.ui.i18n import get_lang, t
 from ra.ui.theme import info_box, kpi_tile, page_title
@@ -143,12 +144,13 @@ def _show_problems(result: SimSubmitResult) -> None:
                    result.totals.difference), icon=":material/block:")
 
 
-def _show_result(result: SimSubmitResult) -> None:
+def _show_result(result: SimSubmitResult, learner_id: uuid.UUID, lang: str) -> None:
     if result.feedback is None:
         return
     st.success(t("Bokfört som verifikation {0}.", result.voucher_label),
                icon=":material/check:")
     feedback_panel(result.feedback)
+    booking_explanation(learner_id, result, lang)
     if result.attempt_no > 1:
         st.caption(t("Rättelser ger ingen XP. Totalt har du {0} XP.", result.total_xp))
     else:
@@ -241,7 +243,7 @@ def _workspace(learner_id: uuid.UUID, item: InboxItemView, next_new: str | None,
             _voucher_card(view)
         result = st.session_state.get(RESULT_KEY, {}).get(item.event_id)
         if result is not None:
-            _show_result(result)
+            _show_result(result, learner_id, lang)
         if next_new is not None:
             st.button(t("Nästa dokument"), type="primary", key=f"sim_nasta_{item.event_id}",
                       on_click=_open, args=(next_new,))
@@ -361,7 +363,7 @@ def _reconciliation(learner_id: uuid.UUID, company: CompanyView, lang: str) -> N
         _voucher_card(booked)
     result = st.session_state.get(RESULT_KEY, {}).get(RECONCILIATION_RESULT)
     if result is not None:
-        _show_result(result)
+        _show_result(result, learner_id, lang)
     if view.complete:
         return
     st.subheader(t("Bokför avstämningen"), anchor=False)
