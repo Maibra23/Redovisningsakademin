@@ -98,6 +98,18 @@ ovningar:
       2: "When the moms has been paid, no balance is left on 2650. A balance in kredit means that the liability to Skatteverket remains."
     regel: ml.7.14
     tips: "A balance in kredit on an account in kontoklass 2 is a liability."
+  - id: m4.l4.e6
+    typ: kedja
+    kompetens: C3
+    niva: avancerad
+    uppgift: "Make the period's moms transfer. Then book when Skatteverket charges the moms to the skattekonto."
+    steg:
+      - recept: momsomforing
+      - recept: momsbetalning
+        koppling: {belopp_ore: moms_att_betala}
+        dagar: 42
+    regel: skv.skattekonto
+    tips: "The transfer gathers the period's moms on 2650. When the moms is charged to the skattekonto, the liability on 2650 decreases."
 kontroll:
   - id: m4.l4.k1
     typ: kontering

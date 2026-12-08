@@ -108,6 +108,21 @@ ovningar:
       - {text: "The month's salaries", kategori: "Decreases the result"}
     regel: arl.3.1
     tips: "Only revenue and expenses affect the result. Payments move money between balance sheet items."
+  - id: m6.l4.e6
+    typ: resonemang
+    kompetens: E1
+    niva: avancerad
+    fraga: "The company buys equipment on invoice. How does the purchase affect the resultaträkning the same day?"
+    alternativ:
+      - "Not at all. The assets and the liabilities increase, and the expense only comes through the depreciation."
+      - "The rörelseresultat decreases by the whole purchase."
+      - "The rörelseresultat decreases by the moms on the purchase."
+    ratt: 0
+    forklaringar:
+      1: "Equipment is booked as an asset in the balansräkning. The resultaträkning is only affected when the depreciation is booked."
+      2: "The ingående moms is deductible and is booked on 2641 in the balansräkning. It is not an expense."
+    regel: arl.3.1
+    tips: "Ask yourself whether the purchase is an expense or an asset."
 kontroll:
   - id: m6.l4.k1
     typ: resonemang

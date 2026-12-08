@@ -106,6 +106,18 @@ ovningar:
     svar: moms
     regel: ml.16.17
     tips: "Calculate 25 percent of the invoice amount, which has no moms."
+  - id: m4.l3.e7
+    typ: kedja
+    kompetens: C4
+    niva: avancerad
+    uppgift: "The company buys a service from a company in another EU country and pays the invoice a month later. Book both events."
+    steg:
+      - recept: eu_inkop_tjanst
+      - recept: utbetalning_leverantor
+        koppling: {belopp_ore: netto}
+        dagar: 30
+    regel: ml.16.17
+    tips: "The seller charges no moms, so the company owes and pays the amount without moms. The company books the moms itself on the purchase."
 kontroll:
   - id: m4.l3.k1
     typ: kontering

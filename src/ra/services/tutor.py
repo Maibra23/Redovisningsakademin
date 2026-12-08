@@ -92,6 +92,8 @@ def facts(lang: str, exercise_id: str, seed: int, result: SubmitResult) -> str:
     lines += [f"Grupp: {group}" for group in view.categories]
     if view.document is not None:
         lines += _document_lines(view.document)
+    for number, document in enumerate(view.chain_documents, start=1):
+        lines += [f"Händelse {number}:", *_document_lines(document)]
     if view.booked is not None:
         lines += ["Bokförd verifikation med ett fel:", *_voucher_lines(view.booked)]
     lines += [f"Rad på kontoutdraget: {s.date}, {s.text}, {s.amount}" for s in view.statement]
@@ -106,6 +108,8 @@ def facts(lang: str, exercise_id: str, seed: int, result: SubmitResult) -> str:
         lines.append(f"Rätt hantering: {feedback.treatment}")
         if feedback.treatment_voucher is not None:
             lines += _voucher_lines(feedback.treatment_voucher)
+        for title, voucher in feedback.treatment_steps:
+            lines += [f"{title}:", *_voucher_lines(voucher)]
         lines += list(feedback.notes)
         lines.append(f"Tips: {feedback.tip}")
     lines.append(f"Regel: {rule.namn} {rule.lagrum}, {rule.titel}. {rule.forklaring}")

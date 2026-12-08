@@ -112,6 +112,16 @@ ovningar:
       - {text: "Skatteverkets sida om arbetsgivardeklarationen", kategori: "Myndighetsinformation"}
     regel: bfl.4.2
     tips: "Lagar beslutas av riksdagen. Bokföringsnämnden ger ut allmänna råd. Skatteverket informerar om skattereglerna."
+  - id: m2.l2.e7
+    typ: hitta_felet
+    kompetens: B5
+    niva: avancerad
+    uppgift: "Verifikationen nedan innehåller ett fel. Jämför den med underlaget och bokför en rättelseverifikation."
+    recept: kreditfaktura
+    parametrar:
+      momskod: [moms_25]
+    regel: bfl.5.5
+    tips: "En kreditfaktura bokförs med samma konton som försäljningen men på omvända sidor. Jämför varje rad med det."
 kontroll:
   - id: m2.l2.k1
     typ: hitta_felet

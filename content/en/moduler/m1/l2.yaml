@@ -87,6 +87,18 @@ ovningar:
     recept: utbetalning_leverantor
     regel: bfl.5.6
     tips: "Both the debt and the money in the bank decrease."
+  - id: m1.l2.e5
+    typ: kedja
+    kompetens: A1
+    niva: avancerad
+    uppgift: "The company buys furniture on invoice and pays the invoice a month later. Book both events."
+    steg:
+      - recept: inkop_inventarie
+      - recept: utbetalning_leverantor
+        koppling: {belopp_ore: brutto}
+        dagar: 30
+    regel: arl.3.1
+    tips: "At the purchase the assets and the liabilities increase by the same amount. At the payment both decrease by the same amount."
 kontroll:
   - id: m1.l2.k1
     typ: resonemang

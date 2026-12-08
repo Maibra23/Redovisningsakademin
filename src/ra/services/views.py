@@ -39,6 +39,13 @@ class RowInput:
 
 
 @dataclass(frozen=True)
+class KedjaInput:
+    """Kedja answer: the rows of each step's verifikation, in step order."""
+
+    steps: tuple[tuple[RowInput, ...], ...]
+
+
+@dataclass(frozen=True)
 class AvstamningInput:
     """Avstämning answer: indexes of the marked kontoutdrag lines and the booked rows."""
 
@@ -120,6 +127,7 @@ class ExerciseView:
     question: str = ""
     options: tuple[str, ...] = ()
     option_order: tuple[int, ...] = ()  # indices into options, in the order they are shown
+    chain_documents: tuple[DocumentView, ...] = ()  # kedja: one underlag per step
     categories: tuple[str, ...] = ()
     items: tuple[str, ...] = ()
     booked: VoucherView | None = None
@@ -159,6 +167,7 @@ class FeedbackView:
     rule_url: str
     tip: str
     codes: tuple[str, ...]
+    treatment_steps: tuple[tuple[str, VoucherView], ...] = ()  # kedja: title and verifikation
 
 
 @dataclass(frozen=True)
@@ -645,4 +654,6 @@ def feedback_view(chart: Chart, feedback: Feedback) -> FeedbackView:
         rule_url=feedback.rule.source_url,
         tip=feedback.tip,
         codes=feedback.codes,
+        treatment_steps=tuple((title, voucher_view(chart, step_lines))
+                              for title, step_lines in feedback.treatment.steps),
     )

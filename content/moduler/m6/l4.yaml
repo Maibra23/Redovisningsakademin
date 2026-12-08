@@ -105,6 +105,21 @@ ovningar:
       - {text: "Månadens löner", kategori: "Minskar resultatet"}
     regel: arl.3.1
     tips: "Bara intäkter och kostnader påverkar resultatet. Betalningar flyttar pengar mellan balansposter."
+  - id: m6.l4.e6
+    typ: resonemang
+    kompetens: E1
+    niva: avancerad
+    fraga: "Företaget köper inventarier på faktura. Hur påverkar köpet resultaträkningen samma dag?"
+    alternativ:
+      - "Inte alls. Tillgångarna och skulderna ökar, och kostnaden kommer först genom avskrivningarna."
+      - "Rörelseresultatet minskar med hela inköpet."
+      - "Rörelseresultatet minskar med momsen på inköpet."
+    ratt: 0
+    forklaringar:
+      1: "Inventarier bokförs som en tillgång i balansräkningen. Resultaträkningen påverkas först när avskrivningen bokförs."
+      2: "Den ingående momsen får dras av och bokförs på 2641 i balansräkningen. Den är ingen kostnad."
+    regel: arl.3.1
+    tips: "Fråga dig om inköpet är en kostnad eller en tillgång."
 kontroll:
   - id: m6.l4.k1
     typ: resonemang

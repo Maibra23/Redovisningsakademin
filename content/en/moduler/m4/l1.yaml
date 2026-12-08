@@ -96,6 +96,17 @@ ovningar:
     svar: moms
     regel: ml.9.2
     tips: "At 25 percent moms, the moms is 20 percent of the total."
+  - id: m4.l1.e6
+    typ: kontering
+    kompetens: C2
+    niva: avancerad
+    uppgift: "The document only shows the amount without moms. Book the sales invoice with the right moms rate for the food."
+    recept: forsaljning_faktura
+    dokument: faktureringsunderlag_livsmedel
+    parametrar:
+      momskod: [livsmedel]
+    regel: ml.9.2
+    tips: "Food delivered from 1 April 2026 has 6 percent, before that 12 percent. Check the date on the document."
 kontroll:
   - id: m4.l1.k1
     typ: berakning

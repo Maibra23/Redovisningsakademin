@@ -16,6 +16,8 @@ Version 1.0. What the app does not do, what it simplifies, and the risks of runn
 * **Fixed items without new numbers.** Klassificering and resonemang items are written in the content files and give the same question every time; only recipe based exercises get new numbers. The order of the resonemang alternativ is drawn from the instance, but the alternativ themselves do not change. Klassificering feedback marks each item, but the item is still graded all or nothing. Their illustrative amounts (for example in the förbrukningsinventarier classification) are not keys computed by the engine.
 * **Dated figures in lesson text.** The arbetsgivaravgift 31,42 procent, the prisbasbelopp 59 200 kronor and the K2 periodisering limit of 7 000 kronor are written in lesson and rule text for 2026. The engine reads rates from the dated content files, but this text has to be updated by hand when the figures change.
 
+* **Kedja and E1.** A kedja is graded all or nothing over its steps. Its dates are the first step's date plus fixed days, so a payment falls a set number of days after the invoice, not on a due date, and a periodisering is not dated at a month's end. E1 (resultaträkning and balansräkning) has no exercise with new numbers that asks the learner to read a report; that needs a report reading exercise type.
+
 ## Accounting simplifications
 
 * **Moms rate date.** The legal rule uses the date of the beskattningsgrundande händelse; the engine uses the date of the transaction given to it. For the exercises these are the same date.

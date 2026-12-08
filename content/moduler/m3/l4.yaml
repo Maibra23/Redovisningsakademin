@@ -95,6 +95,17 @@ ovningar:
       - {text: "En server för 60 000 kronor med en livslängd på fem år", kategori: "Inventarie som skrivs av"}
     regel: il.18.4
     tips: "Jämför med gränsen 29 600 kronor och fråga dig hur länge saken ska användas."
+  - id: m3.l4.e6
+    typ: kedja
+    kompetens: B4
+    niva: avancerad
+    uppgift: "Företaget köper inventarier på faktura och bokför den första månadens avskrivning. Bokför båda händelserna."
+    steg:
+      - recept: inkop_inventarie
+      - recept: manadsavskrivning
+        koppling: {anskaffning_ore: netto}
+    regel: arl.2.4
+    tips: "Inventarien bokförs som en tillgång på 1220. Månadens avskrivning är anskaffningsvärdet utan moms delat med antalet månader i nyttjandeperioden."
 kontroll:
   - id: m3.l4.k1
     typ: kontering

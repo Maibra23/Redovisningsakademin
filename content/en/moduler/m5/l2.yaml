@@ -97,6 +97,20 @@ ovningar:
     svar: summa
     regel: skv.skattekonto
     tips: "The skatteavdrag and the arbetsgivaravgifter are paid together."
+  - id: m5.l2.e6
+    typ: kedja
+    kompetens: L2
+    niva: avancerad
+    uppgift: "Book the salary and the employer contributions on the pay day. Then book the payment to the skattekonto."
+    steg:
+      - recept: loneverifikation
+      - recept: arbetsgivaravgifter
+        koppling: {bruttolon_ore: bruttolon, skatt_procent: skatt_procent}
+      - recept: betalning_skattekonto
+        koppling: {bruttolon_ore: bruttolon, skatt_procent: skatt_procent}
+        dagar: 17
+    regel: skv.skattekonto
+    tips: "The employer contributions are calculated on the gross salary. The tax withheld and the employer contributions are paid together to the skattekonto."
 kontroll:
   - id: m5.l2.k1
     typ: kontering

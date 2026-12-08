@@ -96,6 +96,10 @@ texter:
   klass_ratt: "✓ {post}: {grupp}"
   klass_fel: "✗ {post}: du valde {vald}, men rätt grupp är {grupp}."
   klass_ingen: "ingen grupp"
+  ratt_kedja: "Så här ska händelserna bokföras, med en verifikation för varje händelse."
+  kedja_steg: "Händelse {nummer}"
+  kedja_ratt: "✓ Händelse {nummer} är rätt bokförd."
+  kedja_fel: "✗ Händelse {nummer} stämmer inte."
 # Names of the figures in a calculation step, written as inside a sentence;
 # the app capitalises the first letter at the start of a line.
 berakningssteg:

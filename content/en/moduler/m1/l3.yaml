@@ -77,6 +77,14 @@ ovningar:
     recept: kortkop_kvitto
     regel: bfl.5.6
     tips: "The expense and the moms increase in debet. The whole amount is taken from the business account."
+  - id: m1.l3.e5
+    typ: hitta_felet
+    kompetens: A2
+    niva: avancerad
+    uppgift: "The verifikation below contains an error. Compare it with the document and book a correcting verifikation."
+    recept: kortkop_kvitto
+    regel: bfl.5.5
+    tips: "Decide for each row whether the account increases or decreases, and whether the side agrees with that."
 kontroll:
   - id: m1.l3.k1
     typ: resonemang

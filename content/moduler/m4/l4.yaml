@@ -96,6 +96,18 @@ ovningar:
       2: "När momsen är betald finns inget saldo kvar på 2650. Ett saldo i kredit betyder att skulden till Skatteverket finns kvar."
     regel: ml.7.14
     tips: "Ett saldo i kredit på ett konto i kontoklass 2 är en skuld."
+  - id: m4.l4.e6
+    typ: kedja
+    kompetens: C3
+    niva: avancerad
+    uppgift: "Gör periodens momsomföring. Bokför sedan när Skatteverket drar momsen från skattekontot."
+    steg:
+      - recept: momsomforing
+      - recept: momsbetalning
+        koppling: {belopp_ore: moms_att_betala}
+        dagar: 42
+    regel: skv.skattekonto
+    tips: "Omföringen samlar periodens moms på 2650. När momsen dras från skattekontot minskar skulden på 2650."
 kontroll:
   - id: m4.l4.k1
     typ: kontering

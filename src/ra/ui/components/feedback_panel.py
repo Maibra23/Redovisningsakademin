@@ -30,8 +30,10 @@ def _treatment(view: FeedbackView) -> str:
         voucher = (voucher_table_html(view.treatment_voucher)
                    + _paragraph(t("Samma verifikation som T-konton:"))
                    + t_accounts_html(view.treatment_voucher))
+    steps = "".join(_paragraph(title) + voucher_table_html(step)
+                    for title, step in view.treatment_steps)
     notes = "".join(_paragraph(note) for note in view.notes)
-    return _paragraph(view.treatment) + voucher + notes
+    return _paragraph(view.treatment) + voucher + steps + notes
 
 
 def _rule(view: FeedbackView) -> str:

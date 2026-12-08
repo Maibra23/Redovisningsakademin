@@ -90,6 +90,16 @@ ovningar:
       2: "3001 är ett intäktskonto för försäljning. Pengarna som kommer in bokförs på ett konto för tillgångar, 1930."
     regel: arl.3.1
     tips: "Pengar på banken är en tillgång. Tillgångar finns i kontoklass 1."
+  - id: m1.l4.e5
+    typ: kontering
+    kompetens: A3
+    niva: avancerad
+    uppgift: "Bokför leverantörsfakturan. Välj kostnadskontot efter vad fakturan gäller."
+    recept: leverantorsfaktura_kostnad
+    parametrar:
+      kostnad: [it_tjanster, redovisning, annonsering]
+    regel: arl.3.1
+    tips: "Kostnaden hör till kontoklass 5 eller 6. Sök i kontoplanen på det fakturan gäller, till exempel IT, redovisning eller annonsering."
 kontroll:
   - id: m1.l4.k1
     typ: kontering

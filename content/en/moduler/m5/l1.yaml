@@ -85,6 +85,14 @@ ovningar:
       2: "The employee pays nothing back. The amount has already been withheld from the salary, and the liability is to Skatteverket."
     regel: skv.arbetsgivardeklaration
     tips: "The money has been taken from the salary but has not yet been paid to the state."
+  - id: m5.l1.e5
+    typ: hitta_felet
+    kompetens: L1
+    niva: avancerad
+    uppgift: "The verifikation below contains an error. Compare it with the document and book a correcting verifikation."
+    recept: loneverifikation
+    regel: bfl.5.5
+    tips: "The gross salary is an expense in debet. The tax withheld and the net salary are booked in kredit."
 kontroll:
   - id: m5.l1.k1
     typ: kontering

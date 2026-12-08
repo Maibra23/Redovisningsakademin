@@ -102,6 +102,14 @@ ovningar:
       - {text: "A receipt with date, shop, goods, amount and moms", kategori: "Enough"}
     regel: bfl.5.7
     tips: "Go through the requirements: when, what, amount and counterparty."
+  - id: m2.l1.e6
+    typ: hitta_felet
+    kompetens: A4
+    niva: avancerad
+    uppgift: "The verifikation below contains an error. Compare it with the document and book a correcting verifikation."
+    recept: utlagg
+    regel: bfl.5.5
+    tips: "An utlägg is a liability to the employee. Check the sides, the moms account and the amounts against the receipt."
 kontroll:
   - id: m2.l1.k1
     typ: kontering

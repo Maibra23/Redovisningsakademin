@@ -29,7 +29,7 @@ RECENT_WINDOW = 8
 COMPETENT_SHARE = Fraction(80, 100)
 REPETITIONS_FOR_BEFAST = 2
 INTERVAL_DAYS = (1, 3, 7)
-KONTERING = "kontering"
+KONTERING_TYPES = frozenset({"kontering", "kedja"})  # a kedja is a series of konteringar
 
 
 @dataclass(frozen=True)
@@ -104,7 +104,7 @@ def update(progress: SkillProgress, outcome: Outcome) -> SkillProgress:
     total = progress.total + 1
     recent = (progress.recent + (success,))[-RECENT_WINDOW:]
     kontering_passed = progress.kontering_passed or (
-        success and outcome.exercise_type == KONTERING)
+        success and outcome.exercise_type in KONTERING_TYPES)
     return SkillProgress(
         state=_state(total, recent, kontering_passed, repetitions),
         total=total,

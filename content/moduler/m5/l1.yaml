@@ -83,6 +83,14 @@ ovningar:
       2: "Den anställde ska inte betala tillbaka något. Beloppet är redan hållet inne från lönen, och skulden gäller Skatteverket."
     regel: skv.arbetsgivardeklaration
     tips: "Pengarna är dragna från lönen men har ännu inte betalats till staten."
+  - id: m5.l1.e5
+    typ: hitta_felet
+    kompetens: L1
+    niva: avancerad
+    uppgift: "Verifikationen nedan innehåller ett fel. Jämför den med underlaget och bokför en rättelseverifikation."
+    recept: loneverifikation
+    regel: bfl.5.5
+    tips: "Bruttolönen är en kostnad i debet. Skatteavdraget och nettolönen bokförs i kredit."
 kontroll:
   - id: m5.l1.k1
     typ: kontering

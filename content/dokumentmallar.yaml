@@ -228,3 +228,10 @@ mallar:
       - {text: "{beskrivning}", belopp: netto}
     summor:
       - {text: "Att betala", belopp: netto}
+  - id: faktureringsunderlag_livsmedel
+    dokument: internt_underlag
+    titel: "Underlag för kundfaktura"
+    motpart: "Internt underlag"
+    text: "Livsmedlen till kundens personalrestaurang levererades den dag som står på underlaget. Kundfakturan skickas samma dag, med moms."
+    rader:
+      - {text: "{beskrivning}, belopp utan moms", belopp: netto}

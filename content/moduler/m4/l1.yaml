@@ -94,6 +94,17 @@ ovningar:
     svar: moms
     regel: ml.9.2
     tips: "Vid 25 procent moms är momsen 20 procent av totalbeloppet."
+  - id: m4.l1.e6
+    typ: kontering
+    kompetens: C2
+    niva: avancerad
+    uppgift: "Underlaget visar bara beloppet utan moms. Bokför kundfakturan med rätt momssats för livsmedlen."
+    recept: forsaljning_faktura
+    dokument: faktureringsunderlag_livsmedel
+    parametrar:
+      momskod: [livsmedel]
+    regel: ml.9.2
+    tips: "Livsmedel som levereras från 1 april 2026 har 6 procent, före det 12 procent. Kontrollera datumet på underlaget."
 kontroll:
   - id: m4.l1.k1
     typ: berakning

@@ -116,6 +116,16 @@ ovningar:
       - {text: "Skatteverket's page on the arbetsgivardeklaration", kategori: "Authority information (myndighetsinformation)"}
     regel: bfl.4.2
     tips: "Acts are passed by the Riksdag. Bokföringsnämnden issues general guidance. Skatteverket informs about the tax rules."
+  - id: m2.l2.e7
+    typ: hitta_felet
+    kompetens: B5
+    niva: avancerad
+    uppgift: "The verifikation below contains an error. Compare it with the document and book a correcting verifikation."
+    recept: kreditfaktura
+    parametrar:
+      momskod: [moms_25]
+    regel: bfl.5.5
+    tips: "A kreditfaktura is booked with the same accounts as the sale but on the opposite sides. Compare each row with that."
 kontroll:
   - id: m2.l2.k1
     typ: hitta_felet

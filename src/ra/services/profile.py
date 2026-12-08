@@ -14,7 +14,7 @@ from ra.core.formatting import MONTHS
 from ra.learning import badges, gamification
 from ra.learning import exams as exam_logic
 from ra.learning.loader import natural_key
-from ra.learning.mastery import SkillLevel, SkillProgress
+from ra.learning.mastery import KONTERING_TYPES, SkillLevel, SkillProgress
 from ra.services import lessons, practice, simulator
 from ra.services.formatting import format_date
 from ra.services.views import (
@@ -181,7 +181,8 @@ def _evidence(learner_id: uuid.UUID, lang: str) -> badges.Evidence:
         right = queries.right_answers(session, learner_id)
         passed = {r.exam_id for r in queries.exam_results(session, learner_id) if r.passed}
     kontering = any(item.startswith(SIMULATOR_ITEM_PREFIX)
-                    or (item in exercises and exercises[item].typ == "kontering")
+                    or (item in exercises
+                        and exercises[item].typ in KONTERING_TYPES)
                     for item, _ in right)
     return badges.Evidence(frozenset(skill for _, skill in right), kontering, frozenset(passed),
                            simulator.month_finished(learner_id))

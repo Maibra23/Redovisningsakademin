@@ -98,6 +98,14 @@ ovningar:
       - {text: "Ett kvitto med datum, butik, varor, belopp och moms", kategori: "Räcker"}
     regel: bfl.5.7
     tips: "Gå igenom kraven: när, vad, belopp och motpart."
+  - id: m2.l1.e6
+    typ: hitta_felet
+    kompetens: A4
+    niva: avancerad
+    uppgift: "Verifikationen nedan innehåller ett fel. Jämför den med underlaget och bokför en rättelseverifikation."
+    recept: utlagg
+    regel: bfl.5.5
+    tips: "Ett utlägg är en skuld till den anställde. Kontrollera sidorna, momskontot och beloppen mot kvittot."
 kontroll:
   - id: m2.l1.k1
     typ: kontering

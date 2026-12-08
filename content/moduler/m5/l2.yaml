@@ -90,6 +90,20 @@ ovningar:
     svar: summa
     regel: skv.skattekonto
     tips: "Skatteavdraget och arbetsgivaravgifterna betalas tillsammans."
+  - id: m5.l2.e6
+    typ: kedja
+    kompetens: L2
+    niva: avancerad
+    uppgift: "Bokför lönen och arbetsgivaravgifterna på löneutbetalningsdagen. Bokför sedan betalningen till skattekontot."
+    steg:
+      - recept: loneverifikation
+      - recept: arbetsgivaravgifter
+        koppling: {bruttolon_ore: bruttolon, skatt_procent: skatt_procent}
+      - recept: betalning_skattekonto
+        koppling: {bruttolon_ore: bruttolon, skatt_procent: skatt_procent}
+        dagar: 17
+    regel: skv.skattekonto
+    tips: "Arbetsgivaravgifterna räknas på bruttolönen. Till skattekontot betalas skatteavdraget och arbetsgivaravgifterna tillsammans."
 kontroll:
   - id: m5.l2.k1
     typ: kontering

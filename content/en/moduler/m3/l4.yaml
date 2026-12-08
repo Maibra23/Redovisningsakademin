@@ -98,6 +98,17 @@ ovningar:
       - {text: "A server for 60 000 kronor with a life of five years", kategori: "Inventarie to depreciate"}
     regel: il.18.4
     tips: "Compare with the limit of 29 600 kronor and ask yourself how long the item will be used."
+  - id: m3.l4.e6
+    typ: kedja
+    kompetens: B4
+    niva: avancerad
+    uppgift: "The company buys equipment on invoice and books the first month's depreciation. Book both events."
+    steg:
+      - recept: inkop_inventarie
+      - recept: manadsavskrivning
+        koppling: {anskaffning_ore: netto}
+    regel: arl.2.4
+    tips: "The equipment is booked as an asset on 1220. The month's depreciation is the acquisition cost without moms divided by the number of months in the useful life."
 kontroll:
   - id: m3.l4.k1
     typ: kontering

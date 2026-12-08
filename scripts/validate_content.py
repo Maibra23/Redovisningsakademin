@@ -22,7 +22,7 @@ import yaml
 
 from ra.core.money import Money
 from ra.core.voucher import validate
-from ra.learning import recipes
+from ra.learning import chains, recipes
 from ra.learning.grading import ErrorCode
 from ra.learning.loader import ENGLISH_DIR, ContentLibrary, read_content, resolve
 from ra.learning.schemas import Exercise, Lesson
@@ -168,12 +168,39 @@ def check_exercise(ctx: recipes.RecipeContext, library: ContentLibrary,
                        - set(exercise.forklaringar))
         errors += [f"exercise {exercise.id}: alternativ {index} has no forklaring"
                    for index in sorted(unexplained)]
+    if exercise.typ == "kedja":
+        return errors + _check_chain(ctx, library, exercise)
     if exercise.recept is None:
         return errors
     if exercise.recept not in recipes.recipe_names():
         return errors + [f"exercise {exercise.id}: unknown recipe {exercise.recept}"]
     for seed in SAMPLED_SEEDS:
         errors += _check_recipe_run(ctx, library, exercise.recept, seed, exercise)
+    return errors
+
+
+def _check_chain(ctx: recipes.RecipeContext, library: ContentLibrary,
+                 exercise: Exercise) -> list[str]:
+    """Every step of a kedja on sampled seeds: a valid key and a working template."""
+    unknown = [s.recept for s in exercise.steg if s.recept not in recipes.recipe_names()]
+    if unknown:
+        return [f"exercise {exercise.id}: unknown recipe {name}" for name in unknown]
+    errors = []
+    for seed in SAMPLED_SEEDS:
+        where = f"exercise {exercise.id} (seed {seed})"
+        try:
+            generated = chains.generate(ctx, exercise.steg, seed)
+        except (recipes.RecipeError, chains.ChainError, ValueError) as error:
+            errors.append(f"{where}: kedja failed: {error}")
+            continue
+        for number, (step, gen) in enumerate(zip(exercise.steg, generated, strict=True), 1):
+            errors += [f"{where} step {number}: key {issue.code.value}"
+                       for issue in validate(ctx.chart, gen.result.voucher)]
+            errors += _check_template(library, step.recept, dict(gen.result.figures),
+                                      f"{where} step {number}")
+        dates = [gen.on_date for gen in generated]
+        if dates != sorted(dates):
+            errors.append(f"{where}: the steps are not in date order")
     return errors
 
 

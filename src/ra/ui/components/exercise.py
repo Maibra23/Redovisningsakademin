@@ -12,7 +12,13 @@ from collections.abc import Callable
 import streamlit as st
 
 from ra.services import practice
-from ra.services.views import AvstamningInput, ExerciseView, InputProblem, SubmitResult
+from ra.services.views import (
+    AvstamningInput,
+    ExerciseView,
+    InputProblem,
+    KedjaInput,
+    SubmitResult,
+)
 from ra.ui.components.document_viewer import document_viewer
 from ra.ui.components.feedback_panel import feedback_panel
 from ra.ui.components.hint import hint_button
@@ -44,6 +50,7 @@ DEFAULT_INSTRUCTIONS = {
     "hitta_felet": "Verifikationen nedan innehåller ett fel. Bokför en rättelseverifikation.",
     "avstamning": ("Jämför kontoutdraget med bankkontot i huvudboken. Markera raderna som "
                    "skiljer sig och bokför det som behövs för att saldona ska stämma."),
+    "kedja": "Bokför händelserna i ordning, med en verifikation för varje händelse.",
 }
 
 
@@ -106,6 +113,15 @@ def _answer_avstamning(view: ExerciseView, key: str) -> object:
     return AvstamningInput(marked, tuple(rows))
 
 
+def _answer_kedja(view: ExerciseView, key: str) -> object:
+    steps = []
+    for number, document in enumerate(view.chain_documents, start=1):
+        st.subheader(t("Händelse {0}", number), anchor=False)
+        document_viewer(document)
+        steps.append(tuple(voucher_grid(f"grid_{key}_{number}", practice.account_options())))
+    return KedjaInput(tuple(steps))
+
+
 ANSWER_WIDGETS: dict[str, Callable[[ExerciseView, str], object]] = {
     "kontering": _answer_kontering,
     "berakning": _answer_berakning,
@@ -113,6 +129,7 @@ ANSWER_WIDGETS: dict[str, Callable[[ExerciseView, str], object]] = {
     "resonemang": _answer_resonemang,
     "hitta_felet": _answer_hitta_felet,
     "avstamning": _answer_avstamning,
+    "kedja": _answer_kedja,
 }
 
 

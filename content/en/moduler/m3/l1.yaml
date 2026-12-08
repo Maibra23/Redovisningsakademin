@@ -93,6 +93,22 @@ ovningar:
     svar: moms
     regel: ml.9.2
     tips: "The moms is the moms rate times the amount without moms."
+  - id: m3.l1.e6
+    typ: kedja
+    kompetens: B1
+    niva: avancerad
+    uppgift: "The company invoices a customer. A month later the customer pays, and the same day the bank charges the month's fee. Book the three events."
+    steg:
+      - recept: forsaljning_faktura
+        parametrar:
+          momskod: [moms_25]
+      - recept: inbetalning_kund
+        koppling: {belopp_ore: brutto}
+        dagar: 30
+      - recept: bankavgift
+        dagar: 30
+    regel: bfl.5.6
+    tips: "Each business transaction gets its own verifikation. The customer pays the invoice total, and the bank fee has no moms."
 kontroll:
   - id: m3.l1.k1
     typ: kontering

@@ -85,6 +85,18 @@ ovningar:
     recept: utbetalning_leverantor
     regel: bfl.5.6
     tips: "Både skulden och pengarna på banken minskar."
+  - id: m1.l2.e5
+    typ: kedja
+    kompetens: A1
+    niva: avancerad
+    uppgift: "Företaget köper möbler på faktura och betalar fakturan en månad senare. Bokför båda händelserna."
+    steg:
+      - recept: inkop_inventarie
+      - recept: utbetalning_leverantor
+        koppling: {belopp_ore: brutto}
+        dagar: 30
+    regel: arl.3.1
+    tips: "Vid köpet ökar tillgångarna och skulderna lika mycket. Vid betalningen minskar båda lika mycket."
 kontroll:
   - id: m1.l2.k1
     typ: resonemang

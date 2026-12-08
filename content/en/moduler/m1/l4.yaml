@@ -92,6 +92,16 @@ ovningar:
       2: "3001 is a revenue account for sales. The money that comes in is booked on an asset account, 1930."
     regel: arl.3.1
     tips: "Money in the bank is an asset. Assets are in kontoklass 1."
+  - id: m1.l4.e5
+    typ: kontering
+    kompetens: A3
+    niva: avancerad
+    uppgift: "Book the supplier invoice. Choose the expense account by what the invoice is for."
+    recept: leverantorsfaktura_kostnad
+    parametrar:
+      kostnad: [it_tjanster, redovisning, annonsering]
+    regel: arl.3.1
+    tips: "The expense belongs in kontoklass 5 or 6. Search the chart of accounts for what the invoice is for, for example IT, accounting or advertising."
 kontroll:
   - id: m1.l4.k1
     typ: kontering

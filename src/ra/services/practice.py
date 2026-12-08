@@ -24,11 +24,13 @@ from zoneinfo import ZoneInfo
 import streamlit as st
 from sqlalchemy.orm import Session
 
+from ra.core.chart import Chart
 from ra.core.money import Money, MoneyParseError
 from ra.core.reconciliation import StatementLine
 from ra.core.voucher import Side, VoucherLine
 from ra.learning import (
     avstamning,
+    chains,
     documents,
     feedback,
     gamification,
@@ -57,6 +59,7 @@ from ra.services.views import (
     ExerciseView,
     FeedbackView,
     InputProblem,
+    KedjaInput,
     RowInput,
     SkillChoice,
     SkillView,
@@ -79,7 +82,8 @@ DIFFICULTIES = ("grund", "medel", "avancerad")
 STORY_PREFIX = "story_"
 ACCOUNT_LABEL = re.compile(r"^\s*(\d{4})\b")
 
-Answer = Sequence[RowInput] | AvstamningInput | str | Mapping[str, str] | int | None
+Answer = (Sequence[RowInput] | AvstamningInput | KedjaInput | str | Mapping[str, str] | int
+          | None)
 
 
 class PracticeError(LookupError):
@@ -141,6 +145,7 @@ class Instance:
     generated: recipes.Generated | None = None
     planted: hitta_felet.PlantedError | None = None
     task: avstamning.ReconciliationTask | None = None
+    chain: tuple[recipes.Generated, ...] = ()
 
 
 def instance(lang: str, exercise_id: str, seed: int) -> Instance:
@@ -150,6 +155,8 @@ def instance(lang: str, exercise_id: str, seed: int) -> Instance:
     ctx = _context()
     if exercise.typ == "avstamning":
         return Instance(exercise, seed, task=avstamning.generate(ctx, seed))
+    if exercise.typ == "kedja":
+        return Instance(exercise, seed, chain=chains.generate(ctx, exercise.steg, seed))
     generated = (recipes.generate(ctx, exercise.recept, seed, exercise.parametrar)
                  if exercise.recept else None)
     planted = (hitta_felet.plant(ctx.chart, generated.result.voucher, seed)
@@ -229,6 +236,10 @@ def _exercise_view(lang: str, inst: Instance) -> ExerciseView:
         difficulty=exercise.niva, instruction=exercise.uppgift or "", hint=exercise.tips,
         document=document, question=exercise.fraga or "", options=exercise.alternativ,
         option_order=_option_order(exercise.id, inst.seed, len(exercise.alternativ)),
+        chain_documents=tuple(
+            document_view(documents.render(lib.templates[step.recept], generated.result.figures,
+                                           generated.on_date))
+            for step, generated in zip(exercise.steg, inst.chain, strict=True)),
         categories=exercise.kategorier, items=tuple(p.text for p in exercise.poster),
         booked=voucher_view(chart, inst.planted.booked.lines) if inst.planted else None,
         statement=_statement_views(inst.task.statement) if inst.task else (),
@@ -386,6 +397,8 @@ def _treatment(texts: FeedbackTexts, inst: Instance) -> feedback.Treatment:
     if exercise.typ == "hitta_felet":
         return feedback.correction_treatment(
             texts, hitta_felet.suggested_correction(chart, _required(inst.planted, inst)))
+    if exercise.typ == "kedja":
+        return feedback.chain_treatment(texts, chart, tuple(g.result for g in inst.chain))
     task = _required(inst.task, inst)
     differing = tuple(f"{format_date(ln.date)}, {ln.text}, {format_ore(ln.amount.ore)}"
                       for i, ln in enumerate(task.statement) if i in task.differing)
@@ -443,10 +456,28 @@ def _grade_avstamning(texts: FeedbackTexts, inst: Instance, answer: Answer) -> G
     return Graded(grade, _treatment(texts, inst))
 
 
+def _grade_kedja(texts: FeedbackTexts, inst: Instance, answer: Answer) -> GradeOutcome:
+    """Every step graded as a kontering; the answer is right when every step is."""
+    chart = _context().chart
+    given = answer.steps if isinstance(answer, KedjaInput) else ()
+    grades: list[Grade] = []
+    for position, generated in enumerate(inst.chain):
+        rows = given[position] if position < len(given) else ()
+        lines, problems = parse_rows(list(rows))
+        if problems:
+            return problems
+        grades.append(grade_kontering(chart, lines, generated.result))
+    codes = tuple(dict.fromkeys(code for grade in grades for code in grade.codes))
+    keys = tuple(g.result for g in inst.chain)
+    return Graded(Grade(all(grade.correct for grade in grades), codes),
+                  feedback.chain_treatment(texts, chart, keys, tuple(grades)))
+
+
 GRADERS = {
     "kontering": _grade_kontering, "berakning": _grade_berakning,
     "klassificering": _grade_klassificering, "resonemang": _grade_resonemang,
     "hitta_felet": _grade_hitta_felet, "avstamning": _grade_avstamning,
+    "kedja": _grade_kedja,
 }
 
 
@@ -524,9 +555,18 @@ def grade_item(lang: str, exercise_id: str, seed: int, answer: Answer) -> ItemGr
                      () if isinstance(outcome, Graded) else outcome)
 
 
+def _row_text(chart: Chart, line: VoucherLine) -> str:
+    name = chart[line.account].name if line.account in chart else ""
+    return f"{line.account} {name} {line.side.value} {format_ore(line.amount.ore)}"
+
+
 def answer_lines(inst: Instance, answer: Answer) -> tuple[str, ...]:
     """The learner's answer as text lines, for the tutor's facts."""
     exercise, chart = inst.exercise, _context().chart
+    if exercise.typ == "kedja" and isinstance(answer, KedjaInput):
+        return tuple(f"Händelse {number}: {line}"
+                     for number, rows in enumerate(answer.steps, start=1)
+                     for line in (_row_text(chart, ln) for ln in parse_rows(list(rows))[0]))
     if exercise.typ in ("kontering", "hitta_felet", "avstamning"):
         lines, _ = parse_rows(_rows(answer))
         found = [f"{ln.account} {chart[ln.account].name if ln.account in chart else ''} "

@@ -94,6 +94,10 @@ texter:
   klass_ratt: "✓ {post}: {grupp}"
   klass_fel: "✗ {post}: you chose {vald}, but the right group is {grupp}."
   klass_ingen: "no group"
+  ratt_kedja: "This is how the events should be booked, with one verifikation for each event."
+  kedja_steg: "Event {nummer}"
+  kedja_ratt: "✓ Event {nummer} is booked correctly."
+  kedja_fel: "✗ Event {nummer} is not right."
 # Names of the figures in a calculation step, written as inside a sentence;
 # the app capitalises the first letter at the start of a line.
 berakningssteg:

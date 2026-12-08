@@ -87,6 +87,18 @@ ovningar:
       2: "En upplupen kostnad kan gälla en tjänst med moms. Momsen bokförs ändå inte nu, eftersom ingående moms dras av utifrån fakturan."
     regel: arl.2.4
     tips: "Ingående moms får dras av utifrån fakturan."
+  - id: m6.l2.e5
+    typ: kedja
+    kompetens: D1
+    niva: avancerad
+    uppgift: "Vid månadens slut periodiserar du nästa månads hyra. När nästa månad börjar ska hyran bli den månadens kostnad. Bokför båda händelserna."
+    steg:
+      - recept: forutbetald_kostnad
+      - recept: upplosning_forutbetald_hyra
+        koppling: {belopp_ore: belopp}
+        dagar: 1
+    regel: arl.2.4
+    tips: "Först flyttas hyran från 5010 till 1710. När nästa månad börjar flyttas den tillbaka till 5010."
 kontroll:
   - id: m6.l2.k1
     typ: kontering

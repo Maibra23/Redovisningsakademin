@@ -88,6 +88,18 @@ ovningar:
       2: "An accrued expense can concern a service with moms. The moms is still not booked now, because ingående moms is deducted on the basis of the invoice."
     regel: arl.2.4
     tips: "Ingående moms is deducted on the basis of the invoice."
+  - id: m6.l2.e5
+    typ: kedja
+    kompetens: D1
+    niva: avancerad
+    uppgift: "At the month's end you accrue next month's rent. When the next month starts, the rent becomes that month's expense. Book both events."
+    steg:
+      - recept: forutbetald_kostnad
+      - recept: upplosning_forutbetald_hyra
+        koppling: {belopp_ore: belopp}
+        dagar: 1
+    regel: arl.2.4
+    tips: "First the rent is moved from 5010 to 1710. When the next month starts it is moved back to 5010."
 kontroll:
   - id: m6.l2.k1
     typ: kontering

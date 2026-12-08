@@ -75,6 +75,14 @@ ovningar:
     recept: kortkop_kvitto
     regel: bfl.5.6
     tips: "Kostnaden och momsen ökar i debet. Hela beloppet dras från företagskontot."
+  - id: m1.l3.e5
+    typ: hitta_felet
+    kompetens: A2
+    niva: avancerad
+    uppgift: "Verifikationen nedan innehåller ett fel. Jämför den med underlaget och bokför en rättelseverifikation."
+    recept: kortkop_kvitto
+    regel: bfl.5.5
+    tips: "Avgör för varje rad om kontot ökar eller minskar och om sidan stämmer med det."
 kontroll:
   - id: m1.l3.k1
     typ: resonemang

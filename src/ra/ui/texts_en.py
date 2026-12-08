@@ -662,4 +662,8 @@ EN: dict[str, str] = {
     "debet": "debet (debit)",
     "kredit": "kredit (credit)",
     "Det viktigaste i lektionen": "Key points of the lesson",
+    # Kedja
+    "Bokför händelserna i ordning, med en verifikation för varje händelse.":
+        "Book the events in order, with one verifikation for each event.",
+    "Händelse {0}": "Event {0}",
 }

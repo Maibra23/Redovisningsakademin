@@ -28,6 +28,7 @@ class Treatment:
     text: str
     lines: tuple[VoucherLine, ...] = ()
     notes: tuple[str, ...] = ()
+    steps: tuple[tuple[str, tuple[VoucherLine, ...]], ...] = ()  # kedja: title and rows
 
 
 @dataclass(frozen=True)
@@ -143,6 +144,21 @@ def reconciliation_treatment(texts: FeedbackTexts, lines: tuple[VoucherLine, ...
                              differing: tuple[str, ...]) -> Treatment:
     """Avstämning: the lines that differ and the verifikation that closes the difference."""
     return Treatment(texts.texter.ratt_avstamning, lines, differing)
+
+
+def chain_treatment(texts: FeedbackTexts, chart: Chart, keys: tuple[RecipeResult, ...],
+                    grades: tuple[Grade, ...] = ()) -> Treatment:
+    """Kedja: the correct verifikation of every step; with the learner's grades, a line per
+    step saying whether it was right, then the notes on accepted alternative accounts."""
+    phrases = texts.texter
+    status = tuple(
+        (phrases.kedja_ratt if grade.correct else phrases.kedja_fel).format(nummer=number)
+        for number, grade in enumerate(grades, start=1))
+    alternatives = tuple(dict.fromkeys(note for key in keys
+                                       for note in kontering_treatment(texts, chart, key).notes))
+    steps = tuple((phrases.kedja_steg.format(nummer=number), key.voucher.lines)
+                  for number, key in enumerate(keys, start=1))
+    return Treatment(phrases.ratt_kedja, notes=status + alternatives, steps=steps)
 
 
 def rule_reference(rule: Rule) -> RuleReference:

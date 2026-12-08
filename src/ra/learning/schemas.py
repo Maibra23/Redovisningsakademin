@@ -12,7 +12,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Status = Literal["utkast", "publicerad"]
 ExerciseType = Literal[
-    "kontering", "berakning", "klassificering", "hitta_felet", "avstamning", "resonemang"
+    "kontering", "berakning", "klassificering", "hitta_felet", "avstamning", "resonemang",
+    "kedja",
 ]
 Difficulty = Literal["grund", "medel", "avancerad"]
 NormType = Literal["lag", "förordning", "allmänt råd", "vägledning", "myndighetsinformation"]
@@ -87,6 +88,17 @@ class ClassificationItem(_Content):
     konto: int | None = None
 
 
+class ChainStep(_Content):
+    """One transaction in a kedja: its recipe, narrowed parameters, parameters taken from
+    the step before (``koppling``: parameter name to that step's figure or parameter) and
+    its date as days after the first step."""
+
+    recept: NonEmpty
+    parametrar: dict[str, ParamSpec] = Field(default_factory=dict)
+    koppling: dict[str, NonEmpty] = Field(default_factory=dict)
+    dagar: int = Field(default=0, ge=0)
+
+
 class Exercise(_Content):
     """One exercise. Figures come from the recipe; content never holds a key amount.
 
@@ -96,6 +108,7 @@ class Exercise(_Content):
     klassificering lists ``poster`` and ``kategorier``.
     resonemang lists ``alternativ`` and the index of the right one in ``ratt``, and
     in ``forklaringar`` why each wrong alternative is wrong, by its index.
+    kedja lists two or more ``steg``, each booked as its own verifikation.
     """
 
     id: NonEmpty
@@ -115,12 +128,19 @@ class Exercise(_Content):
     alternativ: tuple[NonEmpty, ...] = ()
     ratt: int | None = None
     forklaringar: dict[int, NonEmpty] = Field(default_factory=dict)
+    steg: tuple[ChainStep, ...] = ()
 
     @model_validator(mode="after")
     def _fields_for_type(self) -> "Exercise":
         needs_recipe = self.typ in ("kontering", "berakning", "hitta_felet")
         if needs_recipe and not self.recept:
             raise ValueError(f"{self.typ} needs a recept")
+        if self.typ == "kedja" and (len(self.steg) < 2 or self.recept):
+            raise ValueError("kedja needs at least two steg and no recept of its own")
+        if self.steg and self.typ != "kedja":
+            raise ValueError("only kedja has steg")
+        if self.steg and self.steg[0].koppling:
+            raise ValueError("the first steg has no step before it to take values from")
         if self.typ == "berakning" and not self.svar:
             raise ValueError("berakning needs svar (the recipe figure to compute)")
         if self.typ == "klassificering":
@@ -338,6 +358,10 @@ class FeedbackPhrases(_Content):
     klass_ratt: NonEmpty
     klass_fel: NonEmpty
     klass_ingen: NonEmpty
+    ratt_kedja: NonEmpty
+    kedja_steg: NonEmpty
+    kedja_ratt: NonEmpty
+    kedja_fel: NonEmpty
 
 
 class FeedbackTexts(_Content):
