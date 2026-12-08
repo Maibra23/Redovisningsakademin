@@ -726,6 +726,13 @@ EN: dict[str, str] = {
     "Ditt svar": "Your answer",
     "Inget svar.": "No answer.",
     "Försöket gjordes {0}.": "The attempt was made on {0}.",
+    # Rapportera fel by e-mail
+    "Rapportera fel via e-post": "Report an error by e-mail",
+    "Rapportera fel i övningen": "Report an error in this exercise",
+    "Har du hittat ett fel? Skriv ett ärende på GitHub. Har du inget konto där kan du skicka "
+    "ett e-postmeddelande i stället. Meddelandet innehåller sidan men inte din sparkod.":
+        "Found an error? Open an issue on GitHub. If you have no account there, you can send "
+        "an e-mail instead. The message names the page but not your sparkod.",
     # Simulator months
     "Månad": "Month",
     "{0} börjar där förra månaden slutade. De ingående balanserna är appens facit för förra "

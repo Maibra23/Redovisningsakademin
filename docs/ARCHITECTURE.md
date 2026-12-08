@@ -372,7 +372,7 @@ No tests for interface details, queries, services or the model's wording. No cov
 
 ## 12. Security and privacy
 
-No personal data, no trackers. Secrets only in Streamlit secrets. SQL through SQLAlchemy parameters. Learner text (verifikation text, tutor questions) is length limited and shown as plain text. The sparkod is stored hashed. Model calls are capped.
+No personal data, no trackers. Secrets only in Streamlit secrets. SQL through SQLAlchemy parameters. Rapportera fel has two ways: the GitHub issues link, and, when the owner sets `REPORT_EMAIL`, a mailto link built by `services/report.py` with the page (sidebar and Om appen) or the exercise id and seed (under the feedback of an exercise) in the subject and body. Nothing is stored, no form collects data and the sparkod is never put in the message; the learner sends it from their own mail program. Learner text (verifikation text, tutor questions) is length limited and shown as plain text. The sparkod is stored hashed. Model calls are capped.
 
 ## 13. Deployment
 

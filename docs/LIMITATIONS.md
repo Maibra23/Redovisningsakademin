@@ -61,6 +61,7 @@ Version 1.0. What the app does not do, what it simplifies, and the risks of runn
 
 ## Running the app
 
+* **Rapportera fel by e-mail.** The e-mail way appears only when the owner sets `REPORT_EMAIL`; no address is set in the repository. It opens the learner's own mail program, so a learner without one, for example on a shared computer, still needs GitHub.
 * **Sparkod in the address.** Anyone who gets the link can open that progress. Accepted because no personal data is stored; the "Om appen och integritet" page and Inställningar say so. After the first answer a notice on every page asks the learner to bookmark the page; a learner who closes the tab before that still loses the progress.
 * **PostgreSQL not verified end to end by the build.** Storage and the learner flow were verified locally on SQLite. The check against Supabase PostgreSQL is the owner's deployment step.
 * **Free hosting.** Streamlit Community Cloud puts the app to sleep when it is idle, so the first visit after a quiet period waits for a cold start. `keep_warm.yml` requests the app during European daytime to reduce this, once the `APP_URL` secret is set.

@@ -987,7 +987,8 @@ Done when: the script prints a table for the local database and documents its
 use in the README.
 ```
 
-### [ ] W3.7 Error reports without a GitHub account (2 h)
+### [x] W3.7 Error reports without a GitHub account (2 h)
+Result: `services/report.py` builds a mailto link from the setting `REPORT_EMAIL` (page, or exercise id and seed; no sparkod); shown in the sidebar, on Om appen and under an exercise's feedback. Checked in the browser with a placeholder address. The owner sets the real address in Streamlit secrets; until then only the GitHub link shows.
 ```text
 Read DEVELOPMENT.md (rule 8).
 Task W3.7: give "Rapportera fel" a second way that needs no GitHub account (a

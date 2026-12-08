@@ -11,7 +11,7 @@ from collections.abc import Callable
 
 import streamlit as st
 
-from ra.services import practice
+from ra.services import practice, report
 from ra.services.views import (
     AvstamningInput,
     ExerciseView,
@@ -202,3 +202,6 @@ def exercise_body(learner_id: uuid.UUID, view: ExerciseView, lang: str, *, hints
     stored = st.session_state.get(result_key)
     if stored is not None:
         show_result(stored, view, lang)
+        email = report.mailto("övning", view.exercise_id, view.seed)
+        if email is not None:
+            st.link_button(t("Rapportera fel i övningen"), email, icon=":material/mail:")

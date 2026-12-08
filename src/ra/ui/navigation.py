@@ -10,6 +10,7 @@ from functools import partial
 
 import streamlit as st
 
+from ra.services import report
 from ra.ui.i18n import t
 from ra.ui.pages import (
     installningar,
@@ -116,4 +117,7 @@ def build_navigation() -> st.Page:
     with st.sidebar:
         st.page_link(about, label=t("Om appen och integritet"))
         st.link_button(t("Rapportera fel"), om_appen.ISSUES_URL)
+        email = report.mailto(selected.url_path or "oversikt")
+        if email is not None:
+            st.link_button(t("Rapportera fel via e-post"), email, icon=":material/mail:")
     return selected

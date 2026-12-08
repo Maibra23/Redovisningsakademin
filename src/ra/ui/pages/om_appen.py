@@ -2,6 +2,7 @@
 
 import streamlit as st
 
+from ra.services import report
 from ra.ui.i18n import t
 from ra.ui.theme import card, info_box, page_title
 
@@ -45,4 +46,10 @@ def render() -> None:
             "Kontrollera alltid aktuella regler innan du tillämpar dem i ett företag."
         )
     )
+    st.write(t("Har du hittat ett fel? Skriv ett ärende på GitHub. Har du inget konto där kan "
+               "du skicka ett e-postmeddelande i stället. Meddelandet innehåller sidan men "
+               "inte din sparkod."))
     st.link_button(t("Rapportera fel"), ISSUES_URL)
+    email = report.mailto("om-appen")
+    if email is not None:
+        st.link_button(t("Rapportera fel via e-post"), email, icon=":material/mail:")
