@@ -78,6 +78,8 @@ kontroll:
     fraga: "A liability decreases. On which side do you book the decrease?"
     alternativ: ["Debet (debit)", "Kredit (credit)"]
     ratt: 0
+    forklaringar:
+      1: "Liabilities increase in kredit. A decrease is booked on the opposite side, that is in debet."
     regel: bfl.5.1
     tips: "Liabilities increase in kredit. A decrease is booked on the opposite side."
   - id: m1.l3.k2

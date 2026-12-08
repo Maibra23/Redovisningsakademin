@@ -58,6 +58,9 @@ ovningar:
       - "The assets decrease and equity increases by the same amount"
       - "The liabilities decrease and the assets increase by the same amount"
     ratt: 0
+    forklaringar:
+      1: "Equity is not affected when a debt is paid. The money in the bank decreases and the debt to the supplier decreases by the same amount."
+      2: "The assets do not increase. The money leaves the business account, so the assets decrease while the liability decreases."
     regel: arl.3.1
     tips: "The money in the bank is an asset. What happens to the debt when it is paid?"
   - id: m1.l2.e3
@@ -87,6 +90,9 @@ kontroll:
       - "Only the assets increase"
       - "The liabilities decrease by the invoice amount"
     ratt: 0
+    forklaringar:
+      1: "The receivable increases the assets, but something must increase by the same amount on the other side. The revenue increases equity and the moms is a liability to the state."
+      2: "No debt is paid when the invoice is sent. The liabilities increase instead, because the moms is to be paid to Skatteverket."
     regel: arl.3.1
     tips: "The revenue increases equity and the moms is a liability. Together they equal the receivable."
   - id: m1.l2.k2

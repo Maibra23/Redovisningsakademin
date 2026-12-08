@@ -56,6 +56,9 @@ ovningar:
       - "Kassa och bank ökar"
       - "Balansräkningen påverkas inte"
     ratt: 0
+    forklaringar:
+      1: "Pengarna lämnar banken när kostnaden betalas, så kassa och bank minskar. Samtidigt minskar årets resultat."
+      2: "Balansräkningen påverkas på två ställen. Kassa och bank minskar, och årets resultat i eget kapital minskar lika mycket."
     regel: arl.3.1
     tips: "Kostnaden minskar resultatet, som ingår i eget kapital."
   - id: m6.l4.e3
@@ -76,6 +79,9 @@ ovningar:
       - "Pengarna på banken vid periodens slut"
       - "Summan av alla tillgångar"
     ratt: 0
+    forklaringar:
+      1: "Pengarna på banken visas i balansräkningen under kassa och bank. Rörelseresultatet är ett resultat i resultaträkningen."
+      2: "Summan av tillgångarna står i balansräkningen. Rörelseresultatet visar vad den vanliga verksamheten har gett före finansiella poster och skatt."
     regel: arl.3.1
     tips: "Rörelsen är företagets vanliga verksamhet."
   - id: m6.l4.e5
@@ -103,6 +109,9 @@ kontroll:
       - "Summa intäkter är lika med summa kostnader"
       - "Kassa och bank är lika med eget kapital"
     ratt: 0
+    forklaringar:
+      1: "Intäkter och kostnader hör till resultaträkningen, och de är sällan lika stora. Skillnaden mellan dem är årets resultat."
+      2: "Kassa och bank är bara en av tillgångarna. Det är summan av alla tillgångar som är lika med summan av eget kapital och skulder."
     regel: arl.3.1
     tips: "Tänk på bokföringsekvationen."
   - id: m6.l4.k2

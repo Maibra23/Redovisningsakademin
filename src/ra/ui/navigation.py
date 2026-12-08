@@ -77,7 +77,7 @@ def build_pages() -> dict[str, tuple[str, st.Page, Render]]:
     """Every page by url path: its section, the st.Page and the function that draws it."""
     pages: dict[str, tuple[str, st.Page, Render]] = {}
     linked: dict[str, Render] = {
-        "lektioner": lambda: lektioner.render(pages["regelbibliotek"][1]),
+        "lektioner": lambda: lektioner.render(pages["regelbibliotek"][1], pages["ovningar"][1]),
     }
     for group, path, title, sentence in PLACEHOLDERS:
         render = linked.get(path) or _render_for(path, group, title, sentence)

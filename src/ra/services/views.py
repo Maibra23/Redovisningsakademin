@@ -104,6 +104,7 @@ class ExerciseView:
     document: DocumentView | None = None
     question: str = ""
     options: tuple[str, ...] = ()
+    option_order: tuple[int, ...] = ()  # indices into options, in the order they are shown
     categories: tuple[str, ...] = ()
     items: tuple[str, ...] = ()
     booked: VoucherView | None = None

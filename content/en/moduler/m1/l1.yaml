@@ -46,6 +46,9 @@ ovningar:
       - "The sales manager planning next month's campaign"
       - "The stock manager who orders new goods"
     ratt: 0
+    forklaringar:
+      1: "The sales manager works in the company and can get the internal figures needed. Financial accounting (extern redovisning) is for readers outside the company."
+      2: "The stock manager also works in the company. An external reader is outside the company, for example a bank, a supplier or Skatteverket."
     regel: arl.2.1
     tips: "External means outside the company. Who is outside and needs to trust the figures?"
   - id: m1.l1.e2
@@ -83,6 +86,9 @@ ovningar:
       - "Revenue and expenses during a period"
       - "All verifikationer in number order"
     ratt: 0
+    forklaringar:
+      1: "Revenue and expenses for a period are shown in the resultaträkning (income statement). The balansräkning shows the position at a point in time."
+      2: "The verifikationer in number order are the grundbokföring (journal). The balansräkning summarises assets, equity and liabilities."
     regel: arl.3.1
     tips: "The balansräkning is a snapshot. The resultaträkning describes a period."
 kontroll:
@@ -96,6 +102,9 @@ kontroll:
       - "The company should be able to choose the figures that look best"
       - "The rules only apply to large listed companies"
     ratt: 0
+    forklaringar:
+      1: "The rules exist to prevent exactly that. If every company chose its figures freely, nobody outside the company could trust the reports."
+      2: "Bokföringslagen (the Bookkeeping Act) applies to every company with a duty to keep accounts, small limited companies included. The reports must be trustworthy whatever the size of the company."
     regel: bfl.4.2
     tips: "Think about who reads the reports and what they need."
   - id: m1.l1.k2

@@ -79,6 +79,9 @@ ovningar:
       - "2440 Leverantörsskulder"
       - "3001 Försäljning inom Sverige, 25 % moms"
     ratt: 0
+    forklaringar:
+      1: "2440 Leverantörsskulder is a liability to suppliers in kontoklass 2. Money in the bank is an asset and belongs in kontoklass 1."
+      2: "3001 is a revenue account for sales. The money that comes in is booked on an asset account, 1930."
     regel: arl.3.1
     tips: "Money in the bank is an asset. Assets are in kontoklass 1."
 kontroll:
@@ -99,5 +102,8 @@ kontroll:
     fraga: "Which kontoklass is used for salaries?"
     alternativ: ["Kontoklass 7", "Kontoklass 3", "Kontoklass 2"]
     ratt: 0
+    forklaringar:
+      1: "Kontoklass 3 holds revenue from sales. Salaries are a personnel expense and are booked in kontoklass 7."
+      2: "Kontoklass 2 holds equity and liabilities. The skatteavdrag is booked there as a liability, but the salary expense itself belongs in kontoklass 7."
     regel: arl.3.1
     tips: "Salaries are a staff expense."

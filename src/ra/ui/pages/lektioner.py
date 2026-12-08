@@ -2,8 +2,10 @@
 
 Förklara (the four fields and the rules), Visa (worked example with
 underlag, verifikation and the effect on the reports), Gör (exercises with
-new numbers and tips) and Kontroll (a short check without tips). Layout and
-widgets only; the content and the progress come from services.lessons.
+new numbers and tips) and Kontroll (a short check without tips). Exercises
+answered right are marked, and a finished lesson leads on to the next lesson
+and to Övningar. Layout and widgets only; the content and the progress come
+from services.lessons.
 """
 
 import uuid
@@ -19,6 +21,7 @@ from ra.ui.components.exercise import exercise_body, forget_instance, stored_res
 from ra.ui.components.report_effect import effect_table
 from ra.ui.components.voucher import voucher_table
 from ra.ui.i18n import get_lang, t
+from ra.ui.pages.ovningar import SKILL_KEY
 from ra.ui.theme import info_box, page_title
 
 SELECTED_KEY = "lektion_vald"
@@ -107,34 +110,71 @@ def _replace(slot: str, exercise_id: str, seed: int) -> None:
 
 
 @st.fragment
-def _slot(learner_id: uuid.UUID, lang: str, exercise_id: str, hints: bool, context: str) -> None:
+def _slot(learner_id: uuid.UUID, lang: str, exercise_id: str, hints: bool, context: str,
+          known_correct: bool) -> None:
+    """One exercise. Its first right answer reruns the whole page, so the marks in the
+    picker and the end of the lesson show at once."""
     slot = SLOT_PREFIX + exercise_id
     view = practice.start_exercise(lang, exercise_id, st.session_state.get(slot))
     st.session_state[slot] = view.seed
+    before = stored_result(view)
     exercise_body(learner_id, view, lang, hints=hints, context=context,
                   on_new=partial(_replace, slot, view.exercise_id, view.seed))
     result = stored_result(view)
+    just_right = result is not None and result.feedback.correct and result is not before
+    if just_right and not known_correct:
+        st.rerun()
     if context == lessons.KONTROLL and result is not None and result.feedback.correct:
         st.success(t("Rätt på kontrollen."), icon=":material/check_circle:")
 
 
+def _mark(text: str, right: bool) -> str:
+    return t("{0} (✓ rätt)", text) if right else text
+
+
 def _practise(learner_id: uuid.UUID, lang: str, view: LessonView) -> None:
-    numbers = list(range(len(view.exercise_ids)))
-    chosen = st.radio(t("Övning"), numbers, horizontal=True, key=f"gor_{view.lesson_id}",
-                      format_func=lambda i: t("Övning {0}", i + 1))
-    _slot(learner_id, lang, view.exercise_ids[chosen], True, practice.CONTEXT)
+    ids = view.exercise_ids
+    chosen = st.radio(t("Övning"), list(range(len(ids))), horizontal=True,
+                      key=f"gor_{view.lesson_id}",
+                      format_func=lambda i: _mark(t("Övning {0}", i + 1),
+                                                  ids[i] in view.correct_ids))
+    exercise_id = ids[chosen]
+    _slot(learner_id, lang, exercise_id, True, practice.CONTEXT,
+          exercise_id in view.correct_ids)
 
 
-def _check(learner_id: uuid.UUID, lang: str, view: LessonView) -> None:
+def _next_steps(view: LessonView, practice_page: st.Page) -> None:
+    with st.container(border=True):
+        st.subheader(t("Lektionen är klar"), anchor=False)
+        if view.next_lesson is not None:
+            st.write(t("Nästa lektion är {0}.", view.next_lesson.title))
+        else:
+            st.write(t("Det här var den sista lektionen. Öva vidare med nya siffror."))
+        next_col, practise_col = st.columns(2)
+        if view.next_lesson is not None:
+            next_col.button(t("Nästa lektion"), type="primary", width="stretch",
+                            icon=":material/arrow_forward:", on_click=_open,
+                            args=(view.next_lesson.lesson_id,))
+        if view.practice_skill is not None and practise_col.button(
+                t("Öva på färdigheten"), width="stretch", icon=":material/fitness_center:"):
+            st.session_state[SKILL_KEY] = view.practice_skill
+            st.switch_page(practice_page)
+
+
+def _check(learner_id: uuid.UUID, lang: str, view: LessonView, practice_page: st.Page) -> None:
     info_box(t("Kontrollen har inga tips. Lektionen är klar när du har svarat rätt på "
                "varje fråga i kontrollen."))
     for number, exercise_id in enumerate(view.check_ids, start=1):
+        right = exercise_id in view.correct_ids
         if len(view.check_ids) > 1:
-            st.subheader(t("Fråga {0}", number), anchor=False)
-        _slot(learner_id, lang, exercise_id, False, lessons.KONTROLL)
+            st.subheader(_mark(t("Fråga {0}", number), right), anchor=False)
+        _slot(learner_id, lang, exercise_id, False, lessons.KONTROLL, right)
+    if view.done:
+        _next_steps(view, practice_page)
 
 
-def _lesson(learner_id: uuid.UUID, lang: str, lesson_id: str, rules_page: st.Page) -> None:
+def _lesson(learner_id: uuid.UUID, lang: str, lesson_id: str, rules_page: st.Page,
+            practice_page: st.Page) -> None:
     try:
         view = lessons.lesson(learner_id, lang, lesson_id)
     except lessons.LessonError:
@@ -149,7 +189,8 @@ def _lesson(learner_id: uuid.UUID, lang: str, lesson_id: str, rules_page: st.Pag
         st.success(t("Du har klarat kontrollen i den här lektionen."),
                    icon=":material/check_circle:")
     explain, show, practise, check = st.tabs(
-        [t("1 Förklara"), t("2 Visa"), t("3 Gör"), t("4 Kontroll")])
+        [t("1 Förklara"), t("2 Visa"), t("3 Gör"), t("4 Kontroll")],
+        key=f"steg_{view.lesson_id}")
     with explain:
         _explain(view, rules_page)
     with show:
@@ -157,14 +198,14 @@ def _lesson(learner_id: uuid.UUID, lang: str, lesson_id: str, rules_page: st.Pag
     with practise:
         _practise(learner_id, lang, view)
     with check:
-        _check(learner_id, lang, view)
+        _check(learner_id, lang, view, practice_page)
 
 
-def render(rules_page: st.Page) -> None:
+def render(rules_page: st.Page, practice_page: st.Page) -> None:
     lang = get_lang()
     learner_id = learner.get_or_create()
     selected = st.session_state.get(SELECTED_KEY)
     if selected:
-        _lesson(learner_id, lang, selected, rules_page)
+        _lesson(learner_id, lang, selected, rules_page, practice_page)
     else:
         _overview(learner_id, lang)

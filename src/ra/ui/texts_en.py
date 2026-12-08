@@ -616,4 +616,18 @@ EN: dict[str, str] = {
     "Simulatorn har börjat om med nya belopp.": "The simulator has started over with new amounts.",
     "Din progression är raderad. Du har fått en ny sparkod.":
         "Your progress is deleted. You have a new sparkod.",
+    # Bookmark notice
+    "Spara din progression": "Save your progress",
+    "Det du gör sparas i adressen till den här sidan. Spara sidan som bokmärke nu, annars hittar "
+    "du inte tillbaka till din progression. Länken finns också under Inställningar.":
+        "What you do is saved in the address of this page. Bookmark the page now, or you will "
+        "not find your way back to your progress. The link is also under Settings.",
+    "Jag har sparat länken": "I have saved the link",
+    # Lesson marks and next steps
+    "{0} (✓ rätt)": "{0} (✓ right)",
+    "Lektionen är klar": "The lesson is done",
+    "Det här var den sista lektionen. Öva vidare med nya siffror.":
+        "This was the last lesson. Keep practising with new numbers.",
+    "Nästa lektion": "Next lesson",
+    "Öva på färdigheten": "Practise the skill",
 }

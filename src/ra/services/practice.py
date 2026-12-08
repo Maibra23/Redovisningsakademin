@@ -205,6 +205,14 @@ def with_story(document: DocumentView, story: Story) -> DocumentView:
                    text=f"{text.situation} {document.text}".strip(), rows=rows)
 
 
+def _option_order(exercise_id: str, seed: int, count: int) -> tuple[int, ...]:
+    """The alternativ in an order drawn from the instance, so the right one has no fixed
+    place; the radio returns the content index, so grading is unchanged."""
+    order = list(range(count))
+    random.Random(f"{exercise_id}:{seed}").shuffle(order)
+    return tuple(order)
+
+
 def _exercise_view(lang: str, inst: Instance) -> ExerciseView:
     exercise, lib, chart = inst.exercise, library(lang), _context().chart
     document = None
@@ -220,6 +228,7 @@ def _exercise_view(lang: str, inst: Instance) -> ExerciseView:
         exercise_id=exercise.id, seed=inst.seed, typ=exercise.typ, skill_id=exercise.kompetens,
         difficulty=exercise.niva, instruction=exercise.uppgift or "", hint=exercise.tips,
         document=document, question=exercise.fraga or "", options=exercise.alternativ,
+        option_order=_option_order(exercise.id, inst.seed, len(exercise.alternativ)),
         categories=exercise.kategorier, items=tuple(p.text for p in exercise.poster),
         booked=voucher_view(chart, inst.planted.booked.lines) if inst.planted else None,
         statement=_statement_views(inst.task.statement) if inst.task else (),
@@ -332,6 +341,7 @@ def totals(rows: Sequence[RowInput]) -> VoucherView:
 class Graded:
     grade: Grade
     treatment: feedback.Treatment
+    what: str | None = None
 
 
 def feedback_texts(lang: str) -> FeedbackTexts:
@@ -365,7 +375,8 @@ def _treatment(texts: FeedbackTexts, inst: Instance) -> feedback.Treatment:
     if exercise.typ == "kontering":
         return feedback.kontering_treatment(texts, chart, _required(inst.generated, inst).result)
     if exercise.typ == "berakning":
-        return feedback.amount_treatment(texts, _expected_amount(inst))
+        steps = _required(inst.generated, inst).result.steps.get(exercise.svar or "", ())
+        return feedback.amount_treatment(texts, _expected_amount(inst), steps)
     if exercise.typ == "klassificering":
         return feedback.classification_treatment(
             texts, {p.text: p.kategori for p in exercise.poster})
@@ -402,13 +413,15 @@ def _grade_berakning(texts: FeedbackTexts, inst: Instance, answer: Answer) -> Gr
 def _grade_klassificering(texts: FeedbackTexts, inst: Instance, answer: Answer) -> GradeOutcome:
     expected = {p.text: p.kategori for p in inst.exercise.poster}
     given = dict(answer) if isinstance(answer, Mapping) else {}
-    return Graded(grade_classification(given, expected), _treatment(texts, inst))
+    return Graded(grade_classification(given, expected),
+                  feedback.classification_treatment(texts, expected, given))
 
 
 def _grade_resonemang(texts: FeedbackTexts, inst: Instance, answer: Answer) -> GradeOutcome:
     right = _required(inst.exercise.ratt, inst)
-    return Graded(grade_choice(answer if isinstance(answer, int) else None, right),
-                  _treatment(texts, inst))
+    chosen = answer if isinstance(answer, int) else None
+    explanation = inst.exercise.forklaringar.get(chosen) if chosen is not None else None
+    return Graded(grade_choice(chosen, right), _treatment(texts, inst), explanation)
 
 
 def _grade_hitta_felet(texts: FeedbackTexts, inst: Instance, answer: Answer) -> GradeOutcome:
@@ -506,7 +519,7 @@ def grade_item(lang: str, exercise_id: str, seed: int, answer: Answer) -> ItemGr
     graded = (outcome if isinstance(outcome, Graded)
               else Graded(Grade(False), _treatment(texts, inst)))
     built = feedback.build(graded.grade, inst.exercise, library(lang).rules[inst.exercise.regel],
-                           texts, graded.treatment)
+                           texts, graded.treatment, graded.what)
     return ItemGrade(inst.exercise, graded.grade, feedback_view(_context().chart, built),
                      () if isinstance(outcome, Graded) else outcome)
 
@@ -544,7 +557,7 @@ def submit(learner_id: uuid.UUID, exercise_id: str, seed: int, answer: Answer,
         return SubmitResult(problems=graded)
     exercise, lib, on_date = inst.exercise, library(lang), today()
     built = feedback.build(graded.grade, exercise, lib.rules[exercise.regel], feedback_texts(lang),
-                           graded.treatment)
+                           graded.treatment, graded.what)
     with new_session() as session, session.begin():
         recorded = record_graded(session, learner_id, exercise, seed, graded.grade, hints_used,
                                  context, on_date)

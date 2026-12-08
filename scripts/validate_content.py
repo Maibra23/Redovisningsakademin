@@ -129,8 +129,27 @@ def _check_recipe_run(ctx: recipes.RecipeContext, library: ContentLibrary, name:
     svar = exercise.svar if exercise else None
     if svar is not None and not isinstance(result.figures.get(svar), Money):
         errors.append(f"{where}: svar {svar} is not an amount the recipe produces")
+    elif svar is not None:
+        errors += _check_steps(library, result, svar, where)
     template_id = (exercise.dokument if exercise else None) or name
     return errors + _check_template(library, template_id, dict(result.figures), where)
+
+
+def _check_steps(library: ContentLibrary, result: recipes.RecipeResult, svar: str,
+                 where: str) -> list[str]:
+    """A beräkning shows how its amount is reached: the recipe has steps for the figure,
+    the last step gives the key, and every step has a name in feedback.yaml."""
+    steps = result.steps.get(svar, ())
+    if not steps:
+        return [f"{where}: the recipe has no calculation steps for {svar}"]
+    errors = []
+    if steps[-1].result != result.figures[svar]:
+        errors.append(f"{where}: the last calculation step for {svar} does not give the key")
+    names = library.feedback.berakningssteg if library.feedback else {}
+    used = {name for step in steps for name in (step.name, step.left_name, step.right_name)}
+    errors += [f"{where}: feedback.yaml has no name for the calculation figure {name}"
+               for name in sorted(used - set(names) - {""})]
+    return errors
 
 
 def check_recipes(ctx: recipes.RecipeContext, library: ContentLibrary) -> list[str]:
@@ -143,6 +162,11 @@ def check_exercise(ctx: recipes.RecipeContext, library: ContentLibrary,
                    exercise: Exercise) -> list[str]:
     errors = [f"exercise {exercise.id}: unknown account {item.konto}"
               for item in exercise.poster if item.konto is not None and item.konto not in ctx.chart]
+    if exercise.typ == "resonemang":
+        unexplained = (set(range(len(exercise.alternativ))) - {exercise.ratt}
+                       - set(exercise.forklaringar))
+        errors += [f"exercise {exercise.id}: alternativ {index} has no forklaring"
+                   for index in sorted(unexplained)]
     if exercise.recept is None:
         return errors
     if exercise.recept not in recipes.recipe_names():
@@ -170,7 +194,9 @@ def _mirror_diffs(english: Any, swedish: Any, where: str, text: bool) -> list[st
             return [f"{where}: keys differ from the Swedish source"]
         return [diff for key, value in swedish.items()
                 for diff in _mirror_diffs(english[key], value, f"{where}.{key}",
-                                          key in MIRROR_TEXT_KEYS or where.endswith("texter"))]
+                                          key in MIRROR_TEXT_KEYS
+                                          or where.endswith(("texter", "berakningssteg",
+                                                             "forklaringar")))]
     if isinstance(swedish, list):
         if not isinstance(english, list) or len(english) != len(swedish):
             return [f"{where}: list length differs from the Swedish source"]

@@ -84,7 +84,7 @@ def _answer_klassificering(view: ExerciseView, key: str) -> object:
 
 def _answer_resonemang(view: ExerciseView, key: str) -> object:
     st.write(view.question)
-    return st.radio(t("Alternativ"), range(len(view.options)), index=None,
+    return st.radio(t("Alternativ"), view.option_order, index=None,
                     format_func=lambda i: view.options[i], key=f"val_{key}")
 
 

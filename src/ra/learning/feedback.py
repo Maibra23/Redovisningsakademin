@@ -4,18 +4,20 @@ Parts 1 and 2 come from the most telling error code (texts in
 content/feedback.yaml); without a matching code the general text is used,
 so a wrong answer always gets all five parts. Part 3 is built from the
 engine's key, part 4 from the exercise's rule entry and part 5 from its tip.
-Accepted alternative accounts are named in part 3 for right and wrong answers.
+Accepted alternative accounts are named in part 3 for right and wrong answers,
+and so are the calculation steps of a beräkning.
 """
 
 from collections.abc import Mapping
 from dataclasses import dataclass
+from fractions import Fraction
 
 from ra.core.chart import Chart
 from ra.core.formatting import format_ore
 from ra.core.money import Money
 from ra.core.voucher import VoucherLine
 from ra.learning.grading import Grade
-from ra.learning.recipes import RecipeResult
+from ra.learning.recipes import CalcStep, Operation, RecipeResult, percent_text
 from ra.learning.schemas import Exercise, FeedbackTexts, Rule
 
 
@@ -65,17 +67,71 @@ def kontering_treatment(texts: FeedbackTexts, chart: Chart, key: RecipeResult) -
     return Treatment(texts.texter.ratt_kontering, key.voucher.lines, notes)
 
 
-def amount_treatment(texts: FeedbackTexts, expected: Money) -> Treatment:
-    return Treatment(texts.texter.ratt_belopp.format(belopp=format_ore(expected.ore)))
+def _step_value(value: Money | Fraction | int) -> str:
+    if isinstance(value, Money):
+        return format_ore(value.ore)
+    if isinstance(value, Fraction):
+        return percent_text(value)
+    return str(value)
+
+
+def _step_template(texts: FeedbackTexts, step: CalcStep) -> str:
+    phrases = texts.texter
+    if step.operation is Operation.MONTHS:
+        rounded = isinstance(step.right, int) and step.left.ore % step.right != 0
+        return phrases.steg_manader_avrundat if rounded else phrases.steg_manader
+    return {Operation.PERCENT: phrases.steg_procent,
+            Operation.VAT_IN_GROSS: phrases.steg_moms_i_brutto,
+            Operation.MINUS: phrases.steg_minus, Operation.PLUS: phrases.steg_plus}[step.operation]
+
+
+def _named(texts: FeedbackTexts, name: str, value: str) -> str:
+    """"bruttolön 52 800,00 kr"; a rate or a number of months has no name."""
+    return f"{texts.berakningssteg.get(name, name)} {value}" if name else value
+
+
+def calculation_lines(texts: FeedbackTexts, steps: tuple[CalcStep, ...]) -> tuple[str, ...]:
+    """"Så räknas beloppet:" and one line per step, with the recipe's own values."""
+    if not steps:
+        return ()
+    lines = [texts.texter.rakna_sa]
+    for step in steps:
+        name = texts.berakningssteg.get(step.name, step.name)
+        base = percent_text(100 + step.right) if isinstance(step.right, Fraction) else ""
+        lines.append(_step_template(texts, step).format(
+            namn=name[:1].upper() + name[1:],
+            belopp=_named(texts, step.left_name, format_ore(step.left.ore)),
+            varde=_named(texts, step.right_name, _step_value(step.right)), bas=base,
+            resultat=format_ore(step.result.ore)))
+    return tuple(lines)
+
+
+def amount_treatment(texts: FeedbackTexts, expected: Money,
+                     steps: tuple[CalcStep, ...] = ()) -> Treatment:
+    return Treatment(texts.texter.ratt_belopp.format(belopp=format_ore(expected.ore)),
+                     notes=calculation_lines(texts, steps))
 
 
 def choice_treatment(texts: FeedbackTexts, alternative: str) -> Treatment:
     return Treatment(texts.texter.ratt_val.format(svar=alternative))
 
 
-def classification_treatment(texts: FeedbackTexts, expected: Mapping[str, str]) -> Treatment:
-    notes = tuple(f"{item}: {category}" for item, category in expected.items())
-    return Treatment(texts.texter.ratt_klassificering, notes=notes)
+def classification_treatment(texts: FeedbackTexts, expected: Mapping[str, str],
+                             given: Mapping[str, str | None] | None = None) -> Treatment:
+    """The right group per item; with the learner's answer, each item is marked right or
+    wrong and the number placed right is counted. Grading stays all or nothing."""
+    phrases = texts.texter
+    if given is None:
+        notes = tuple(f"{item}: {category}" for item, category in expected.items())
+        return Treatment(phrases.ratt_klassificering, notes=notes)
+    right = sum(given.get(item) == category for item, category in expected.items())
+    notes = tuple(
+        phrases.klass_ratt.format(post=item, grupp=category) if given.get(item) == category
+        else phrases.klass_fel.format(post=item, vald=given.get(item) or phrases.klass_ingen,
+                                      grupp=category)
+        for item, category in expected.items())
+    count = phrases.klass_antal.format(ratt=right, antal=len(expected))
+    return Treatment(f"{count} {phrases.ratt_klassificering}", notes=notes)
 
 
 def correction_treatment(texts: FeedbackTexts, lines: tuple[VoucherLine, ...]) -> Treatment:
@@ -95,15 +151,19 @@ def rule_reference(rule: Rule) -> RuleReference:
 
 
 def build(grade: Grade, exercise: Exercise, rule: Rule, texts: FeedbackTexts,
-          treatment: Treatment) -> Feedback:
-    """Assemble the feedback for one graded answer."""
+          treatment: Treatment, what: str | None = None) -> Feedback:
+    """Assemble the feedback for one graded answer.
+
+    ``what`` replaces part 1 when the answer itself says what was wrong, as the
+    explanation of a chosen wrong alternative in a resonemang does.
+    """
     reference = rule_reference(rule)
     codes = tuple(code.value for code in grade.codes)
     if grade.correct:
         return Feedback(True, texts.texter.ratt, "", "", treatment, reference, exercise.tips)
     main = texts.koder.get(codes[0]) if codes else None
     entry = main or texts.allmant
-    what = entry.vad
+    what = what or entry.vad
     others = [texts.koder[c].rubrik for c in codes[1:] if c in texts.koder]
     if main is not None and others:
         what = f"{what} {texts.texter.fler_fel.format(fel=', '.join(others).lower())}"

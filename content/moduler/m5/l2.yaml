@@ -69,6 +69,9 @@ ovningar:
       - "Den 25 mars"
       - "Den 12 februari"
     ratt: 0
+    forklaringar:
+      1: "Fristen räknas inte från utbetalningsdagen. De flesta företag lämnar arbetsgivardeklarationen den 12 i månaden efter löneutbetalningen."
+      2: "Den 12 februari är före löneutbetalningen. Deklarationen gäller lönen som betalades i februari och lämnas månaden efter."
     regel: skv.arbetsgivardeklaration
     tips: "De flesta företag deklarerar den 12 i månaden efter löneutbetalningen."
   - id: m5.l2.e5

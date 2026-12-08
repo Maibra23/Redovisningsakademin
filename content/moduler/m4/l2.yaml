@@ -58,6 +58,9 @@ ovningar:
       - "2611 Utgående moms på försäljning inom Sverige, 25 %"
       - "2650 Redovisningskonto för moms"
     ratt: 0
+    forklaringar:
+      1: "2611 är utgående moms, alltså moms på företagets egen försäljning. Moms på ett inköp är ingående moms och bokförs på 2641."
+      2: "2650 används när periodens moms förs över inför momsdeklarationen. Momsen på en enskild faktura bokförs först på 2641."
     regel: ml.13.6
     tips: "Moms på inköp är ingående moms."
   - id: m4.l2.e4

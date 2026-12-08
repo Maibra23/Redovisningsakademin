@@ -78,6 +78,9 @@ ovningar:
       - "Bokför inköpet utan moms, eftersom fakturan saknar moms"
       - "Ber konsulten att lägga på dansk moms"
     ratt: 0
+    forklaringar:
+      1: "Fakturan saknar moms just för att köparen ska redovisa den. Företaget bokför då både utgående och ingående moms på inköpet."
+      2: "Konsulten ska inte ta ut dansk moms när köparen är ett momsregistrerat företag i ett annat EU-land. Då gäller omvänd betalningsskyldighet."
     regel: ml.16.17
     tips: "Vid omvänd betalningsskyldighet är det köparen som redovisar momsen."
   - id: m4.l3.e6
@@ -108,5 +111,8 @@ kontroll:
       - "Svensk moms med 25 procent"
       - "Köparens bankkontonummer"
     ratt: 0
+    forklaringar:
+      1: "Ingen svensk moms tas ut, eftersom köparen redovisar momsen i sitt land. Därför ska fakturan visa köparens momsregistreringsnummer och texten Omvänd betalningsskyldighet."
+      2: "Köparens bankkontonummer behövs inte på fakturan. Det som krävs är uppgifter som visar att köparen ska redovisa momsen."
     regel: ml.16.17
     tips: "Fakturan ska visa vem som ska redovisa momsen."

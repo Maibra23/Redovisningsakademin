@@ -61,6 +61,9 @@ ovningar:
       - "Ändrar kontot direkt i den bokförda verifikationen"
       - "Raderar verifikationen och bokför om den med samma nummer"
     ratt: 0
+    forklaringar:
+      1: "En bokförd verifikation får inte ändras. Felet rättas med en ny verifikation, så att det syns vad som ändrades och när."
+      2: "En bokförd verifikation får inte raderas, och ett verifikationsnummer får inte användas två gånger. Rättelsen görs med en ny verifikation."
     regel: bfl.5.5
     tips: "En bokförd verifikation får aldrig ändras eller raderas."
   - id: m2.l2.e4
@@ -73,6 +76,9 @@ ovningar:
       - "Till och med den 31 december 2028"
       - "Tills årsredovisningen har lämnats in"
     ratt: 0
+    forklaringar:
+      1: "Det är för kort tid. Räkenskapsinformationen ska sparas till och med det sjunde året efter det kalenderår då räkenskapsåret slutade."
+      2: "Arkiveringstiden slutar inte när årsredovisningen är inlämnad. Verifikationerna ska sparas till och med det sjunde året efter det kalenderår då räkenskapsåret slutade."
     regel: bfl.7.2
     tips: "Räkna sju år efter det kalenderår då räkenskapsåret slutade."
   - id: m2.l2.e5
@@ -117,5 +123,8 @@ kontroll:
       - "I ett annat företags årsredovisning"
       - "Ingenstans, du får välja fritt"
     ratt: 0
+    forklaringar:
+      1: "Ett annat företag kan ha gjort fel eller haft andra förutsättningar. God redovisningssed beskrivs främst av Bokföringsnämnden."
+      2: "Du får inte välja fritt. Där lagen inte säger något gäller god redovisningssed, som Bokföringsnämnden beskriver i allmänna råd och vägledningar."
     regel: bfl.4.2
     tips: "God redovisningssed beskrivs främst av Bokföringsnämnden."

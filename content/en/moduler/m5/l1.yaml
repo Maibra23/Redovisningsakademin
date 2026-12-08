@@ -72,6 +72,9 @@ ovningar:
       - "The skatteavdrag is the company's own tax on its profit"
       - "The employee must pay the amount back"
     ratt: 0
+    forklaringar:
+      1: "The skatteavdrag is the employee's tax on the salary, which the company withholds and pays to Skatteverket. The company's own tax on its profit is a different tax."
+      2: "The employee pays nothing back. The amount has already been withheld from the salary, and the liability is to Skatteverket."
     regel: skv.arbetsgivardeklaration
     tips: "The money has been taken from the salary but has not yet been paid to the state."
 kontroll:

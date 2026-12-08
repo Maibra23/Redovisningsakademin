@@ -70,6 +70,9 @@ ovningar:
       - "Skatteavdraget är företagets egen skatt på vinsten"
       - "Den anställde ska betala tillbaka beloppet"
     ratt: 0
+    forklaringar:
+      1: "Skatteavdraget är den anställdes skatt på lönen, som företaget håller inne och betalar till Skatteverket. Företagets egen skatt på vinsten är en annan skatt."
+      2: "Den anställde ska inte betala tillbaka något. Beloppet är redan hållet inne från lönen, och skulden gäller Skatteverket."
     regel: skv.arbetsgivardeklaration
     tips: "Pengarna är dragna från lönen men har ännu inte betalats till staten."
 kontroll:

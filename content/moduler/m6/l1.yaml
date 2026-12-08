@@ -61,6 +61,9 @@ ovningar:
       - "Banken har tagit ut en avgift"
       - "Betalningen är bokförd två gånger"
     ratt: 0
+    forklaringar:
+      1: "En bankavgift syns som en egen rad på kontoutdraget och ändrar inte beloppet på betalningen. Här är skillnaden 54 kronor, och siffrorna 9 och 3 har bytt plats."
+      2: "Om betalningen var bokförd två gånger skulle huvudboken visa beloppet två gånger. Här finns ett belopp på varje ställe, med siffrorna i olika ordning."
     regel: bfl.5.5
     tips: "Jämför siffrorna i de två beloppen."
 kontroll:

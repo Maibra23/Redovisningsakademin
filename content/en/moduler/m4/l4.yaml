@@ -70,6 +70,9 @@ ovningar:
       - "On 12 April"
       - "On 31 March"
     ratt: 0
+    forklaringar:
+      1: "12 April is only one month after the period. The moms for March must be declared and paid on the 12th of the second month after the period, that is 12 May."
+      2: "31 March is the last day of the period. The moms is declared and paid afterwards, when the period has ended."
     regel: sfl.26.10
     tips: "Count to the 12th of the second month after the period."
   - id: m4.l4.e5
@@ -82,6 +85,9 @@ ovningar:
       - "The company will get moms back"
       - "The moms has already been paid"
     ratt: 0
+    forklaringar:
+      1: "The company gets moms back when 2650 has a balance in debet, that is when the ingående moms is larger than the utgående moms."
+      2: "When the moms has been paid, no balance is left on 2650. A balance in kredit means that the liability to Skatteverket remains."
     regel: ml.7.14
     tips: "A balance in kredit on an account in kontoklass 2 is a liability."
 kontroll:

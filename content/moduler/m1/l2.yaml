@@ -56,6 +56,9 @@ ovningar:
       - "Tillgångarna minskar och eget kapital ökar lika mycket"
       - "Skulderna minskar och tillgångarna ökar lika mycket"
     ratt: 0
+    forklaringar:
+      1: "Eget kapital påverkas inte när en skuld betalas. Pengarna på banken minskar och skulden till leverantören minskar med samma belopp."
+      2: "Tillgångarna ökar inte. Pengarna lämnar företagskontot, så tillgångarna minskar samtidigt som skulden minskar."
     regel: arl.3.1
     tips: "Pengarna på banken är en tillgång. Vad händer med skulden när den betalas?"
   - id: m1.l2.e3
@@ -85,6 +88,9 @@ kontroll:
       - "Bara tillgångarna ökar"
       - "Skulderna minskar med fakturans belopp"
     ratt: 0
+    forklaringar:
+      1: "Kundfordran ökar tillgångarna, men något måste öka lika mycket på andra sidan. Intäkten ökar eget kapital och momsen är en skuld till staten."
+      2: "Ingen skuld betalas när fakturan skickas. Skulderna ökar i stället, eftersom momsen ska betalas till Skatteverket."
     regel: arl.3.1
     tips: "Intäkten ökar eget kapital och momsen är en skuld. Tillsammans är de lika stora som kundfordran."
   - id: m1.l2.k2

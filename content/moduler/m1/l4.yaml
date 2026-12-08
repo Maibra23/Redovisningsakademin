@@ -77,6 +77,9 @@ ovningar:
       - "2440 Leverantörsskulder"
       - "3001 Försäljning inom Sverige, 25 % moms"
     ratt: 0
+    forklaringar:
+      1: "2440 Leverantörsskulder är en skuld till leverantörer i kontoklass 2. Pengar på banken är en tillgång och hör till kontoklass 1."
+      2: "3001 är ett intäktskonto för försäljning. Pengarna som kommer in bokförs på ett konto för tillgångar, 1930."
     regel: arl.3.1
     tips: "Pengar på banken är en tillgång. Tillgångar finns i kontoklass 1."
 kontroll:
@@ -97,5 +100,8 @@ kontroll:
     fraga: "Vilken kontoklass används för löner?"
     alternativ: ["Kontoklass 7", "Kontoklass 3", "Kontoklass 2"]
     ratt: 0
+    forklaringar:
+      1: "Kontoklass 3 är intäkter från försäljningen. Löner är en kostnad för personal och bokförs i kontoklass 7."
+      2: "Kontoklass 2 är eget kapital och skulder. Där bokförs skatteavdraget som en skuld, men själva lönekostnaden hör till kontoklass 7."
     regel: arl.3.1
     tips: "Löner är en kostnad för personal."

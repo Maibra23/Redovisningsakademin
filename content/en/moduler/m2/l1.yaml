@@ -45,6 +45,9 @@ ovningar:
       - "The name of the person who made the company's budget"
       - "The company's result for the year"
     ratt: 0
+    forklaringar:
+      1: "The budget is an internal plan and has nothing to do with the single transaction. The verifikation must show who the transaction was made with."
+      2: "The profit for the year is only worked out in the bokslut (year end closing). A verifikation describes a single affärshändelse (business transaction)."
     regel: bfl.5.7
     tips: "The act requires the date, what the transaction is for, the amount, the counterparty and a verifikationsnummer."
   - id: m2.l1.e2
@@ -57,6 +60,9 @@ ovningar:
       - "At the end of the month"
       - "When the annual report is made"
     ratt: 0
+    forklaringar:
+      1: "The end of the month is too late for cash transactions. Cash receipts and payments must be booked by the following working day at the latest."
+      2: "The annual report is made long after the transaction. Bookkeeping must be done continuously, and for cash transactions the deadline is one working day."
     regel: bfl.5.2
     tips: "Cash receipts and payments have the shortest deadline."
   - id: m2.l1.e3
@@ -107,5 +113,8 @@ kontroll:
       - "Book the purchase without a document"
       - "Leave the purchase unbooked"
     ratt: 0
+    forklaringar:
+      1: "Every affärshändelse must have a verifikation. Without a document the bookkeeping cannot be checked afterwards."
+      2: "The purchase concerns the company and must be booked even when the receipt is missing. You then make your own document."
     regel: bfl.5.6
     tips: "Every business transaction must have a verifikation."

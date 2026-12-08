@@ -65,6 +65,9 @@ ovningar:
       - "Change the account directly in the posted verifikation"
       - "Delete the verifikation and book it again with the same number"
     ratt: 0
+    forklaringar:
+      1: "A posted verifikation must not be changed. The error is corrected with a new verifikation, so it is visible what was changed and when."
+      2: "A posted verifikation must not be deleted, and a verifikationsnummer must not be used twice. The correction is made with a new verifikation."
     regel: bfl.5.5
     tips: "A posted verifikation must never be changed or deleted."
   - id: m2.l2.e4
@@ -77,6 +80,9 @@ ovningar:
       - "Until 31 December 2028"
       - "Until the annual report has been filed"
     ratt: 0
+    forklaringar:
+      1: "That is too short. The räkenskapsinformation (accounting records) must be kept until the end of the seventh year after the calendar year in which the financial year ended."
+      2: "The archiving period does not end when the annual report is filed. The verifikationer must be kept until the end of the seventh year after the calendar year in which the financial year ended."
     regel: bfl.7.2
     tips: "Count seven years after the calendar year in which the financial year ended."
   - id: m2.l2.e5
@@ -121,5 +127,8 @@ kontroll:
       - "In another company's annual report"
       - "Nowhere, you may choose freely"
     ratt: 0
+    forklaringar:
+      1: "Another company may have got it wrong or had different circumstances. God redovisningssed (generally accepted accounting practice) is described mainly by Bokföringsnämnden."
+      2: "You may not choose freely. Where the act says nothing, god redovisningssed applies, which Bokföringsnämnden describes in general guidance and guides."
     regel: bfl.4.2
     tips: "God redovisningssed is mainly described by Bokföringsnämnden."

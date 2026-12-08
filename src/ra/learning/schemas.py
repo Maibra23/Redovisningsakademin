@@ -94,7 +94,8 @@ class Exercise(_Content):
     month from the payment recipes.
     berakning names the recipe figure to compute in ``svar``.
     klassificering lists ``poster`` and ``kategorier``.
-    resonemang lists ``alternativ`` and the index of the right one in ``ratt``.
+    resonemang lists ``alternativ`` and the index of the right one in ``ratt``, and
+    in ``forklaringar`` why each wrong alternative is wrong, by its index.
     """
 
     id: NonEmpty
@@ -113,6 +114,7 @@ class Exercise(_Content):
     poster: tuple[ClassificationItem, ...] = ()
     alternativ: tuple[NonEmpty, ...] = ()
     ratt: int | None = None
+    forklaringar: dict[int, NonEmpty] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def _fields_for_type(self) -> "Exercise":
@@ -132,6 +134,9 @@ class Exercise(_Content):
                 raise ValueError("resonemang needs fraga, at least two alternativ and ratt")
             if not 0 <= self.ratt < len(self.alternativ):
                 raise ValueError("ratt must point at one of the alternativ")
+            wrong = set(range(len(self.alternativ))) - {self.ratt}
+            if set(self.forklaringar) - wrong:
+                raise ValueError("forklaringar must explain wrong alternativ, by index")
         return self
 
 
@@ -297,11 +302,24 @@ class FeedbackPhrases(_Content):
     fler_fel: NonEmpty
     ratt_rattelse: NonEmpty
     ratt_avstamning: NonEmpty
+    rakna_sa: NonEmpty
+    steg_procent: NonEmpty
+    steg_moms_i_brutto: NonEmpty
+    steg_manader: NonEmpty
+    steg_manader_avrundat: NonEmpty
+    steg_minus: NonEmpty
+    steg_plus: NonEmpty
+    klass_antal: NonEmpty
+    klass_ratt: NonEmpty
+    klass_fel: NonEmpty
+    klass_ingen: NonEmpty
 
 
 class FeedbackTexts(_Content):
-    """content/feedback.yaml: texts per error code, a general text and fixed phrases."""
+    """content/feedback.yaml: texts per error code, a general text, fixed phrases and the
+    names of the figures in a calculation step."""
 
     koder: dict[str, FeedbackCode]
     allmant: FeedbackCode
     texter: FeedbackPhrases
+    berakningssteg: dict[str, NonEmpty]

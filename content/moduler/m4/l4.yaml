@@ -68,6 +68,9 @@ ovningar:
       - "Den 12 april"
       - "Den 31 mars"
     ratt: 0
+    forklaringar:
+      1: "Den 12 april är bara en månad efter perioden. Momsen för mars ska vara deklarerad och betald den 12 i andra månaden efter perioden, alltså den 12 maj."
+      2: "Den 31 mars är periodens sista dag. Momsen deklareras och betalas i efterhand, när perioden är slut."
     regel: sfl.26.10
     tips: "Räkna till den 12 i andra månaden efter perioden."
   - id: m4.l4.e5
@@ -80,6 +83,9 @@ ovningar:
       - "Företaget ska få tillbaka moms"
       - "Momsen är redan betald"
     ratt: 0
+    forklaringar:
+      1: "Företaget får tillbaka moms när 2650 har ett saldo i debet, alltså när den ingående momsen är större än den utgående."
+      2: "När momsen är betald finns inget saldo kvar på 2650. Ett saldo i kredit betyder att skulden till Skatteverket finns kvar."
     regel: ml.7.14
     tips: "Ett saldo i kredit på ett konto i kontoklass 2 är en skuld."
 kontroll:

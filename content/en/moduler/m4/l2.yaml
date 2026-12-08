@@ -61,6 +61,9 @@ ovningar:
       - "2611 Utgående moms på försäljning inom Sverige, 25 %"
       - "2650 Redovisningskonto för moms"
     ratt: 0
+    forklaringar:
+      1: "2611 is utgående moms, the moms on the company's own sales. Moms on a purchase is ingående moms and is booked on 2641."
+      2: "2650 is used when the period's moms is transferred before the momsdeklaration (VAT return). The moms on a single invoice is first booked on 2641."
     regel: ml.13.6
     tips: "Moms on purchases is ingående moms."
   - id: m4.l2.e4

@@ -63,6 +63,9 @@ ovningar:
       - "The bank has charged a fee"
       - "The payment has been booked twice"
     ratt: 0
+    forklaringar:
+      1: "A bank fee shows as a row of its own on the bank statement and does not change the amount of the payment. Here the difference is 54 kronor, and the digits 9 and 3 have swapped places."
+      2: "If the payment had been booked twice, the huvudbok would show the amount twice. Here there is one amount in each place, with the digits in a different order."
     regel: bfl.5.5
     tips: "Compare the digits in the two amounts."
 kontroll:

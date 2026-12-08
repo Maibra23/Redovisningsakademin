@@ -72,6 +72,9 @@ ovningar:
       - "Summan i debet är större än summan i kredit"
       - "En verifikation saknar rader i kredit"
     ratt: 0
+    forklaringar:
+      1: "Om debet och kredit skilde sig åt skulle råbalansen inte balansera. Ett fel som syns i summorna kan alltså inte finnas här."
+      2: "En verifikation utan rader i kredit balanserar inte, och då skulle inte heller råbalansen balansera. Felet som kan finnas är ett som inte ändrar summorna."
     regel: bfl.5.1
     tips: "Ett fel som inte ändrar summorna syns inte i balansen mellan debet och kredit."
 kontroll:
@@ -92,5 +95,8 @@ kontroll:
       - "Ingenting, saldot kan lika gärna ligga i kredit"
       - "Tar bort kontot ur råbalansen"
     ratt: 0
+    forklaringar:
+      1: "En kundfordran är en tillgång och har normalt sitt saldo i debet. Ett saldo i kredit tyder på ett fel som du ska leta upp."
+      2: "Ett konto får inte tas bort ur råbalansen. Råbalansen ska visa alla konton med saldo, och ett fel rättas med en ny verifikation."
     regel: bfl.5.5
     tips: "En tillgång har normalt sitt saldo i debet."

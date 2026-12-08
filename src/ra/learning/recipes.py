@@ -4,7 +4,9 @@ A recipe takes parameters (amounts in öre, choices as text) and calls
 ``core`` to produce the figures shown on the document and the accepted
 verifikation. The key therefore always agrees with the engine. Where practice
 accepts more than one account for a row, ``alternatives`` maps the key's
-account to the other accepted accounts.
+account to the other accepted accounts. ``steps`` holds, per figure, the
+calculation that produced it, with the same values, so the feedback on a
+beräkning can show how the amount is reached.
 
 Parameters are sampled from a seed, so the same exercise id and seed always
 give the same numbers. Account numbers are BAS accounts from
@@ -13,6 +15,7 @@ each key against the kontoplan.
 """
 
 import datetime as dt
+import enum
 import random
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
@@ -79,15 +82,49 @@ class RecipeContext:
     params: ParameterTable
 
 
+class Operation(enum.Enum):
+    """How one calculation step combines its two values."""
+
+    PERCENT = "procent"  # left x right procent
+    VAT_IN_GROSS = "moms_i_brutto"  # left x right / (100 + right)
+    MONTHS = "manader"  # left / right months, rounded down to whole öre
+    MINUS = "minus"
+    PLUS = "plus"
+
+
+@dataclass(frozen=True)
+class CalcStep:
+    """One line of a calculation: ``left`` combined with ``right`` gives ``result``.
+
+    ``name`` is the figure the line computes, ``left_name`` and ``right_name`` the
+    figures it starts from (empty for a rate or a number of months). Every value
+    is the one the recipe used for the key, so the line always agrees with the engine.
+    """
+
+    name: str
+    left_name: str
+    left: Money
+    operation: Operation
+    right: Money | Fraction | int
+    result: Money
+    right_name: str = ""
+
+
+Steps = Mapping[str, tuple[CalcStep, ...]]
+NO_STEPS: Steps = MappingProxyType({})
+
+
 @dataclass(frozen=True)
 class RecipeResult:
-    """Document figures, the accepted verifikation and accepted alternative accounts."""
+    """Document figures, the accepted verifikation, accepted alternative accounts and the
+    calculation steps per figure."""
 
     figures: Mapping[str, Money | int | str]
     voucher: Voucher
     alternatives: Mapping[int, frozenset[int]] = field(
         default_factory=lambda: MappingProxyType({})
     )
+    steps: Steps = NO_STEPS
 
 
 Builder = Callable[[RecipeContext, dt.date, Mapping[str, Any]], RecipeResult]
@@ -205,6 +242,16 @@ def _alternatives(pairs: Mapping[int, set[int]]) -> Mapping[int, frozenset[int]]
     return MappingProxyType({k: frozenset(v) for k, v in pairs.items()})
 
 
+def _steps(*chains: tuple[CalcStep, ...]) -> Steps:
+    """Steps per figure: each chain is filed under the name of its last step."""
+    return MappingProxyType({chain[-1].name: chain for chain in chains})
+
+
+def _vat_step(amounts: VatAmounts, rate: Fraction, name: str = "moms") -> CalcStep:
+    """Moms on the net amount, as VatTable.add computes it."""
+    return CalcStep(name, "netto", amounts.net, Operation.PERCENT, rate, amounts.vat)
+
+
 @dataclass(frozen=True)
 class CostType:
     """A cost account a recipe can choose, with what the document calls it."""
@@ -225,17 +272,27 @@ COST_TYPES: Mapping[str, CostType] = MappingProxyType({
 SUPPLIER_INVOICE_AMOUNT = RangeSpec(min=50_000, max=2_500_000, steg=10_000)
 
 
+@dataclass(frozen=True)
+class Purchase:
+    """A purchase on invoice at 25 procent: document figures, voucher and the moms step."""
+
+    figures: Mapping[str, Money | int | str]
+    voucher: Voucher
+    steps: Steps
+
+
 def _purchase_on_invoice(ctx: RecipeContext, on_date: dt.date, net: Money, account: int,
-                         description: str) -> tuple[dict[str, Money | int | str], Voucher]:
+                         description: str) -> Purchase:
     amounts = ctx.vat.add(net, VAT_25, on_date)
+    rate = ctx.vat.rate_for(VAT_25, on_date)
     figures: dict[str, Money | int | str] = {
         "netto": amounts.net, "moms": amounts.vat, "brutto": amounts.gross,
-        "momssats": int(ctx.vat.rate_for(VAT_25, on_date)), "beskrivning": description,
+        "momssats": int(rate), "beskrivning": description,
     }
     voucher = _voucher(on_date, "Leverantörsfaktura",
                        (account, D, amounts.net), (INPUT_VAT, D, amounts.vat),
                        (SUPPLIERS, K, amounts.gross))
-    return figures, voucher
+    return Purchase(MappingProxyType(figures), voucher, _steps((_vat_step(amounts, rate),)))
 
 
 @recipe("leverantorsfaktura_kostnad", netto_ore=SUPPLIER_INVOICE_AMOUNT,
@@ -244,20 +301,20 @@ def supplier_invoice_cost(ctx: RecipeContext, on_date: dt.date,
                           p: Mapping[str, Any]) -> RecipeResult:
     """Inköp mot faktura: debet kostnad (netto) and ingående moms, kredit leverantörsskulder."""
     cost: CostType = _choice(p, "kostnad", COST_TYPES)
-    figures, voucher = _purchase_on_invoice(ctx, on_date, _amount(p, "netto_ore"),
-                                            cost.account, cost.description)
-    return RecipeResult(MappingProxyType(figures), voucher,
+    purchase = _purchase_on_invoice(ctx, on_date, _amount(p, "netto_ore"), cost.account,
+                                    cost.description)
+    return RecipeResult(purchase.figures, purchase.voucher,
                         _alternatives({cost.account: set(cost.alternatives)}
-                                      if cost.alternatives else {}))
+                                      if cost.alternatives else {}), purchase.steps)
 
 
 @recipe("leverantorsfaktura_varor", netto_ore=SUPPLIER_INVOICE_AMOUNT)
 def supplier_invoice_goods(ctx: RecipeContext, on_date: dt.date,
                            p: Mapping[str, Any]) -> RecipeResult:
     """Inköp av handelsvaror mot faktura: debet 4010 (netto) and ingående moms, kredit 2440."""
-    figures, voucher = _purchase_on_invoice(ctx, on_date, _amount(p, "netto_ore"),
-                                            GOODS_PURCHASES, "Handelsvaror för vidareförsäljning")
-    return RecipeResult(MappingProxyType(figures), voucher)
+    purchase = _purchase_on_invoice(ctx, on_date, _amount(p, "netto_ore"), GOODS_PURCHASES,
+                                    "Handelsvaror för vidareförsäljning")
+    return RecipeResult(purchase.figures, purchase.voucher, steps=purchase.steps)
 
 
 @recipe("utbetalning_leverantor", belopp_ore=SUPPLIER_INVOICE_AMOUNT)
@@ -290,6 +347,7 @@ class Sale:
     figures: Mapping[str, Money | int | str]
     revenue: int
     output_vat: int
+    rate: Fraction
 
 
 def _sale(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> Sale:
@@ -305,7 +363,8 @@ def _sale(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> Sale:
         "netto": amounts.net, "moms": amounts.vat, "brutto": amounts.gross,
         "momssats": int(rate), "beskrivning": SALE_DESCRIPTIONS[code],
     }
-    return Sale(amounts, MappingProxyType(figures), revenue[0].number, output_vat[0].number)
+    return Sale(amounts, MappingProxyType(figures), revenue[0].number, output_vat[0].number,
+                rate)
 
 
 def _sale_voucher(on_date: dt.date, sale: Sale) -> Voucher:
@@ -317,7 +376,8 @@ def _sale_voucher(on_date: dt.date, sale: Sale) -> Voucher:
 def sale_on_invoice(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
     """Försäljning mot faktura: debet 1510, kredit försäljning (netto) and utgående moms."""
     sale = _sale(ctx, on_date, p)
-    return RecipeResult(sale.figures, _sale_voucher(on_date, sale))
+    return RecipeResult(sale.figures, _sale_voucher(on_date, sale),
+                        steps=_steps((_vat_step(sale.amounts, sale.rate),)))
 
 
 @recipe("kreditfaktura", netto_ore=RangeSpec(min=50_000, max=1_000_000, steg=5_000),
@@ -327,7 +387,8 @@ def credit_note(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> R
     sale = _sale(ctx, on_date, p)
     voucher = _voucher(on_date, "Kreditfaktura", (sale.revenue, D, sale.amounts.net),
                        (sale.output_vat, D, sale.amounts.vat), (CUSTOMERS, K, sale.amounts.gross))
-    return RecipeResult(sale.figures, voucher)
+    return RecipeResult(sale.figures, voucher,
+                        steps=_steps((_vat_step(sale.amounts, sale.rate),)))
 
 
 @recipe("inbetalning_kund", belopp_ore=SALE_AMOUNT)
@@ -344,16 +405,22 @@ def _receipt(ctx: RecipeContext, on_date: dt.date, gross: Money, text: str,
     """Kontorsmateriel paid in full with moms 25 procent inside the gross amount."""
     cost = COST_TYPES["kontorsmateriel"]
     amounts = ctx.vat.split(gross, VAT_25, on_date)
+    rate = ctx.vat.rate_for(VAT_25, on_date)
     figures: dict[str, Money | int | str] = {
         "netto": amounts.net, "moms": amounts.vat, "brutto": amounts.gross,
-        "momssats": int(ctx.vat.rate_for(VAT_25, on_date)), "beskrivning": cost.description,
+        "momssats": int(rate), "beskrivning": cost.description,
     }
+    vat_step = CalcStep("moms", "brutto", amounts.gross, Operation.VAT_IN_GROSS, rate,
+                        amounts.vat)
+    net_step = CalcStep("netto", "brutto", amounts.gross, Operation.MINUS, amounts.vat,
+                        amounts.net, "moms")
     voucher = _voucher(on_date, text, (cost.account, D, amounts.net),
                        (INPUT_VAT, D, amounts.vat), (credit_account, K, amounts.gross))
     alternatives = {cost.account: set(cost.alternatives)}
     if credit_alternatives:
         alternatives[credit_account] = set(credit_alternatives)
-    return RecipeResult(MappingProxyType(figures), voucher, _alternatives(alternatives))
+    return RecipeResult(MappingProxyType(figures), voucher, _alternatives(alternatives),
+                        _steps((vat_step,), (vat_step, net_step)))
 
 
 RECEIPT_AMOUNT = RangeSpec(min=5_000, max=300_000, steg=100)
@@ -399,9 +466,9 @@ def rent(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeRe
 def equipment_purchase(ctx: RecipeContext, on_date: dt.date,
                        p: Mapping[str, Any]) -> RecipeResult:
     """Inköp av inventarie mot faktura: debet 1220 (netto) and ingående moms, kredit 2440."""
-    figures, voucher = _purchase_on_invoice(ctx, on_date, _amount(p, "netto_ore"), EQUIPMENT,
-                                            "Kontorsmöbler till företagets egna lokaler")
-    return RecipeResult(MappingProxyType(figures), voucher)
+    purchase = _purchase_on_invoice(ctx, on_date, _amount(p, "netto_ore"), EQUIPMENT,
+                                    "Kontorsmöbler till företagets egna lokaler")
+    return RecipeResult(purchase.figures, purchase.voucher, steps=purchase.steps)
 
 
 @recipe("inkop_forbrukningsinventarie",
@@ -409,9 +476,9 @@ def equipment_purchase(ctx: RecipeContext, on_date: dt.date,
 def small_equipment_purchase(ctx: RecipeContext, on_date: dt.date,
                              p: Mapping[str, Any]) -> RecipeResult:
     """Förbrukningsinventarier mot faktura: debet 5410 (netto) and ingående moms, kredit 2440."""
-    figures, voucher = _purchase_on_invoice(ctx, on_date, _amount(p, "netto_ore"),
-                                            SMALL_EQUIPMENT, "Skrivbordslampor och hyllor")
-    return RecipeResult(MappingProxyType(figures), voucher)
+    purchase = _purchase_on_invoice(ctx, on_date, _amount(p, "netto_ore"), SMALL_EQUIPMENT,
+                                    "Skrivbordslampor och hyllor")
+    return RecipeResult(purchase.figures, purchase.voucher, steps=purchase.steps)
 
 
 @recipe("manadsavskrivning", anskaffning_ore=RangeSpec(min=3_000_000, max=15_000_000,
@@ -423,7 +490,10 @@ def monthly_depreciation(ctx: RecipeContext, on_date: dt.date,
     cost = _amount(p, "anskaffning_ore")
     amount = depreciation.monthly(cost, years * 12)[0]
     figures = {"anskaffningsvarde": cost, "avskrivning": amount, "nyttjandeperiod": years}
-    return RecipeResult(MappingProxyType(figures), depreciation.voucher(amount, on_date, SERIES))
+    step = CalcStep("avskrivning", "anskaffningsvarde", cost, Operation.MONTHS, years * 12,
+                    amount)
+    return RecipeResult(MappingProxyType(figures), depreciation.voucher(amount, on_date, SERIES),
+                        steps=_steps((step,)))
 
 
 SALARY_AMOUNT = RangeSpec(min=2_500_000, max=5_500_000, steg=10_000)
@@ -436,8 +506,8 @@ def tax_withheld(gross: Money, percent: int) -> Money:
     return Money(gross.percent(percent).ore // 100 * 100)
 
 
-def _pay_run(ctx: RecipeContext, on_date: dt.date,
-             p: Mapping[str, Any]) -> tuple[payroll.PayrollVouchers, dict[str, Money | str]]:
+def _pay_run(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]
+             ) -> tuple[payroll.PayrollVouchers, dict[str, Money | str], Steps]:
     """One tjänsteman's pay run, with the skatteavdrag from ``tax_withheld``."""
     gross = _amount(p, "bruttolon_ore")
     percent = _choice(p, "skatt_procent", {v: v for v in TAX_PERCENTS})
@@ -451,7 +521,14 @@ def _pay_run(ctx: RecipeContext, on_date: dt.date,
         "arbetsgivaravgifter": slip.employer_fee,
         "summa": slip.tax_withheld + slip.employer_fee, "avgiftssats": percent_text(rate),
     }
-    return runs, figures
+    fee = CalcStep("arbetsgivaravgifter", "bruttolon", slip.gross, Operation.PERCENT, rate,
+                   slip.employer_fee)
+    net = CalcStep("nettolon", "bruttolon", slip.gross, Operation.MINUS, slip.tax_withheld,
+                   slip.net, "skatteavdrag")
+    total = CalcStep("summa", "skatteavdrag", slip.tax_withheld, Operation.PLUS,
+                     slip.employer_fee, slip.tax_withheld + slip.employer_fee,
+                     "arbetsgivaravgifter")
+    return runs, figures, _steps((fee,), (net,), (total,))
 
 
 def percent_text(rate: Fraction) -> str:
@@ -462,23 +539,23 @@ def percent_text(rate: Fraction) -> str:
 @recipe("loneverifikation", bruttolon_ore=SALARY_AMOUNT, skatt_procent=TAX_PERCENTS)
 def salary(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
     """Löneverifikation: debet 7210 bruttolön, kredit 2710 skatteavdrag and 1930 nettolön."""
-    runs, figures = _pay_run(ctx, on_date, p)
-    return RecipeResult(MappingProxyType(figures), runs.salary)
+    runs, figures, steps = _pay_run(ctx, on_date, p)
+    return RecipeResult(MappingProxyType(figures), runs.salary, steps=steps)
 
 
 @recipe("arbetsgivaravgifter", bruttolon_ore=SALARY_AMOUNT, skatt_procent=TAX_PERCENTS)
 def employer_fees(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
     """Arbetsgivaravgifter on the bruttolön: debet 7510, kredit 2731."""
-    runs, figures = _pay_run(ctx, on_date, p)
-    return RecipeResult(MappingProxyType(figures), runs.employer_fee)
+    runs, figures, steps = _pay_run(ctx, on_date, p)
+    return RecipeResult(MappingProxyType(figures), runs.employer_fee, steps=steps)
 
 
 @recipe("betalning_skattekonto", bruttolon_ore=SALARY_AMOUNT, skatt_procent=TAX_PERCENTS)
 def tax_account_payment(ctx: RecipeContext, on_date: dt.date,
                         p: Mapping[str, Any]) -> RecipeResult:
     """Skatteavdrag plus arbetsgivaravgifter paid to the skattekonto: debet 1630, kredit 1930."""
-    runs, figures = _pay_run(ctx, on_date, p)
-    return RecipeResult(MappingProxyType(figures), runs.tax_payment)
+    runs, figures, steps = _pay_run(ctx, on_date, p)
+    return RecipeResult(MappingProxyType(figures), runs.tax_payment, steps=steps)
 
 
 @recipe("forutbetald_kostnad", belopp_ore=RENT_AMOUNT)
@@ -522,14 +599,20 @@ def vat_settlement(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -
     """Momsomföring after one sale and one purchase at 25 procent, computed by vat.settlement."""
     sale = _sale(ctx, on_date, {"momskod": VAT_25, "netto_ore": p["forsaljning_netto_ore"]})
     purchase_net = _amount(p, "inkop_netto_ore")
-    _, purchase_voucher = _purchase_on_invoice(ctx, on_date, purchase_net, OFFICE_SUPPLIES,
-                                               "Kontorsmateriel")
-    journal = post(post(open_journal(ctx.chart), _sale_voucher(on_date, sale)), purchase_voucher)
+    purchase = _purchase_on_invoice(ctx, on_date, purchase_net, OFFICE_SUPPLIES,
+                                    "Kontorsmateriel")
+    journal = post(post(open_journal(ctx.chart), _sale_voucher(on_date, sale)), purchase.voucher)
     voucher = settlement(ctx.chart, journal, on_date, SERIES)
-    deductible = ctx.vat.add(purchase_net, VAT_25, on_date).vat
+    bought = ctx.vat.add(purchase_net, VAT_25, on_date)
+    deductible = bought.vat
     result_figures = {"utgaende_moms": sale.amounts.vat, "ingaende_moms": deductible,
                       "moms_att_betala": sale.amounts.vat - deductible}
-    return RecipeResult(MappingProxyType(result_figures), voucher)
+    output_step = _vat_step(sale.amounts, sale.rate, "utgaende_moms")
+    input_step = _vat_step(bought, ctx.vat.rate_for(VAT_25, on_date), "ingaende_moms")
+    to_pay = CalcStep("moms_att_betala", "utgaende_moms", sale.amounts.vat, Operation.MINUS,
+                      deductible, sale.amounts.vat - deductible, "ingaende_moms")
+    return RecipeResult(MappingProxyType(result_figures), voucher,
+                        steps=_steps((output_step,), (input_step,), (to_pay,)))
 
 
 @recipe("momsbetalning", belopp_ore=RangeSpec(min=500_000, max=5_000_000, steg=100))
@@ -553,11 +636,13 @@ def _eu_purchase(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any], goo
     net = _amount(p, "netto_ore")
     lines = eu_purchase_lines(ctx.chart, ctx.vat, net, VAT_25, on_date, goods=goods,
                               counter_account=SUPPLIERS)
-    vat = ctx.vat.add(net, VAT_25, on_date).vat
-    figures = {"netto": net, "moms": vat, "momssats": int(ctx.vat.rate_for(VAT_25, on_date)),
+    amounts = ctx.vat.add(net, VAT_25, on_date)
+    rate = ctx.vat.rate_for(VAT_25, on_date)
+    figures = {"netto": net, "moms": amounts.vat, "momssats": int(rate),
                "beskrivning": description}
     voucher = Voucher(SERIES, on_date, "Inköp från annat EU-land", lines)
-    return RecipeResult(MappingProxyType(figures), voucher)
+    return RecipeResult(MappingProxyType(figures), voucher,
+                        steps=_steps((_vat_step(amounts, rate),)))
 
 
 @recipe("eu_inkop_varor", netto_ore=EU_AMOUNT)

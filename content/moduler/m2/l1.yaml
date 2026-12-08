@@ -41,6 +41,9 @@ ovningar:
       - "Namnet på den som har gjort företagets budget"
       - "Företagets resultat för året"
     ratt: 0
+    forklaringar:
+      1: "Budgeten är en intern plan och har inget med den enskilda affären att göra. Verifikationen ska visa vem affären gjordes med."
+      2: "Årets resultat räknas fram först i bokslutet. En verifikation beskriver en enda affärshändelse."
     regel: bfl.5.7
     tips: "Lagen kräver datum, vad affären gäller, belopp, motpart och ett verifikationsnummer."
   - id: m2.l1.e2
@@ -53,6 +56,9 @@ ovningar:
       - "Vid månadens slut"
       - "När årsredovisningen görs"
     ratt: 0
+    forklaringar:
+      1: "Månadens slut är för sent för kontanta affärer. Kontanta in- och utbetalningar ska bokföras senast påföljande arbetsdag."
+      2: "Årsredovisningen görs långt efter affären. Bokföringen ska ske löpande, och för kontanta affärer är fristen en arbetsdag."
     regel: bfl.5.2
     tips: "Kontanta in- och utbetalningar har den kortaste fristen."
   - id: m2.l1.e3
@@ -103,5 +109,8 @@ kontroll:
       - "Bokför köpet utan underlag"
       - "Låter bli att bokföra köpet"
     ratt: 0
+    forklaringar:
+      1: "Varje affärshändelse ska ha en verifikation. Utan underlag går det inte att kontrollera bokföringen i efterhand."
+      2: "Köpet gäller företaget och ska bokföras även när kvittot saknas. Då gör du ett eget underlag."
     regel: bfl.5.6
     tips: "Varje affärshändelse ska ha en verifikation."

@@ -76,6 +76,9 @@ ovningar:
       - "Expenses never have moms"
       - "Accrued expenses are always free of moms"
     ratt: 0
+    forklaringar:
+      1: "Many expenses have moms, for example accounting services. The moms can only be deducted once the invoice exists, so it waits until then."
+      2: "An accrued expense can concern a service with moms. The moms is still not booked now, because ingående moms is deducted on the basis of the invoice."
     regel: arl.2.4
     tips: "Ingående moms is deducted on the basis of the invoice."
 kontroll:

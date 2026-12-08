@@ -141,6 +141,19 @@ def test_sale_at_12_and_6_procent(ctx: recipes.RecipeContext) -> None:
         (1510, D, 1_060_000), (3003, K, 1_000_000), (2631, K, 60_000)}
 
 
+def test_calculation_steps_use_the_key_figures(ctx: recipes.RecipeContext) -> None:
+    # Gross 499 kr: moms 499 x 25 / 125 = 99,80 kr, netto 499 - 99,80 = 399,20 kr.
+    # Bruttolön 34 567 kr: avgifter 34 567 x 31,42 % = 10 860,95 kr; skatteavdrag 10 370 kr;
+    # to the skattekonto 10 370 + 10 860,95 = 21 230,95 kr.
+    receipt = recipes.run(ctx, "kortkop_kvitto", ON, {"brutto_ore": 49_900}).steps
+    assert [(s.left.ore, s.right, s.result.ore) for s in receipt["netto"]] == [
+        (49_900, 25, 9_980), (49_900, Money(9_980), 39_920)]
+    payment = recipes.run(ctx, "betalning_skattekonto", ON,
+                          {"bruttolon_ore": 3_456_700, "skatt_procent": 30}).steps
+    assert [(s.left.ore, s.right, s.result.ore) for s in payment["summa"]] == [
+        (1_037_000, Money(1_086_095), 2_123_095)]
+
+
 def test_swapped_debet_and_kredit_gives_fel_sida(ctx: recipes.RecipeContext) -> None:
     # Key: debet 6110 4 000 kr and 2641 1 000 kr, kredit 2440 5 000 kr. Every row swapped.
     key = recipes.run(ctx, "leverantorsfaktura_kostnad", ON,

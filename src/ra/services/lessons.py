@@ -1,7 +1,8 @@
 """Lesson use cases: the module list with progress and one lesson with its worked example.
 
 A lesson is done when every Kontroll item has been answered correctly at
-least once. The worked example (Visa) is computed by its recipe with fixed
+least once. The lesson view also names the next lesson and the skill to practise,
+so a finished lesson can lead on. The worked example (Visa) is computed by its recipe with fixed
 parameters; its effect on the resultaträkning and the balansräkning comes
 from core.reports on a journal holding that one verifikation.
 """
@@ -15,7 +16,7 @@ from ra.core.money import Money
 from ra.core.reports import ReportLine, balance_sheet, income_statement
 from ra.core.voucher import Voucher
 from ra.learning import documents, recipes
-from ra.learning.loader import natural_key
+from ra.learning.loader import ContentLibrary, natural_key
 from ra.learning.schemas import Lesson, Rule
 from ra.services import practice
 from ra.services.formatting import format_ore
@@ -35,6 +36,12 @@ class LessonSummary:
     lesson_id: str
     title: str
     done: bool
+
+
+@dataclass(frozen=True)
+class LessonLink:
+    lesson_id: str
+    title: str
 
 
 @dataclass(frozen=True)
@@ -92,6 +99,9 @@ class LessonView:
     exercise_ids: tuple[str, ...]
     check_ids: tuple[str, ...]
     done: bool
+    correct_ids: frozenset[str]
+    next_lesson: LessonLink | None
+    practice_skill: str | None
 
 
 def rule_reference(rule: Rule) -> str:
@@ -106,10 +116,36 @@ def _done_lessons(learner_id: uuid.UUID, lessons: list[Lesson]) -> set[str]:
     return {lesson.id for lesson in lessons if all(e.id in correct for e in lesson.kontroll)}
 
 
+def _ordered(lib: ContentLibrary) -> list[Lesson]:
+    return sorted(lib.lessons.values(), key=lambda lesson: natural_key(lesson.id))
+
+
+def _next_lesson(lib: ContentLibrary, lesson_id: str) -> LessonLink | None:
+    """The lesson after ``lesson_id`` in module order; None after the last lesson."""
+    ids = [lesson.id for lesson in _ordered(lib)]
+    position = ids.index(lesson_id) + 1
+    if position == len(ids):
+        return None
+    following = lib.lessons[ids[position]]
+    return LessonLink(following.id, following.titel)
+
+
+def _practice_skill(lang: str, lesson: Lesson) -> str | None:
+    """The lesson's first skill that Övningar offers, for "Öva på färdigheten"."""
+    offered = {skill.skill_id for skill in practice.available_skills(lang)}
+    return next((skill for skill in lesson.kompetenser if skill in offered), None)
+
+
+def correct_exercises(learner_id: uuid.UUID, exercise_ids: tuple[str, ...]) -> frozenset[str]:
+    """The exercises among ``exercise_ids`` answered right at least once."""
+    with new_session() as session:
+        return frozenset(queries.correct_items(session, learner_id, list(exercise_ids)))
+
+
 def modules(learner_id: uuid.UUID, lang: str) -> tuple[ModuleView, ...]:
     """Every module with lessons, in order, with each lesson's done flag."""
     lib = practice.library(lang)
-    lessons = sorted(lib.lessons.values(), key=lambda lesson: natural_key(lesson.id))
+    lessons = _ordered(lib)
     done = _done_lessons(learner_id, lessons)
     views = []
     for module in sorted(lib.modules.values(), key=lambda m: natural_key(m.id)):
@@ -156,6 +192,9 @@ def lesson(learner_id: uuid.UUID, lang: str, lesson_id: str) -> LessonView:
     document = document_view(documents.render(lib.templates[example.recept], result.figures,
                                               example.datum))
     module = lib.modules.get(found.modul)
+    exercise_ids = tuple(e.id for e in found.ovningar)
+    check_ids = tuple(e.id for e in found.kontroll)
+    correct = correct_exercises(learner_id, exercise_ids + check_ids)
     rules = tuple(RuleRef(r, rule_reference(lib.rules[r]), lib.rules[r].titel)
                   for r in found.regler if r in lib.rules)
     return LessonView(
@@ -164,7 +203,7 @@ def lesson(learner_id: uuid.UUID, lang: str, lesson_id: str) -> LessonView:
         vad=found.vad, varfor=found.varfor, hur=found.hur, nar=found.nar,
         simplification=found.forenkling, rules=rules,
         example=_example(ctx.chart, result.voucher, example.text, document),
-        exercise_ids=tuple(e.id for e in found.ovningar),
-        check_ids=tuple(e.id for e in found.kontroll),
-        done=found.id in _done_lessons(learner_id, [found]),
+        exercise_ids=exercise_ids, check_ids=check_ids,
+        done=all(e in correct for e in check_ids), correct_ids=correct,
+        next_lesson=_next_lesson(lib, found.id), practice_skill=_practice_skill(lang, found),
     )

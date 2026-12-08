@@ -59,6 +59,9 @@ ovningar:
       - "Cash and bank increase"
       - "The balansräkning is not affected"
     ratt: 0
+    forklaringar:
+      1: "The money leaves the bank when the expense is paid, so cash and bank decrease. At the same time the profit for the year decreases."
+      2: "The balansräkning is affected in two places. Cash and bank decrease, and the profit for the year in equity decreases by the same amount."
     regel: arl.3.1
     tips: "The expense reduces the result, which is part of equity."
   - id: m6.l4.e3
@@ -79,6 +82,9 @@ ovningar:
       - "The money in the bank at the end of the period"
       - "The total of all assets"
     ratt: 0
+    forklaringar:
+      1: "The money in the bank is shown in the balansräkning under cash and bank. The rörelseresultat is a result in the resultaträkning."
+      2: "The total of the assets is in the balansräkning. The rörelseresultat shows what the ordinary business has earned before financial items and tax."
     regel: arl.3.1
     tips: "Rörelsen is the company's ordinary business."
   - id: m6.l4.e5
@@ -106,6 +112,9 @@ kontroll:
       - "Total revenue equals total expenses"
       - "Cash and bank equal equity"
     ratt: 0
+    forklaringar:
+      1: "Revenue and expenses belong to the resultaträkning, and they are rarely equal. The difference between them is the profit for the year."
+      2: "Cash and bank is only one of the assets. It is the total of all assets that equals the total of equity and liabilities."
     regel: arl.3.1
     tips: "Think of the accounting equation."
   - id: m6.l4.k2

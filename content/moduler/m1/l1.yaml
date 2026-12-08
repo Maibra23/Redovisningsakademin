@@ -40,6 +40,9 @@ ovningar:
       - "Säljchefen som planerar nästa månads kampanj"
       - "Lageransvarig som beställer nya varor"
     ratt: 0
+    forklaringar:
+      1: "Säljchefen arbetar i företaget och kan få de interna siffror som behövs. Den externa redovisningen är till för läsare utanför företaget."
+      2: "Lageransvarig arbetar också i företaget. En extern läsare står utanför företaget, till exempel en bank, en leverantör eller Skatteverket."
     regel: arl.2.1
     tips: "Extern betyder utanför företaget. Vem står utanför och behöver lita på siffrorna?"
   - id: m1.l1.e2
@@ -77,6 +80,9 @@ ovningar:
       - "Intäkter och kostnader under en period"
       - "Alla verifikationer i nummerordning"
     ratt: 0
+    forklaringar:
+      1: "Intäkter och kostnader under en period visar resultaträkningen. Balansräkningen visar ställningen vid en viss tidpunkt."
+      2: "Verifikationerna i nummerordning är grundbokföringen. Balansräkningen sammanfattar tillgångar, eget kapital och skulder."
     regel: arl.3.1
     tips: "Balansräkningen är en ögonblicksbild. Resultaträkningen beskriver en period."
 kontroll:
@@ -90,6 +96,9 @@ kontroll:
       - "Företaget ska kunna välja de siffror som ser bäst ut"
       - "Reglerna gäller bara stora börsbolag"
     ratt: 0
+    forklaringar:
+      1: "Reglerna finns för att hindra just det. Om varje företag valde sina siffror fritt kunde ingen utanför företaget lita på rapporterna."
+      2: "Bokföringslagen gäller alla företag som är bokföringsskyldiga, även små aktiebolag. Rapporterna ska gå att lita på oavsett företagets storlek."
     regel: bfl.4.2
     tips: "Tänk på vem som läser rapporterna och vad de behöver."
   - id: m1.l1.k2

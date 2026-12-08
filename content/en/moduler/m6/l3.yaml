@@ -74,6 +74,9 @@ ovningar:
       - "The total in debet is larger than the total in kredit"
       - "A verifikation has no rows in kredit"
     ratt: 0
+    forklaringar:
+      1: "If debet and kredit differed, the råbalans would not balance. An error that shows in the totals cannot be present here."
+      2: "A verifikation with no rows in kredit does not balance, and then the råbalans would not balance either. The error that can exist is one that does not change the totals."
     regel: bfl.5.1
     tips: "An error that does not change the totals does not show in the balance between debet and kredit."
 kontroll:
@@ -94,5 +97,8 @@ kontroll:
       - "Nothing, the balance may just as well be in kredit"
       - "Remove the account from the råbalans"
     ratt: 0
+    forklaringar:
+      1: "A kundfordran (receivable) is an asset and normally has its balance in debet. A balance in kredit points to an error you should find."
+      2: "An account must not be removed from the råbalans. The råbalans must show every account with a balance, and an error is corrected with a new verifikation."
     regel: bfl.5.5
     tips: "An asset normally has its balance in debet."

@@ -76,6 +76,9 @@ ovningar:
       - "On 25 March"
       - "On 12 February"
     ratt: 0
+    forklaringar:
+      1: "The deadline is not counted from the payment date. Most companies file the arbetsgivardeklaration on the 12th of the month after the salary payment."
+      2: "12 February is before the salary payment. The declaration covers the salary paid in February and is filed the month after."
     regel: skv.arbetsgivardeklaration
     tips: "Most companies file on the 12th of the month after the salary payment."
   - id: m5.l2.e5

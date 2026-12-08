@@ -19,6 +19,7 @@ CODE_BYTES = 16  # 128 bits
 CODE_PATTERN = re.compile(r"^[A-Za-z0-9_-]{22}$")  # token_urlsafe(16) is 22 characters
 SESSION_LEARNER_KEY = "learner_id"
 SESSION_CODE_KEY = "sparkod"
+BOOKMARK_SETTING = "bokmarke_dolt"
 
 
 def hash_code(code: str) -> str:
@@ -70,6 +71,23 @@ def _write_code_to_address(code: str) -> None:
 def current_code() -> str | None:
     """This browser session's sparkod, for the Inställningar page."""
     return st.session_state.get(SESSION_CODE_KEY)
+
+
+def show_bookmark_notice(learner_id: uuid.UUID) -> bool:
+    """True after the learner's first graded answer until they hide the notice.
+
+    Every graded answer counts toward the svit, so a set ``last_active_on``
+    means the learner has answered at least once.
+    """
+    with new_session() as session:
+        learner = queries.get_learner(session, learner_id)
+        return (learner is not None and learner.last_active_on is not None
+                and not (learner.settings or {}).get(BOOKMARK_SETTING))
+
+
+def hide_bookmark_notice(learner_id: uuid.UUID) -> None:
+    with new_session() as session, session.begin():
+        queries.save_setting(session, learner_id, BOOKMARK_SETTING, True)
 
 
 def reset_simulator(learner_id: uuid.UUID) -> None:

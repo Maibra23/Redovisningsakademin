@@ -83,6 +83,9 @@ ovningar:
       - "Book the purchase without moms, since the invoice has no moms"
       - "Ask the consultant to add Danish moms"
     ratt: 0
+    forklaringar:
+      1: "The invoice has no moms precisely because the buyer is to report it. The company then books both utgående and ingående moms on the purchase."
+      2: "The consultant must not charge Danish moms when the buyer is a moms registered company in another EU country. Then omvänd betalningsskyldighet (reverse charge) applies."
     regel: ml.16.17
     tips: "With reverse charge it is the buyer who reports the moms."
   - id: m4.l3.e6
@@ -113,5 +116,8 @@ kontroll:
       - "Swedish moms at 25 percent"
       - "The buyer's bank account number"
     ratt: 0
+    forklaringar:
+      1: "No Swedish moms is charged, because the buyer reports the moms in its own country. That is why the invoice must show the buyer's moms registration number and the text Omvänd betalningsskyldighet."
+      2: "The buyer's bank account number is not needed on the invoice. What is required are the details showing that the buyer is to report the moms."
     regel: ml.16.17
     tips: "The invoice must show who is to report the moms."

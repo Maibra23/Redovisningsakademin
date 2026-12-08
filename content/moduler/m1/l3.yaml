@@ -76,6 +76,8 @@ kontroll:
     fraga: "En skuld minskar. På vilken sida bokför du minskningen?"
     alternativ: ["Debet", "Kredit"]
     ratt: 0
+    forklaringar:
+      1: "Skulder ökar i kredit. En minskning bokförs på den motsatta sidan, alltså i debet."
     regel: bfl.5.1
     tips: "Skulder ökar i kredit. En minskning bokförs på den motsatta sidan."
   - id: m1.l3.k2

@@ -75,6 +75,9 @@ ovningar:
       - "Kostnader har aldrig moms"
       - "Upplupna kostnader är alltid momsfria"
     ratt: 0
+    forklaringar:
+      1: "Många kostnader har moms, till exempel redovisningstjänster. Momsen får dras av först när fakturan finns, och därför väntar den till dess."
+      2: "En upplupen kostnad kan gälla en tjänst med moms. Momsen bokförs ändå inte nu, eftersom ingående moms dras av utifrån fakturan."
     regel: arl.2.4
     tips: "Ingående moms får dras av utifrån fakturan."
 kontroll:
