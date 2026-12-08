@@ -9,7 +9,7 @@ from collections.abc import Mapping
 import plotly.graph_objects as go
 import streamlit as st
 
-from ra.services import learner, practice, profile
+from ra.services import learner, placement, practice, profile
 from ra.services.views import ChallengeView, NextStep, NextStepView, OverviewView
 from ra.ui.components.exercise import exercise_body, forget_instance, stored_result
 from ra.ui.i18n import get_lang, t
@@ -30,9 +30,16 @@ def _choice(title: str, text: str, target: st.Page, link_label: str) -> None:
         st.page_link(target, label=t(link_label), icon=":material/arrow_forward:")
 
 
-def _welcome(pages: Mapping[str, st.Page]) -> None:
+def _welcome(pages: Mapping[str, st.Page], learner_id: uuid.UUID, lang: str) -> None:
     info_box(t("Här ser du snart ditt nästa steg, dina repetitioner och hur det går. Allt "
                "fylls i när du svarar på dina första övningar."))
+    start = placement.start_lesson(learner_id, lang)
+    if start is not None:
+        with st.container(border=True):
+            st.subheader(t("Din startpunkt"), anchor=False)
+            st.write(t("Placeringstestet föreslår att du börjar med lektionen {0}.", start[1]))
+            if st.button(t("Öppna lektionen"), type="primary", key="startpunkt_oppna"):
+                _go(pages["lektioner"], LESSON_KEY, start[0])
     new_col, experienced_col = st.columns(2)
     with new_col:
         _choice("Jag är ny",
@@ -41,6 +48,9 @@ def _welcome(pages: Mapping[str, st.Page]) -> None:
     with experienced_col:
         _choice("Jag har erfarenhet", "Gå direkt till övningarna och träna det du behöver.",
                 pages["ovningar"], "Till övningarna")
+    _choice("Osäker på var du ska börja?",
+            "Gör placeringstestet. Tio uppgifter visar vilken lektion du ska börja med.",
+            pages["placeringstest"], "Till placeringstestet")
 
 
 def _go(page: st.Page, key: str | None = None, value: str | None = None) -> None:
@@ -176,7 +186,7 @@ def render(pages: Mapping[str, st.Page]) -> None:
                  "och varför."))
     view = profile.overview(learner_id, lang)
     if not view.has_history:
-        _welcome(pages)
+        _welcome(pages, learner_id, lang)
         _challenge(learner_id, lang)
         return
     _next_step(view.next_step, view.due_count, pages)

@@ -33,6 +33,7 @@ from ra.learning.schemas import (
     Lesson,
     Module,
     ModuleFile,
+    Placement,
     RoleTarget,
     Rule,
     RuleFile,
@@ -46,6 +47,7 @@ SKILLS_FILE = "kompetenser.yaml"
 TEMPLATES_FILE = "dokumentmallar.yaml"
 GLOSSARY_FILE = "ordlista.yaml"
 GUIDE_FILE = "konteringsguide.yaml"
+PLACEMENT_FILE = "placeringstest.yaml"
 FEEDBACK_FILE = "feedback.yaml"
 MODULES_FILE = "moduler.yaml"
 RULES_DIR = "regler"
@@ -77,6 +79,7 @@ class RawContent:
     feedback: FeedbackTexts | None = None
     badges: tuple[Badge, ...] = ()
     guide: tuple[GuideEntry, ...] = ()
+    placement: tuple[str, ...] = ()
     files: tuple[Path, ...] = ()
 
 
@@ -96,6 +99,7 @@ class ContentLibrary:
     modules: Mapping[str, Module] = field(default_factory=dict)
     badges: tuple[Badge, ...] = ()
     guide: tuple[GuideEntry, ...] = ()
+    placement: tuple[str, ...] = ()
 
     def practice_exercises(self, skill: str, niva: str | None = None) -> tuple[Exercise, ...]:
         """Övningar (not kontroll items) for a skill, optionally of one difficulty."""
@@ -172,6 +176,8 @@ def read_content(root: Path, lang: str = "sv") -> tuple[RawContent, list[str]]:
                            else [])
     glossary = parse_each(Glossary, [p] if (p := _optional(root, GLOSSARY_FILE, lang)) else [])
     guides = parse_each(Guide, [p] if (p := _optional(root, GUIDE_FILE, lang)) else [])
+    placements = parse_each(Placement, [p] if (p := _optional(root, PLACEMENT_FILE, lang))
+                            else [])
     feedback = parse_each(FeedbackTexts, [p] if (p := _optional(root, FEEDBACK_FILE, lang))
                           else [])
     badge_files = parse_each(BadgeFile, [p] if (p := _optional(root, BADGES_FILE, lang))
@@ -188,6 +194,7 @@ def read_content(root: Path, lang: str = "sv") -> tuple[RawContent, list[str]]:
         feedback=feedback[0] if feedback else None,
         badges=tuple(b for f in badge_files for b in f.marken),
         guide=tuple(e for g in guides for e in g.poster),
+        placement=placements[0].ovningar if placements else (),
         files=tuple(files),
     )
     return raw, errors
@@ -247,6 +254,18 @@ def _check_exam(exam: Exam, skills: Mapping[str, Any], modules: Mapping[str, Any
         errors.append(f"{where}: published exam draws exercises from a lesson with status utkast")
 
 
+def _check_placement(placement: tuple[str, ...], lesson_of: Mapping[str, Lesson],
+                     errors: list[str]) -> None:
+    """Every item is a published exercise, and the items follow the order of the lessons."""
+    known = [i for i in placement if i in lesson_of]
+    errors += [f"placeringstest: unknown exercise {i}" for i in placement if i not in lesson_of]
+    errors += [f"placeringstest: {i} is in a lesson with status utkast" for i in known
+               if lesson_of[i].status == DRAFT]
+    order = [natural_key(lesson_of[i].id) for i in known]
+    if order != sorted(order):
+        errors.append("placeringstest: the exercises are not in the order of the lessons")
+
+
 def resolve(raw: RawContent, include_drafts: bool = False) -> tuple[ContentLibrary, list[str]]:
     """Check references between files and build the library; drafts hidden unless asked for."""
     errors: list[str] = []
@@ -279,6 +298,7 @@ def resolve(raw: RawContent, include_drafts: bool = False) -> tuple[ContentLibra
         if entry.regel not in all_rules:
             errors.append(f"konteringsguide {entry.id}: unknown rule {entry.regel}")
     lesson_of = {e.id: lesson for lesson in raw.lessons for e in lesson.ovningar + lesson.kontroll}
+    _check_placement(raw.placement, lesson_of, errors)
     for exam in raw.exams:
         _check_exam(exam, skills, modules, all_exercises, lesson_of, errors)
 
@@ -301,6 +321,7 @@ def resolve(raw: RawContent, include_drafts: bool = False) -> tuple[ContentLibra
         modules=MappingProxyType(modules),
         badges=raw.badges,
         guide=raw.guide,
+        placement=raw.placement,
     )
     return library, errors
 

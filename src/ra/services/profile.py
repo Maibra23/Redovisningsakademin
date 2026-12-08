@@ -3,7 +3,8 @@
 Everything here is read from the stored attempts, skill states, svit and exam
 results; nothing is written. The recommended next step follows a fixed order:
 due repetitions, then the weakest skill still at Övar, then the next lesson that
-is not done, then the simulator.
+is not done (from the placeringstest's starting point, when the learner has one),
+then the simulator.
 """
 
 import datetime as dt
@@ -15,7 +16,7 @@ from ra.learning import badges, gamification
 from ra.learning import exams as exam_logic
 from ra.learning.loader import natural_key
 from ra.learning.mastery import KONTERING_TYPES, SkillLevel, SkillProgress
-from ra.services import lessons, practice, simulator
+from ra.services import lessons, placement, practice, simulator
 from ra.services.formatting import format_date
 from ra.services.views import (
     AchievementsView,
@@ -98,10 +99,14 @@ def _next_step(learner_id: uuid.UUID, lang: str, due: tuple[SkillView, ...],
                 None)
     if weak is not None:
         return NextStepView(NextStep.SKILL, weak.skill_id, weak.name)
-    for module in lessons.modules(learner_id, lang):
-        lesson = next((lesson for lesson in module.lessons if not lesson.done), None)
-        if lesson is not None:
-            return NextStepView(NextStep.LESSON, lesson.lesson_id, lesson.title)
+    unfinished = [lesson for module in lessons.modules(learner_id, lang)
+                  for lesson in module.lessons if not lesson.done]
+    start = placement.start_lesson(learner_id, lang)
+    later = [lesson for lesson in unfinished
+             if start is None or natural_key(lesson.lesson_id) >= natural_key(start[0])]
+    lesson = next(iter(later or unfinished), None)
+    if lesson is not None:
+        return NextStepView(NextStep.LESSON, lesson.lesson_id, lesson.title)
     return NextStepView(NextStep.SIMULATOR)
 
 

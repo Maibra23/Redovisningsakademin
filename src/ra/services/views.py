@@ -232,6 +232,26 @@ class ExamResultView:
     badge: str | None
 
 
+@dataclass(frozen=True)
+class PlacementView:
+    """A placeringstest in progress: its ten items as exercise views."""
+
+    seed: int
+    items: tuple[ExerciseView, ...]
+
+
+@dataclass(frozen=True)
+class PlacementResultView:
+    """Right items, the recommended lesson and the feedback per item."""
+
+    correct: int
+    total: int
+    lesson_id: str
+    lesson_title: str
+    all_right: bool
+    items: tuple[ExamItemResultView, ...]
+
+
 class NextStep(StrEnum):
     """The one recommended next step on Översikt, in order of priority."""
 

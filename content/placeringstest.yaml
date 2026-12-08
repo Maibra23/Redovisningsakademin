@@ -1,0 +1,14 @@
+# Placeringstest: tio övningar i kursens ordning, en för varje större steg.
+# Det första felet bestämmer var den nya eleven börjar. Testet ändrar inte nivån
+# för någon färdighet och sparar inga försök.
+ovningar:
+  - m1.l1.e1
+  - m1.l3.e2
+  - m2.l1.e1
+  - m3.l1.e1
+  - m3.l2.e1
+  - m3.l4.e1
+  - m4.l2.e1
+  - m5.l1.e2
+  - m6.l2.e3
+  - m6.l4.e1

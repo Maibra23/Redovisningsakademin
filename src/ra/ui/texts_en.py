@@ -680,4 +680,43 @@ EN: dict[str, str] = {
     "Bokför händelserna i ordning, med en verifikation för varje händelse.":
         "Book the events in order, with one verifikation for each event.",
     "Händelse {0}": "Event {0}",
+    # Placeringstest
+    "Placeringstest": "Placement test",
+    "Placeringstestet visar var i kursen du kan börja.":
+        "The placement test shows where in the course you can start.",
+    "Tio uppgifter som visar var i kursen du kan börja.":
+        "Ten items that show where in the course you can start.",
+    "Placeringstestet finns inte ännu.": "The placement test is not available yet.",
+    "Testet har tio uppgifter från hela kursen, från grunderna till rapporterna. Svara så gott "
+    "du kan och hoppa över det du inte kan. Resultatet föreslår vilken lektion du ska börja "
+    "med. Det ändrar inte din nivå för någon färdighet.":
+        "The test has ten items from the whole course, from the basics to the reports. Answer "
+        "as well as you can and skip what you do not know. The result suggests which lesson to "
+        "start with. It does not change your level for any skill.",
+    "Din startpunkt från förra testet: {0}.": "Your starting point from the last test: {0}.",
+    "Starta testet": "Start the test",
+    "Lämna in testet": "Hand in the test",
+    "Avbryt testet": "Cancel the test",
+    "{0} av {1} rätt": "{0} of {1} right",
+    "Börja med": "Start with",
+    "Du klarade alla uppgifter. Gå igenom den sista lektionen och pröva sedan "
+    "Bokföringssimulatorn eller slutprovet.":
+        "You got every item right. Go through the last lesson, then try the bookkeeping "
+        "simulator or the final exam.",
+    "Börja med lektionen {0}. De lektioner som kommer före den visade du att du redan kan.":
+        "Start with the lesson {0}. You showed that you already know the lessons before it.",
+    "Startpunkten är sparad och används för ditt nästa steg på Översikt. Testet räknas inte "
+    "in i din nivå.":
+        "The starting point is saved and used for your next step on the Overview. The test "
+        "does not count toward your level.",
+    "Öppna lektionen": "Open the lesson",
+    "Dina svar": "Your answers",
+    "Gör testet igen": "Take the test again",
+    "Osäker på var du ska börja?": "Not sure where to start?",
+    "Gör placeringstestet. Tio uppgifter visar vilken lektion du ska börja med.":
+        "Take the placement test. Ten items show which lesson to start with.",
+    "Till placeringstestet": "To the placement test",
+    "Din startpunkt": "Your starting point",
+    "Placeringstestet föreslår att du börjar med lektionen {0}.":
+        "The placement test suggests that you start with the lesson {0}.",
 }

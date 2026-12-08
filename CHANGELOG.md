@@ -35,6 +35,8 @@ Fixed
 
 Added
 * Phone form for the verifikation: every grid offers "Tabell" or "Formulär, en rad i taget". The form has konto, debet and kredit with "Lägg till rad" and "Ta bort", gives the same rows to grading, and the row being written counts when the learner answers. The choice holds for every grid in the session (W3.1).
+* Placeringstest under Lär: ten fixed items in course order (`content/placeringstest.yaml`), graded like a prov. The lesson after the last item in the unbroken run of right answers from the start is saved as the learner's starting point (setting `startlektion`); Översikt shows it to a new learner and the next step begins there. No attempt is stored, so mastery, XP and the svit do not change (W3.2).
+* README: the exercise counts and the seven exercise types are up to date.
 
 ## 1.0.0 (7 December 2026)
 

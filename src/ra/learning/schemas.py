@@ -272,6 +272,12 @@ class Guide(_Content):
     poster: tuple[GuideEntry, ...] = Field(min_length=1)
 
 
+class Placement(_Content):
+    """Placeringstest: exercises in the order of the course, one for each larger step."""
+
+    ovningar: tuple[NonEmpty, ...] = Field(min_length=1)
+
+
 class Exam(_Content):
     """Prov: ``antal`` items drawn by seed from a pool, graded at submission.
 

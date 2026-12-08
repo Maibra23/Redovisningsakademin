@@ -22,6 +22,7 @@ from ra.ui.pages import (
     oversikt,
     ovningar,
     placeholder,
+    placeringstest,
     prestationer,
     prov,
     regelbibliotek,
@@ -43,6 +44,8 @@ PLACEHOLDERS: tuple[tuple[str, str, str, str], ...] = (
      "Repetitionen tar tillbaka det du har övat efter en, tre och sju dagar."),
     (LEARN, "prov", "Prov",
      "Proven visar vad du kan utan ledtrådar."),
+    (LEARN, "placeringstest", "Placeringstest",
+     "Placeringstestet visar var i kursen du kan börja."),
     (PRACTICE, "simulator", "Bokföringssimulatorn",
      "I simulatorn bokför du en hel månad för ett fiktivt aktiebolag."),
     (PRACTICE, "regelbibliotek", "Regelbibliotek",
@@ -86,6 +89,7 @@ def build_pages() -> dict[str, tuple[str, st.Page, Render]]:
         "lektioner": lambda: lektioner.render(pages["regelbibliotek"][1], pages["ovningar"][1]),
         "konteringsguide": lambda: konteringsguide.render(pages["lektioner"][1],
                                                           pages["regelbibliotek"][1]),
+        "placeringstest": lambda: placeringstest.render(pages["lektioner"][1]),
     }
     for group, path, title, sentence in PLACEHOLDERS:
         render = linked.get(path) or _render_for(path, group, title, sentence)

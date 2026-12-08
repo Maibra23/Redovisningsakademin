@@ -934,7 +934,8 @@ Done when: a kontering exercise can be answered at 390 pixels width without
 horizontal scrolling.
 ```
 
-### [ ] W3.2 Placement test (1 day)
+### [x] W3.2 Placement test (1 day)
+Result: Placeringstest page with ten items from `content/placeringstest.yaml`; the starting point is saved in the learner's settings, shown on Översikt and used for the next step; no attempt is stored. Checked in the browser: three right then a blank gave m2.l2.
 ```text
 Read DEVELOPMENT.md, then docs/PRD.md section 15.
 Task W3.2: a placement test of ten items across the modules that sets a
