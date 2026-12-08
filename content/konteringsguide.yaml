@@ -1,0 +1,192 @@
+# Konteringsguide: common transactions, each with an example verifikation that its
+# recipe computes from the parameters below; the key is never written here.
+poster:
+  - id: kundfaktura
+    grupp: "Försäljning"
+    titel: "Kundfaktura"
+    text: "Företaget skickar en faktura till en kund. Kundfordran bokförs i debet med hela beloppet. Försäljningen utan moms och den utgående momsen bokförs i kredit."
+    lektion: m3.l1
+    regel: ml.7.14
+    recept: forsaljning_faktura
+    datum: 2026-03-16
+    parametrar: {netto_ore: 2000000, momskod: moms_25}
+  - id: inbetalning_kund
+    grupp: "Försäljning"
+    titel: "Inbetalning från kund"
+    text: "Kunden betalar en faktura som redan är bokförd. Pengarna på företagskontot ökar i debet och kundfordran minskar i kredit. Ingen moms bokförs, eftersom den bokfördes med fakturan."
+    lektion: m3.l1
+    regel: bfl.5.2
+    recept: inbetalning_kund
+    datum: 2026-04-15
+    parametrar: {belopp_ore: 2500000}
+  - id: kreditfaktura
+    grupp: "Försäljning"
+    titel: "Kreditfaktura"
+    text: "Företaget krediterar en del av en tidigare faktura. Försäljningen och den utgående momsen minskar i debet, och kundfordran minskar i kredit."
+    lektion: m3.l1
+    regel: bfl.5.6
+    recept: kreditfaktura
+    datum: 2026-03-20
+    parametrar: {netto_ore: 400000, momskod: moms_25}
+  - id: leverantorsfaktura
+    grupp: "Inköp"
+    titel: "Leverantörsfaktura för en kostnad"
+    text: "Företaget får en faktura för något som förbrukas i verksamheten. Kostnaden utan moms och den ingående momsen bokförs i debet. Hela beloppet bokförs som leverantörsskuld i kredit."
+    lektion: m3.l2
+    regel: ml.13.6
+    recept: leverantorsfaktura_kostnad
+    datum: 2026-06-12
+    parametrar: {netto_ore: 400000, kostnad: kontorsmateriel}
+  - id: handelsvaror
+    grupp: "Inköp"
+    titel: "Inköp av handelsvaror"
+    text: "Företaget köper varor för att sälja dem vidare. Inköpet utan moms och den ingående momsen bokförs i debet, och leverantörsskulden bokförs i kredit."
+    lektion: m3.l2
+    regel: ml.13.6
+    recept: leverantorsfaktura_varor
+    datum: 2026-03-12
+    parametrar: {netto_ore: 1500000}
+  - id: utbetalning_leverantor
+    grupp: "Inköp"
+    titel: "Betalning till leverantör"
+    text: "Företaget betalar en leverantörsfaktura som redan är bokförd. Leverantörsskulden minskar i debet och pengarna på företagskontot minskar i kredit."
+    lektion: m3.l2
+    regel: bfl.5.2
+    recept: utbetalning_leverantor
+    datum: 2026-07-10
+    parametrar: {belopp_ore: 500000}
+  - id: eu_inkop_varor
+    grupp: "Inköp"
+    titel: "Inköp av varor från ett annat EU-land"
+    text: "Säljaren i det andra EU-landet tar inte ut moms. Företaget räknar fram momsen och bokför den både som utgående och som ingående moms, så att de tar ut varandra."
+    lektion: m4.l3
+    regel: ml.16.17
+    recept: eu_inkop_varor
+    datum: 2026-04-08
+    parametrar: {netto_ore: 2000000}
+  - id: kortkop
+    grupp: "Bank och betalningar"
+    titel: "Kortköp med kvitto"
+    text: "Företaget betalar med sitt betalkort och får ett kvitto där momsen ingår i beloppet. Kostnaden och den ingående momsen bokförs i debet, och företagskontot minskar i kredit med hela beloppet."
+    lektion: m3.l3
+    regel: ml.13.6
+    recept: kortkop_kvitto
+    datum: 2026-06-03
+    parametrar: {brutto_ore: 125000}
+  - id: utlagg
+    grupp: "Bank och betalningar"
+    titel: "Utlägg"
+    text: "En anställd har betalat ett inköp åt företaget med egna pengar. Kostnaden och den ingående momsen bokförs i debet. Hela beloppet är en skuld till den anställde i kredit."
+    lektion: m3.l3
+    regel: bfl.5.6
+    recept: utlagg
+    datum: 2026-05-08
+    parametrar: {brutto_ore: 31250}
+  - id: bankavgift
+    grupp: "Bank och betalningar"
+    titel: "Bankavgift"
+    text: "Banken drar en avgift från företagskontot. Avgiften är en kostnad utan moms i debet, och företagskontot minskar i kredit."
+    lektion: m3.l3
+    regel: bfl.5.2
+    recept: bankavgift
+    datum: 2026-01-30
+    parametrar: {belopp_ore: 12500}
+  - id: hyra
+    grupp: "Bank och betalningar"
+    titel: "Lokalhyra"
+    text: "Företaget betalar månadens hyra från företagskontot. Hyresvärden tar inte ut moms, så hela beloppet är en kostnad i debet, och företagskontot minskar i kredit."
+    lektion: m6.l4
+    regel: bfl.5.2
+    recept: hyra
+    datum: 2026-04-01
+    parametrar: {belopp_ore: 1800000}
+  - id: inventarie
+    grupp: "Inventarier"
+    titel: "Inköp av inventarier"
+    text: "Företaget köper inventarier som ska användas i flera år. Inköpet utan moms bokförs som en tillgång i debet, inte som en kostnad. Den ingående momsen bokförs i debet och leverantörsskulden i kredit."
+    lektion: m3.l4
+    regel: il.18.4
+    recept: inkop_inventarie
+    datum: 2026-01-15
+    parametrar: {netto_ore: 6000000}
+  - id: forbrukningsinventarier
+    grupp: "Inventarier"
+    titel: "Inköp av förbrukningsinventarier"
+    text: "Företaget köper inventarier med lågt värde. De kostnadsförs direkt i debet i stället för att skrivas av. Den ingående momsen bokförs i debet och leverantörsskulden i kredit."
+    lektion: m3.l4
+    regel: il.18.4
+    recept: inkop_forbrukningsinventarie
+    datum: 2026-02-10
+    parametrar: {netto_ore: 600000}
+  - id: avskrivning
+    grupp: "Inventarier"
+    titel: "Månadsavskrivning"
+    text: "Varje månad bokförs en del av inventariernas anskaffningsvärde som kostnad. Avskrivningen bokförs i debet, och de ackumulerade avskrivningarna ökar i kredit."
+    lektion: m3.l4
+    regel: arl.2.4
+    recept: manadsavskrivning
+    datum: 2026-01-31
+    parametrar: {anskaffning_ore: 3600000, ar: 3}
+  - id: lon
+    grupp: "Löner"
+    titel: "Löneutbetalning"
+    text: "Lönen betalas ut. Bruttolönen är en kostnad i debet. Skatteavdraget är en skuld till Skatteverket i kredit, och nettolönen lämnar företagskontot i kredit."
+    lektion: m5.l1
+    regel: skv.arbetsgivardeklaration
+    recept: loneverifikation
+    datum: 2026-02-25
+    parametrar: {bruttolon_ore: 3800000, skatt_procent: 30}
+  - id: arbetsgivaravgifter
+    grupp: "Löner"
+    titel: "Arbetsgivaravgifter"
+    text: "Arbetsgivaravgifterna på bruttolönen bokförs som en kostnad i debet och som en skuld till Skatteverket i kredit."
+    lektion: m5.l2
+    regel: skv.arbetsgivardeklaration
+    recept: arbetsgivaravgifter
+    datum: 2026-02-25
+    parametrar: {bruttolon_ore: 3800000, skatt_procent: 30}
+  - id: skattekonto
+    grupp: "Löner"
+    titel: "Betalning till skattekontot"
+    text: "Företaget för över skatteavdraget och arbetsgivaravgifterna från företagskontot till skattekontot. Skattekontot ökar i debet och företagskontot minskar i kredit."
+    lektion: m5.l2
+    regel: skv.skattekonto
+    recept: betalning_skattekonto
+    datum: 2026-03-12
+    parametrar: {bruttolon_ore: 3800000, skatt_procent: 30}
+  - id: momsomforing
+    grupp: "Moms"
+    titel: "Momsomföring"
+    text: "Vid periodens slut förs den utgående och den ingående momsen över till redovisningskontot för moms. Skillnaden är det som ska betalas till Skatteverket eller fås tillbaka."
+    lektion: m4.l4
+    regel: sfl.26.10
+    recept: momsomforing
+    datum: 2026-03-31
+    parametrar: {forsaljning_netto_ore: 8000000, inkop_netto_ore: 2000000}
+  - id: momsbetalning
+    grupp: "Moms"
+    titel: "Moms dragen från skattekontot"
+    text: "Skatteverket drar periodens moms från skattekontot. Skulden på redovisningskontot för moms minskar i debet och skattekontot minskar i kredit."
+    lektion: m4.l4
+    regel: skv.skattekonto
+    recept: momsbetalning
+    datum: 2026-05-12
+    parametrar: {belopp_ore: 1500000}
+  - id: forutbetald_kostnad
+    grupp: "Periodiseringar"
+    titel: "Förutbetald kostnad"
+    text: "Hyran för nästa månad är betald och bokförd som kostnad. Vid månadens slut flyttas den till balansräkningen som en förutbetald kostnad i debet, och kostnaden minskar i kredit."
+    lektion: m6.l2
+    regel: arl.2.4
+    recept: forutbetald_kostnad
+    datum: 2026-03-31
+    parametrar: {belopp_ore: 2000000}
+  - id: upplupen_kostnad
+    grupp: "Periodiseringar"
+    titel: "Upplupen kostnad"
+    text: "En tjänst för månaden är utförd men fakturan har inte kommit. Kostnaden bokförs i debet och en upplupen kostnad som skuld i kredit, utan moms."
+    lektion: m6.l2
+    regel: arl.2.4
+    recept: upplupen_kostnad
+    datum: 2026-03-31
+    parametrar: {belopp_ore: 450000}

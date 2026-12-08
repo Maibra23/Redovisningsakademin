@@ -28,6 +28,8 @@ from ra.learning.schemas import (
     FeedbackTexts,
     Glossary,
     GlossaryTerm,
+    Guide,
+    GuideEntry,
     Lesson,
     Module,
     ModuleFile,
@@ -43,6 +45,7 @@ ENGLISH_DIR = "en"
 SKILLS_FILE = "kompetenser.yaml"
 TEMPLATES_FILE = "dokumentmallar.yaml"
 GLOSSARY_FILE = "ordlista.yaml"
+GUIDE_FILE = "konteringsguide.yaml"
 FEEDBACK_FILE = "feedback.yaml"
 MODULES_FILE = "moduler.yaml"
 RULES_DIR = "regler"
@@ -73,6 +76,7 @@ class RawContent:
     exams: tuple[Exam, ...] = ()
     feedback: FeedbackTexts | None = None
     badges: tuple[Badge, ...] = ()
+    guide: tuple[GuideEntry, ...] = ()
     files: tuple[Path, ...] = ()
 
 
@@ -91,6 +95,7 @@ class ContentLibrary:
     exercises: Mapping[str, Exercise] = field(default_factory=dict)
     modules: Mapping[str, Module] = field(default_factory=dict)
     badges: tuple[Badge, ...] = ()
+    guide: tuple[GuideEntry, ...] = ()
 
     def practice_exercises(self, skill: str, niva: str | None = None) -> tuple[Exercise, ...]:
         """Övningar (not kontroll items) for a skill, optionally of one difficulty."""
@@ -166,6 +171,7 @@ def read_content(root: Path, lang: str = "sv") -> tuple[RawContent, list[str]]:
     templates = parse_each(TemplateFile, [p] if (p := _optional(root, TEMPLATES_FILE, lang))
                            else [])
     glossary = parse_each(Glossary, [p] if (p := _optional(root, GLOSSARY_FILE, lang)) else [])
+    guides = parse_each(Guide, [p] if (p := _optional(root, GUIDE_FILE, lang)) else [])
     feedback = parse_each(FeedbackTexts, [p] if (p := _optional(root, FEEDBACK_FILE, lang))
                           else [])
     badge_files = parse_each(BadgeFile, [p] if (p := _optional(root, BADGES_FILE, lang))
@@ -181,6 +187,7 @@ def read_content(root: Path, lang: str = "sv") -> tuple[RawContent, list[str]]:
         exams=tuple(exams),
         feedback=feedback[0] if feedback else None,
         badges=tuple(b for f in badge_files for b in f.marken),
+        guide=tuple(e for g in guides for e in g.poster),
         files=tuple(files),
     )
     return raw, errors
@@ -265,6 +272,12 @@ def resolve(raw: RawContent, include_drafts: bool = False) -> tuple[ContentLibra
                    for s in badge.villkor.kompetenser if s not in skills]
         if badge.villkor.prov is not None and badge.villkor.prov not in exam_ids:
             errors.append(f"badge {badge.id}: unknown exam {badge.villkor.prov}")
+    _index(raw.guide, lambda g: g.id, "konteringsguide entry", errors)
+    for entry in raw.guide:
+        if entry.lektion not in all_lessons:
+            errors.append(f"konteringsguide {entry.id}: unknown lesson {entry.lektion}")
+        if entry.regel not in all_rules:
+            errors.append(f"konteringsguide {entry.id}: unknown rule {entry.regel}")
     lesson_of = {e.id: lesson for lesson in raw.lessons for e in lesson.ovningar + lesson.kontroll}
     for exam in raw.exams:
         _check_exam(exam, skills, modules, all_exercises, lesson_of, errors)
@@ -287,6 +300,7 @@ def resolve(raw: RawContent, include_drafts: bool = False) -> tuple[ContentLibra
         }),
         modules=MappingProxyType(modules),
         badges=raw.badges,
+        guide=raw.guide,
     )
     return library, errors
 

@@ -14,9 +14,11 @@ from ra.ui.i18n import t
 from ra.ui.pages import (
     installningar,
     kompetensprofil,
+    konteringsguide,
     kontoplan,
     lektioner,
     om_appen,
+    ordlista,
     oversikt,
     ovningar,
     placeholder,
@@ -45,8 +47,12 @@ PLACEHOLDERS: tuple[tuple[str, str, str, str], ...] = (
      "I simulatorn bokför du en hel månad för ett fiktivt aktiebolag."),
     (PRACTICE, "regelbibliotek", "Regelbibliotek",
      "Regelbiblioteket samlar reglerna som övningarna hänvisar till, med källa."),
+    (PRACTICE, "konteringsguide", "Konteringsguide",
+     "Konteringsguiden visar hur vanliga affärshändelser bokförs."),
     (PRACTICE, "kontoplan", "Kontoplan",
      "Kontoplanen visar de konton i BAS-kontoplanen som appen använder."),
+    (PRACTICE, "ordlista", "Ordlista",
+     "Ordlistan förklarar begreppen som lektionerna och övningarna använder."),
     (PROGRESS, "kompetensprofil", "Kompetensprofil",
      "Kompetensprofilen visar hur säker du är på varje färdighet."),
     (PROGRESS, "prestationer", "Prestationer",
@@ -61,7 +67,7 @@ IMPLEMENTED = {"ovningar": ovningar.render, "repetition": repetition.render,
                "regelbibliotek": regelbibliotek.render, "kontoplan": kontoplan.render,
                "simulator": simulator.render, "prov": prov.render,
                "kompetensprofil": kompetensprofil.render, "prestationer": prestationer.render,
-               "installningar": installningar.render}
+               "installningar": installningar.render, "ordlista": ordlista.render}
 
 
 Render = Callable[[], None]
@@ -78,6 +84,8 @@ def build_pages() -> dict[str, tuple[str, st.Page, Render]]:
     pages: dict[str, tuple[str, st.Page, Render]] = {}
     linked: dict[str, Render] = {
         "lektioner": lambda: lektioner.render(pages["regelbibliotek"][1], pages["ovningar"][1]),
+        "konteringsguide": lambda: konteringsguide.render(pages["lektioner"][1],
+                                                          pages["regelbibliotek"][1]),
     }
     for group, path, title, sentence in PLACEHOLDERS:
         render = linked.get(path) or _render_for(path, group, title, sentence)

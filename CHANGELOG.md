@@ -14,6 +14,13 @@ Added
 * Klassificering feedback marks each item right or wrong, names the group chosen and the right group, and counts the items placed right. Grading is unchanged (W1.5).
 * Each wrong alternativ in the 28 resonemang exercises has a short explanation in Swedish and English, shown under "Vad som blev fel" when it is chosen. The validator requires one for every wrong alternativ (W1.6).
 
+### Wave 2: learning aids (W2.1 to W2.3)
+
+Added
+* Ordlista page under Praktik: the 94 terms of `ordlista.yaml` with search, grouped by letter in Swedish order. English definitions in `content/en/ordlista.yaml`, checked against the Swedish file by the validator. Two Swedish definitions now follow the wording of the D7 review ("de flesta svenska företag", "håller inne") (W2.1).
+* Konteringsguide page under Praktik: 21 common transactions in seven groups, each with a short text, an example verifikation computed by its recipe, and links to its lesson and rule (`content/konteringsguide.yaml`, Swedish and English) (W2.2).
+* T-konton: every verifikation view carries one T-konto per account; the lesson Visa step and the correct verifikation in the feedback show them (W2.3).
+
 Fixed
 * The right alternativ was the first one in all 28 resonemang exercises, in practice and in exams. The order is now drawn from the instance seed; grading uses the content index, so it is unchanged (W1.6).
 

@@ -54,14 +54,14 @@ IDENTIFIER_KEYS = frozenset({
     "id", "recept", "dokument", "regel", "regler", "kompetens", "kompetenser", "typ",
     "niva", "status", "kalla", "svar", "belopp", "modul", "parametrar", "kategori",
     "kind", "normal_side", "report_line", "moms_role", "code", "url", "source", "key",
-    "unit", "ovningar", "dolda", "figur", "fran", "avser", "motpart", "handelse",
+    "unit", "ovningar", "dolda", "figur", "fran", "avser", "motpart", "handelse", "lektion",
 })
 
 # Keys whose values are learner facing text and may differ in an English file.
 MIRROR_TEXT_KEYS = frozenset({
     "titel", "beskrivning", "namn", "vad", "varfor", "hur", "nar", "forenkling", "text",
     "uppgift", "tips", "fraga", "alternativ", "kategorier", "kategori", "forklaring",
-    "exempel", "i_praktiken", "rubrik",
+    "exempel", "i_praktiken", "rubrik", "definition", "grupp",
 })
 
 
@@ -188,6 +188,24 @@ def check_example(ctx: recipes.RecipeContext, lesson: Lesson) -> list[str]:
     return [f"{where}: key {issue.code.value}" for issue in validate(ctx.chart, result.voucher)]
 
 
+def check_guide(ctx: recipes.RecipeContext, library: ContentLibrary) -> list[str]:
+    """Every Konteringsguide entry: its recipe runs on its parameters and gives a valid key."""
+    errors = []
+    for entry in library.guide:
+        where = f"konteringsguide {entry.id}"
+        if entry.recept not in recipes.recipe_names():
+            errors.append(f"{where}: unknown recipe {entry.recept}")
+            continue
+        try:
+            result = recipes.run(ctx, entry.recept, entry.datum, entry.parametrar)
+        except (recipes.RecipeError, ValueError) as error:
+            errors.append(f"{where}: recipe failed: {error}")
+            continue
+        errors += [f"{where}: key {issue.code.value}"
+                   for issue in validate(ctx.chart, result.voucher)]
+    return errors
+
+
 def _mirror_diffs(english: Any, swedish: Any, where: str, text: bool) -> list[str]:
     if isinstance(swedish, dict):
         if not isinstance(english, dict) or set(english) != set(swedish):
@@ -265,6 +283,7 @@ def validate_content(root: Path) -> tuple[list[str], str]:
     ctx = recipes.load_context(root)
     errors += check_recipes(ctx, library)
     errors += check_feedback(library)
+    errors += check_guide(ctx, library)
     errors += check_english_mirror(root)
     for lesson in library.lessons.values():
         errors += check_example(ctx, lesson)

@@ -850,7 +850,8 @@ wrong, and the validator passes for both languages.
 
 ### Wave 2. Missing learning aids (about 3 days)
 
-### [ ] W2.1 Ordlista page (3 h)
+### [x] W2.1 Ordlista page (3 h)
+Result: Ordlista under Praktik with search and letter headings in Swedish order; `content/en/ordlista.yaml` holds English definitions for all 94 terms and is mirror checked. Two Swedish definitions aligned with the D7 review wording.
 ```text
 Read DEVELOPMENT.md (sections 8 and 11).
 Task W2.1: content/ordlista.yaml has 94 terms that only the AI prompt uses. Add
@@ -860,7 +861,8 @@ Swedish term with the English explanation.
 Done when: every glossary term can be found on the page in both languages.
 ```
 
-### [ ] W2.2 Konteringsguide page (4 h)
+### [x] W2.2 Konteringsguide page (4 h)
+Result: `content/konteringsguide.yaml` (Swedish and English) with 21 entries in seven groups, each run through its recipe; links to the lesson and the rule entry. Every example verifikation checked by hand. Added to the README.
 ```text
 Read DEVELOPMENT.md (rules 2 and 4, section 4).
 Task W2.2: a reference page with the common transactions (kundfaktura,
@@ -872,7 +874,8 @@ Done when: every entry's example comes from a recipe, and the page reads well in
 Swedish and English.
 ```
 
-### [ ] W2.3 T-konto view (6 h)
+### [x] W2.3 T-konto view (6 h)
+Result: `TAccountView` built in `views.voucher_view` and drawn by `ui/components/t_account.py` in the Visa step and under the correct verifikation in the feedback; a script confirmed the T-konton match the table for all 20 lesson examples, and the browser shows them as T shapes.
 ```text
 Read DEVELOPMENT.md (sections 4 and 11), then lesson m1.l3.
 Task W2.3: a shared component that draws a verifikation as T-konton (one per

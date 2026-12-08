@@ -10,6 +10,7 @@ from html import escape
 import streamlit as st
 
 from ra.services.views import FeedbackView
+from ra.ui.components.t_account import t_accounts_html
 from ra.ui.components.voucher import voucher_table_html
 from ra.ui.i18n import t
 
@@ -24,7 +25,11 @@ def _paragraph(text: str) -> str:
 
 
 def _treatment(view: FeedbackView) -> str:
-    voucher = voucher_table_html(view.treatment_voucher) if view.treatment_voucher else ""
+    voucher = ""
+    if view.treatment_voucher:
+        voucher = (voucher_table_html(view.treatment_voucher)
+                   + _paragraph(t("Samma verifikation som T-konton:"))
+                   + t_accounts_html(view.treatment_voucher))
     notes = "".join(_paragraph(note) for note in view.notes)
     return _paragraph(view.treatment) + voucher + notes
 

@@ -1,0 +1,192 @@
+# Konteringsguide: common transactions, each with an example verifikation that its
+# recipe computes from the parameters below; the key is never written here.
+poster:
+  - id: kundfaktura
+    grupp: "Sales"
+    titel: "Kundfaktura (sales invoice)"
+    text: "The company sends an invoice to a customer. The receivable is booked in debet with the full amount. The sale without moms and the utgående moms are booked in kredit."
+    lektion: m3.l1
+    regel: ml.7.14
+    recept: forsaljning_faktura
+    datum: 2026-03-16
+    parametrar: {netto_ore: 2000000, momskod: moms_25}
+  - id: inbetalning_kund
+    grupp: "Sales"
+    titel: "Payment from a customer"
+    text: "The customer pays an invoice that is already booked. The money on the business account increases in debet and the receivable decreases in kredit. No moms is booked, because it was booked with the invoice."
+    lektion: m3.l1
+    regel: bfl.5.2
+    recept: inbetalning_kund
+    datum: 2026-04-15
+    parametrar: {belopp_ore: 2500000}
+  - id: kreditfaktura
+    grupp: "Sales"
+    titel: "Kreditfaktura (credit note)"
+    text: "The company credits part of an earlier invoice. The sale and the utgående moms decrease in debet, and the receivable decreases in kredit."
+    lektion: m3.l1
+    regel: bfl.5.6
+    recept: kreditfaktura
+    datum: 2026-03-20
+    parametrar: {netto_ore: 400000, momskod: moms_25}
+  - id: leverantorsfaktura
+    grupp: "Purchases"
+    titel: "Leverantörsfaktura (supplier invoice) for an expense"
+    text: "The company receives an invoice for something used up in the business. The expense without moms and the ingående moms are booked in debet. The full amount is booked as a supplier liability in kredit."
+    lektion: m3.l2
+    regel: ml.13.6
+    recept: leverantorsfaktura_kostnad
+    datum: 2026-06-12
+    parametrar: {netto_ore: 400000, kostnad: kontorsmateriel}
+  - id: handelsvaror
+    grupp: "Purchases"
+    titel: "Purchase of handelsvaror (goods for resale)"
+    text: "The company buys goods to sell them on. The purchase without moms and the ingående moms are booked in debet, and the supplier liability is booked in kredit."
+    lektion: m3.l2
+    regel: ml.13.6
+    recept: leverantorsfaktura_varor
+    datum: 2026-03-12
+    parametrar: {netto_ore: 1500000}
+  - id: utbetalning_leverantor
+    grupp: "Purchases"
+    titel: "Payment to a supplier"
+    text: "The company pays a supplier invoice that is already booked. The supplier liability decreases in debet and the money on the business account decreases in kredit."
+    lektion: m3.l2
+    regel: bfl.5.2
+    recept: utbetalning_leverantor
+    datum: 2026-07-10
+    parametrar: {belopp_ore: 500000}
+  - id: eu_inkop_varor
+    grupp: "Purchases"
+    titel: "Purchase of goods from another EU country"
+    text: "The seller in the other EU country charges no moms. The company calculates the moms and books it both as utgående and as ingående moms, so that they cancel out."
+    lektion: m4.l3
+    regel: ml.16.17
+    recept: eu_inkop_varor
+    datum: 2026-04-08
+    parametrar: {netto_ore: 2000000}
+  - id: kortkop
+    grupp: "Bank and payments"
+    titel: "Card purchase with a receipt"
+    text: "The company pays with its card and gets a receipt with the moms included in the amount. The expense and the ingående moms are booked in debet, and the business account decreases in kredit by the full amount."
+    lektion: m3.l3
+    regel: ml.13.6
+    recept: kortkop_kvitto
+    datum: 2026-06-03
+    parametrar: {brutto_ore: 125000}
+  - id: utlagg
+    grupp: "Bank and payments"
+    titel: "Utlägg (out-of-pocket expense)"
+    text: "An employee has paid for a purchase for the company with their own money. The expense and the ingående moms are booked in debet. The full amount is a liability to the employee in kredit."
+    lektion: m3.l3
+    regel: bfl.5.6
+    recept: utlagg
+    datum: 2026-05-08
+    parametrar: {brutto_ore: 31250}
+  - id: bankavgift
+    grupp: "Bank and payments"
+    titel: "Bank fee"
+    text: "The bank charges a fee to the business account. The fee is an expense without moms in debet, and the business account decreases in kredit."
+    lektion: m3.l3
+    regel: bfl.5.2
+    recept: bankavgift
+    datum: 2026-01-30
+    parametrar: {belopp_ore: 12500}
+  - id: hyra
+    grupp: "Bank and payments"
+    titel: "Rent for premises"
+    text: "The company pays the month's rent from the business account. The landlord charges no moms, so the full amount is an expense in debet, and the business account decreases in kredit."
+    lektion: m6.l4
+    regel: bfl.5.2
+    recept: hyra
+    datum: 2026-04-01
+    parametrar: {belopp_ore: 1800000}
+  - id: inventarie
+    grupp: "Inventarier (equipment)"
+    titel: "Purchase of inventarier (equipment)"
+    text: "The company buys equipment to be used for several years. The purchase without moms is booked as an asset in debet, not as an expense. The ingående moms is booked in debet and the supplier liability in kredit."
+    lektion: m3.l4
+    regel: il.18.4
+    recept: inkop_inventarie
+    datum: 2026-01-15
+    parametrar: {netto_ore: 6000000}
+  - id: forbrukningsinventarier
+    grupp: "Inventarier (equipment)"
+    titel: "Purchase of förbrukningsinventarier (low-value equipment)"
+    text: "The company buys equipment of low value. It is expensed at once in debet instead of being depreciated. The ingående moms is booked in debet and the supplier liability in kredit."
+    lektion: m3.l4
+    regel: il.18.4
+    recept: inkop_forbrukningsinventarie
+    datum: 2026-02-10
+    parametrar: {netto_ore: 600000}
+  - id: avskrivning
+    grupp: "Inventarier (equipment)"
+    titel: "Monthly avskrivning (depreciation)"
+    text: "Each month a part of the equipment's acquisition cost is booked as an expense. The depreciation is booked in debet, and the accumulated depreciation increases in kredit."
+    lektion: m3.l4
+    regel: arl.2.4
+    recept: manadsavskrivning
+    datum: 2026-01-31
+    parametrar: {anskaffning_ore: 3600000, ar: 3}
+  - id: lon
+    grupp: "Salaries"
+    titel: "Salary payment"
+    text: "The salary is paid out. The bruttolön (gross salary) is an expense in debet. The skatteavdrag (tax withheld) is a liability to Skatteverket in kredit, and the nettolön (net salary) leaves the business account in kredit."
+    lektion: m5.l1
+    regel: skv.arbetsgivardeklaration
+    recept: loneverifikation
+    datum: 2026-02-25
+    parametrar: {bruttolon_ore: 3800000, skatt_procent: 30}
+  - id: arbetsgivaravgifter
+    grupp: "Salaries"
+    titel: "Arbetsgivaravgifter (employer contributions)"
+    text: "The employer contributions on the gross salary are booked as an expense in debet and as a liability to Skatteverket in kredit."
+    lektion: m5.l2
+    regel: skv.arbetsgivardeklaration
+    recept: arbetsgivaravgifter
+    datum: 2026-02-25
+    parametrar: {bruttolon_ore: 3800000, skatt_procent: 30}
+  - id: skattekonto
+    grupp: "Salaries"
+    titel: "Payment to the skattekonto (tax account)"
+    text: "The company transfers the tax withheld and the employer contributions from the business account to the tax account. The tax account increases in debet and the business account decreases in kredit."
+    lektion: m5.l2
+    regel: skv.skattekonto
+    recept: betalning_skattekonto
+    datum: 2026-03-12
+    parametrar: {bruttolon_ore: 3800000, skatt_procent: 30}
+  - id: momsomforing
+    grupp: "Moms (VAT)"
+    titel: "Momsomföring (moms transfer)"
+    text: "At the end of the period the utgående and the ingående moms are moved to the moms settlement account. The difference is what is to be paid to Skatteverket or received back."
+    lektion: m4.l4
+    regel: sfl.26.10
+    recept: momsomforing
+    datum: 2026-03-31
+    parametrar: {forsaljning_netto_ore: 8000000, inkop_netto_ore: 2000000}
+  - id: momsbetalning
+    grupp: "Moms (VAT)"
+    titel: "Moms charged to the skattekonto"
+    text: "Skatteverket charges the period's moms to the tax account. The liability on the moms settlement account decreases in debet and the tax account decreases in kredit."
+    lektion: m4.l4
+    regel: skv.skattekonto
+    recept: momsbetalning
+    datum: 2026-05-12
+    parametrar: {belopp_ore: 1500000}
+  - id: forutbetald_kostnad
+    grupp: "Periodiseringar (accruals)"
+    titel: "Förutbetald kostnad (prepaid expense)"
+    text: "Next month's rent is paid and booked as an expense. At the month's end it is moved to the balansräkning as a prepaid expense in debet, and the expense decreases in kredit."
+    lektion: m6.l2
+    regel: arl.2.4
+    recept: forutbetald_kostnad
+    datum: 2026-03-31
+    parametrar: {belopp_ore: 2000000}
+  - id: upplupen_kostnad
+    grupp: "Periodiseringar (accruals)"
+    titel: "Upplupen kostnad (accrued expense)"
+    text: "A service for the month has been performed but the invoice has not arrived. The expense is booked in debet and an accrued expense as a liability in kredit, without moms."
+    lektion: m6.l2
+    regel: arl.2.4
+    recept: upplupen_kostnad
+    datum: 2026-03-31
+    parametrar: {belopp_ore: 450000}

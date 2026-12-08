@@ -229,6 +229,23 @@ section[data-testid="stSidebar"] [data-testid^="stBaseLinkButton"] {
 .ra-balance.ok { color: %(success)s; border-color: %(success)s; background: #ECFDF5; }
 .ra-balance.off { color: %(danger)s; border-color: %(danger)s; background: #FEF2F2; }
 
+/* --- T-konton: debet left, kredit right --- */
+.ra-t-grid { display: flex; flex-wrap: wrap; gap: 16px 24px; margin: 12px 0 16px 0; }
+.ra-t { flex: 1 1 220px; max-width: 320px; font-size: 14px; }
+.ra-t-title {
+    text-align: center; font-weight: 600; padding-bottom: 4px;
+    border-bottom: 2px solid %(text_primary)s; color: %(text_primary)s;
+}
+.ra-t-body { display: flex; min-height: 48px; }
+.ra-t-side { flex: 1; padding: 4px 8px; }
+.ra-t-right { border-left: 2px solid %(text_primary)s; }
+.ra-t-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px;
+              color: %(text_secondary)s; }
+.ra-t-right .ra-t-label { text-align: right; }
+.ra-t-amount { text-align: right; white-space: nowrap; font-family: 'IBM Plex Mono', monospace;
+               color: %(text_primary)s; }
+.ra-t-sum { border-top: 1px solid %(border)s; font-weight: 600; margin-top: 2px; }
+
 /* --- Feedback panel: five parts in fixed order --- */
 .ra-feedback {
     background: %(card_bg)s;

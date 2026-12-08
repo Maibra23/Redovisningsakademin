@@ -227,6 +227,25 @@ class Glossary(_Content):
     termer: tuple[GlossaryTerm, ...] = Field(min_length=1)
 
 
+class GuideEntry(_Content):
+    """Konteringsguide entry: a common transaction, its lesson and rule, and the recipe that
+    computes the example verifikation from fixed parameters."""
+
+    id: NonEmpty
+    grupp: NonEmpty
+    titel: NonEmpty
+    text: NonEmpty
+    lektion: NonEmpty
+    regel: NonEmpty
+    recept: NonEmpty
+    datum: dt.date
+    parametrar: dict[str, str | int] = Field(default_factory=dict)
+
+
+class Guide(_Content):
+    poster: tuple[GuideEntry, ...] = Field(min_length=1)
+
+
 class Exam(_Content):
     """Prov: ``antal`` items drawn by seed from a pool, graded at submission.
 

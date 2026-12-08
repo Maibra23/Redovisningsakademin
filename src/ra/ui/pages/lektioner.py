@@ -19,6 +19,7 @@ from ra.services.lessons import LessonView, ModuleView
 from ra.ui.components.document_viewer import document_viewer
 from ra.ui.components.exercise import exercise_body, forget_instance, stored_result
 from ra.ui.components.report_effect import effect_table
+from ra.ui.components.t_account import t_accounts
 from ra.ui.components.voucher import voucher_table
 from ra.ui.i18n import get_lang, t
 from ra.ui.pages.ovningar import SKILL_KEY
@@ -92,6 +93,9 @@ def _show(view: LessonView) -> None:
     document_viewer(example.document)
     st.subheader(t("Verifikation"), anchor=False)
     voucher_table(example.voucher, with_balance=True)
+    st.subheader(t("Som T-konton"), anchor=False)
+    st.caption(t("Varje konto som en T: debet till vänster och kredit till höger."))
+    t_accounts(example.voucher)
     st.subheader(t("Effekt på rapporterna"), anchor=False)
     income_col, balance_col = st.columns(2)
     with income_col:

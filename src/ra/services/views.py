@@ -61,14 +61,29 @@ class VoucherRowView:
 
 
 @dataclass(frozen=True)
+class TAccountView:
+    """One account drawn as a T-konto: its debet and kredit amounts in the verifikation, and
+    the sum of a side when the side has more than one amount (empty otherwise)."""
+
+    account: int
+    name: str
+    debet: tuple[str, ...]
+    kredit: tuple[str, ...]
+    sum_debet: str
+    sum_kredit: str
+
+
+@dataclass(frozen=True)
 class VoucherView:
-    """Konto, kontonamn, debet, kredit, totals and whether the verifikation balances."""
+    """Konto, kontonamn, debet, kredit, totals and whether the verifikation balances, and the
+    same rows as one T-konto per account."""
 
     rows: tuple[VoucherRowView, ...]
     total_debet: str
     total_kredit: str
     difference: str
     balanced: bool
+    t_accounts: tuple[TAccountView, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -567,6 +582,24 @@ def _amount_text(amount: Money) -> str:
     return format_ore(amount.ore) if amount.ore else ""
 
 
+def _side_sum(amounts: list[Money]) -> str:
+    return format_ore(total(amounts).ore) if len(amounts) > 1 else ""
+
+
+def t_account_views(chart: Chart, lines: Iterable[VoucherLine]) -> tuple[TAccountView, ...]:
+    """One T-konto per account, in the order the accounts first appear."""
+    sides: dict[int, tuple[list[Money], list[Money]]] = {}
+    for line in lines:
+        debet, kredit = sides.setdefault(line.account, ([], []))
+        (debet if line.side is Side.DEBET else kredit).append(line.amount)
+    return tuple(
+        TAccountView(account, chart[account].name if account in chart else "",
+                     tuple(_amount_text(m) for m in debet),
+                     tuple(_amount_text(m) for m in kredit),
+                     _side_sum(debet), _side_sum(kredit))
+        for account, (debet, kredit) in sides.items())
+
+
 def voucher_view(chart: Chart, lines: Iterable[VoucherLine]) -> VoucherView:
     rows = tuple(lines)
     debet = total([ln.amount for ln in rows if ln.side is Side.DEBET])
@@ -584,6 +617,7 @@ def voucher_view(chart: Chart, lines: Iterable[VoucherLine]) -> VoucherView:
         total_kredit=format_ore(kredit.ore),
         difference=format_ore((debet - kredit).ore),
         balanced=debet == kredit,
+        t_accounts=t_account_views(chart, rows),
     )
 
 

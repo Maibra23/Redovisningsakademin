@@ -630,4 +630,31 @@ EN: dict[str, str] = {
         "This was the last lesson. Keep practising with new numbers.",
     "Nästa lektion": "Next lesson",
     "Öva på färdigheten": "Practise the skill",
+    # Ordlista
+    "Ordlista": "Glossary (ordlista)",
+    "Ordlistan förklarar begreppen som lektionerna och övningarna använder.":
+        "The glossary explains the terms the lessons and exercises use.",
+    "Begreppen som lektionerna och övningarna använder, med en kort förklaring och den engelska "
+    "termen.":
+        "The terms the lessons and exercises use, with a short explanation and the English term.",
+    "Till exempel moms eller periodisering": "For example moms or periodisering",
+    "{0} begrepp": "{0} terms",
+    "Inget begrepp matchar sökningen.": "No term matches the search.",
+    # Konteringsguide
+    "Konteringsguide": "Booking guide (konteringsguide)",
+    "Konteringsguiden visar hur vanliga affärshändelser bokförs.":
+        "The booking guide shows how common business transactions are booked.",
+    "Vanliga affärshändelser och hur de bokförs, med ett exempel på varje verifikation.":
+        "Common business transactions and how they are booked, with an example of each "
+        "verifikation.",
+    "Till exempel lön eller kundfaktura": "For example lön or kundfaktura",
+    "Ingen affärshändelse matchar sökningen.": "No business transaction matches the search.",
+    "Exempel daterat {0}. Beloppen räknas fram av appens bokföringsmotor.":
+        "Example dated {0}. The amounts are calculated by the app's bookkeeping engine.",
+    "Lektion: {0}": "Lesson: {0}",
+    # T-konton
+    "Som T-konton": "As T-konton (T-accounts)",
+    "Varje konto som en T: debet till vänster och kredit till höger.":
+        "Each account as a T: debet on the left and kredit on the right.",
+    "Samma verifikation som T-konton:": "The same verifikation as T-konton (T-accounts):",
 }
