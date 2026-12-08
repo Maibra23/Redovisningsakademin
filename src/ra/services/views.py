@@ -417,6 +417,17 @@ class CompanyView:
     choices: tuple[str, ...]
     first_on: dt.date
     last_on: dt.date
+    key: str = ""
+    from_previous: bool = False  # a later month, opened from the month before
+
+
+@dataclass(frozen=True)
+class SimMonthView:
+    """A month the learner can choose in the simulator."""
+
+    key: str
+    label: str
+    current: bool
 
 
 @dataclass(frozen=True)

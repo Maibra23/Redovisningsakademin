@@ -1,0 +1,21 @@
+# Februari 2026, the simulator's second month.
+# The ingående balanser are January's reference solution for the same run seed, with
+# January's bankavstämning booked: every utgående balans, the result accounts included,
+# because the year's result stays on them until the bokslut. The learner's own January
+# bookings do not carry over.
+# ingaende lists the invoices from January still open on 1 February (the loader checks
+# 1510 and 2440 against them for every seed) and plants one error from January, which
+# event f02 corrects: IT support on invoice KD-4410 (e09) was booked on 6110
+# Kontorsmateriel instead of 6540 IT-tjänster. The moms was right.
+# Status utkast: the month is shown only with RA_SHOW_DRAFTS=1 until the owner has
+# reviewed the hand calculated month (docs/HAND_CALCULATED_FEBRUARY.md).
+manad: 2026-02-01
+status: utkast
+ingaende:
+  kundfakturor:
+    - {handelse: e03, figur: brutto, minus: {fran: e10, figur: brutto}}
+    - {handelse: e12, figur: netto}
+  leverantorsfakturor:
+    - {handelse: e02, figur: brutto}
+    - {handelse: e11, figur: brutto}
+  fel: {handelse: e09, figur: netto, bokfort_pa: 6110, ska_vara: 6540}

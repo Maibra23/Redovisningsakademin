@@ -400,9 +400,10 @@ EN: dict[str, str] = {
     "Momsrapporten gäller månadens verifikationer utom momsomföringen.":
         "The VAT report covers the month's vouchers except the VAT transfer (momsomföring).",
     "Periodens resultat": "Result for the period",
-    "Periodens resultat ingår i Årets resultat, eftersom inget bokslut är gjort.":
-        "The result for the period is included in Årets resultat, because no year end closing "
-        "(bokslut) has been made.",
+    "Årets resultat är resultatet hittills i år, alla bokförda månader. Det står kvar på "
+    "resultatkontona tills bokslutet är gjort.":
+        "Årets resultat (profit for the year) is the result so far this year, every booked "
+        "month. It stays on the result accounts until the bokslut (year end closing).",
     "Resultat efter finansiella poster":
         "Result after financial items (resultat efter finansiella poster)",
     "Råbalans": "Trial balance (råbalans)",
@@ -716,6 +717,12 @@ EN: dict[str, str] = {
     "Gör placeringstestet. Tio uppgifter visar vilken lektion du ska börja med.":
         "Take the placement test. Ten items show which lesson to start with.",
     "Till placeringstestet": "To the placement test",
+    # Simulator months
+    "Månad": "Month",
+    "{0} börjar där förra månaden slutade. De ingående balanserna är appens facit för förra "
+    "månaden i den här omgången, inte dina egna verifikationer.":
+        "{0} starts where the month before ended. The ingående balanser (opening balances) are "
+        "the app's solution for the month before in this run, not your own verifikationer.",
     "Din startpunkt": "Your starting point",
     "Placeringstestet föreslår att du börjar med lektionen {0}.":
         "The placement test suggests that you start with the lesson {0}.",

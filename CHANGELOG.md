@@ -37,6 +37,11 @@ Added
 * Phone form for the verifikation: every grid offers "Tabell" or "Formulär, en rad i taget". The form has konto, debet and kredit with "Lägg till rad" and "Ta bort", gives the same rows to grading, and the row being written counts when the learner answers. The choice holds for every grid in the session (W3.1).
 * Placeringstest under Lär: ten fixed items in course order (`content/placeringstest.yaml`), graded like a prov. The lesson after the last item in the unbroken run of right answers from the start is saved as the learner's starting point (setting `startlektion`); Översikt shows it to a new learner and the next step begins there. No attempt is stored, so mastery, XP and the svit do not change (W3.2).
 * README: the exercise counts and the seven exercise types are up to date.
+* Second simulator month, February 2026, as utkast until the owner has read `docs/HAND_CALCULATED_FEBRUARY.md`: 23 documents and a bankavstämning. February opens from January's reference solution for the same run, with a planted January misbooking to correct; January's skatteavdrag, arbetsgivaravgifter and moms are paid to the skattekonto and charged by Skatteverket. The learner chooses the month in the simulator. New recipes `insattning_skattekonto`, `dragning_arbetsgivardeklaration` and `rattelse_kostnadskonto`, one test each. Nordvik's redovisningsval now states the earlier moms date, the 26th in the month after the period (W3.3).
+
+Changed
+* Accounting engine: `reports.balance_sheet` takes Årets resultat from the result accounts' utgående balanser (`reports.result_to_date`) instead of the period's movements, so a month that opens with earlier months' results on the result accounts still balances. With no ingående balanser on the result accounts, as in January and in the D2.8 hand calculated month, the figure is the same as before. One new test in `tests/test_core.py` (W3.3).
+* Simulator: the balansräkning caption says that Årets resultat is the result so far this year (W3.3).
 
 ## 1.0.0 (7 December 2026)
 

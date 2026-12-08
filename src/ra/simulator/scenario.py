@@ -1,4 +1,4 @@
-"""Scenario: Nordvik Kontorsmiljö AB, its ingående balanser and the month's events.
+"""Scenario: Nordvik Kontorsmiljö AB, its ingående balanser and the months' events.
 
 The scenario is content in content/scenario_nordvik. ``load_scenario`` parses the
 files and checks them: schemas, references between files, the opening
@@ -10,6 +10,13 @@ from the seed or taken from an earlier event, its recipe gives the document
 figures and the accepted verifikation, and the kontoutdrag rows get their
 amounts from the movements on 1930. ``check_references`` and ``check_month``
 are the checks the content validator adds on top.
+
+A later month (``load_months``, one folder per month, such as februari) starts
+from the earlier month's reference solution for the same seed, with its
+bankavstämning booked: those utgående balanser, the result accounts included,
+are the later month's ingående balanser. Its ``ingaende`` names the invoices
+still open and may plant one misbooking from the earlier month, which an event
+in the later month corrects. Its events can take figures from earlier months.
 
 Each event names a recipe from ``learning.recipes``, so the simulator and the
 exercises share keys. Three month recipes are the scenario's own, because
@@ -30,7 +37,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from ra.core import depreciation, payroll, vat
-from ra.core.ledger import Journal, PostingError, open_journal, post
+from ra.core.ledger import Journal, PostingError, ledger, open_journal, post
 from ra.core.money import Money, total
 from ra.core.voucher import Side, Voucher, VoucherLine, validate
 from ra.learning import recipes
@@ -38,6 +45,9 @@ from ra.learning.recipes import RecipeContext, RecipeError, RecipeResult
 from ra.learning.schemas import DocumentKind, DocumentTemplate, RangeSpec, TemplateFile
 
 SCENARIO_DIR = "scenario_nordvik"
+LATER_MONTHS = ("februari",)  # folders under SCENARIO_DIR, in order after the first month
+MONTH_FILE = "manad.yaml"
+RECONCILIATION_ID = "avstamning"  # document id of the first month's bankavstämning bookings
 FILES = {
     "company": "foretag.yaml",
     "parties": "parter.yaml",
@@ -166,12 +176,15 @@ class OpeningFile(_Model):
 
 
 class Link(_Model):
-    """A parameter taken from a figure of an earlier event, such as an invoice's brutto."""
+    """A parameter taken from a figure of an earlier event, such as an invoice's brutto;
+    ``minus`` takes another figure off it, such as a kreditfaktura on the invoice."""
 
     fran: str = Field(min_length=1)
     figur: str = Field(min_length=1)
+    minus: "Link | None" = None
 
 
+Link.model_rebuild()
 EventParam = Link | RangeSpec | int | str | tuple[int | str, ...]
 
 
@@ -227,8 +240,11 @@ class StatementRow(_Model):
 
 
 class StatementFile(_Model):
+    """The kontoutdrag. A later month leaves out ``ingaende_saldo_ore``: it is the earlier
+    month's utgående saldo."""
+
     bank: str = Field(min_length=1)
-    ingaende_saldo_ore: int
+    ingaende_saldo_ore: int | None = None
     rader: tuple[StatementRow, ...] = Field(min_length=1)
 
 
@@ -260,6 +276,45 @@ class MissionFile(_Model):
     uppdrag: tuple[Mission, ...] = Field(min_length=1)
 
 
+class CarriedInvoice(_Model):
+    """An invoice from an earlier month still open when the month starts: the event's
+    figure, less ``minus`` (a kreditfaktura on it)."""
+
+    handelse: str = Field(min_length=1)
+    figur: str = Field(min_length=1)
+    minus: Link | None = None
+
+
+class Misbooking(_Model):
+    """A planted error in an earlier month: the event's figure was booked on
+    ``bokfort_pa`` instead of ``ska_vara``. An event in this month corrects it."""
+
+    handelse: str = Field(min_length=1)
+    figur: str = Field(min_length=1)
+    bokfort_pa: int
+    ska_vara: int
+
+
+class Carry(_Model):
+    kundfakturor: tuple[CarriedInvoice, ...] = ()
+    leverantorsfakturor: tuple[CarriedInvoice, ...] = ()
+    fel: Misbooking | None = None
+
+
+class MonthFile(_Model):
+    """A later month: its first day, its status and what it takes from the month before."""
+
+    manad: dt.date
+    status: Literal["utkast", "publicerad"]
+    ingaende: Carry = Carry()
+
+    @model_validator(mode="after")
+    def _first_of_month(self) -> "MonthFile":
+        if self.manad.day != 1:
+            raise ValueError("manad must be the first day of the month")
+        return self
+
+
 @dataclass(frozen=True)
 class Scenario:
     """The parsed and checked scenario."""
@@ -267,11 +322,37 @@ class Scenario:
     company: Company
     parties: PartyFile
     employees: tuple[Employee, ...]
-    opening: OpeningFile
+    opening: OpeningFile | None
     events: tuple[Event, ...]
     statement: StatementFile
     templates: Mapping[str, DocumentTemplate]
     missions: tuple[Mission, ...]
+    previous: "Scenario | None" = None
+    carry: Carry | None = None
+    status: str = "publicerad"
+
+    @property
+    def key(self) -> str:
+        """The month as text, 2026-02, for settings and document ids."""
+        return self.month_start.isoformat()[:7]
+
+    @property
+    def reconciliation_id(self) -> str:
+        """Document id of the month's bankavstämning bookings."""
+        return RECONCILIATION_ID if self.previous is None else f"{RECONCILIATION_ID}_{self.key}"
+
+    def find_event(self, event_id: str) -> "Event | None":
+        """An event of this month or of an earlier one."""
+        found = self.event(event_id)
+        if found is None and self.previous is not None:
+            return self.previous.find_event(event_id)
+        return found
+
+    def earlier_event_ids(self) -> set[str]:
+        """Every event id of the earlier months."""
+        if self.previous is None:
+            return set()
+        return {e.id for e in self.previous.events} | self.previous.earlier_event_ids()
 
     @property
     def month_start(self) -> dt.date:
@@ -294,17 +375,22 @@ class Scenario:
     def reconciliation(self) -> Mission:
         return next(m for m in self.missions if m.avstamning)
 
+    def _opening(self) -> OpeningFile:
+        if self.opening is None:
+            raise ScenarioError([f"{self.key}: a later month has no ingaende_balanser file"])
+        return self.opening
+
     def opening_balances(self) -> dict[int, Money]:
         """Ingående balanser, signed with debet positive, as ``ledger.open_journal`` takes them."""
         balances: dict[int, Money] = {}
-        for row in self.opening.verifikation.rader:
+        for row in self._opening().verifikation.rader:
             amount = Money(row.debet_ore - row.kredit_ore)
             balances[row.konto] = balances.get(row.konto, Money.zero()) + amount
         return balances
 
     def opening_voucher(self) -> Voucher:
         """The ingående balanser as one verifikation, for display and validation."""
-        source = self.opening.verifikation
+        source = self._opening().verifikation
         lines = tuple(
             VoucherLine(r.konto, Side.DEBET if r.debet_ore else Side.KREDIT,
                         Money(r.debet_ore or r.kredit_ore))
@@ -366,7 +452,8 @@ def _check_numbers(where: str, country: str, orgnr: str | None, momsnr: str | No
 
 
 def _parse(folder: Path, name: str, model: type[BaseModel], errors: list[str]) -> Any:
-    path = folder / FILES[name]
+    """``name`` is a key of FILES or, for a later month's own file, a file name."""
+    path = folder / FILES.get(name, name)
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
         return model.model_validate(data)
@@ -400,6 +487,58 @@ def load_scenario(folder: Path, ctx: RecipeContext) -> Scenario:
     if errors:
         raise ScenarioError(errors)
     return scenario
+
+
+def load_months(folder: Path, ctx: RecipeContext) -> tuple[Scenario, ...]:
+    """The first month and every later month in LATER_MONTHS, each checked."""
+    months = [load_scenario(folder, ctx)]
+    for name in LATER_MONTHS:
+        months.append(_load_later(folder / name, months[-1], ctx))
+    return tuple(months)
+
+
+def _load_later(folder: Path, previous: Scenario, ctx: RecipeContext) -> Scenario:
+    errors: list[str] = []
+    month = _parse(folder, MONTH_FILE, MonthFile, errors)
+    calendar = _parse(folder, "calendar", Calendar, errors)
+    statement = _parse(folder, "statement", StatementFile, errors)
+    templates = _parse(folder, "templates", TemplateFile, errors)
+    missions = _parse(folder, "missions", MissionFile, errors)
+    if errors:
+        raise ScenarioError(errors)
+    scenario = Scenario(
+        previous.company.model_copy(update={"manad": month.manad}), previous.parties,
+        previous.employees, None, calendar.handelser, statement,
+        MappingProxyType({**previous.templates, **{t.id: t for t in templates.mallar}}),
+        missions.uppdrag, previous=previous, carry=month.ingaende, status=month.status)
+    errors = (_check_calendar(scenario) + _check_statement(scenario)
+              + _check_missions(scenario) + _check_later(scenario, ctx))
+    if errors:
+        raise ScenarioError(errors)
+    return scenario
+
+
+def _check_later(scenario: Scenario, ctx: RecipeContext) -> list[str]:
+    """A later month follows its earlier month and refers only to earlier events."""
+    previous = scenario.previous
+    errors: list[str] = []
+    if previous is not None and scenario.month_start != previous.month_end + dt.timedelta(days=1):
+        errors.append(f"{scenario.key}: the month must follow {previous.key}")
+    earlier = scenario.earlier_event_ids()
+    errors += [f"{scenario.key}: event id {e.id} is used in an earlier month"
+               for e in scenario.events if e.id in earlier]
+    if scenario.statement.ingaende_saldo_ore is not None:
+        errors.append(f"{scenario.key}: kontoutdrag takes its ingående saldo from the month "
+                      "before; leave out ingaende_saldo_ore")
+    carry = scenario.carry or Carry()
+    carried = [i.handelse for i in carry.kundfakturor + carry.leverantorsfakturor]
+    if carry.fel is not None:
+        carried.append(carry.fel.handelse)
+        errors += [f"{scenario.key}: fel names unknown account {n}"
+                   for n in (carry.fel.bokfort_pa, carry.fel.ska_vara) if n not in ctx.chart]
+    errors += [f"{scenario.key}: ingaende names {i}, which is not an earlier event"
+               for i in carried if i not in earlier]
+    return errors
 
 
 def _duplicates(ids: list[str]) -> list[str]:
@@ -487,17 +626,22 @@ def _check_params(where: str, name: str, params: Mapping[str, Any],
         return [f"{where}: unknown recipe {name}"]
     errors = [f"{where}: recipe {name} has no parameter {key}"
               for key in params if key not in recipes.get_recipe(name).defaults]
-    errors += [f"{where}: {key} refers to {value.fran}, which is not an earlier event"
-               for key, value in params.items()
-               if isinstance(value, Link) and value.fran not in earlier]
+    for key, value in params.items():
+        link = value if isinstance(value, Link) else None
+        while link is not None:
+            if link.fran not in earlier:
+                errors.append(f"{where}: {key} refers to {link.fran}, which is not an earlier "
+                              "event")
+            link = link.minus
     return errors
 
 
 def _check_calendar(scenario: Scenario) -> list[str]:
     errors = [f"event id {i} is used twice" for i in _duplicates([e.id for e in scenario.events])]
-    open_numbers = {i.fakturanummer for i in
-                    scenario.opening.kundfakturor + scenario.opening.leverantorsfakturor}
-    earlier: set[str] = set()
+    opening = scenario.opening
+    open_numbers = ({i.fakturanummer for i in opening.kundfakturor + opening.leverantorsfakturor}
+                    if opening is not None else set())
+    earlier = scenario.earlier_event_ids()
     previous = scenario.month_start
     for event in scenario.events:
         where = f"event {event.id}"
@@ -534,7 +678,8 @@ def _check_statement(scenario: Scenario) -> list[str]:
             if _is_month_recipe(row.recept):
                 errors.append(f"{where}: a planted row cannot use a month recipe")
             else:
-                errors += _check_params(where, row.recept, row.parametrar, set())
+                errors += _check_params(where, row.recept, row.parametrar,
+                                        event_ids | scenario.earlier_event_ids())
     return errors
 
 
@@ -561,6 +706,7 @@ def _pay_run(ctx: RecipeContext, scenario: Scenario, on_date: dt.date) -> tuple[
     tax_total = total([t for _, t in people])
     figures |= {"bruttolon": gross_total, "skatteavdrag": tax_total,
                 "nettolon": gross_total - tax_total, "arbetsgivaravgifter": fee,
+                "summa": tax_total + fee,
                 "avgiftssats": recipes.percent_text(
                     ctx.params.value_for(payroll.EMPLOYER_FEE_KEY, on_date))}
     return runs, figures
@@ -628,6 +774,7 @@ class Month:
     journal: Journal
     statement_opening: Money
     statement: tuple[BankRow, ...]
+    figures: Mapping[str, Mapping[str, Any]] = MappingProxyType({})  # this and earlier months
 
     @property
     def statement_closing(self) -> Money:
@@ -646,15 +793,49 @@ def _resolve(where: str, name: str, given: Mapping[str, Any], rng: random.Random
     for key in sorted(specs):
         spec = specs[key]
         if isinstance(spec, Link):
-            figure = figures.get(spec.fran, {}).get(spec.figur)
-            if not isinstance(figure, Money):
-                raise ScenarioError([f"{where}: {spec.fran} has no amount {spec.figur}"])
-            values[key] = figure.ore
+            values[key] = _linked(where, spec, figures).ore
         elif isinstance(spec, RangeSpec | tuple):
             values[key] = recipes.sample_value(spec, rng)
         else:
             values[key] = spec
     return values
+
+
+def _figure(where: str, event_id: str, name: str,
+            figures: Mapping[str, Mapping[str, Any]]) -> Money:
+    figure = figures.get(event_id, {}).get(name)
+    if not isinstance(figure, Money):
+        raise ScenarioError([f"{where}: {event_id} has no amount {name}"])
+    return figure
+
+
+def _linked(where: str, link: Link, figures: Mapping[str, Mapping[str, Any]]) -> Money:
+    """The linked figure, less the ``minus`` figure when there is one."""
+    value = _figure(where, link.fran, link.figur, figures)
+    return value - _linked(where, link.minus, figures) if link.minus is not None else value
+
+
+def carried_amount(invoice: CarriedInvoice, figures: Mapping[str, Mapping[str, Any]]) -> Money:
+    """What is still open on an invoice from an earlier month."""
+    where = f"ingaende {invoice.handelse}"
+    amount = _figure(where, invoice.handelse, invoice.figur, figures)
+    return amount - _linked(where, invoice.minus, figures) if invoice.minus else amount
+
+
+def carried_balances(scenario: Scenario, before: "Month") -> dict[int, Money]:
+    """Ingående balanser of a later month: the earlier month's reference solution with its
+    bankavstämning booked, then the planted misbooking moved to the wrong account."""
+    journal = before.journal
+    for row in before.planted:
+        if row.planted is not None:
+            journal = post(journal, row.planted.voucher)
+    balances = {n: a.closing for n, a in ledger(journal).items() if a.closing.ore}
+    fel = scenario.carry.fel if scenario.carry else None
+    if fel is not None:
+        amount = _figure(f"{scenario.key} fel", fel.handelse, fel.figur, before.figures)
+        for account, change in ((fel.ska_vara, -amount), (fel.bokfort_pa, amount)):
+            balances[account] = balances.get(account, Money.zero()) + change
+    return {n: m for n, m in balances.items() if m.ore}
 
 
 def _bank_movement(voucher: Voucher) -> Money:
@@ -667,10 +848,20 @@ def _in_series(voucher: Voucher, series: str) -> Voucher:
 
 
 def realise(scenario: Scenario, ctx: RecipeContext, seed: int) -> Month:
-    """The reference solution for ``seed``; raises ``ScenarioError`` if an event cannot run."""
-    journal = open_journal(ctx.chart, scenario.opening_balances())
-    realised: list[RealisedEvent] = []
+    """The reference solution for ``seed``; raises ``ScenarioError`` if an event cannot run.
+
+    A later month first realises the months before it with the same seed.
+    """
     figures: dict[str, Mapping[str, Any]] = {}
+    if scenario.previous is None:
+        opening = scenario.opening_balances()
+        statement_opening = Money(scenario.statement.ingaende_saldo_ore or 0)
+    else:
+        before = realise(scenario.previous, ctx, seed)
+        opening, statement_opening = carried_balances(scenario, before), before.statement_closing
+        figures |= before.figures
+    journal = open_journal(ctx.chart, opening)
+    realised: list[RealisedEvent] = []
     for event in scenario.events:
         where = f"event {event.id} (seed {seed})"
         rng = random.Random(f"{seed}:{event.id}")
@@ -690,15 +881,16 @@ def realise(scenario: Scenario, ctx: RecipeContext, seed: int) -> Month:
         realised.append(RealisedEvent(event, MappingProxyType(parameters), result))
         figures[event.id] = result.figures
     by_id = {r.event.id: r for r in realised}
-    rows = [_statement_row(scenario, ctx, seed, index, row, by_id)
+    rows = [_statement_row(scenario, ctx, seed, index, row, by_id, figures)
             for index, row in enumerate(scenario.statement.rader)]
     rows.sort(key=lambda r: r.on_date)
-    return Month(seed, tuple(realised), journal,
-                 Money(scenario.statement.ingaende_saldo_ore), tuple(rows))
+    return Month(seed, tuple(realised), journal, statement_opening, tuple(rows),
+                 MappingProxyType(figures))
 
 
 def _statement_row(scenario: Scenario, ctx: RecipeContext, seed: int, index: int,
-                   row: StatementRow, by_id: Mapping[str, RealisedEvent]) -> BankRow:
+                   row: StatementRow, by_id: Mapping[str, RealisedEvent],
+                   figures: Mapping[str, Mapping[str, Any]]) -> BankRow:
     where = f"kontoutdrag row {row.text!r} (seed {seed})"
     if row.handelse is not None:
         source = by_id[row.handelse]
@@ -710,7 +902,7 @@ def _statement_row(scenario: Scenario, ctx: RecipeContext, seed: int, index: int
     recipe, on_date = row.recept or "", row.datum or scenario.month_end
     rng = random.Random(f"{seed}:kontoutdrag:{index}")
     try:
-        parameters = _resolve(where, recipe, row.parametrar, rng, {})
+        parameters = _resolve(where, recipe, row.parametrar, rng, figures)
         result = recipes.run(ctx, recipe, on_date, parameters)
     except RecipeError as error:
         raise ScenarioError([f"{where}: {error}"]) from error
@@ -733,9 +925,25 @@ def check_references(scenario: Scenario, skills: Set[str], rules: Set[str]) -> l
                      for m in scenario.missions if m.regel and m.regel not in rules]
 
 
-def check_month(month: Month) -> list[str]:
-    """Every event that moves the bank account is on the kontoutdrag."""
+def check_month(month: Month, scenario: Scenario | None = None) -> list[str]:
+    """Every event that moves the bank account is on the kontoutdrag; in a later month, the
+    ingående balanser agree with the open invoices and the kontoutdrag's ingående saldo."""
     on_statement = {r.event_id for r in month.statement if r.event_id}
-    return [f"event {r.event.id} moves {BANK} but is not on the kontoutdrag (seed {month.seed})"
-            for r in month.events
-            if _bank_movement(r.result.voucher).ore and r.event.id not in on_statement]
+    errors = [f"event {r.event.id} moves {BANK} but is not on the kontoutdrag "
+              f"(seed {month.seed})" for r in month.events
+              if _bank_movement(r.result.voucher).ore and r.event.id not in on_statement]
+    if scenario is None or scenario.carry is None:
+        return errors
+    opening, carry = month.journal.opening, scenario.carry
+    where = f"{scenario.key} (seed {month.seed})"
+    try:
+        customers = total([carried_amount(i, month.figures) for i in carry.kundfakturor])
+        suppliers = total([carried_amount(i, month.figures) for i in carry.leverantorsfakturor])
+    except ScenarioError as error:
+        return errors + error.errors
+    for account, expected, what in ((CUSTOMERS, customers, "the open kundfakturor"),
+                                    (SUPPLIERS, -suppliers, "the open leverantörsfakturor"),
+                                    (BANK, month.statement_opening, "the kontoutdrag")):
+        if opening.get(account, Money.zero()) != expected:
+            errors.append(f"{where}: ingående balans on {account} does not equal {what}")
+    return errors

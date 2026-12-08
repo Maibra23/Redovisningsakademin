@@ -26,10 +26,15 @@ from ra.core.voucher import Side, Voucher, VoucherLine
 from ra.learning.grading import ErrorCode, Grade, grade_kontering
 from ra.learning.recipes import RecipeContext, RecipeResult
 from ra.learning.schemas import Exercise
-from ra.simulator.scenario import BANK, MONTH_RECIPES, Event, Mission, Month, Scenario
+from ra.simulator.scenario import (
+    BANK,
+    MONTH_RECIPES,
+    Event,
+    Month,
+    Scenario,
+)
 
 ITEM_PREFIX = "sim."
-RECONCILIATION_ID = "avstamning"  # document id of the bookings made in the bankavstämning
 RECONCILIATION_TEXT = "Bankavstämning"
 DIFFICULTY = "medel"
 # Month recipes whose key depends on what the learner has booked so far.
@@ -130,8 +135,9 @@ def grade_reconciliation(chart: Chart, scenario: Scenario, month: Month,
     return grade
 
 
-def reconciliation_exercise(mission: Mission) -> Exercise:
-    """The bankavstämning as an avstämning exercise, for XP, mastery and feedback."""
-    return Exercise(id=f"{ITEM_PREFIX}{RECONCILIATION_ID}", typ="avstamning",
+def reconciliation_exercise(scenario: Scenario) -> Exercise:
+    """The month's bankavstämning as an avstämning exercise, for XP, mastery and feedback."""
+    mission = scenario.reconciliation
+    return Exercise(id=f"{ITEM_PREFIX}{scenario.reconciliation_id}", typ="avstamning",
                     kompetens=mission.kompetens or "", niva=DIFFICULTY, regel=mission.regel or "",
                     tips=mission.tips or "")

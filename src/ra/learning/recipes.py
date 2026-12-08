@@ -68,6 +68,8 @@ OFFICE_SUPPLIES = 6110  # Kontorsmateriel
 ACCOUNTING_SERVICES = 6530  # Redovisningstjänster
 BANK_COSTS = 6570  # Bankkostnader
 SALARIES_SALARIED = 7210  # Löner till tjänstemän
+TAX_WITHHELD = 2710  # Personalskatt
+EMPLOYER_FEES_DUE = 2731  # Avräkning lagstadgade sociala avgifter
 
 
 class RecipeError(ValueError):
@@ -557,6 +559,59 @@ def tax_account_payment(ctx: RecipeContext, on_date: dt.date,
     """Skatteavdrag plus arbetsgivaravgifter paid to the skattekonto: debet 1630, kredit 1930."""
     runs, figures, steps = _pay_run(ctx, on_date, p)
     return RecipeResult(MappingProxyType(figures), runs.tax_payment, steps=steps)
+
+
+@recipe("insattning_skattekonto", belopp_ore=RangeSpec(min=500_000, max=5_000_000, steg=100))
+def tax_account_deposit(ctx: RecipeContext, on_date: dt.date,
+                        p: Mapping[str, Any]) -> RecipeResult:
+    """Insättning på skattekontot from the bank: debet 1630, kredit 1930.
+
+    What Skatteverket then charges on the skattekonto is its own verifikation, as in
+    the momsbetalning and dragning_arbetsgivardeklaration recipes.
+    """
+    amount = _amount(p, "belopp_ore")
+    voucher = _voucher(on_date, "Insättning på skattekontot", (TAX_ACCOUNT, D, amount),
+                       (BANK, K, amount))
+    return RecipeResult(MappingProxyType({"belopp": amount}), voucher)
+
+
+@recipe("dragning_arbetsgivardeklaration",
+        skatteavdrag_ore=RangeSpec(min=500_000, max=3_000_000, steg=100),
+        arbetsgivaravgifter_ore=RangeSpec(min=500_000, max=3_500_000, steg=1))
+def employer_declaration_charge(ctx: RecipeContext, on_date: dt.date,
+                                p: Mapping[str, Any]) -> RecipeResult:
+    """Skatteverket charges the skattekonto with the skatteavdrag and arbetsgivaravgifter
+    of the arbetsgivardeklaration: debet 2710 and 2731, kredit 1630."""
+    tax, fees = _amount(p, "skatteavdrag_ore"), _amount(p, "arbetsgivaravgifter_ore")
+    figures = {"skatteavdrag": tax, "arbetsgivaravgifter": fees, "summa": tax + fees}
+    voucher = _voucher(on_date, "Skattekontot, arbetsgivardeklaration", (TAX_WITHHELD, D, tax),
+                       (EMPLOYER_FEES_DUE, D, fees), (TAX_ACCOUNT, K, tax + fees))
+    step = CalcStep("summa", "skatteavdrag", tax, Operation.PLUS, fees, tax + fees,
+                    "arbetsgivaravgifter")
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+# A cost booked on the wrong cost account: (booked on, should be on), by cost type.
+MISPLACED_COSTS: Mapping[str, tuple[str, str]] = MappingProxyType({
+    "it_pa_kontorsmateriel": ("kontorsmateriel", "it_tjanster"),
+    "redovisning_pa_it": ("it_tjanster", "redovisning"),
+    "annonsering_pa_kontorsmateriel": ("kontorsmateriel", "annonsering"),
+})
+
+
+@recipe("rattelse_kostnadskonto", belopp_ore=SUPPLIER_INVOICE_AMOUNT,
+        fel=tuple(MISPLACED_COSTS))
+def cost_account_correction(ctx: RecipeContext, on_date: dt.date,
+                            p: Mapping[str, Any]) -> RecipeResult:
+    """Rättelse of a cost booked on the wrong cost account: debet the right account,
+    kredit the wrong one, with the amount without moms. The moms was right and stays."""
+    booked, right = (COST_TYPES[key] for key in _choice(p, "fel", MISPLACED_COSTS))
+    amount = _amount(p, "belopp_ore")
+    figures = {"belopp": amount, "beskrivning": right.description,
+               "fel_konto": f"{booked.account} {ctx.chart[booked.account].name}"}
+    voucher = _voucher(on_date, "Rättelse av kostnadskonto", (right.account, D, amount),
+                       (booked.account, K, amount))
+    return RecipeResult(MappingProxyType(figures), voucher)
 
 
 @recipe("forutbetald_kostnad", belopp_ore=RENT_AMOUNT)

@@ -7,8 +7,9 @@ balansräkning balance, and the bank account differs from the kontoutdrag by
 exactly the two planted differences. Then it marks the planted lines, books
 them in the bankavstämning and checks that every uppdrag is done and the
 month summary carries the badge. Exits with status 1 on any failure.
+A later month, such as 2026-02, is offered even while it has status utkast.
 
-Usage: python scripts/simulate_month.py [--seed N]
+Usage: python scripts/simulate_month.py [--seed N] [--manad 2026-02]
 """
 
 import argparse
@@ -19,6 +20,7 @@ from pathlib import Path
 
 TEMP_DB = Path(tempfile.mkdtemp()) / "simulate_month.db"
 os.environ["DATABASE_URL"] = f"sqlite:///{TEMP_DB}"
+os.environ["RA_SHOW_DRAFTS"] = "1"
 
 from ra.core.formatting import format_ore  # noqa: E402  (after DATABASE_URL is set)
 from ra.core.money import Money, total  # noqa: E402
@@ -48,15 +50,19 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--seed", type=int, default=None, help="run seed (default: random)")
+    parser.add_argument("--manad", default=None, help="month as 2026-02 (default: the first)")
     args = parser.parse_args()
     with new_session() as session, session.begin():
         learner_id = queries.create_learner(session, "simulate-month").id
         if args.seed is not None:
             queries.save_setting(session, learner_id, simulator.SEED_SETTING, args.seed)
+    if args.manad is not None:
+        simulator.choose_month(learner_id, args.manad)
     company = simulator.start(learner_id)
     with new_session() as session:
         seed = queries.learner_settings(session, learner_id)[simulator.SEED_SETTING]
-    month = realise(simulator.scenario(), practice.recipe_context(), seed)
+    scenario = simulator.scenario(company.key)
+    month = realise(scenario, practice.recipe_context(), seed)
     keys = {r.event.id: r.result for r in month.events}
     print(f"{company.name}, {company.month}, seed {seed}")
 
@@ -103,7 +109,7 @@ def main() -> int:
                         f"{expected_bank}")
 
     marked = frozenset(i for i, row in enumerate(month.statement) if row.planted)
-    key = evaluate.reconciliation_key(simulator.scenario(), month)
+    key = evaluate.reconciliation_key(scenario, month)
     result = simulator.reconcile(learner_id, marked, _rows(key.voucher.lines),
                                  key.voucher.date, key.voucher.text, "sv")
     reconciled = simulator.reconciliation(learner_id)

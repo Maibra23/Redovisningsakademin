@@ -1,8 +1,13 @@
 """Simulator use cases: start, inbox, document, submit, correct, reports, reset.
 
-The learner keeps the books of Nordvik Kontorsmiljö AB for one month. A run is
-identified by a seed kept in the learner's settings; the documents and their
+The learner keeps the books of Nordvik Kontorsmiljö AB, one month at a time. A run
+is identified by a seed kept in the learner's settings; the documents and their
 keys are realised from the scenario with that seed, so amounts differ per run.
+The chosen month is kept in the settings too. A later month opens from the app's
+reference solution of the month before, not from the learner's own bookings, so
+each month's journal holds that month's verifikationer only; the numbers of the
+series continue through the run. A month with status utkast is offered only when
+drafts are shown.
 ``submit`` validates the verifikation with core, evaluates it against the
 event's recipe solution and, in one transaction, stores the verifikation, the
 attempt and the skill state. Stored verifikationer are never changed or
@@ -28,6 +33,7 @@ from ra.core.money import Money
 from ra.core.voucher import IssueCode, Side, Voucher, VoucherKey, VoucherLine, validate
 from ra.learning import feedback
 from ra.learning.grading import Grade
+from ra.learning.loader import DRAFT
 from ra.learning.recipes import RecipeResult
 from ra.learning.schemas import Exercise
 from ra.paths import content_root
@@ -48,6 +54,7 @@ from ra.services.views import (
     ReconciliationView,
     ReportLineView,
     RowInput,
+    SimMonthView,
     SimReportsView,
     SimSubmitResult,
     SimVoucherView,
@@ -61,11 +68,12 @@ from ra.services.views import (
     voucher_view,
 )
 from ra.simulator import documents, evaluate
-from ra.simulator.scenario import SCENARIO_DIR, Event, Month, Scenario, load_scenario, realise
+from ra.simulator.scenario import SCENARIO_DIR, Event, Month, Scenario, load_months, realise
 from ra.storage import queries
 from ra.storage.db import new_session
 
 SEED_SETTING = "sim_seed"
+MONTH_SETTING = "sim_manad"
 CONTEXT = "simulator"
 MAX_VOUCHERS = 500  # per learner and run, architecture section 5
 OPENING_LABEL = "IB"
@@ -86,14 +94,28 @@ class SimulatorError(LookupError):
 
 
 @lru_cache(maxsize=1)
-def scenario() -> Scenario:
-    """The scenario, loaded and checked once per process."""
-    return load_scenario(content_root() / SCENARIO_DIR, practice.recipe_context())
+def all_months() -> tuple[Scenario, ...]:
+    """Every month of the scenario, loaded and checked once per process."""
+    return load_months(content_root() / SCENARIO_DIR, practice.recipe_context())
 
 
-@lru_cache(maxsize=16)
-def _month(seed: int) -> Month:
-    return realise(scenario(), practice.recipe_context(), seed)
+def _months() -> tuple[Scenario, ...]:
+    """The months offered: published ones, and drafts when drafts are shown."""
+    return tuple(m for m in all_months() if m.status != DRAFT or practice.show_drafts())
+
+
+def scenario(key: str | None = None) -> Scenario:
+    """The month ``key`` (2026-02), or the first month."""
+    return next((m for m in all_months() if m.key == key), all_months()[0])
+
+
+@lru_cache(maxsize=32)
+def _realised(key: str, seed: int) -> Month:
+    return realise(scenario(key), practice.recipe_context(), seed)
+
+
+def _month(sc: Scenario, seed: int) -> Month:
+    return _realised(sc.key, seed)
 
 
 @dataclass(frozen=True)
@@ -121,10 +143,17 @@ def _stored(session: Session, learner_id: uuid.UUID, seed: int) -> list[Stored]:
     return stored
 
 
-def _journal(stored: Sequence[Stored], without: str | None = None) -> Journal:
-    """The learner's journal. ``without`` leaves out one document's verifikationer, for a
-    key that depends on the other bookings; links are dropped then, as numbers shift."""
-    journal = open_journal(practice.recipe_context().chart, scenario().opening_balances())
+def _of_month(sc: Scenario, stored: Sequence[Stored]) -> list[Stored]:
+    """The stored verifikationer of one month: its documents and its bankavstämning."""
+    ids = {e.id for e in sc.events} | {sc.reconciliation_id}
+    return [s for s in stored if s.document_id in ids]
+
+
+def _journal(month: Month, stored: Sequence[Stored], without: str | None = None) -> Journal:
+    """The learner's journal for the month, from its ingående balanser. ``without`` leaves
+    out one document's verifikationer, for a key that depends on the other bookings; links
+    are dropped then, as numbers shift."""
+    journal = open_journal(practice.recipe_context().chart, dict(month.journal.opening))
     for item in stored:
         if without is not None and item.document_id == without:
             continue
@@ -160,20 +189,55 @@ def _seed(session: Session, learner_id: uuid.UUID) -> int:
     return seed if isinstance(seed, int) else _new_seed(session, learner_id)
 
 
-def company() -> CompanyView:
-    sc = scenario()
+def _current(session: Session, learner_id: uuid.UUID) -> tuple[Scenario, int]:
+    """The learner's chosen month (the first offered one by default) and run seed."""
+    seed = _seed(session, learner_id)
+    key = queries.learner_settings(session, learner_id).get(MONTH_SETTING)
+    offered = _months()
+    return next((m for m in offered if m.key == key), offered[0]), seed
+
+
+def _run(learner_id: uuid.UUID) -> tuple[Scenario, int, list[Stored]]:
+    """Month, seed and that month's stored verifikationer, in one read."""
+    with new_session() as session, session.begin():
+        sc, seed = _current(session, learner_id)
+        stored = _of_month(sc, _stored(session, learner_id, seed))
+    return sc, seed, stored
+
+
+def _month_label(sc: Scenario) -> str:
+    return format_date(sc.month_start).split(" ", 1)[1]
+
+
+def company(sc: Scenario | None = None) -> CompanyView:
+    sc = sc or scenario()
     profile = sc.company
     return CompanyView(profile.namn, profile.orgnr, profile.momsnr, profile.verksamhet,
-                       format_date(sc.month_start).split(" ", 1)[1],
-                       format_date(sc.month_start), format_date(sc.month_end),
-                       profile.redovisningsval, sc.month_start, sc.month_end)
+                       _month_label(sc), format_date(sc.month_start), format_date(sc.month_end),
+                       profile.redovisningsval, sc.month_start, sc.month_end, sc.key,
+                       sc.previous is not None)
 
 
 def start(learner_id: uuid.UUID) -> CompanyView:
-    """Make sure the learner has a run, and describe the company."""
+    """Make sure the learner has a run, and describe the company in the chosen month."""
     with new_session() as session, session.begin():
-        _seed(session, learner_id)
-    return company()
+        sc, _ = _current(session, learner_id)
+    return company(sc)
+
+
+def month_choices(learner_id: uuid.UUID) -> tuple[SimMonthView, ...]:
+    """The months the learner can keep the books for, with the current one marked."""
+    with new_session() as session, session.begin():
+        current, _ = _current(session, learner_id)
+    return tuple(SimMonthView(m.key, _month_label(m), m.key == current.key) for m in _months())
+
+
+def choose_month(learner_id: uuid.UUID, key: str) -> None:
+    """Switch to another offered month; the run and its seed stay the same."""
+    if key not in {m.key for m in _months()}:
+        raise SimulatorError(f"Month {key} is not offered")
+    with new_session() as session, session.begin():
+        queries.save_setting(session, learner_id, MONTH_SETTING, key)
 
 
 def reset(learner_id: uuid.UUID) -> None:
@@ -186,7 +250,7 @@ def reset(learner_id: uuid.UUID) -> None:
 def _grade(sc: Scenario, month: Month, event: Event, group: Sequence[Stored],
            stored: Sequence[Stored]) -> tuple[Grade, RecipeResult]:
     solution = evaluate.key(practice.recipe_context(), sc, month, event,
-                            _journal(stored, without=event.id))
+                            _journal(month, stored, without=event.id))
     grade = evaluate.grade_group(practice.recipe_context().chart, solution,
                                  [g.voucher.lines for g in group])
     return grade, solution
@@ -209,10 +273,8 @@ def _item(sc: Scenario, month: Month, event: Event, groups: dict[str, list[Store
 
 def inbox(learner_id: uuid.UUID) -> InboxView:
     """The documents that have arrived, in date order, with their status."""
-    with new_session() as session, session.begin():
-        seed = _seed(session, learner_id)
-        stored = _stored(session, learner_id, seed)
-    sc, month = scenario(), _month(seed)
+    sc, seed, stored = _run(learner_id)
+    month = _month(sc, seed)
     groups = _groups(stored)
     shown = documents.visible(sc, set(groups))
     return InboxView(
@@ -224,10 +286,8 @@ def inbox(learner_id: uuid.UUID) -> InboxView:
 
 def document(learner_id: uuid.UUID, event_id: str) -> DocumentView:
     """One document from the Inkorg, laid out for the document viewer."""
-    with new_session() as session, session.begin():
-        seed = _seed(session, learner_id)
-        stored = _stored(session, learner_id, seed)
-    sc, month = scenario(), _month(seed)
+    sc, seed, stored = _run(learner_id)
+    month = _month(sc, seed)
     if event_id not in {e.id for e in documents.visible(sc, set(_groups(stored)))}:
         raise SimulatorError(f"Document {event_id} is not in the Inkorg")
     realised = next(r for r in month.events if r.event.id == event_id)
@@ -282,23 +342,24 @@ def submit(learner_id: uuid.UUID, event_id: str, rows: Sequence[RowInput],
     lines, problems = practice.parse_rows(rows)
     if problems:
         return SimSubmitResult(problems=problems)
-    sc, chart = scenario(), practice.recipe_context().chart
-    voucher = Voucher(sc.company.serie, entry_date, text.strip(), lines)
+    chart = practice.recipe_context().chart
     with new_session() as session, session.begin():
-        seed = _seed(session, learner_id)
-        stored = _stored(session, learner_id, seed)
+        sc, seed = _current(session, learner_id)
+        voucher = Voucher(sc.company.serie, entry_date, text.strip(), lines)
+        everything = _stored(session, learner_id, seed)
+        stored = _of_month(sc, everything)
         groups = _groups(stored)
         event = sc.event(event_id)
         if event is None or event not in documents.visible(sc, set(groups)):
             return SimSubmitResult(problems=(InputProblem.INTE_I_INKORGEN,))
         if event.id in groups:
             return SimSubmitResult(problems=(InputProblem.REDAN_BOKFORD,))
-        refusal = _refusal(sc, voucher, len(stored))
+        refusal = _refusal(sc, voucher, len(everything))
         if refusal:
             return SimSubmitResult(problems=refusal, totals=voucher_view(chart, lines))
-        numbered = replace(voucher, number=_next_number(stored, voucher.series))
-        grade, solution = _grade(sc, _month(seed), event, [Stored(0, numbered, event.id, None)],
-                                 stored)
+        numbered = replace(voucher, number=_next_number(everything, voucher.series))
+        grade, solution = _grade(sc, _month(sc, seed), event,
+                                 [Stored(0, numbered, event.id, None)], stored)
         _store(session, learner_id, seed, numbered, event.id, None)
         recorded = practice.record_graded(session, learner_id, evaluate.as_exercise(event),
                                           seed, grade, 0, CONTEXT, practice.today())
@@ -316,27 +377,28 @@ def correct(learner_id: uuid.UUID, voucher_id: int, rows: Sequence[RowInput],
     lines, problems = practice.parse_rows(rows)
     if problems:
         return SimSubmitResult(problems=problems)
-    sc, chart = scenario(), practice.recipe_context().chart
+    chart = practice.recipe_context().chart
     with new_session() as session, session.begin():
-        seed = _seed(session, learner_id)
-        stored = _stored(session, learner_id, seed)
+        sc, seed = _current(session, learner_id)
+        everything = _stored(session, learner_id, seed)
+        stored = _of_month(sc, everything)
         target = next((s for s in stored if s.row_id == voucher_id), None)
         document_id = target.document_id if target else None
         event = sc.event(document_id) if document_id else None
-        if target is None or (event is None and document_id != evaluate.RECONCILIATION_ID):
-            raise SimulatorError(f"Verifikation {voucher_id} is not in this run")
+        if target is None or (event is None and document_id != sc.reconciliation_id):
+            raise SimulatorError(f"Verifikation {voucher_id} is not in this month")
         key = VoucherKey(target.voucher.series, target.voucher.number or 0)
         voucher = Voucher(sc.company.serie, entry_date, text.strip(), lines, corrects=key)
-        refusal = _refusal(sc, voucher, len(stored))
+        refusal = _refusal(sc, voucher, len(everything))
         if refusal:
             return SimSubmitResult(problems=refusal, totals=voucher_view(chart, lines))
-        numbered = replace(voucher, number=_next_number(stored, voucher.series))
+        numbered = replace(voucher, number=_next_number(everything, voucher.series))
         group_id = document_id or ""
         group = [*_groups(stored)[group_id], Stored(0, numbered, group_id, target.row_id)]
-        month = _month(seed)
+        month = _month(sc, seed)
         if event is None:
             grade, treatment = _reconciliation_grade(lang, sc, month, stored, group, None)
-            exercise = evaluate.reconciliation_exercise(sc.reconciliation)
+            exercise = evaluate.reconciliation_exercise(sc)
         else:
             grade, solution = _grade(sc, month, event, group, stored)
             treatment, exercise = _kontering(lang, solution), evaluate.as_exercise(event)
@@ -358,7 +420,7 @@ def _reconciliation_grade(lang: str, sc: Scenario, month: Month, stored: Sequenc
 
     ``marked`` None grades the bookings only (a rättelse of a bankavstämning booking)."""
     chart = practice.recipe_context().chart
-    expected = evaluate.differing(month, _journal(stored, without=evaluate.RECONCILIATION_ID))
+    expected = evaluate.differing(month, _journal(month, stored, without=sc.reconciliation_id))
     solution = evaluate.reconciliation_key(sc, month)
     booking = evaluate.grade_reconciliation(chart, sc, month, [g.voucher.lines for g in group])
     marks_right = marked is None or set(marked) == set(expected)
@@ -379,23 +441,24 @@ def reconcile(learner_id: uuid.UUID, marked: frozenset[int], rows: Sequence[RowI
     lines, problems = practice.parse_rows(rows)
     if problems:
         return SimSubmitResult(problems=problems)
-    sc, chart = scenario(), practice.recipe_context().chart
-    voucher = Voucher(sc.company.serie, entry_date, text.strip(), lines)
+    chart = practice.recipe_context().chart
     with new_session() as session, session.begin():
-        seed = _seed(session, learner_id)
-        stored = _stored(session, learner_id, seed)
-        groups, month = _groups(stored), _month(seed)
+        sc, seed = _current(session, learner_id)
+        voucher = Voucher(sc.company.serie, entry_date, text.strip(), lines)
+        everything = _stored(session, learner_id, seed)
+        stored = _of_month(sc, everything)
+        groups, month = _groups(stored), _month(sc, seed)
         if not _bank_ready(month, groups):
             raise SimulatorError("Book every bank document before the bankavstämning")
-        refusal = _refusal(sc, voucher, len(stored))
+        refusal = _refusal(sc, voucher, len(everything))
         if refusal:
             return SimSubmitResult(problems=refusal, totals=voucher_view(chart, lines))
-        numbered = replace(voucher, number=_next_number(stored, voucher.series))
-        group = [*groups.get(evaluate.RECONCILIATION_ID, []),
-                 Stored(0, numbered, evaluate.RECONCILIATION_ID, None)]
+        numbered = replace(voucher, number=_next_number(everything, voucher.series))
+        group = [*groups.get(sc.reconciliation_id, []),
+                 Stored(0, numbered, sc.reconciliation_id, None)]
         grade, treatment = _reconciliation_grade(lang, sc, month, stored, group, marked)
-        exercise = evaluate.reconciliation_exercise(sc.reconciliation)
-        _store(session, learner_id, seed, numbered, evaluate.RECONCILIATION_ID, None)
+        exercise = evaluate.reconciliation_exercise(sc)
+        _store(session, learner_id, seed, numbered, sc.reconciliation_id, None)
         recorded = practice.record_graded(session, learner_id, exercise, seed, grade, 0,
                                           CONTEXT, practice.today())
     return _result(lang, exercise, grade, treatment, _label(numbered), recorded)
@@ -415,17 +478,15 @@ def _bank_entries(journal: Journal) -> tuple[StatementLineView, ...]:
 
 def reconciliation(learner_id: uuid.UUID) -> ReconciliationView:
     """The kontoutdrag beside the bank account in the huvudbok, with both balances."""
-    with new_session() as session, session.begin():
-        seed = _seed(session, learner_id)
-        stored = _stored(session, learner_id, seed)
-    sc, month = scenario(), _month(seed)
-    journal = _journal(stored)
+    sc, seed, stored = _run(learner_id)
+    month = _month(sc, seed)
+    journal = _journal(month, stored)
     closing = ledger(journal)[BANK].closing
     statement = tuple(StatementLineView(i, format_date(row.on_date), row.text,
                                         format_ore(row.amount.ore))
                       for i, row in enumerate(month.statement))
-    booked = tuple(v for v in _voucher_views(stored)
-                   if v.event_id == evaluate.RECONCILIATION_ID)
+    booked = tuple(v for v in _voucher_views(sc, month, stored)
+                   if v.event_id == sc.reconciliation_id)
     return ReconciliationView(
         statement=statement, ledger=_bank_entries(journal),
         statement_opening=format_ore(month.statement_opening.ore),
@@ -464,33 +525,38 @@ def _mission_views(sc: Scenario, month: Month, stored: Sequence[Stored],
 
 def missions(learner_id: uuid.UUID) -> tuple[MissionView, ...]:
     """Uppdrag in order, each klart, pågår or väntar, with the next document to open."""
-    with new_session() as session, session.begin():
-        seed = _seed(session, learner_id)
-        stored = _stored(session, learner_id, seed)
-    return _mission_views(scenario(), _month(seed), stored, _journal(stored))
+    sc, seed, stored = _run(learner_id)
+    month = _month(sc, seed)
+    return _mission_views(sc, month, stored, _journal(month, stored))
+
+
+def _complete(sc: Scenario, seed: int, stored: Sequence[Stored]) -> bool:
+    month = _month(sc, seed)
+    return all(m.status == MISSION_DONE
+               for m in _mission_views(sc, month, stored, _journal(month, stored)))
 
 
 def month_finished(learner_id: uuid.UUID) -> bool:
-    """True when every uppdrag is klart in any run, the current one or one left by
-    "Börja om", whose verifikationer stay stored."""
+    """True when every uppdrag of a month is klart in any run, the current one or one left
+    by "Börja om", whose verifikationer stay stored."""
     with new_session() as session:
         runs = {seed: _stored(session, learner_id, seed)
                 for seed in queries.sim_seeds(session, learner_id)}
-    return any(all(m.status == MISSION_DONE
-                   for m in _mission_views(scenario(), _month(seed), stored, _journal(stored)))
-               for seed, stored in runs.items())
+    return any(_complete(sc, seed, _of_month(sc, stored))
+               for seed, stored in runs.items() for sc in _months())
 
 
 def month_summary(learner_id: uuid.UUID, lang: str) -> MonthSummaryView:
     """The month's resultaträkning and balansräkning, accuracy per skill at the first
     booking, and the badge "Månaden avslutad" once every uppdrag is done."""
     with new_session() as session, session.begin():
-        seed = _seed(session, learner_id)
-        stored = _stored(session, learner_id, seed)
-        attempts = queries.first_attempts(session, learner_id, CONTEXT, seed)
-    journal = _journal(stored)
-    complete = all(m.status == MISSION_DONE
-                   for m in _mission_views(scenario(), _month(seed), stored, journal))
+        sc, seed = _current(session, learner_id)
+        stored = _of_month(sc, _stored(session, learner_id, seed))
+        items = {evaluate.as_exercise(e).id for e in sc.events}
+        items.add(evaluate.reconciliation_exercise(sc).id)
+        attempts = queries.first_attempts(session, learner_id, CONTEXT, seed, items)
+    journal = _journal(_month(sc, seed), stored)
+    complete = _complete(sc, seed, stored)
     skills = practice.library(lang).skills
     by_skill: dict[str, list[bool]] = {}
     for skill_id, right in attempts:
@@ -507,9 +573,21 @@ def _amount(money: Money) -> str:
     return format_ore(money.ore) if money.ore else ""
 
 
-def _voucher_views(stored: Sequence[Stored]) -> tuple[SimVoucherView, ...]:
-    chart, sc = practice.recipe_context().chart, scenario()
-    opening = sc.opening_voucher()
+def _opening_voucher(sc: Scenario, month: Month) -> Voucher:
+    """The ingående balanser as one verifikation: from the scenario in the first month,
+    else the balances carried from the month before."""
+    if sc.previous is None:
+        return sc.opening_voucher()
+    lines = tuple(VoucherLine(n, Side.DEBET if m.ore > 0 else Side.KREDIT, Money(abs(m.ore)))
+                  for n, m in sorted(month.journal.opening.items()))
+    return Voucher(sc.company.serie, sc.month_start,
+                   f"Ingående balanser {format_date(sc.month_start)}", lines)
+
+
+def _voucher_views(sc: Scenario, month: Month,
+                   stored: Sequence[Stored]) -> tuple[SimVoucherView, ...]:
+    chart = practice.recipe_context().chart
+    opening = _opening_voucher(sc, month)
     views = [SimVoucherView(None, OPENING_LABEL, format_date(opening.date), opening.text, None,
                             None, (), voucher_view(chart, opening.lines))]
     labels = {s.row_id: _label(s.voucher) for s in stored}
@@ -523,11 +601,9 @@ def _voucher_views(stored: Sequence[Stored]) -> tuple[SimVoucherView, ...]:
 
 
 def vouchers(learner_id: uuid.UUID) -> tuple[SimVoucherView, ...]:
-    """The run's verifikationer after the ingående balanser, with rättelse links both ways."""
-    with new_session() as session, session.begin():
-        seed = _seed(session, learner_id)
-        stored = _stored(session, learner_id, seed)
-    return _voucher_views(stored)
+    """The month's verifikationer after the ingående balanser, with rättelse links both ways."""
+    sc, seed, stored = _run(learner_id)
+    return _voucher_views(sc, _month(sc, seed), stored)
 
 
 def _ledger_views(journal: Journal) -> tuple[LedgerAccountView, ...]:
@@ -561,8 +637,7 @@ def _lines(lines: Sequence[core_reports.ReportLine]) -> tuple[ReportLineView, ..
     return tuple(ReportLineView(ln.label, format_ore(ln.amount.ore)) for ln in lines)
 
 
-def _vat_view(journal: Journal) -> VatReportView:
-    sc = scenario()
+def _vat_view(sc: Scenario, journal: Journal) -> VatReportView:
     month = vat.report(journal.chart, journal, sc.month_start, sc.month_end)
     rows = (
         ("10", month.output_by_rate.get(25, Money.zero())),
@@ -595,15 +670,14 @@ def _balance_view(journal: Journal) -> BalanceSheetView:
 
 def reports(learner_id: uuid.UUID) -> SimReportsView:
     """Verifikationslista, huvudbok, råbalans, resultaträkning, balansräkning and momsrapport,
-    all computed by core from the learner's stored verifikationer."""
-    with new_session() as session, session.begin():
-        seed = _seed(session, learner_id)
-        stored = _stored(session, learner_id, seed)
-    journal = _journal(stored)
+    all computed by core from the learner's stored verifikationer for the month."""
+    sc, seed, stored = _run(learner_id)
+    month = _month(sc, seed)
+    journal = _journal(month, stored)
     return SimReportsView(
-        vouchers=_voucher_views(stored),
+        vouchers=_voucher_views(sc, month, stored),
         ledger=_ledger_views(journal),
         trial_balance=_trial_balance_view(journal),
         income=_income_view(journal),
         balance=_balance_view(journal),
-        vat=_vat_view(journal))
+        vat=_vat_view(sc, journal))

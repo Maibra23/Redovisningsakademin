@@ -1,0 +1,284 @@
+# February's events in date order, written as kalender.yaml for January.
+# {fran, figur} can take a figure from an event in January too, so the payment of a
+# January invoice always equals it; minus takes another figure off it.
+handelser:
+  - id: f01
+    datum: 2026-02-01
+    titel: "Hyran för februari blir kostnad"
+    dokument: internt_underlag
+    avser: e20
+    recept: upplosning_forutbetald_hyra
+    parametrar: {belopp_ore: {fran: e21, figur: belopp}}
+    kompetens: D1
+    regel: arl.2.4
+    tips: "Februarihyran betalades i januari och står som en tillgång. Nu är det februari som ska bära kostnaden."
+    text: "Hyran för februari, hyresavi {avser}, betalades i januari och bokfördes då på 1710 Förutbetalda hyreskostnader. Den hör till februari och ska bli månadens kostnad."
+
+  - id: f02
+    datum: 2026-02-02
+    titel: "Rättelse av en kontering i januari"
+    dokument: internt_underlag
+    avser: e09
+    recept: rattelse_kostnadskonto
+    parametrar: {belopp_ore: {fran: e09, figur: netto}, fel: it_pa_kontorsmateriel}
+    kompetens: B5
+    regel: bfl.5.5
+    tips: "Januari är avslutad, så felet rättas med en ny verifikation i februari. Flytta beloppet från det felaktiga kontot till rätt konto. Momsen och leverantörsskulden var rätt."
+    text: "Vid genomgången av januari har du sett att faktura {avser} från Kvarnby Datahjälp AB, IT-support för januari, är bokförd på 6110 Kontorsmateriel. Januari är avslutad och verifikationen får inte ändras, så felet rättas med en ny verifikation."
+
+  - id: f03
+    datum: 2026-02-03
+    titel: "Leverantörsfaktura för handelsvaror"
+    dokument: leverantorsfaktura
+    motpart: l1
+    fakturanummer: "SM-20644"
+    recept: leverantorsfaktura_varor
+    parametrar: {netto_ore: {min: 2000000, max: 4000000, steg: 10000}}
+    beskrivning: "Konferensbord och besöksstolar för vidareförsäljning"
+    kompetens: B2
+    regel: bfl.5.7
+    tips: "Fakturans totalbelopp är en skuld till leverantören. Varorna ska säljas vidare, så nettot är ett inköp av handelsvaror."
+    text: "Faktura {fakturanummer} från {motpart}, organisationsnummer {motpart_orgnr}. Förfallodag {forfallodag}, {villkor} dagar netto. Varorna ska säljas i Nordviks butik."
+
+  - id: f04
+    datum: 2026-02-04
+    titel: "Betalning av leverantörsfaktura från januari"
+    dokument: kontoutdrag
+    motpart: l1
+    avser: e02
+    recept: utbetalning_leverantor
+    parametrar: {belopp_ore: {fran: e02, figur: brutto}}
+    kompetens: B2
+    regel: bfl.5.7
+    tips: "Fakturan bokfördes i januari. Nu minskar skulden till leverantören och pengarna lämnar företagskontot."
+    text: "Banken har betalat faktura {avser} till {motpart}. Fakturan bokfördes i januari."
+
+  - id: f05
+    datum: 2026-02-05
+    titel: "Kundfaktura för ergonomigenomgång"
+    dokument: kundfaktura
+    motpart: k3
+    fakturanummer: "1050"
+    recept: forsaljning_faktura
+    parametrar: {netto_ore: {min: 2000000, max: 4000000, steg: 10000}, momskod: moms_25}
+    beskrivning: "Ergonomigenomgång av förvaltningskontoret"
+    kompetens: B1
+    regel: ml.9.2
+    tips: "En ergonomigenomgång är en tjänst med 25 procent moms. Bokför den som en vanlig kundfaktura."
+    text: "Faktura {fakturanummer} från {bolag}, organisationsnummer {bolag_orgnr}, momsregistreringsnummer {bolag_momsnr}. Kund: {motpart}. Förfallodag {forfallodag}, {villkor} dagar netto."
+
+  - id: f06
+    datum: 2026-02-09
+    titel: "Inbetalning av kundfaktura från januari"
+    dokument: kontoutdrag
+    motpart: k1
+    avser: e03
+    recept: inbetalning_kund
+    parametrar: {belopp_ore: {fran: e03, figur: brutto, minus: {fran: e10, figur: brutto}}}
+    kompetens: B1
+    regel: bfl.5.6
+    tips: "Kunden har dragit av kreditfakturan och betalat resten. Det som kom in är precis det som återstod av fordran."
+    text: "{motpart} har betalat faktura {avser} med avdrag för kreditfaktura 1048 från januari."
+
+  - id: f07
+    datum: 2026-02-10
+    titel: "Kvitto för kontorsmateriel"
+    dokument: kvitto
+    motpart: butik
+    recept: kortkop_kvitto
+    parametrar: {brutto_ore: {min: 40000, max: 250000, steg: 100}}
+    beskrivning: "Toner och skrivarpapper"
+    kompetens: B3
+    regel: ml.13.6
+    tips: "Kortet dras direkt från företagskontot. Momsen ingår i totalbeloppet och är ingående moms."
+    text: "Kvitto från {motpart}, organisationsnummer {motpart_orgnr}. Betalt med företagets betalkort, som dras från företagskontot."
+
+  - id: f08
+    datum: 2026-02-12
+    titel: "Betalning till skattekontot för januarilönerna"
+    dokument: kontoutdrag
+    recept: insattning_skattekonto
+    parametrar: {belopp_ore: {fran: e16, figur: summa}}
+    kompetens: L2
+    regel: skv.arbetsgivardeklaration
+    tips: "Pengarna går från företagskontot till skattekontot. Skulderna för skatteavdrag och arbetsgivaravgifter finns kvar tills Skatteverket drar beloppet."
+    text: "Banken har betalat avdragen skatt och arbetsgivaravgifter för januari till skattekontot. Arbetsgivardeklarationen för januari ska vara inlämnad och beloppet betalt senast den 12 februari."
+
+  - id: f09
+    datum: 2026-02-12
+    titel: "Skatteverket drar skatt och avgifter för januari"
+    dokument: internt_underlag
+    recept: dragning_arbetsgivardeklaration
+    parametrar: {skatteavdrag_ore: {fran: e15, figur: skatteavdrag}, arbetsgivaravgifter_ore: {fran: e16, figur: arbetsgivaravgifter}}
+    kompetens: L2
+    regel: skv.skattekonto
+    tips: "Skatteverket drar det som arbetsgivardeklarationen visar. Skulderna för skatteavdrag och arbetsgivaravgifter försvinner och skattekontot minskar lika mycket."
+    text: "Utdrag från skattekontot. Skatteverket har dragit avdragen skatt och arbetsgivaravgifter för januari enligt arbetsgivardeklarationen."
+
+  - id: f10
+    datum: 2026-02-13
+    titel: "Betalning av leverantörsfaktura för kontorsutrustning"
+    dokument: kontoutdrag
+    motpart: l1
+    avser: e11
+    recept: utbetalning_leverantor
+    parametrar: {belopp_ore: {fran: e11, figur: brutto}}
+    kompetens: B2
+    regel: bfl.5.7
+    tips: "Fakturan bokfördes i januari. Nu minskar skulden till leverantören och pengarna lämnar företagskontot."
+    text: "Banken har betalat faktura {avser} till {motpart}. Förfallodagen är en lördag, så fakturan betalas dagen före."
+
+  - id: f11
+    datum: 2026-02-16
+    titel: "Inbetalning från kunden i Finland"
+    dokument: kontoutdrag
+    motpart: k4
+    avser: e12
+    recept: inbetalning_kund
+    parametrar: {belopp_ore: {fran: e12, figur: netto}}
+    kompetens: B1
+    regel: bfl.5.6
+    tips: "Fakturan till Finland hade ingen svensk moms, så kunden betalar beloppet utan moms. Fordran minskar med lika mycket."
+    text: "{motpart} har betalat faktura {avser} i svenska kronor."
+
+  - id: f12
+    datum: 2026-02-17
+    titel: "Leverantörsfaktura för IT-tjänster"
+    dokument: leverantorsfaktura
+    motpart: l2
+    fakturanummer: "KD-4502"
+    recept: leverantorsfaktura_kostnad
+    parametrar: {netto_ore: {min: 300000, max: 800000, steg: 10000}, kostnad: it_tjanster}
+    beskrivning: "IT-support och drift för februari"
+    kompetens: B2
+    regel: bfl.5.7
+    tips: "IT-support är en kostnad för företaget. Nettot är kostnad, momsen är ingående moms och totalbeloppet är en skuld."
+    text: "Faktura {fakturanummer} från {motpart}, organisationsnummer {motpart_orgnr}. Förfallodag {forfallodag}, {villkor} dagar netto."
+
+  - id: f13
+    datum: 2026-02-18
+    titel: "Kundfaktura för möbler"
+    dokument: kundfaktura
+    motpart: k1
+    fakturanummer: "1051"
+    recept: forsaljning_faktura
+    parametrar: {netto_ore: {min: 12000000, max: 20000000, steg: 10000}, momskod: moms_25}
+    beskrivning: "Konferensbord och besöksstolar till kundens nya mötesrum"
+    kompetens: B1
+    regel: ml.16.5
+    tips: "Hela fakturabeloppet är en fordran på kunden. Nettot är försäljning och momsen är en skuld till staten."
+    text: "Faktura {fakturanummer} från {bolag}, organisationsnummer {bolag_orgnr}, momsregistreringsnummer {bolag_momsnr}. Kund: {motpart}. Förfallodag {forfallodag}, {villkor} dagar netto."
+
+  - id: f14
+    datum: 2026-02-25
+    titel: "Lönespecifikationer för februari"
+    dokument: lonespecifikation
+    recept: lon_manad
+    kompetens: L1
+    regel: skv.arbetsgivardeklaration
+    tips: "Bruttolönen är kostnaden. Skatteavdraget är en skuld till Skatteverket och nettolönen lämnar företagskontot."
+    text: "Lönen för februari betalas ut den 25 februari. Nettolönen dras från företagskontot."
+
+  - id: f15
+    datum: 2026-02-25
+    titel: "Arbetsgivaravgifter för februari"
+    dokument: internt_underlag
+    recept: arbetsgivaravgifter_manad
+    kompetens: L2
+    regel: skv.arbetsgivardeklaration
+    tips: "Arbetsgivaravgifterna är en kostnad för företaget och en skuld tills de betalas till skattekontot i mars."
+    text: "Arbetsgivaravgifterna är {avgiftssats} procent av månadens sammanlagda bruttolön. De betalas till skattekontot i mars."
+
+  - id: f16
+    datum: 2026-02-25
+    titel: "Betalning till skattekontot för januarimomsen"
+    dokument: kontoutdrag
+    recept: insattning_skattekonto
+    parametrar: {belopp_ore: {fran: e23, figur: moms_att_betala}}
+    kompetens: C3
+    regel: skv.skattekonto
+    tips: "Pengarna går från företagskontot till skattekontot. Momsskulden på 2650 finns kvar tills Skatteverket drar momsen."
+    text: "Banken har betalat momsen för januari till skattekontot. Nordvik har på egen begäran fått beslut om att deklarera och betala momsen senast den 26:e i månaden efter perioden, så januarimomsen ska vara betald den 26 februari."
+
+  - id: f17
+    datum: 2026-02-26
+    titel: "Skatteverket drar momsen för januari"
+    dokument: internt_underlag
+    recept: momsbetalning
+    parametrar: {belopp_ore: {fran: e23, figur: moms_att_betala}}
+    kompetens: C3
+    regel: sfl.26.10
+    tips: "Skatteverket drar momsen enligt momsdeklarationen för januari. Skulden på 2650 försvinner och skattekontot minskar lika mycket."
+    text: "Utdrag från skattekontot. Skatteverket har dragit momsen för januari enligt momsdeklarationen."
+
+  - id: f18
+    datum: 2026-02-27
+    titel: "Betalning av leverantörsfaktura för IT-tjänster"
+    dokument: kontoutdrag
+    motpart: l2
+    avser: f12
+    recept: utbetalning_leverantor
+    parametrar: {belopp_ore: {fran: f12, figur: brutto}}
+    kompetens: B2
+    regel: bfl.5.7
+    tips: "Fakturan är redan bokförd som en skuld. Nu minskar skulden och pengarna lämnar företagskontot."
+    text: "Banken har betalat faktura {avser} till {motpart}."
+
+  - id: f19
+    datum: 2026-02-27
+    titel: "Månadsavgift från banken"
+    dokument: kontoutdrag
+    motpart: bank
+    recept: bankavgift
+    parametrar: {belopp_ore: {min: 15000, max: 35000, steg: 500}}
+    kompetens: B3
+    regel: bfl.5.2
+    tips: "Bankavgifter har ingen moms. Avgiften är en kostnad och dras från företagskontot."
+    text: "Banken har dragit månadsavgiften för företagspaketet från företagskontot."
+
+  - id: f20
+    datum: 2026-02-27
+    titel: "Hyresavi för mars"
+    dokument: hyresavi
+    motpart: l3
+    fakturanummer: "HA-2026-03"
+    recept: hyra
+    parametrar: {belopp_ore: 1850000}
+    kompetens: B3
+    regel: bfl.5.6
+    tips: "Hyran betalas från företagskontot och bokförs som lokalhyra. Periodiseringen gör du vid månadens slut."
+    text: "Hyresavi {fakturanummer} från {motpart} för lokalen i Sundsvall. Hyran för mars betalas i förskott och har dragits från företagskontot. Hyresvärden tar inte ut moms."
+
+  - id: f21
+    datum: 2026-02-28
+    titel: "Marshyran är betald i förskott"
+    dokument: internt_underlag
+    avser: f20
+    recept: forutbetald_kostnad
+    parametrar: {belopp_ore: {fran: f20, figur: belopp}}
+    kompetens: D1
+    regel: arl.2.4
+    tips: "Marshyran är betald men hör till mars. Flytta den från kostnaden till en tillgång i balansräkningen."
+    text: "Hyran för mars, hyresavi {avser}, är betald och bokförd på 5010 Lokalhyra. Den hör till mars och ska inte belasta februari."
+
+  - id: f22
+    datum: 2026-02-28
+    titel: "Avskrivning av inventarier för februari"
+    dokument: internt_underlag
+    recept: manadsavskrivning
+    parametrar: {anskaffning_ore: 12000000, ar: 5}
+    kompetens: B4
+    regel: arl.2.4
+    tips: "Dela anskaffningsvärdet med antalet månader i nyttjandeperioden. Avskrivningen är en kostnad och minskar inventariernas värde."
+    text: "Utställningsmöblerna och kontorsmöblerna i butiken skrivs av linjärt över {nyttjandeperiod} år. Bokför avskrivningen för februari."
+
+  - id: f23
+    datum: 2026-02-28
+    titel: "Momsomföring för februari"
+    dokument: internt_underlag
+    recept: momsomforing_manad
+    dolda: [utgaende_moms, ingaende_moms, moms_att_betala]
+    kompetens: C3
+    regel: sfl.26.10
+    tips: "Läs momsrapporten för februari. Nollställ varje momskonto och för över skillnaden till 2650 Redovisningskonto för moms."
+    text: "Momsen för februari ska redovisas till Skatteverket. Gör momsavstämningen med hjälp av momsrapporten och för över månadens moms till 2650 Redovisningskonto för moms."

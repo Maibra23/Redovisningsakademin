@@ -1,0 +1,33 @@
+# February's kontoutdrag for 1930 Företagskonto, written as for January. The ingående
+# saldo is January's utgående saldo for the same seed, so it is not written here.
+# The two planted rows have no document in the Inkorg; the learner finds them in the
+# bankavstämning and books them with the named recipe.
+bank: "Banken"
+rader:
+  - {handelse: f04, text: "Bankgiro Sörby Möbelgrossist AB"}
+  - {handelse: f06, text: "Bankgiro inbetalning Fjällmo Arkitektkontor AB"}
+  - {handelse: f07, dagar_senare: 1, text: "Kortköp Ljusbergs Kontorshandel"}
+  - {handelse: f08, text: "Bankgiro Skatteverket"}
+  - {handelse: f10, text: "Bankgiro Sörby Möbelgrossist AB"}
+  - {handelse: f11, text: "Inbetalning från utlandet Routakorpi Insinööritoimisto Oy"}
+  - datum: 2026-02-20
+    text: "Avgift bankgirotjänst"
+    planterad: true
+    recept: bankavgift
+    parametrar: {belopp_ore: {min: 5000, max: 12000, steg: 500}}
+    forklaring: >-
+      Banken har tagit ut en avgift för bankgirotjänsten. Avgiften finns bara på
+      kontoutdraget, så den saknas i bokföringen.
+  - datum: 2026-02-24
+    text: "Bankgiro inbetalning Tallbacka Fastighetsförvaltning AB"
+    planterad: true
+    recept: inbetalning_kund
+    parametrar: {belopp_ore: {fran: f05, figur: brutto}}
+    forklaring: >-
+      Tallbacka Fastighetsförvaltning har betalat kundfaktura 1050 före förfallodagen.
+      Inbetalningen finns bara på kontoutdraget, så den saknas i bokföringen.
+  - {handelse: f14, text: "Löneutbetalning februari"}
+  - {handelse: f16, text: "Bankgiro Skatteverket"}
+  - {handelse: f18, text: "Bankgiro Kvarnby Datahjälp AB"}
+  - {handelse: f19, text: "Månadsavgift företagspaket"}
+  - {handelse: f20, text: "Bankgiro Fastighets AB Kvisthöjden"}

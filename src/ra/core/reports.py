@@ -4,9 +4,11 @@ Every account belongs to one report line through its ``report_line`` in the
 kontoplan. Line names follow the kostnadsslagsindelad resultaträkning in
 K2 (BFNAR 2016:10, punkt 4.4) and the balansräkning in årsredovisningslagen
 (1995:1554) bilaga 1. The resultaträkning uses the period's movements; the
-balansräkning uses utgående balanser. Before the bokslut the period's result
-still sits in the result accounts, so it is added to Årets resultat in eget
-kapital; then summa tillgångar equals summa eget kapital och skulder.
+balansräkning uses utgående balanser. Before the bokslut the year's result
+still sits in the result accounts, so their utgående balanser are added to Årets
+resultat in eget kapital; then summa tillgångar equals summa eget kapital och
+skulder. In the first month of the year that is the period's result; in a later
+month the result accounts also hold the earlier months as ingående balanser.
 """
 
 from dataclasses import dataclass
@@ -138,13 +140,22 @@ def income_statement(chart: Chart, journal: Journal) -> IncomeStatement:
     )
 
 
+def result_to_date(chart: Chart, journal: Journal) -> Money:
+    """Årets resultat so far: the result accounts' utgående balanser, a profit positive.
+
+    Without ingående balanser on the result accounts this is the period's net_result.
+    """
+    return -total([a.closing for n, a in ledger(journal).items()
+                   if chart[n].report_line.startswith("rr.")])
+
+
 def balance_sheet(chart: Chart, journal: Journal) -> BalanceSheet:
-    """Balansräkning from utgående balanser, with the period's result in Årets resultat."""
+    """Balansräkning from utgående balanser, with the year's result so far in Årets resultat."""
     _check_lines(chart)
     closing = {n: a.closing for n, a in ledger(journal).items()
                if chart[n].report_line.startswith("br.")}
     sums = _sum_by_line(chart, closing)
-    result = income_statement(chart, journal).net_result
+    result = result_to_date(chart, journal)
     sums[RESULT_LINE] = sums.get(RESULT_LINE, Money(0)) - result
     return BalanceSheet(
         assets=_lines(ASSET_LINES, sums, 1),

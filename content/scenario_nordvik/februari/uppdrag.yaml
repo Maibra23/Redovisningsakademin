@@ -1,0 +1,46 @@
+# February's uppdrag, written as for January. Every February event belongs to exactly
+# one uppdrag, and one uppdrag is the bankavstämning.
+uppdrag:
+  - id: fu1
+    grupp: "Löpande bokföring"
+    titel: "Bokför månadens affärshändelser"
+    beskrivning: "Bokför fakturor, kvitton, betalningar och hyran i den ordning dokumenten kommer in i inkorgen."
+    handelser: [f01, f03, f04, f05, f06, f07, f10, f11, f12, f13, f18, f19, f20]
+  - id: fu2
+    grupp: "Löpande bokföring"
+    titel: "Rätta felet från januari"
+    beskrivning: "En faktura i januari är bokförd på fel konto. Rätta den med en ny verifikation i februari."
+    handelser: [f02]
+  - id: fu3
+    grupp: "Skattekontot"
+    titel: "Betala skatt, avgifter och moms"
+    beskrivning: "Betala januaris skatteavdrag, arbetsgivaravgifter och moms till skattekontot och bokför när Skatteverket drar beloppen."
+    handelser: [f08, f09, f16, f17]
+  - id: fu4
+    grupp: "Bankavstämning"
+    titel: "Stäm av banken"
+    beskrivning: "Jämför kontoutdraget med bankkontot 1930 i huvudboken. Markera raderna som skiljer sig och bokför det som saknas, så att saldona stämmer."
+    avstamning: true
+    kompetens: D3
+    regel: bfl.5.1
+    tips: "Para ihop raderna som finns både på kontoutdraget och på bankkontot. Det som bara finns på kontoutdraget har inget underlag i inkorgen och ska bokföras nu."
+  - id: fu5
+    grupp: "Månadens avslut"
+    titel: "Bokför lönerna med arbetsgivaravgifter"
+    beskrivning: "Bokför februarilönerna för de tre anställda och arbetsgivaravgifterna på lönerna."
+    handelser: [f14, f15]
+  - id: fu6
+    grupp: "Månadens avslut"
+    titel: "Periodisera marshyran"
+    beskrivning: "Hyran för mars är betald i februari. Flytta den till balansräkningen så att den belastar rätt månad."
+    handelser: [f21]
+  - id: fu7
+    grupp: "Månadens avslut"
+    titel: "Bokför månadens avskrivning"
+    beskrivning: "Skriv av inventarierna i butiken för februari enligt avskrivningsplanen."
+    handelser: [f22]
+  - id: fu8
+    grupp: "Månadens avslut"
+    titel: "Gör momsavstämningen"
+    beskrivning: "Stäm av momskontona mot momsrapporten och för över månadens moms till 2650 Redovisningskonto för moms."
+    handelser: [f23]

@@ -32,7 +32,7 @@ from ra.simulator.scenario import (
     ScenarioError,
     check_month,
     check_references,
-    load_scenario,
+    load_months,
     realise,
 )
 
@@ -291,20 +291,23 @@ def check_feedback(library: ContentLibrary) -> list[str]:
 
 def check_simulator(root: Path, ctx: recipes.RecipeContext,
                     library: ContentLibrary) -> list[str]:
-    """The scenario's own checks, its skills and rules, and every seed's month and documents."""
+    """The scenario's own checks, its skills and rules, and for every month each seed's
+    reference solution, ingående balanser and documents."""
     try:
-        scenario = load_scenario(root / SCENARIO_DIR, ctx)
+        months = load_months(root / SCENARIO_DIR, ctx)
     except ScenarioError as error:
         return error.errors
-    errors = check_references(scenario, set(library.skills), set(library.rules))
-    for seed in SAMPLED_SEEDS:
-        try:
-            month = realise(scenario, ctx, seed)
-        except ScenarioError as error:
-            errors += error.errors
-            continue
-        errors += check_month(month)
-        errors += sim_documents.check(scenario, library.templates, month)
+    errors: list[str] = []
+    for scenario in months:
+        errors += check_references(scenario, set(library.skills), set(library.rules))
+        for seed in SAMPLED_SEEDS:
+            try:
+                month = realise(scenario, ctx, seed)
+            except ScenarioError as error:
+                errors += error.errors
+                continue
+            errors += check_month(month, scenario)
+            errors += sim_documents.check(scenario, library.templates, month)
     return errors
 
 

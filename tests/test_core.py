@@ -362,3 +362,20 @@ def test_vat_report_by_period_and_refund_account(chart: Chart) -> None:
                         refund_account=1650)
     assert {(ln.account, ln.side, ln.amount) for ln in refund.lines} == {
         (2641, K, Money.parse("5 000")), (1650, D, Money.parse("5 000"))}
+
+
+def test_balance_sheet_carries_the_result_of_earlier_months(chart: Chart) -> None:
+    # February opens with January's result still on the result accounts: försäljning
+    # 10 000 kr (3001 kredit) and lokalhyra 4 000 kr (5010 debet), so 6 000 kr so far.
+    # February books 2 000 kr more lokalhyra. The resultaträkning for February shows
+    # -2 000 kr; the balansräkning shows årets resultat 6 000 - 2 000 = 4 000 kr, and
+    # bank 10 000 - 4 000 - 2 000 = 4 000 kr, so both sides are 4 000 kr.
+    journal = open_journal(chart, {1930: Money.parse("6 000"), 3001: Money.parse("-10 000"),
+                                   5010: Money.parse("4 000")})
+    journal = post(journal, Voucher("A", dt.date(2026, 2, 27), "Lokalhyra", (
+        VoucherLine(5010, D, Money.parse("2 000")), VoucherLine(1930, K, Money.parse("2 000")))))
+    assert income_statement(chart, journal).net_result == Money.parse("-2 000")
+    sheet = balance_sheet(chart, journal)
+    lines = {ln.code: ln.amount for ln in sheet.equity_and_liabilities}
+    assert lines["br.arets_resultat"] == Money.parse("4 000")
+    assert sheet.total_assets == sheet.total_equity_and_liabilities == Money.parse("4 000")

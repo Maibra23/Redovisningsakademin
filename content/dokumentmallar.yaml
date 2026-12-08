@@ -260,3 +260,27 @@ mallar:
       - {text: "Årets resultat (eget kapital)", belopp: arets_resultat}
       - {text: "Leverantörsskulder (skuld)", belopp: leverantorsskulder}
       - {text: "Övriga skulder (skuld)", belopp: ovriga_skulder}
+  - id: insattning_skattekonto
+    dokument: kontoutdrag
+    titel: "Betalning till skattekontot"
+    motpart: "Skatteverket"
+    text: "Företaget har betalat in pengar från företagskontot till sitt skattekonto hos Skatteverket."
+    rader:
+      - {text: "Insättning på skattekontot", belopp: belopp}
+  - id: dragning_arbetsgivardeklaration
+    dokument: internt_underlag
+    titel: "Utdrag från skattekontot"
+    motpart: "Skatteverket"
+    text: "Skatteverket har dragit avdragen skatt och arbetsgivaravgifter enligt arbetsgivardeklarationen från skattekontot."
+    rader:
+      - {text: "Avdragen skatt", belopp: skatteavdrag}
+      - {text: "Arbetsgivaravgifter", belopp: arbetsgivaravgifter}
+    summor:
+      - {text: "Summa dragen från skattekontot", belopp: summa}
+  - id: rattelse_kostnadskonto
+    dokument: internt_underlag
+    titel: "Rättelse av en kontering"
+    motpart: "Internt underlag"
+    text: "En leverantörsfaktura är bokförd på {fel_konto}, men den gäller {beskrivning}. Beloppet utan moms ska flyttas till rätt konto. Momsen är rätt bokförd."
+    rader:
+      - {text: "Belopp utan moms som står på fel konto", belopp: belopp}

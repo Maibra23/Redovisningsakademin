@@ -45,10 +45,11 @@ def template_for(scenario: Scenario, templates: Mapping[str, DocumentTemplate],
 
 
 def _invoice_reference(scenario: Scenario, avser: str | None) -> str:
-    """The invoice number an event refers to: an earlier event's number, or the number itself."""
+    """The invoice number an event refers to: an earlier event's number, in this month or an
+    earlier one, or the number itself."""
     if avser is None:
         return ""
-    earlier = scenario.event(avser)
+    earlier = scenario.find_event(avser)
     return earlier.fakturanummer or "" if earlier is not None else avser
 
 

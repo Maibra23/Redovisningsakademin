@@ -137,7 +137,8 @@ def balance_sheet(view: BalanceSheetView) -> None:
     _check(view.balanced, t("Balansräkningen balanserar: tillgångarna är lika stora som eget "
                             "kapital och skulder."),
            t("Balansräkningen balanserar inte."))
-    st.caption(t("Periodens resultat ingår i Årets resultat, eftersom inget bokslut är gjort."))
+    st.caption(t("Årets resultat är resultatet hittills i år, alla bokförda månader. Det står "
+                 "kvar på resultatkontona tills bokslutet är gjort."))
 
 
 def vat_report(view: VatReportView) -> None:

@@ -1,4 +1,6 @@
-"""Bokföringssimulatorn: keep the books of Nordvik Kontorsmiljö AB for one month.
+"""Bokföringssimulatorn: keep the books of Nordvik Kontorsmiljö AB, one month at a time.
+
+Månad: when more than one month is offered, the learner picks the month to work in.
 
 Uppdrag: the missions that lead through the month in order, and the month's
 summary with the badge once every mission is done.
@@ -48,6 +50,7 @@ BANK = 1930
 SELECTED_KEY = "sim_dokument"
 RESULT_KEY = "sim_resultat"
 GRID_ROUND_KEY = "sim_omgang"
+MONTH_KEY = "sim_manad_val"
 STATUS_NAMES = {"ny": "Ny", "bokford": "Bokförd", "rattad": "Rättad"}
 PROBLEM_TEXTS = {
     InputProblem.BELOPP_OLASLIGT:
@@ -76,6 +79,26 @@ def _company(company: CompanyView) -> None:
         for choice in company.choices:
             st.markdown(f"- {choice}")
         st.caption(t("Företaget, personerna och alla nummer är påhittade."))
+
+
+def _switch_month(learner_id: uuid.UUID) -> None:
+    simulator.choose_month(learner_id, st.session_state[MONTH_KEY])
+    for key in (SELECTED_KEY, RESULT_KEY):
+        st.session_state.pop(key, None)
+    st.session_state[GRID_ROUND_KEY] = _round() + 1
+
+
+def _month_choice(learner_id: uuid.UUID, company: CompanyView) -> None:
+    choices = simulator.month_choices(learner_id)
+    if len(choices) > 1:
+        labels = {c.key: c.label for c in choices}
+        st.session_state[MONTH_KEY] = next(c.key for c in choices if c.current)
+        st.radio(t("Månad"), list(labels), key=MONTH_KEY, horizontal=True,
+                 format_func=lambda k: labels[k], on_change=_switch_month, args=(learner_id,))
+    if company.from_previous:
+        info_box(t("{0} börjar där förra månaden slutade. De ingående balanserna är appens "
+                   "facit för förra månaden i den här omgången, inte dina egna verifikationer.",
+                   company.month.capitalize()))
 
 
 def _status(item: InboxItemView) -> str:
@@ -384,6 +407,7 @@ def render() -> None:
                t("Du är redovisningsansvarig på Nordvik Kontorsmiljö AB och bokför en hel "
                  "månad."))
     company = simulator.start(learner_id)
+    _month_choice(learner_id, company)
     _company(company)
     st.session_state.setdefault(VIEW_KEY, MISSIONS_VIEW)
     view = st.segmented_control(t("Visa"), VIEWS, key=VIEW_KEY, format_func=t) or MISSIONS_VIEW
