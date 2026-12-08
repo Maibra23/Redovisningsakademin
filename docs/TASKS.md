@@ -762,3 +762,233 @@ Done when: the front page explains the project in under a minute.
 ## After the week
 
 Fix reported accounting errors first. Recheck rates, parameters and rule entries every January and July. Then the roadmap in PRD section 15.
+
+## Version 1.1. Learning experience
+
+Added on 7 December 2026 after a review of the whole app at version 1.0. The accounting engine and the keys are correct; these tasks improve how much the app teaches around an answer and remove places where a learner can get lost or lose progress. The owner approved the plan and Wave 1 for building on 7 December 2026 (DEVELOPMENT.md rule 10). Do the waves in order; a task that would change how the engine calculates still needs its own approval under DEVELOPMENT.md section 15. Effort is a rough estimate of build time.
+
+### Wave 1. Quick wins (about 1 day)
+
+### [x] W1.1 Bookmark hint after the first answer (1 h)
+Result: `ui/components/bookmark.py` at the top of every page (not only Översikt, so a learner who stays on Lektioner sees it too) from the first graded answer; "Jag har sparat länken" stores `bokmarke_dolt` in the learner's settings. Checked in the browser: absent before the first answer, shown after it, gone for good after hiding, also after a reload.
+```text
+Read DEVELOPMENT.md (sections 2 and 11), then docs/ARCHITECTURE.md section 6.
+Task W1.1: progress lives only in the sparkod in the address, and today only
+Inställningar and "Om appen" say so. After the learner's first graded answer,
+show one short notice that tells them to bookmark the page or copy
+the link from Inställningar, with a button that hides it for good. Show it at
+the top of every page, so a learner who never returns to Översikt sees it. The flag
+lives in the learner's settings, not in browser storage. Swedish and English.
+Done when: a new learner sees the notice after the first answer, never before,
+and not again after hiding it.
+```
+
+### [x] W1.2 Next step at the end of a lesson (1 h)
+Result: a "Lektionen är klar" box under the Kontroll step with "Nästa lektion" and "Öva på färdigheten"; the last lesson shows only the second. The tabs have a key per lesson, so the next lesson opens on Förklara. Checked in the browser from m1.l1 to m1.l2.
+```text
+Read DEVELOPMENT.md (section 11).
+Task W1.2: when every Kontroll item of a lesson is answered right, show
+"Nästa lektion" (the next published lesson in module order) and "Öva på
+färdigheten" (Övningar filtered on the lesson's skill) under the Kontroll step.
+The last lesson of the last module shows only the second button.
+Done when: a learner can go from one finished lesson to the next without
+returning to the list.
+```
+
+### [x] W1.3 Done marks in the lesson exercise picker (1 h)
+Result: "(✓ rätt)" on the Gör choices and the Kontroll headings from `lessons.correct_exercises`; the first right answer reruns the page so the mark shows at once. Checked in the browser, also after a reload.
+```text
+Read DEVELOPMENT.md (section 4).
+Task W1.3: in a lesson's Gör and Kontroll steps, mark each exercise in the
+picker that the learner has answered right at least once with a check mark and
+text. The status comes from a services call, not from the page.
+Done when: after a right answer the picker shows the mark, also after a reload.
+```
+
+### [x] W1.4 Calculation steps in Beräkning feedback (3 h)
+Result: `RecipeResult.steps` with `CalcStep` lines from the key's own values, worded from `feedback.yaml` with the names of the figures ("Nettolön: bruttolön 52 800,00 kr − skatteavdrag 14 784,00 kr = 38 016,00 kr"). All 14 beräkning exercises checked by hand in both languages; the validator checks that the last step gives the key. One recipe test added. No engine result changed.
+```text
+Read DEVELOPMENT.md (rules 1, 2 and 7, section 7), then docs/ARCHITECTURE.md
+sections on recipes and feedback.
+Task W1.4: today Beräkning feedback says only "Rätt svar är X". Let every
+recipe used by a beräkning exercise return its calculation as steps built from
+the same core values it used for the key (for example "28 200,00 kr × 31,42 %
+= 8 860,44 kr"), and show the steps in the "rätt lösning" part of the five
+part feedback. No figure is typed into content or computed in the UI. The
+engine's results do not change.
+Done when: every beräkning exercise shows its steps in Swedish and English and
+the figures in the steps equal the key.
+```
+
+### [x] W1.5 Item marks in Klassificering feedback (2 h)
+Result: "Du placerade 3 av 4 poster rätt." and one line per item with ✓ or ✗, the chosen and the right group; grading unchanged. Checked in the browser.
+```text
+Read DEVELOPMENT.md (rule 1 and section 11).
+Task W1.5: Klassificering is graded all or nothing and the feedback lists every
+right placement. Keep the grading as it is. In the feedback, mark each item the
+learner placed wrong with its chosen and its right category, and state how many
+items were right ("4 av 6 rätt").
+Done when: a partly wrong answer shows which items were wrong, and the pass or
+fail result is the same as before.
+```
+
+### [x] W1.6 Explanations for wrong options in Resonemang (4 h, content)
+Result: `forklaringar` on all 28 exercises (55 wrong alternativ) in Swedish and English, built only on the lessons, tips and checked rule entries; the chosen one replaces the general text under "Vad som blev fel". Found during the task: the right alternativ was first in every exercise, so the order is now drawn from the instance seed. Checked in the browser.
+```text
+Read DEVELOPMENT.md (rules 2 and 10, sections 7, 8 and 16).
+Task W1.6: add an optional explanation per wrong option to the resonemang
+schema, show it in the feedback when that option was chosen, and write it for
+the 28 resonemang exercises in Swedish and English. Each explanation is one or
+two sentences on why the option is wrong, with no new rate, account or legal
+reference unless it is already checked in docs/KALLKONTROLL.md. The validator
+checks that an explanation belongs to an existing option.
+Also show the alternativ in an order drawn from the instance seed; today the
+right one is first in every exercise.
+Done when: picking any wrong option in any resonemang exercise shows why it is
+wrong, and the validator passes for both languages.
+```
+
+### Wave 2. Missing learning aids (about 3 days)
+
+### [ ] W2.1 Ordlista page (3 h)
+```text
+Read DEVELOPMENT.md (sections 8 and 11).
+Task W2.1: content/ordlista.yaml has 94 terms that only the AI prompt uses. Add
+an Ordlista page under Praktik with a search field and the terms in
+alphabetical order: term, explanation and English term. English mode shows the
+Swedish term with the English explanation.
+Done when: every glossary term can be found on the page in both languages.
+```
+
+### [ ] W2.2 Konteringsguide page (4 h)
+```text
+Read DEVELOPMENT.md (rules 2 and 4, section 4).
+Task W2.2: a reference page with the common transactions (kundfaktura,
+leverantörsfaktura, inbetalning, utbetalning, lön, arbetsgivaravgifter,
+momsredovisning, avskrivning, periodisering). Each entry has one short text and
+an example verifikation produced by its recipe with a fixed seed, shown in the
+shared verifikation component with a link to the lesson and the rule.
+Done when: every entry's example comes from a recipe, and the page reads well in
+Swedish and English.
+```
+
+### [ ] W2.3 T-konto view (6 h)
+```text
+Read DEVELOPMENT.md (sections 4 and 11), then lesson m1.l3.
+Task W2.3: a shared component that draws a verifikation as T-konton (one per
+account, debet left and kredit right, with sums). Use it beside the table in
+the lesson Visa step and under "rätt lösning" in kontering feedback. All
+figures come from the verifikation the engine built.
+Done when: the T-konton match the table for every lesson example.
+```
+
+### [ ] W2.4 Row reasons in worked examples (4 h, content)
+```text
+Read DEVELOPMENT.md (sections 2, 7 and 8).
+Task W2.4: add an optional one line reason per row to the lesson worked example
+(for example "1220 i debet: en tillgång ökar") and write it for all 20 lessons
+in Swedish and English. The reason refers to the account by number and to the
+side; no amounts.
+Done when: every row in every worked example has a reason and the validator
+checks that each reason names an account that is in the example.
+```
+
+### [ ] W2.5 Summary at the end of each lesson (3 h, content)
+```text
+Read DEVELOPMENT.md (sections 2 and 8).
+Task W2.5: add a field with three short key points to each lesson, shown after
+the Kontroll step, written for all 20 lessons in Swedish and English. No figure
+or rule that is not already in the lesson.
+Done when: every lesson shows its three points in both languages.
+```
+
+### [ ] W2.6 More advanced and multi step exercises (1 day, content)
+```text
+Read DEVELOPMENT.md (sections 2, 7 and 16).
+Task W2.6: only 7 of 133 exercises are avancerad, and skill E1 has two recipe
+based exercises. Add one or two avancerad exercises per skill with existing
+recipes, more recipe based items for E1, and a few exercises that join several
+transactions in one task (faktura, betalning and bankavgift). Ask before adding
+a recipe. New content starts as status utkast.
+Done when: every skill has at least one avancerad exercise and the validator
+passes.
+```
+
+### Wave 3. Larger improvements (several days each)
+
+### [ ] W3.1 Phone form for the verifikation grid (1 day)
+```text
+Read DEVELOPMENT.md (section 11), then docs/LIMITATIONS.md.
+Task W3.1: on narrow screens, offer a form with one row at a time (konto,
+debet, kredit) as an alternative to st.data_editor, producing the same answer
+object for grading. The learner can switch between grid and form.
+Done when: a kontering exercise can be answered at 390 pixels width without
+horizontal scrolling.
+```
+
+### [ ] W3.2 Placement test (1 day)
+```text
+Read DEVELOPMENT.md, then docs/PRD.md section 15.
+Task W3.2: a placement test of ten items across the modules that sets a
+starting point and recommends the first lesson. It does not change mastery.
+Done when: a new learner can take the test and gets one recommended lesson.
+```
+
+### [ ] W3.3 Second simulator month (2 days)
+```text
+Read DEVELOPMENT.md (sections 2, 7 and 15), then docs/LIMITATIONS.md (Simulator).
+Task W3.3: February 2026 for Nordvik, starting from January's closing balances:
+payment of January's skatteavdrag and arbetsgivaravgifter to the skattekonto,
+the moms payment, and a rättelse of an earlier error. Check every rate and
+deadline against the source and log it. Show the hand calculated month to the
+owner before publishing.
+Done when: the February month can be booked from start to finish and its
+reports match a hand calculation.
+```
+
+### [ ] W3.4 AI tutor in the simulator (4 h)
+```text
+Read DEVELOPMENT.md (section 9).
+Task W3.4: add "Förklara med andra ord" under the simulator feedback, with the
+same guard, budget and cache as in Övningar.
+Done when: the control appears in the simulator only when the model is
+available and its text passes the guard.
+```
+
+### [ ] W3.5 Review of exam answers (1 day)
+```text
+Read DEVELOPMENT.md (sections 2 and 4), then docs/ARCHITECTURE.md section 5.
+Task W3.5: store the answers per item of a submitted exam (one new table, no
+personal data) and let the learner open a past attempt and read every item with
+the answer given and the five part feedback.
+Done when: a submitted exam can be reviewed after a reload.
+```
+
+### [ ] W3.6 Anonymous error statistics for the owner (4 h)
+```text
+Read DEVELOPMENT.md (rule 8).
+Task W3.6: a script in scripts/ that counts, from the stored attempts, the share
+right and the most common error codes per exercise. Output is aggregated per
+exercise only, with no learner id or sparkod.
+Done when: the script prints a table for the local database and documents its
+use in the README.
+```
+
+### [ ] W3.7 Error reports without a GitHub account (2 h)
+```text
+Read DEVELOPMENT.md (rule 8).
+Task W3.7: give "Rapportera fel" a second way that needs no GitHub account (a
+mailto link with the page and exercise id filled in). No form that stores
+personal data.
+Done when: a learner without a GitHub account can report an error.
+```
+
+### [ ] W3.8 English dates in English mode (3 h)
+```text
+Read DEVELOPMENT.md (section 8), then docs/LIMITATIONS.md (Interface and language).
+Task W3.8: pass the language to the date formatting so English mode shows
+"5 December 2026", including the month names in the activity chart. Swedish
+stays as it is.
+Done when: no Swedish month name appears in English mode outside the simulator
+documents.
+```

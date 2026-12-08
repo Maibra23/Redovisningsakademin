@@ -2,6 +2,21 @@
 
 Notable changes, newest first, grouped by day and task.
 
+## Unreleased (version 1.1)
+
+### Wave 1: quick wins (W1.1 to W1.6)
+
+Added
+* A notice at the top of every page after the first graded answer asks the learner to bookmark the page, since the progress lives in the address; "Jag har sparat länken" hides it for good (setting `bokmarke_dolt`) (W1.1).
+* A finished lesson ends with "Nästa lektion" and "Öva på färdigheten". A new lesson opens on Förklara (W1.2).
+* Exercises answered right are marked "(✓ rätt)" in a lesson's Gör picker and Kontroll headings, also after a reload (W1.3).
+* Beräkning feedback shows how the amount is reached, for example "Arbetsgivaravgifter: bruttolön 52 800,00 kr × 31,42 % = 16 589,76 kr". The recipes return the steps from the same values as the key (`RecipeResult.steps`); no key and no calculation in the engine changed. One recipe test with hand calculated figures (W1.4).
+* Klassificering feedback marks each item right or wrong, names the group chosen and the right group, and counts the items placed right. Grading is unchanged (W1.5).
+* Each wrong alternativ in the 28 resonemang exercises has a short explanation in Swedish and English, shown under "Vad som blev fel" when it is chosen. The validator requires one for every wrong alternativ (W1.6).
+
+Fixed
+* The right alternativ was the first one in all 28 resonemang exercises, in practice and in exams. The order is now drawn from the instance seed; grading uses the content index, so it is unchanged (W1.6).
+
 ## 1.0.0 (7 December 2026)
 
 The first version, built in one week. A Swedish language Streamlit app for extern

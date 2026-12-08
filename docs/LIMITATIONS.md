@@ -13,7 +13,7 @@ Version 1.0. What the app does not do, what it simplifies, and the risks of runn
 ## Content status
 
 * **Review.** The 20 lessons and the seven exams were reviewed and published on 7 December 2026 (`docs/REVIEW_D7.md`). The review was done by the assistant acting as the owner, at the owner's request, not by a qualified accountant. Content added later starts with status utkast and is shown only when `RA_SHOW_DRAFTS=1` is set.
-* **Fixed items without new numbers.** Klassificering and resonemang items are written in the content files and give the same question every time; only recipe based exercises get new numbers. Their illustrative amounts (for example in the förbrukningsinventarier classification) are not keys computed by the engine.
+* **Fixed items without new numbers.** Klassificering and resonemang items are written in the content files and give the same question every time; only recipe based exercises get new numbers. The order of the resonemang alternativ is drawn from the instance, but the alternativ themselves do not change. Klassificering feedback marks each item, but the item is still graded all or nothing. Their illustrative amounts (for example in the förbrukningsinventarier classification) are not keys computed by the engine.
 * **Dated figures in lesson text.** The arbetsgivaravgift 31,42 procent, the prisbasbelopp 59 200 kronor and the K2 periodisering limit of 7 000 kronor are written in lesson and rule text for 2026. The engine reads rates from the dated content files, but this text has to be updated by hand when the figures change.
 
 ## Accounting simplifications
@@ -56,7 +56,7 @@ Version 1.0. What the app does not do, what it simplifies, and the risks of runn
 
 ## Running the app
 
-* **Sparkod in the address.** Anyone who gets the link can open that progress. Accepted because no personal data is stored; the "Om appen och integritet" page and Inställningar say so.
+* **Sparkod in the address.** Anyone who gets the link can open that progress. Accepted because no personal data is stored; the "Om appen och integritet" page and Inställningar say so. After the first answer a notice on every page asks the learner to bookmark the page; a learner who closes the tab before that still loses the progress.
 * **PostgreSQL not verified end to end by the build.** Storage and the learner flow were verified locally on SQLite. The check against Supabase PostgreSQL is the owner's deployment step.
 * **Free hosting.** Streamlit Community Cloud puts the app to sleep when it is idle, so the first visit after a quiet period waits for a cold start. `keep_warm.yml` requests the app during European daytime to reduce this, once the `APP_URL` secret is set.
 * **Incorrect content.** Keys come from the engine and every rule entry has an official source, but the lesson text and the app's classification of accounts (kind, normal side, report line) are the owner's responsibility. Errors are fixed first when reported.
