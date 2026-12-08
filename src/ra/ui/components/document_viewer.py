@@ -20,6 +20,8 @@ KIND_NAMES: dict[str, str] = {
     "lonespecifikation": "Lönespecifikation",
     "hyresavi": "Hyresavi",
     "internt_underlag": "Internt underlag",
+    "resultatrakning": "Resultaträkning",
+    "balansrakning": "Balansräkning",
 }
 
 

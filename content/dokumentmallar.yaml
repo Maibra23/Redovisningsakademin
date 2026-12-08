@@ -235,3 +235,28 @@ mallar:
     text: "Livsmedlen till kundens personalrestaurang levererades den dag som står på underlaget. Kundfakturan skickas samma dag, med moms."
     rader:
       - {text: "{beskrivning}, belopp utan moms", belopp: netto}
+  - id: resultatrakning_manad
+    dokument: resultatrakning
+    titel: "Resultaträkning för månaden"
+    motpart: "Ur företagets bokföring"
+    text: "Resultaträkningen är uppställd enligt K2 och tagen ur bokföringen på dokumentets datum. Kostnaderna står med minustecken."
+    rader:
+      - {text: "Nettoomsättning", belopp: nettoomsattning}
+      - {text: "Övriga externa kostnader", belopp: ovriga_externa_kostnader}
+      - {text: "Personalkostnader", belopp: personalkostnader}
+      - {text: "Av- och nedskrivningar av materiella och immateriella anläggningstillgångar", belopp: avskrivningar}
+    summor:
+      - {text: "Rörelseresultat", belopp: rorelseresultat}
+  - id: balansrakning_manad
+    dokument: balansrakning
+    titel: "Balansräkning vid månadens slut"
+    motpart: "Ur företagets bokföring"
+    text: "Företaget startade i månaden och satte in aktiekapitalet på företagskontot. Bokslutet är inte gjort, så månadens resultat står som årets resultat i eget kapital."
+    rader:
+      - {text: "Kundfordringar (tillgång)", belopp: kundfordringar}
+      - {text: "Kassa och bank (tillgång)", belopp: kassa_bank}
+      - {text: "Summa tillgångar", belopp: summa_tillgangar}
+      - {text: "Aktiekapital (eget kapital)", belopp: aktiekapital}
+      - {text: "Årets resultat (eget kapital)", belopp: arets_resultat}
+      - {text: "Leverantörsskulder (skuld)", belopp: leverantorsskulder}
+      - {text: "Övriga skulder (skuld)", belopp: ovriga_skulder}

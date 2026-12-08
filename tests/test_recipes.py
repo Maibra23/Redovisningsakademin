@@ -154,6 +154,29 @@ def test_calculation_steps_use_the_key_figures(ctx: recipes.RecipeContext) -> No
         (1_037_000, Money(1_086_095), 2_123_095)]
 
 
+def test_report_recipes_read_the_engine_reports(ctx: recipes.RecipeContext) -> None:
+    # Resultaträkning: nettoomsättning 300 000 kr; hyra 15 000 kr; personalkostnader
+    # 34 567 + 10 860,95 = 45 427,95 kr; avskrivning 36 000 / 60 = 600 kr.
+    # Rörelseresultat 300 000 - (15 000 + 45 427,95 + 600) = 238 972,05 kr.
+    income = recipes.run(ctx, "resultatrakning_manad", ON, {
+        "forsaljning_netto_ore": 30_000_000, "hyra_ore": 1_500_000,
+        "bruttolon_ore": 3_456_700, "skatt_procent": 30, "anskaffning_ore": 3_600_000,
+        "ar": 5})
+    assert income.figures["personalkostnader"] == Money(-4_542_795)
+    assert income.figures["rorelseresultat"] == Money(23_897_205)
+    # Balansräkning: kundfordringar 200 000 x 1,25 = 250 000 kr; bank 100 000 - 15 000
+    # = 85 000 kr; summa tillgångar 335 000 kr. Leverantörsskulder 20 000 x 1,25 = 25 000 kr;
+    # övriga skulder (moms) 50 000 - 5 000 = 45 000 kr. Årets resultat
+    # 335 000 - 25 000 - 45 000 - 100 000 = 165 000 kr = 200 000 - 20 000 - 15 000.
+    balance = recipes.run(ctx, "balansrakning_manad", ON, {
+        "aktiekapital_ore": 10_000_000, "forsaljning_netto_ore": 20_000_000,
+        "inkop_netto_ore": 2_000_000, "hyra_ore": 1_500_000})
+    assert balance.figures["summa_tillgangar"] == Money(33_500_000)
+    assert balance.figures["ovriga_skulder"] == Money(4_500_000)
+    assert balance.figures["arets_resultat"] == Money(16_500_000)
+    assert balance.steps["arets_resultat"][-1].result == Money(16_500_000)
+
+
 def test_swapped_debet_and_kredit_gives_fel_sida(ctx: recipes.RecipeContext) -> None:
     # Key: debet 6110 4 000 kr and 2641 1 000 kr, kredit 2440 5 000 kr. Every row swapped.
     key = recipes.run(ctx, "leverantorsfaktura_kostnad", ON,

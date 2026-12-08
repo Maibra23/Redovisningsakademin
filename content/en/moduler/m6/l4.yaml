@@ -123,6 +123,24 @@ ovningar:
       2: "The ingående moms is deductible and is booked on 2641 in the balansräkning. It is not an expense."
     regel: arl.3.1
     tips: "Ask yourself whether the purchase is an expense or an asset."
+  - id: m6.l4.e7
+    typ: berakning
+    kompetens: E1
+    niva: medel
+    uppgift: "Read the month's resultaträkning. Calculate the rörelseresultat."
+    recept: resultatrakning_manad
+    svar: rorelseresultat
+    regel: bfnar.2016.10
+    tips: "Add up the operating expenses and subtract the total from the nettoomsättning."
+  - id: m6.l4.e8
+    typ: berakning
+    kompetens: E1
+    niva: avancerad
+    uppgift: "Årets resultat is missing from the balansräkning. Calculate it."
+    recept: balansrakning_manad
+    svar: arets_resultat
+    regel: arl.3.1
+    tips: "Summa tillgångar equals summa eget kapital och skulder. Subtract the liabilities and the aktiekapital from summa tillgångar."
 kontroll:
   - id: m6.l4.k1
     typ: resonemang

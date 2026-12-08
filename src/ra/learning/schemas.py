@@ -19,7 +19,7 @@ Difficulty = Literal["grund", "medel", "avancerad"]
 NormType = Literal["lag", "förordning", "allmänt råd", "vägledning", "myndighetsinformation"]
 DocumentKind = Literal[
     "kundfaktura", "kreditfaktura", "leverantorsfaktura", "kvitto", "kontoutdrag",
-    "lonespecifikation", "hyresavi", "internt_underlag",
+    "lonespecifikation", "hyresavi", "internt_underlag", "resultatrakning", "balansrakning",
 ]
 
 NonEmpty = Annotated[str, Field(min_length=1)]

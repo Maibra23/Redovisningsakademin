@@ -25,10 +25,10 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
-from ra.core import depreciation, payroll
+from ra.core import depreciation, payroll, reports
 from ra.core.chart import Chart, load_chart
-from ra.core.ledger import open_journal, post
-from ra.core.money import Money
+from ra.core.ledger import Journal, open_journal, post
+from ra.core.money import Money, total
 from ra.core.parameters import ParameterTable, load_parameters
 from ra.core.vat import (
     VatAmounts,
@@ -50,6 +50,7 @@ VAT_25 = "moms_25"
 
 BANK = 1930  # Företagskonto
 CUSTOMERS = 1510  # Kundfordringar
+SHARE_CAPITAL = 2081  # Aktiekapital
 SUPPLIERS = 2440  # Leverantörsskulder
 INPUT_VAT = 2641  # Debiterad ingående moms
 GOODS_PURCHASES = 4010  # Inköp av handelsvaror i Sverige
@@ -676,3 +677,95 @@ def eu_goods_sale(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) ->
 def eu_service_sale(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
     """Försäljning av tjänst till företag i annat EU-land, no moms: debet 1510, kredit 3308."""
     return _eu_sale(ctx, on_date, p, False, "Ergonomikonsultation på kundens kontor")
+
+
+def _journal(ctx: RecipeContext, vouchers: tuple[Voucher, ...],
+             opening: Mapping[int, Money] | None = None) -> Journal:
+    journal = open_journal(ctx.chart, opening)
+    for voucher in vouchers:
+        journal = post(journal, voucher)
+    return journal
+
+
+def _report_amount(lines: tuple[reports.ReportLine, ...], code: str) -> Money:
+    return next(line.amount for line in lines if line.code == code)
+
+
+@recipe("resultatrakning_manad",
+        forsaljning_netto_ore=RangeSpec(min=20_000_000, max=50_000_000, steg=100_000),
+        hyra_ore=RENT_AMOUNT, bruttolon_ore=SALARY_AMOUNT, skatt_procent=TAX_PERCENTS,
+        anskaffning_ore=RangeSpec(min=3_000_000, max=15_000_000, steg=60_000), ar=(3, 5))
+def income_statement_month(ctx: RecipeContext, on_date: dt.date,
+                           p: Mapping[str, Any]) -> RecipeResult:
+    """Resultaträkning for a month with one sale at 25 procent, the rent, one salary with
+    its arbetsgivaravgifter and the avskrivning, posted and read by reports.income_statement.
+
+    The figures are the report lines as the report shows them, kostnader negative. The
+    learner reads the report to reach the rörelseresultat; the voucher is the month's last
+    verifikation, the avskrivning.
+    """
+    sale = _sale(ctx, on_date, {"momskod": VAT_25, "netto_ore": p["forsaljning_netto_ore"]})
+    runs, _, _ = _pay_run(ctx, on_date, p)
+    last = monthly_depreciation(ctx, on_date, p).voucher
+    journal = _journal(ctx, (_sale_voucher(on_date, sale),
+                             rent(ctx, on_date, {"belopp_ore": p["hyra_ore"]}).voucher,
+                             runs.salary, runs.employer_fee, last))
+    lines = reports.income_statement(ctx.chart, journal).operating
+    revenue = _report_amount(lines, "rr.nettoomsattning")
+    external = -_report_amount(lines, "rr.ovriga_externa_kostnader")
+    staff = -_report_amount(lines, "rr.personalkostnader")
+    written_off = -_report_amount(lines, "rr.avskrivningar")
+    figures = {"nettoomsattning": revenue, "ovriga_externa_kostnader": -external,
+               "personalkostnader": -staff, "avskrivningar": -written_off,
+               "rorelseresultat": total([line.amount for line in lines])}
+    costs = CalcStep("rorelsekostnader", "ovriga_externa_kostnader", external, Operation.PLUS,
+                     staff, external + staff, "personalkostnader")
+    all_costs = CalcStep("rorelsekostnader", "rorelsekostnader", costs.result, Operation.PLUS,
+                         written_off, costs.result + written_off, "avskrivningar")
+    operating = CalcStep("rorelseresultat", "nettoomsattning", revenue, Operation.MINUS,
+                         all_costs.result, revenue - all_costs.result, "rorelsekostnader")
+    return RecipeResult(MappingProxyType(figures), last,
+                        steps=_steps((costs, all_costs, operating)))
+
+
+@recipe("balansrakning_manad",
+        aktiekapital_ore=RangeSpec(min=5_000_000, max=15_000_000, steg=500_000),
+        forsaljning_netto_ore=RangeSpec(min=20_000_000, max=50_000_000, steg=100_000),
+        inkop_netto_ore=RangeSpec(min=1_000_000, max=5_000_000, steg=10_000),
+        hyra_ore=RENT_AMOUNT)
+def balance_sheet_month(ctx: RecipeContext, on_date: dt.date,
+                        p: Mapping[str, Any]) -> RecipeResult:
+    """Balansräkning at the end of a company's first month: aktiekapital paid into the bank,
+    one sale and one purchase of redovisningstjänster on invoice at 25 procent and the rent,
+    posted and read by reports.balance_sheet.
+
+    Summa tillgångar equals summa eget kapital och skulder, so the learner reaches årets
+    resultat by taking the skulder and the aktiekapital from summa tillgångar. The voucher
+    is the month's last verifikation, the rent.
+    """
+    capital = _amount(p, "aktiekapital_ore")
+    sale = _sale(ctx, on_date, {"momskod": VAT_25, "netto_ore": p["forsaljning_netto_ore"]})
+    purchase = _purchase_on_invoice(ctx, on_date, _amount(p, "inkop_netto_ore"),
+                                    ACCOUNTING_SERVICES, "Redovisningstjänster")
+    last = rent(ctx, on_date, {"belopp_ore": p["hyra_ore"]}).voucher
+    journal = _journal(ctx, (_sale_voucher(on_date, sale), purchase.voucher, last),
+                       {BANK: capital, SHARE_CAPITAL: -capital})
+    sheet = reports.balance_sheet(ctx.chart, journal)
+    sources = sheet.equity_and_liabilities
+    payables = _report_amount(sources, "br.leverantorsskulder")
+    other = _report_amount(sources, "br.ovriga_kortfristiga_skulder")
+    share_capital = _report_amount(sources, "br.aktiekapital")
+    figures = {
+        "kundfordringar": _report_amount(sheet.assets, "br.kundfordringar"),
+        "kassa_bank": _report_amount(sheet.assets, "br.kassa_bank"),
+        "summa_tillgangar": sheet.total_assets, "aktiekapital": share_capital,
+        "arets_resultat": _report_amount(sources, reports.RESULT_LINE),
+        "leverantorsskulder": payables, "ovriga_skulder": other,
+    }
+    debts = CalcStep("skulder", "leverantorsskulder", payables, Operation.PLUS, other,
+                     payables + other, "ovriga_skulder")
+    equity = CalcStep("eget_kapital", "summa_tillgangar", sheet.total_assets, Operation.MINUS,
+                      debts.result, sheet.total_assets - debts.result, "skulder")
+    result = CalcStep("arets_resultat", "eget_kapital", equity.result, Operation.MINUS,
+                      share_capital, equity.result - share_capital, "aktiekapital")
+    return RecipeResult(MappingProxyType(figures), last, steps=_steps((debts, equity, result)))

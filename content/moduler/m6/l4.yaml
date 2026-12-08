@@ -120,6 +120,24 @@ ovningar:
       2: "Den ingående momsen får dras av och bokförs på 2641 i balansräkningen. Den är ingen kostnad."
     regel: arl.3.1
     tips: "Fråga dig om inköpet är en kostnad eller en tillgång."
+  - id: m6.l4.e7
+    typ: berakning
+    kompetens: E1
+    niva: medel
+    uppgift: "Läs månadens resultaträkning. Beräkna rörelseresultatet."
+    recept: resultatrakning_manad
+    svar: rorelseresultat
+    regel: bfnar.2016.10
+    tips: "Lägg ihop rörelsens kostnader och dra summan från nettoomsättningen."
+  - id: m6.l4.e8
+    typ: berakning
+    kompetens: E1
+    niva: avancerad
+    uppgift: "Årets resultat saknas i balansräkningen. Beräkna det."
+    recept: balansrakning_manad
+    svar: arets_resultat
+    regel: arl.3.1
+    tips: "Summa tillgångar är lika med summa eget kapital och skulder. Dra skulderna och aktiekapitalet från summa tillgångar."
 kontroll:
   - id: m6.l4.k1
     typ: resonemang

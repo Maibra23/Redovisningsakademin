@@ -909,6 +909,7 @@ Done when: every lesson shows its three points in both languages.
 
 ### [x] W2.6 More advanced and multi step exercises (1 day, content)
 Result: the owner chose to build the multi step type now and to publish after the assistant's review. New type `kedja` (`learning/chains.py`); 16 avancerad exercises, so all 19 skills have one; every key graded right on five seeds in both languages and every swapped kedja step caught with FEL_SIDA; listed in `docs/REVIEW_V11.md`. E1 still has no exercise with new numbers that reads a report (LIMITATIONS).
+Follow-up (owner's request before Wave 3): two report recipes, `resultatrakning_manad` and `balansrakning_manad`, read `core.reports` on a short posted month; m6.l4.e7 asks for the rörelseresultat and m6.l4.e8 for the hidden årets resultat. One recipe test with hand calculated figures; 151 exercises.
 ```text
 Read DEVELOPMENT.md (sections 2, 7 and 16).
 Task W2.6: only 7 of 133 exercises are avancerad, and skill E1 has two recipe

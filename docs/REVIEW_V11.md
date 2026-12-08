@@ -37,7 +37,9 @@ The owner asked for new content to be published after this review rather than he
 | m5.l2.e6 | L2 | kedja | Lön, arbetsgivaravgifter, then the payment to the skattekonto |
 | m6.l2.e5 | D1 | kedja | Förutbetald hyra at the month's end, then its release |
 | m6.l4.e6 | E1 | resonemang | How buying inventarier affects the resultaträkning, with forklaringar |
+| m6.l4.e7 | E1 | berakning | Read a month's resultaträkning (new recipe `resultatrakning_manad`) and give the rörelseresultat |
+| m6.l4.e8 | E1 | berakning | Årets resultat is hidden in a balansräkning (new recipe `balansrakning_manad`); summa tillgångar less skulder and aktiekapital |
 
 ## Result
 
-`pytest` 83 passed, `ruff check .` clean, `python scripts/validate_content.py` 0 problems with 149 exercises.
+After the E1 follow-up: `pytest` 84 passed, `ruff check .` clean, `python scripts/validate_content.py` 0 problems with 151 exercises. Both report recipes were checked against a hand calculation (one test) and graded right on seeds 0 to 4 in both languages.
