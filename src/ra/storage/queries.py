@@ -246,6 +246,19 @@ def reviewable_results(session: Session, learner_id: uuid.UUID) -> set[int]:
         ExamResult.learner_id == learner_id)))
 
 
+def attempt_outcomes(session: Session,
+                     context: str | None = None) -> list[tuple[str, bool, list[str]]]:
+    """(item, right, error codes) of every stored attempt, optionally in one context.
+
+    No learner column is read, so callers can only aggregate per item.
+    """
+    query = select(Attempt.item_id, Attempt.is_correct, Attempt.error_codes)
+    if context is not None:
+        query = query.where(Attempt.context == context)
+    return [(row.item_id, row.is_correct, list(row.error_codes or ()))
+            for row in session.execute(query)]
+
+
 def attempts_since(session: Session, learner_id: uuid.UUID,
                    since: datetime) -> list[tuple[datetime, bool]]:
     """Time and result of every attempt from ``since``, oldest first."""

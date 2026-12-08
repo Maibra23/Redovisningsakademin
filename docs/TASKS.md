@@ -976,7 +976,8 @@ the answer given and the five part feedback.
 Done when: a submitted exam can be reviewed after a reload.
 ```
 
-### [ ] W3.6 Anonymous error statistics for the owner (4 h)
+### [x] W3.6 Anonymous error statistics for the owner (4 h)
+Result: `scripts/error_stats.py` over `queries.attempt_outcomes` (item, right, codes; no learner column read); table hardest first, at least five attempts per row by default; use described in the README. Run on the local database and on made up attempts.
 ```text
 Read DEVELOPMENT.md (rule 8).
 Task W3.6: a script in scripts/ that counts, from the stored attempts, the share

@@ -171,6 +171,7 @@ redovisningsakademin/
     scripts/
         validate_content.py
         simulate_month.py       books the reference month through the service and checks it
+        error_stats.py          share right and common error codes per exercise, no learner data
     .github/
         workflows/
             ci.yml

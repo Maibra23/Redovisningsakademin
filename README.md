@@ -116,7 +116,9 @@ ruff check .
 python scripts/validate_content.py
 ```
 
-Utan `DATABASE_URL` sparar appen i en lokal SQLite-fil. Utan `HF_TOKEN` körs appen utan AI. Inställningarna finns i `.streamlit/secrets.toml.example`. Innehåll med status utkast visas bara med `RA_SHOW_DRAFTS=1`. `python scripts/simulate_month.py` bokför simulatorns hela månad genom tjänstelagret och kontrollerar resultatet.
+Utan `DATABASE_URL` sparar appen i en lokal SQLite-fil. Utan `HF_TOKEN` körs appen utan AI. Inställningarna finns i `.streamlit/secrets.toml.example`. Innehåll med status utkast visas bara med `RA_SHOW_DRAFTS=1`. `python scripts/simulate_month.py` bokför simulatorns hela månad genom tjänstelagret och kontrollerar resultatet (`--manad 2026-02` för februari).
+
+Felstatistik för ägaren: `python scripts/error_stats.py` läser alla sparade försök i databasen i `DATABASE_URL` (annars den lokala SQLite-filen) och skriver en tabell med antal försök, andel rätt och de vanligaste felkoderna per övning, de svåraste först. Skriptet läser varken elev-id, sparkod eller datum, och en övning med färre än fem försök visas inte, så att ingen enskild elev kan pekas ut. `--kontext ovning` begränsar till ett sammanhang (ovning, kontroll, repetition, utmaning, prov eller simulator), `--min` ändrar gränsen och `--koder` antalet felkoder per övning.
 
 **Teknik:** Python 3.12, Streamlit, SQLAlchemy 2 med PostgreSQL (Supabase) i produktion, Pydantic 2, PyYAML, Plotly, huggingface_hub, pytest och ruff.
 
