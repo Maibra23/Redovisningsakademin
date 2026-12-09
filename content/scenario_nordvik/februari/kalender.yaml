@@ -190,28 +190,6 @@ handelser:
     text: "Arbetsgivaravgifterna är {avgiftssats} procent av månadens sammanlagda bruttolön. De betalas till skattekontot i mars."
 
   - id: f16
-    datum: 2026-02-25
-    titel: "Betalning till skattekontot för januarimomsen"
-    dokument: kontoutdrag
-    recept: insattning_skattekonto
-    parametrar: {belopp_ore: {fran: e23, figur: moms_att_betala}}
-    kompetens: C3
-    regel: skv.skattekonto
-    tips: "Pengarna går från företagskontot till skattekontot. Momsskulden på 2650 finns kvar tills Skatteverket drar momsen."
-    text: "Banken har betalat momsen för januari till skattekontot. Nordvik har på egen begäran fått beslut om att deklarera och betala momsen senast den 26:e i månaden efter perioden, så januarimomsen ska vara betald den 26 februari."
-
-  - id: f17
-    datum: 2026-02-26
-    titel: "Skatteverket drar momsen för januari"
-    dokument: internt_underlag
-    recept: momsbetalning
-    parametrar: {belopp_ore: {fran: e23, figur: moms_att_betala}}
-    kompetens: C3
-    regel: sfl.26.10
-    tips: "Skatteverket drar momsen enligt momsdeklarationen för januari. Skulden på 2650 försvinner och skattekontot minskar lika mycket."
-    text: "Utdrag från skattekontot. Skatteverket har dragit momsen för januari enligt momsdeklarationen."
-
-  - id: f18
     datum: 2026-02-27
     titel: "Betalning av leverantörsfaktura för IT-tjänster"
     dokument: kontoutdrag
@@ -224,7 +202,7 @@ handelser:
     tips: "Fakturan är redan bokförd som en skuld. Nu minskar skulden och pengarna lämnar företagskontot."
     text: "Banken har betalat faktura {avser} till {motpart}."
 
-  - id: f19
+  - id: f17
     datum: 2026-02-27
     titel: "Månadsavgift från banken"
     dokument: kontoutdrag
@@ -236,7 +214,7 @@ handelser:
     tips: "Bankavgifter har ingen moms. Avgiften är en kostnad och dras från företagskontot."
     text: "Banken har dragit månadsavgiften för företagspaketet från företagskontot."
 
-  - id: f20
+  - id: f18
     datum: 2026-02-27
     titel: "Hyresavi för mars"
     dokument: hyresavi
@@ -249,19 +227,19 @@ handelser:
     tips: "Hyran betalas från företagskontot och bokförs som lokalhyra. Periodiseringen gör du vid månadens slut."
     text: "Hyresavi {fakturanummer} från {motpart} för lokalen i Sundsvall. Hyran för mars betalas i förskott och har dragits från företagskontot. Hyresvärden tar inte ut moms."
 
-  - id: f21
+  - id: f19
     datum: 2026-02-28
     titel: "Marshyran är betald i förskott"
     dokument: internt_underlag
-    avser: f20
+    avser: f18
     recept: forutbetald_kostnad
-    parametrar: {belopp_ore: {fran: f20, figur: belopp}}
+    parametrar: {belopp_ore: {fran: f18, figur: belopp}}
     kompetens: D1
     regel: arl.2.4
     tips: "Marshyran är betald men hör till mars. Flytta den från kostnaden till en tillgång i balansräkningen."
     text: "Hyran för mars, hyresavi {avser}, är betald och bokförd på 5010 Lokalhyra. Den hör till mars och ska inte belasta februari."
 
-  - id: f22
+  - id: f20
     datum: 2026-02-28
     titel: "Avskrivning av inventarier för februari"
     dokument: internt_underlag
@@ -272,7 +250,7 @@ handelser:
     tips: "Dela anskaffningsvärdet med antalet månader i nyttjandeperioden. Avskrivningen är en kostnad och minskar inventariernas värde."
     text: "Utställningsmöblerna och kontorsmöblerna i butiken skrivs av linjärt över {nyttjandeperiod} år. Bokför avskrivningen för februari."
 
-  - id: f23
+  - id: f21
     datum: 2026-02-28
     titel: "Momsomföring för februari"
     dokument: internt_underlag
@@ -281,4 +259,4 @@ handelser:
     kompetens: C3
     regel: sfl.26.10
     tips: "Läs momsrapporten för februari. Nollställ varje momskonto och för över skillnaden till 2650 Redovisningskonto för moms."
-    text: "Momsen för februari ska redovisas till Skatteverket. Gör momsavstämningen med hjälp av momsrapporten och för över månadens moms till 2650 Redovisningskonto för moms."
+    text: "Momsen för februari ska redovisas till Skatteverket. Gör momsavstämningen med hjälp av momsrapporten och för över månadens moms till 2650 Redovisningskonto för moms. Momsen för januari står kvar på 2650. Den ska deklareras och betalas senast den 12 mars, och momsen för februari senast den 13 april."

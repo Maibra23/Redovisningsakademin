@@ -27,7 +27,6 @@ rader:
       Tallbacka Fastighetsförvaltning har betalat kundfaktura 1050 före förfallodagen.
       Inbetalningen finns bara på kontoutdraget, så den saknas i bokföringen.
   - {handelse: f14, text: "Löneutbetalning februari"}
-  - {handelse: f16, text: "Bankgiro Skatteverket"}
-  - {handelse: f18, text: "Bankgiro Kvarnby Datahjälp AB"}
-  - {handelse: f19, text: "Månadsavgift företagspaket"}
-  - {handelse: f20, text: "Bankgiro Fastighets AB Kvisthöjden"}
+  - {handelse: f16, text: "Bankgiro Kvarnby Datahjälp AB"}
+  - {handelse: f17, text: "Månadsavgift företagspaket"}
+  - {handelse: f18, text: "Bankgiro Fastighets AB Kvisthöjden"}

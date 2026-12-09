@@ -1,6 +1,6 @@
 # Hand calculated February 2026 (W3.3)
 
-The simulator's second month for Nordvik Kontorsmiljö AB, run seed 3. February is published only after the owner has read this page; until then `content/scenario_nordvik/februari/manad.yaml` has `status: utkast` and the month is offered only with `RA_SHOW_DRAFTS=1`.
+The simulator's second month for Nordvik Kontorsmiljö AB, run seed 3. Reviewed and published on 9 December 2026 (`status: publicerad` in `content/scenario_nordvik/februari/manad.yaml`). Moms follows the main rule for a company of Nordvik's size: January's moms is due on 12 March 2026, so it is still a skuld on 2650 at the end of February.
 
 Amounts are in kronor. Every figure below was calculated by hand from the document figures: moms 25 procent of the amount without moms, moms in a receipt total × 25 / 125, skatteavdrag rounded down to whole kronor, arbetsgivaravgifter 31,42 procent of the summed bruttolön. The engine was then run on the same month through the services (every document booked, then the bankavstämning). **It agreed on every line at the first run:** 24 utgående balanser, the five resultaträkning lines, the rörelseresultat, årets resultat, both balansräkning totals and the momsrapport.
 
@@ -49,21 +49,21 @@ Checks on the opening:
 | A13 | 18 feb | Kundfaktura 1051, 152 600 × 25 % = 38 150 | 1510 D 190 750,00; 3001 K 152 600,00; 2611 K 38 150,00 |
 | A14 | 25 feb | Löner: 42 000 × 32 % = 13 440; 34 500 × 30 % = 10 350; 31 000 × 30 % = 9 300 | 7210 D 107 500,00; 2710 K 33 090,00; 1930 K 74 410,00 |
 | A15 | 25 feb | Arbetsgivaravgifter 107 500 × 31,42 % = 33 776,50 | 7510 D 33 776,50; 2731 K 33 776,50 |
-| A16 | 25 feb | Insättning för januarimomsen | 1630 D 46 538,50; 1930 K 46 538,50 |
-| A17 | 26 feb | Skatteverket drar januarimomsen | 2650 D 46 538,50; 1630 K 46 538,50 |
-| A18 | 27 feb | Betalning KD-4502 | 2440 D 6 375,00; 1930 K 6 375,00 |
-| A19 | 27 feb | Bankavgift | 6570 D 245,00; 1930 K 245,00 |
-| A20 | 27 feb | Hyra för mars | 5010 D 18 500,00; 1930 K 18 500,00 |
-| A21 | 28 feb | Marshyran till förutbetald kostnad | 1710 D 18 500,00; 5010 K 18 500,00 |
-| A22 | 28 feb | Avskrivning 120 000 / 60 = 2 000 | 7832 D 2 000,00; 1229 K 2 000,00 |
-| A23 | 28 feb | Momsomföring: utgående 8 800 + 38 150 = 46 950; ingående 6 700 + 354 + 1 275 = 8 329 | 2611 D 46 950,00; 2641 K 8 329,00; 2650 K 38 621,00 |
-| A24 | 28 feb | Bankavstämning: avgift bankgirotjänst 55,00 and Tallbacka's payment of 1050, 44 000,00 | 6570 D 55,00; 1930 K 55,00; 1930 D 44 000,00; 1510 K 44 000,00 |
+| A16 | 27 feb | Betalning KD-4502 | 2440 D 6 375,00; 1930 K 6 375,00 |
+| A17 | 27 feb | Bankavgift | 6570 D 275,00; 1930 K 275,00 |
+| A18 | 27 feb | Hyra för mars | 5010 D 18 500,00; 1930 K 18 500,00 |
+| A19 | 28 feb | Marshyran till förutbetald kostnad | 1710 D 18 500,00; 5010 K 18 500,00 |
+| A20 | 28 feb | Avskrivning 120 000 / 60 = 2 000 | 7832 D 2 000,00; 1229 K 2 000,00 |
+| A21 | 28 feb | Momsomföring: utgående 8 800 + 38 150 = 46 950; ingående 6 700 + 354 + 1 275 = 8 329 | 2611 D 46 950,00; 2641 K 8 329,00; 2650 K 38 621,00 |
+| A22 | 28 feb | Bankavstämning: avgift bankgirotjänst 55,00 and Tallbacka's payment of 1050, 44 000,00 | 6570 D 55,00; 1930 K 55,00; 1930 D 44 000,00; 1510 K 44 000,00 |
 
 ## Results
 
-**Företagskonto 1930:** 161 550,00 − 41 875,00 + 271 562,50 − 1 770,00 − 66 866,50 − 31 250,00 + 94 300,00 − 74 410,00 − 46 538,50 − 6 375,00 − 245,00 − 18 500,00 − 55,00 + 44 000,00 = **283 527,50**, the kontoutdrag's utgående saldo.
+**Företagskonto 1930:** 161 550,00 − 41 875,00 + 271 562,50 − 1 770,00 − 66 866,50 − 31 250,00 + 94 300,00 − 74 410,00 − 6 375,00 − 275,00 − 18 500,00 − 55,00 + 44 000,00 = **330 036,00**, the kontoutdrag's utgående saldo.
 
-**Skattekontot 1630:** 66 866,50 − 66 866,50 + 46 538,50 − 46 538,50 = 0.
+**Skattekontot 1630:** 66 866,50 − 66 866,50 = 0.
+
+**Redovisningskonto för moms 2650:** January's 46 538,50 + February's 38 621,00 = 85 159,50 kredit. January's moms is declared and paid by 12 March, February's by 13 April (12 April is a Sunday).
 
 **Resultaträkning för februari** (the month's movements):
 
@@ -71,10 +71,10 @@ Checks on the opening:
 |---|---:|
 | Nettoomsättning, 35 200 + 152 600 | 187 800,00 |
 | Handelsvaror | −26 800,00 |
-| Övriga externa kostnader: hyra 18 500 + 18 500 − 18 500; kontorsmateriel −5 000 + 1 416; IT 5 000 + 5 100; bank 245 + 55 | −25 316,00 |
+| Övriga externa kostnader: hyra 18 500 + 18 500 − 18 500; kontorsmateriel −5 000 + 1 416; IT 5 000 + 5 100; bank 275 + 55 | −25 346,00 |
 | Personalkostnader, 107 500 + 33 776,50 | −141 276,50 |
 | Av- och nedskrivningar | −2 000,00 |
-| **Rörelseresultat** | **−7 592,50** |
+| **Rörelseresultat** | **−7 622,50** |
 
 **Momsrapport för februari:** utgående moms 25 % 46 950,00, ingående moms 8 329,00, moms att betala 38 621,00.
 
@@ -84,16 +84,16 @@ Checks on the opening:
 |---|---:|---|---:|
 | Inventarier, 120 000 − 28 000 | 92 000,00 | Aktiekapital | 25 000,00 |
 | Färdiga varor och handelsvaror | 85 000,00 | Balanserad vinst eller förlust | 423 250,00 |
-| Kundfordringar: 1051 190 750,00 | 190 750,00 | Årets resultat, januari 90 132,50 and februari −7 592,50 | 82 540,00 |
+| Kundfordringar: 1051 190 750,00 | 190 750,00 | Årets resultat, januari 90 132,50 and februari −7 622,50 | 82 510,00 |
 | Förutbetalda kostnader (marshyran) | 18 500,00 | Leverantörsskulder (SM-20644) | 33 500,00 |
-| Kassa och bank | 283 527,50 | Övriga skulder: moms 38 621,00, skatteavdrag 33 090,00, arbetsgivaravgifter 33 776,50 | 105 487,50 |
-| **Summa tillgångar** | **669 777,50** | **Summa eget kapital och skulder** | **669 777,50** |
+| Kassa och bank | 330 036,00 | Övriga skulder: moms 85 159,50, skatteavdrag 33 090,00, arbetsgivaravgifter 33 776,50 | 152 026,00 |
+| **Summa tillgångar** | **716 286,00** | **Summa eget kapital och skulder** | **716 286,00** |
 
-Årets resultat is the result accounts' utgående balanser: sales 439 450,00 + 94 300,00 = 533 750,00, less costs 451 210,00 = 82 540,00. This needs the engine change in `core.reports.balance_sheet` (CHANGELOG, version 1.1, W3.3).
+Årets resultat is the result accounts' utgående balanser: sales 439 450,00 + 94 300,00 = 533 750,00, less costs 451 240,00 = 82 510,00. This needs the engine change in `core.reports.balance_sheet` (CHANGELOG, version 1.1, W3.3).
 
-## What the owner should check
+## Decisions
 
-1. **The moms payment in February.** The task asked for January's moms to be paid in February. Under the main rule, a company with at most 40 miljoner kronor in beskattningsunderlag and monthly moms declares on the 12th of the second month after the period, so January's moms would be due on 12 March. Skatteverket's page also lets such a company get an earlier date, the 26th of the following month, on its own request. Nordvik is given that decision as a redovisningsval, so January's moms is due on 26 February. The alternative is to drop A16 and A17 and leave 2650 with both months' moms.
-2. **The skattekonto in two steps.** The insättning (1630 against 1930) and Skatteverket's charge (2710, 2731 or 2650 against 1630) are separate verifikationer, as the app's existing recipes already book them.
+1. **Moms under the main rule.** A company with at most 40 miljoner kronor in beskattningsunderlag and monthly moms declares and pays on the 12th of the second month after the period. January's moms is therefore due on 12 March and is not paid in February; the momsomföring document says so. The earlier date, the 26th of the following month, needs the company's own request and was not chosen.
+2. **The skattekonto in two steps.** The insättning (1630 against 1930) and Skatteverket's charge (2710 and 2731 against 1630) are separate verifikationer, as the app's existing recipes book them.
 3. **The rättelse.** The planted error moves a cost between two cost accounts, so moms and the total result are unaffected; only the split of övriga externa kostnader changes.
 4. **February starts from the app's January**, not from the learner's own bookings. LIMITATIONS says so.

@@ -25,7 +25,7 @@ Redovisningsakademin is a free training app for Swedish financial accounting. Le
 
 * **20 lektioner i sex moduler:** grunderna, regler för bokföringen, löpande bokföring, moms, löner samt månadsbokslut och rapporter. Varje lektion förklarar vad, varför, hur och när, visar ett genomräknat exempel och slutar med en kontroll.
 * **112 övningar och 39 kontrollfrågor** av sju typer: kontering, beräkning, klassificering, hitta felet, avstämning, resonemang och kedja, där flera affärshändelser bokförs i ordning. Övningar som bygger på ett recept får nya siffror varje gång.
-* **Bokföringssimulatorn:** du är redovisningsansvarig för Nordvik Kontorsmiljö AB i januari 2026. Du bokför 23 underlag, rättar fel med nya verifikationer, stämmer av banken och gör månadens avslut. Huvudbok, råbalans, resultaträkning, balansräkning och momsrapport räknas fram ur dina egna verifikationer.
+* **Bokföringssimulatorn:** du är redovisningsansvarig för Nordvik Kontorsmiljö AB i januari och februari 2026. Du bokför underlagen, rättar fel med nya verifikationer, stämmer av banken och gör månadens avslut. I februari betalar du skatt och avgifter till skattekontot och rättar ett fel från januari. Huvudbok, råbalans, resultaträkning, balansräkning och momsrapport räknas fram ur dina egna verifikationer.
 * **Prov:** ett prov per modul och ett slutprov, utan ledtrådar. Godkänt kräver 80 procent.
 * **Placeringstest:** tio uppgifter från hela kursen föreslår vilken lektion du ska börja med. Testet ändrar inte din nivå.
 * **Regelbibliotek och kontoplan:** 22 regelposter med officiell källa och kontrolldatum, och 59 konton ur BAS-kontoplanen 2026.

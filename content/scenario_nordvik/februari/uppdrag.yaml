@@ -5,7 +5,7 @@ uppdrag:
     grupp: "Löpande bokföring"
     titel: "Bokför månadens affärshändelser"
     beskrivning: "Bokför fakturor, kvitton, betalningar och hyran i den ordning dokumenten kommer in i inkorgen."
-    handelser: [f01, f03, f04, f05, f06, f07, f10, f11, f12, f13, f18, f19, f20]
+    handelser: [f01, f03, f04, f05, f06, f07, f10, f11, f12, f13, f16, f17, f18]
   - id: fu2
     grupp: "Löpande bokföring"
     titel: "Rätta felet från januari"
@@ -13,9 +13,9 @@ uppdrag:
     handelser: [f02]
   - id: fu3
     grupp: "Skattekontot"
-    titel: "Betala skatt, avgifter och moms"
-    beskrivning: "Betala januaris skatteavdrag, arbetsgivaravgifter och moms till skattekontot och bokför när Skatteverket drar beloppen."
-    handelser: [f08, f09, f16, f17]
+    titel: "Betala skatt och avgifter för januari"
+    beskrivning: "Betala januaris skatteavdrag och arbetsgivaravgifter till skattekontot och bokför när Skatteverket drar beloppet."
+    handelser: [f08, f09]
   - id: fu4
     grupp: "Bankavstämning"
     titel: "Stäm av banken"
@@ -33,14 +33,14 @@ uppdrag:
     grupp: "Månadens avslut"
     titel: "Periodisera marshyran"
     beskrivning: "Hyran för mars är betald i februari. Flytta den till balansräkningen så att den belastar rätt månad."
-    handelser: [f21]
+    handelser: [f19]
   - id: fu7
     grupp: "Månadens avslut"
     titel: "Bokför månadens avskrivning"
     beskrivning: "Skriv av inventarierna i butiken för februari enligt avskrivningsplanen."
-    handelser: [f22]
+    handelser: [f20]
   - id: fu8
     grupp: "Månadens avslut"
     titel: "Gör momsavstämningen"
     beskrivning: "Stäm av momskontona mot momsrapporten och för över månadens moms till 2650 Redovisningskonto för moms."
-    handelser: [f23]
+    handelser: [f21]

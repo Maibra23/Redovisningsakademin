@@ -944,7 +944,7 @@ Done when: a new learner can take the test and gets one recommended lesson.
 ```
 
 ### [x] W3.3 Second simulator month (2 days)
-Result: February 2026 in `content/scenario_nordvik/februari` (23 documents, bankavstämning, eight uppdrag), opening from January's reference solution with a planted misbooking to correct; skattekonto payments and charges for January's skatteavdrag, arbetsgivaravgifter and moms. Engine change: the balansräkning takes Årets resultat year to date. Booked from start to finish through the services on several seeds (`scripts/simulate_month.py --manad 2026-02`); the engine agreed with the hand calculation for seed 3 on every line (`docs/HAND_CALCULATED_FEBRUARY.md`). Status utkast until the owner has read it.
+Result: February 2026 in `content/scenario_nordvik/februari` (21 documents, bankavstämning, eight uppdrag), opening from January's reference solution with a planted misbooking to correct; payment and charge on the skattekonto for January's skatteavdrag and arbetsgivaravgifter. Moms under the main rule: January's moms is due on 12 March and stays on 2650, so the task's moms payment falls outside February. Engine change: the balansräkning takes Årets resultat year to date. Booked from start to finish through the services on seeds 0 to 9 in both months; engine invariants checked on 30 seeds; the engine agreed with the hand calculation for seed 3 on every line (`docs/HAND_CALCULATED_FEBRUARY.md`). Published.
 ```text
 Read DEVELOPMENT.md (sections 2, 7 and 15), then docs/LIMITATIONS.md (Simulator).
 Task W3.3: February 2026 for Nordvik, starting from January's closing balances:
