@@ -1,4 +1,4 @@
-"""Märken and Dagens utmaning (PRD section 9). Pure functions over what the
+"""Märken and Dagens utmaning (methodology section 2.6). Pure functions over what the
 services read from the database; nothing here is stored.
 
 A märke is earned from evidence of competence: a right answer of a kind, a

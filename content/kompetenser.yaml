@@ -1,4 +1,4 @@
-# Kompetenser (skills) and rollmål (role targets), exactly as in docs/PRD.md section 7.
+# Kompetenser (skills) and rollmål (role targets), exactly as in docs/METHODOLOGY.md section 2.4.
 kompetenser:
   - {id: A1, namn: "Bokföringsekvationen", modul: m1}
   - {id: A2, namn: "Debet och kredit", modul: m1}

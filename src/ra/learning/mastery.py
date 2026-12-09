@@ -1,4 +1,4 @@
-"""Mastery per skill (kompetensnivå) and spaced repetition, as in PRD section 6.
+"""Mastery per skill (kompetensnivå) and spaced repetition, as in methodology section 2.3.
 
 States: Ej påbörjad, Övar, Kompetent, Befäst. Kompetent needs at least five
 graded attempts, at least 80 procent successes over the latest eight, and

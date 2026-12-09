@@ -75,7 +75,7 @@ from ra.storage.db import new_session
 SEED_SETTING = "sim_seed"
 MONTH_SETTING = "sim_manad"
 CONTEXT = "simulator"
-MAX_VOUCHERS = 500  # per learner and run, architecture section 5
+MAX_VOUCHERS = 500  # per learner and run, methodology section 3.5
 OPENING_LABEL = "IB"
 STATUS_NEW, STATUS_BOOKED, STATUS_CORRECTED = "ny", "bokford", "rattad"
 MISSION_DONE, MISSION_ACTIVE, MISSION_WAITING = "klart", "pagar", "vantar"

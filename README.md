@@ -10,16 +10,7 @@ Redovisningsakademin är en gratis app på svenska för dig som vill lära dig e
 
 ## In English
 
-Redovisningsakademin is a free training app for Swedish financial accounting. Learners book realistic documents for a fictional limited company using the official BAS chart of accounts, and get precise feedback in five parts: what was wrong, why, the correct entry, the rule with its official source, and a tip. A pure Python accounting engine computes every answer key and amount, so the feedback is always consistent with the books. An optional language model only rephrases feedback and writes story text, behind a guard that rejects any amount, account or legal reference the engine did not supply. The interface and lessons are also available in English. The project was built in one week as a portfolio piece, with a small, targeted test suite and every legal reference checked against its official source.
-
-## Skärmbilder
-
-| | |
-|---|---|
-| ![En konteringsövning med återkoppling i fem delar](docs/bilder/ovning.png) | ![Bokföringssimulatorns inkorg och verifikation](docs/bilder/simulator.png) |
-| *Övning: återkoppling i fem delar* | *Simulatorn: inkorg och verifikation* |
-| ![Rapporter beräknade från dina egna verifikationer](docs/bilder/rapporter.png) | ![Kompetensprofil med rollmålen](docs/bilder/kompetensprofil.png) |
-| *Rapporter från dina egna verifikationer* | *Kompetensprofil mot två rollmål* |
+Redovisningsakademin is a free training app for Swedish financial accounting. Learners book realistic documents for a fictional limited company using the official BAS chart of accounts, and get precise feedback in five parts: what was wrong, why, the correct entry, the rule with its official source, and a tip. A pure Python accounting engine computes every answer key and amount, so the feedback is always consistent with the books. An optional language model only rephrases feedback and writes story text, behind a guard that rejects any amount, account or legal reference the engine did not supply. The interface and lessons are also available in English. Version 1.0 was built in one week as a portfolio piece; version 1.1 added a second simulator month, a placement test, a konteringsguide, a glossary, exam review and more feedback. The test suite is small and targeted, every legal reference is checked against its official source, and the method behind it all is documented in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
 ## Vad appen innehåller
 
@@ -64,7 +55,7 @@ flowchart TB
     LLM ==> HF
 ```
 
-Beroenden pekar inåt. Gränssnittet anropar bara `services`, och bokföringsmotorn i `core` importerar ingenting från resten av projektet. Lektioner, övningar, regler, momssatser, kontoplanen och simulatorns företag är data i YAML. Detaljerna finns i [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Beroenden pekar inåt. Gränssnittet anropar bara `services`, och bokföringsmotorn i `core` importerar ingenting från resten av projektet. Lektioner, övningar, regler, momssatser, kontoplanen och simulatorns företag är data i YAML. Detaljerna finns i [docs/METHODOLOGY.md](docs/METHODOLOGY.md), avsnitt 3.
 
 ## Så räknas facit fram
 
@@ -73,7 +64,7 @@ Inget facit är inskrivet för hand. Varje övning pekar på ett **recept** i `s
 * **Belopp** lagras som heltal i öre. Procent räknas bara genom `Money.percent` och avrundas till hela öre, där hälften avrundas uppåt.
 * **Momssatser och avgifter** läses efter transaktionens datum ur `content/momssatser.yaml` och `content/parametrar.yaml`. Den tillfälliga momsen på 6 procent för livsmedel från 1 april 2026 till 31 december 2027 är därför en datarad och ingen kod.
 * **Konton** finns bara i `content/kontoplan.yaml`, med nummer och namn kopierade med ett skript från BAS publicerade fil.
-* **Kontrollen:** `scripts/validate_content.py` kör varje recept på fem slumpfrön och prövar facit mot kontoplanen. Varje recept har ett test med handräknade siffror, och motorn har en hel månad som är räknad för hand i `tests/hand_calculated_month.md`.
+* **Kontrollen:** `scripts/validate_content.py` kör varje recept på fem slumpfrön och prövar facit mot kontoplanen. Varje recept har ett test med handräknade siffror. Motorn har en hel månad som är räknad för hand i `tests/hand_calculated_month.md`, och simulatorns februari är räknad för hand rad för rad i metoddokumentets avsnitt 4.4. `scripts/simulate_month.py` bokför en hel simulatormånad genom tjänstelagret och kontrollerar att allt blir rätt och att balansräkningen balanserar.
 * **Rättningen** är deterministisk. Den slår ihop rader, bortser från ordningen och känner igen elva vanliga fel, till exempel debet och kredit omkastade, moms räknad på bruttobeloppet och fel momskonto. Felet styr de två första delarna av återkopplingen.
 
 ## Så fungerar AI-vakten
@@ -97,7 +88,7 @@ flowchart LR
 
 ## Källkontroll
 
-Varje lag, momssats, gränsvärde och BAS-konto kontrolleras mot den officiella källan i samma uppgift som inför det. Kontrollen loggas i [docs/KALLKONTROLL.md](docs/KALLKONTROLL.md) med datum, vad som kontrollerades, var och resultatet. Källorna är riksdagen.se, skatteverket.se, bfn.se och bas.se. Kontoplanens fil loggas med sin kontrollsumma (SHA 256). Det som inte kan kontrolleras får status utkast och väntar på ägarens granskning. Satser, parametrar och regelposter kontrolleras igen varje januari och juli.
+Varje lag, momssats, gränsvärde och BAS-konto kontrolleras mot den officiella källan i samma uppgift som inför det. Kontrollen loggas i [metoddokumentets avsnitt 5](docs/METHODOLOGY.md#5-source-checks-källkontroll) med datum, vad som kontrollerades, var och resultatet. Källorna är riksdagen.se, skatteverket.se, bfn.se och bas.se. Kontoplanens fil loggas med sin kontrollsumma (SHA 256). Det som inte kan kontrolleras får status utkast och väntar på ägarens granskning. Satser, parametrar och regelposter kontrolleras igen varje januari och juli.
 
 ## Kör lokalt
 
@@ -124,17 +115,21 @@ Felstatistik för ägaren: `python scripts/error_stats.py` läser alla sparade f
 
 ## Dokument
 
-* [docs/PRD.md](docs/PRD.md): produkten, målgruppen och kursplanen.
-* [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): lager, databas, motor, rättning, simulator och AI.
-* [docs/TASKS.md](docs/TASKS.md): veckans plan, uppgift för uppgift.
-* [docs/KALLKONTROLL.md](docs/KALLKONTROLL.md): logg över kontrollerade källor.
-* [docs/LIMITATIONS.md](docs/LIMITATIONS.md): kända begränsningar och förenklingar.
-* [CHANGELOG.md](CHANGELOG.md): ändringar per dag och version.
-* [DEVELOPMENT.md](DEVELOPMENT.md): arbetsreglerna för koden och språket.
+[docs/METHODOLOGY.md](docs/METHODOLOGY.md) är projektets enda referensdokument, på engelska:
+
+1. **Appen i siffror:** lektioner, övningar, recept, regler, konton och tester.
+2. **Produktspecifikation:** målgrupp, språk och redovisningsstandard, lärdesign, kursplan med de 19 kompetenserna, simulatorn, spelmoment, AI-lagret, navigering, krav och färdplan.
+3. **Arkitektur:** lager, katalogstruktur, databas, identitet utan konto, bokföringsmotorn, lärmotorn, simulatorn, AI-lagret, tester, säkerhet och drift.
+4. **Hur bokföringen kontrolleras:** recept, handräknade tester, innehållskontrollen och den handräknade februarimånaden.
+5. **Källkontroll:** logg över varje kontrollerad källa med datum, vad, var och resultat.
+6. **Begränsningar:** vad appen inte gör, förenklingar och risker.
+7. **Hur appen byggdes och granskades:** veckoplanen, version 1.1 och de tre granskningarna.
+
+Dessutom [CHANGELOG.md](CHANGELOG.md) med ändringar per dag och version, och [DEVELOPMENT.md](DEVELOPMENT.md) med arbetsreglerna för koden och språket.
 
 ## Ansvar och rättigheter
 
-Materialet är till för utbildning och är inte professionell rådgivning. Kontonummer och kontonamn kommer från BAS-kontoplanen 2026, och upphovsrätten till kontoplanen tillhör BAS. Kända luckor står i [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Har du hittat ett fel? [Rapportera det här](https://github.com/Maibra23/Redovisningsakademin/issues).
+Materialet är till för utbildning och är inte professionell rådgivning. Kontonummer och kontonamn kommer från BAS-kontoplanen 2026, och upphovsrätten till kontoplanen tillhör BAS. Kända luckor står i [metoddokumentets avsnitt 6](docs/METHODOLOGY.md#6-limitations). Har du hittat ett fel? [Rapportera det här](https://github.com/Maibra23/Redovisningsakademin/issues).
 
 ## Licens
 

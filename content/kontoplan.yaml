@@ -2,7 +2,7 @@
 # Number and name are copied from the official publication by script, never typed by hand.
 # Source: BAS kontoplan 2026 (file BAS_kontoplan_2026_v2.xlsx, sheet version v 1.1),
 # https://www.bas.se/wp-content/uploads/2026/04/BAS_kontoplan_2026_v2.xlsx
-# Checked: 2026-11-11 (see docs/KALLKONTROLL.md). Copyright to the kontoplan stays with BAS.
+# Checked: 2026-11-11 (see docs/METHODOLOGY.md section 5). Copyright to the kontoplan stays with BAS.
 #
 # kind: tillgang, eget_kapital, skuld, intakt, kostnad. normal_side: debet or kredit.
 # report_line: line in the resultaträkning (rr.) or balansräkning (br.).

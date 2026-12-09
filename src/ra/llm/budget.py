@@ -1,4 +1,4 @@
-"""Budget for model calls (architecture section 10).
+"""Budget for model calls (methodology section 3.10).
 
 Adapted from utils/llm_budget.py in the owner's ekonomistyrning repository.
 A session may make 30 calls; the whole app may make LLM_DAILY_CAP calls a day.

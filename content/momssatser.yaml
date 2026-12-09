@@ -1,8 +1,8 @@
 # Momssatser (Swedish VAT rates) by code and date. Rates are in percent.
 # valid_from and valid_to are inclusive; null means no limit within the app's range.
 # The rate depends on when the beskattningsgrundande händelse occurs; the app
-# uses the date of the transaction for this (see docs/LIMITATIONS.md).
-# Checked 2026-11-11, see docs/KALLKONTROLL.md.
+# uses the date of the transaction for this (see docs/METHODOLOGY.md section 6).
+# Checked 2026-11-11, see docs/METHODOLOGY.md section 5.
 rates:
   - code: moms_25
     rate: 25

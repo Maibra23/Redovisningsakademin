@@ -3,7 +3,7 @@
 Kontering: rows on the same account and side are merged, row order is
 ignored, declared alternative accounts are accepted and amounts must agree
 to the öre. A wrong kontering is compared with the accepted solution and
-classified into the error codes of architecture section 8, most telling
+classified into the error codes of methodology section 3.8, most telling
 code first. Beräkning compares one amount exactly, klassificering compares
 sets of (item, category) and resonemang compares the chosen alternative.
 """

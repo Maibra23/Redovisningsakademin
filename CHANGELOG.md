@@ -4,6 +4,11 @@ Notable changes, newest first, grouped by day and task.
 
 ## Unreleased (version 1.1)
 
+### Documentation
+
+Changed
+* The documents are consolidated into one, `docs/METHODOLOGY.md`: the product specification (from the PRD), the architecture, how the accounting is verified (with the hand calculated February), the source log (källkontroll), the limitations, and a summary of the build plan and the three reviews. `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/TASKS.md`, `docs/KALLKONTROLL.md`, `docs/LIMITATIONS.md`, `docs/HAND_CALCULATED_FEBRUARY.md`, `docs/REVIEW_DAY1_3.md`, `docs/REVIEW_D7.md` and `docs/REVIEW_V11.md` are removed; older entries below still name them as they were. Code and content comments, `DEVELOPMENT.md` and the README point to the new sections. The README drops the screenshot table, whose images were never added.
+
 ### Wave 1: quick wins (W1.1 to W1.6)
 
 Added
@@ -37,7 +42,7 @@ Added
 * Phone form for the verifikation: every grid offers "Tabell" or "Formulär, en rad i taget". The form has konto, debet and kredit with "Lägg till rad" and "Ta bort", gives the same rows to grading, and the row being written counts when the learner answers. The choice holds for every grid in the session (W3.1).
 * Placeringstest under Lär: ten fixed items in course order (`content/placeringstest.yaml`), graded like a prov. The lesson after the last item in the unbroken run of right answers from the start is saved as the learner's starting point (setting `startlektion`); Översikt shows it to a new learner and the next step begins there. No attempt is stored, so mastery, XP and the svit do not change (W3.2).
 * README: the exercise counts and the seven exercise types are up to date.
-* Second simulator month, February 2026, published after the review of `docs/HAND_CALCULATED_FEBRUARY.md`: 21 documents and a bankavstämning. February opens from January's reference solution for the same run, with a planted January misbooking to correct; January's skatteavdrag and arbetsgivaravgifter are paid to the skattekonto and charged by Skatteverket on 12 February. Moms follows the main rule, so January's moms (due 12 March) stays on 2650. The learner chooses the month in the simulator. New recipes `insattning_skattekonto`, `dragning_arbetsgivardeklaration` and `rattelse_kostnadskonto`, one test each (W3.3).
+* Second simulator month, February 2026, published after the review of its hand calculation (now `docs/METHODOLOGY.md` section 4.4): 21 documents and a bankavstämning. February opens from January's reference solution for the same run, with a planted January misbooking to correct; January's skatteavdrag and arbetsgivaravgifter are paid to the skattekonto and charged by Skatteverket on 12 February. Moms follows the main rule, so January's moms (due 12 March) stays on 2650. The learner chooses the month in the simulator. New recipes `insattning_skattekonto`, `dragning_arbetsgivardeklaration` and `rattelse_kostnadskonto`, one test each (W3.3).
 
 Changed
 * Simulator: Förklara med andra ord under the feedback of a wrong booking or rättelse, with the same guard, budget and cache as in Övningar, shown only when the model is available (W3.4).

@@ -1,4 +1,4 @@
-"""Smoke test (architecture section 11): every page loads in both languages, and every
+"""Smoke test (methodology section 3.11): every page loads in both languages, and every
 interface string passed to t() has an English text."""
 
 import ast

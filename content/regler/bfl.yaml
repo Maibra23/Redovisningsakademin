@@ -1,6 +1,6 @@
 # Regler från Bokföringslag (1999:1078). Each entry was checked against the official
 # text on riksdagen.se (ändrad t.o.m. SFS 2024:342) on the date in "kontrollerad";
-# see docs/KALLKONTROLL.md.
+# see docs/METHODOLOGY.md section 5.
 regler:
   - id: bfl.2.1
     namn: "Bokföringslag (1999:1078)"

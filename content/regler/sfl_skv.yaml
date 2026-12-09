@@ -1,6 +1,6 @@
 # Regler från Skatteförfarandelag (2011:1244), checked on riksdagen.se (ändrad t.o.m.
 # SFS 2026:1305), and Skatteverket's information pages checked on skatteverket.se on the
-# date in "kontrollerad"; see docs/KALLKONTROLL.md.
+# date in "kontrollerad"; see docs/METHODOLOGY.md section 5.
 regler:
   - id: sfl.26.10
     namn: "Skatteförfarandelag (2011:1244)"

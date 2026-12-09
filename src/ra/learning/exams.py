@@ -1,4 +1,4 @@
-"""Prov: draw the items by seed and score them at submission (PRD sections 7 and 12).
+"""Prov: draw the items by seed and score them at submission (methodology sections 2.4 and 2.9).
 
 The items are spread over the skills of the pool: each skill's exercises are
 shuffled by the seed and the skills take turns, so a module exam of eight

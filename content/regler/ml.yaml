@@ -1,6 +1,6 @@
 # Regler från Mervärdesskattelag (2023:200). Checked against the official text on
 # riksdagen.se (ändrad t.o.m. SFS 2026:1025) on the date in "kontrollerad";
-# see docs/KALLKONTROLL.md.
+# see docs/METHODOLOGY.md section 5.
 regler:
   - id: ml.16.5
     namn: "Mervärdesskattelag (2023:200)"

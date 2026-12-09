@@ -1,4 +1,5 @@
-"""Översikt, Kompetensprofil, Prestationer and Dagens utmaning (PRD sections 6, 7 and 9).
+"""Översikt, Kompetensprofil, Prestationer and Dagens utmaning (methodology sections
+2.3, 2.4 and 2.6).
 
 Everything here is read from the stored attempts, skill states, svit and exam
 results; nothing is written. The recommended next step follows a fixed order:

@@ -1,6 +1,6 @@
 # DEVELOPMENT.md: working rules for Redovisningsakademin
 
-Read this file at the start of every session. Then read `docs/PRD.md`, `docs/ARCHITECTURE.md` and the current task in `docs/TASKS.md` before implementing anything.
+Read this file at the start of every session. Then read `docs/METHODOLOGY.md` (the product specification, architecture, verification method, source log and limitations) before implementing anything.
 
 ## 1. Project in short
 
@@ -9,7 +9,7 @@ A free Swedish language Streamlit app that teaches extern redovisning through le
 ## 2. Absolute rules
 
 1. **Never silently change accounting rules.** A change in how the engine calculates, rounds, validates or reports needs the owner's approval and a note in `CHANGELOG.md`.
-2. **Never invent legal references, rates or account numbers.** Laws, sections, rates, thresholds and BAS accounts are written only after checking the official source in the same task, and are logged in `docs/KALLKONTROLL.md`. If it cannot be checked, mark the content `status: utkast` and ask the owner.
+2. **Never invent legal references, rates or account numbers.** Laws, sections, rates, thresholds and BAS accounts are written only after checking the official source in the same task, and are logged in `docs/METHODOLOGY.md` section 5. If it cannot be checked, mark the content `status: utkast` and ask the owner.
 3. **Never bypass tests.** Do not delete, skip or loosen an existing test to make a change pass. Do not change hand calculated expected figures unless the owner confirms the new figures are correct accounting.
 4. **Never put business logic in presentation code.** `src/ra/ui` contains layout, widgets and calls to `services`. No calculations, no grading, no database access.
 5. **Never use floats for money.** Integer öre through `Money`.
@@ -49,7 +49,7 @@ Every figure shown to a learner comes from `core`. Exercise keys come from recip
 
 * `snake_case` for modules and functions, `PascalCase` for classes.
 * Domain names in code are English (`voucher`, `ledger`, `trial_balance`, `vat`, `payroll`).
-* Content identifiers use dots: lesson `m3.l2`, exercise `m3.l2.e1`, rule `bfl.5.7`. Skill codes as in PRD section 7.
+* Content identifiers use dots: lesson `m3.l2`, exercise `m3.l2.e1`, rule `bfl.5.7`. Skill codes as in `docs/METHODOLOGY.md` section 2.4.
 * Amount columns end in `_ore`, dates in `_on`, timestamps in `_at`.
 
 ## 7. Accounting requirements
@@ -90,7 +90,7 @@ All learner facing text is Swedish and must read as written by a careful native 
 
 Testing is deliberately limited in this project. Do not expand it on your own initiative.
 
-* Write tests only for `core` and for recipes, plus the one content validation test and the one smoke test described in section 11 of the architecture document.
+* Write tests only for `core` and for recipes, plus the one content validation test and the one smoke test described in section 3.11 of `docs/METHODOLOGY.md`.
 * One clear test per behaviour is enough. No test first requirement, no coverage target, no property based tests, no tests for pages, components, services, queries or model wording.
 * A recipe test contains hand calculated figures with the arithmetic in a comment.
 * When fixing an accounting bug in `core`, add one test that would have caught it.
@@ -110,10 +110,9 @@ Testing is deliberately limited in this project. Do not expand it on your own in
 
 ## 12. Documentation
 
-* Tick the task in `docs/TASKS.md` with one line about the result.
-* Update `docs/ARCHITECTURE.md` when structure, tables or engine functions change.
-* Add every known gap to `docs/LIMITATIONS.md`.
-* Log every checked source in `docs/KALLKONTROLL.md`: date, what, where, result.
+* Record every change in `CHANGELOG.md` with its task id.
+* Keep `docs/METHODOLOGY.md` current: section 3 when structure, tables or engine functions change, section 6 for every known gap, and section 5 for every checked source (date, what, where, result).
+* A hand calculated month goes in section 4 of `docs/METHODOLOGY.md`.
 
 ## 13. Workflow per task
 
@@ -125,7 +124,7 @@ Testing is deliberately limited in this project. Do not expand it on your own in
 
 ## 14. Adding a lesson or module
 
-1. Confirm it is in PRD section 7, or propose the change first.
+1. Confirm it is in `docs/METHODOLOGY.md` section 2.4, or propose the change first.
 2. Check and add the rule entries it cites (rule 2).
 3. Write the lesson file with the four fields, a worked example, at least three exercises and a check.
 4. Reuse recipes; add a recipe with one test only when needed.
@@ -136,7 +135,7 @@ Testing is deliberately limited in this project. Do not expand it on your own in
 1. Describe the change and its accounting reason; get approval if behaviour changes.
 2. Change the engine and adjust or add one test with hand calculated figures.
 3. Run the checks. If the hand calculated month changes, stop and show the difference to the owner.
-4. Update the architecture document and the changelog.
+4. Update section 3 of `docs/METHODOLOGY.md` and the changelog.
 
 ## 16. Adding an exercise
 

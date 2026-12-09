@@ -1,4 +1,4 @@
-"""Nytt scenario: the model writes the story around an exercise (architecture section 10).
+"""Nytt scenario: the model writes the story around an exercise (methodology section 3.10).
 
 The model returns JSON with the counterparty's bransch and name, a concrete
 description of the goods or service, and one situation sentence. Nothing in it

@@ -1,4 +1,4 @@
-"""Database tables for learner state (architecture section 5).
+"""Database tables for learner state (methodology section 3.5).
 
 Only learner state is stored; content stays in files and is referred to by
 identifier. Amount columns are integer öre and end in ``_ore``.
@@ -154,7 +154,7 @@ class ExamAnswer(Base):
 
 
 class LlmUsage(Base):
-    """Model calls per day for the whole app; no learner identifier (architecture section 10)."""
+    """Model calls per day for the whole app; no learner identifier (methodology section 3.10)."""
 
     __tablename__ = "llm_usage"
 

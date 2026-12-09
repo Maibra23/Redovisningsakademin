@@ -1,4 +1,4 @@
-"""Prov (PRD sections 7 and 12): the list, an exam in progress and its submission.
+"""Prov (methodology sections 2.4 and 2.9): the list, an exam in progress and its submission.
 
 An exam is drawn by ``learning.exams`` from its seed, so the page keeps only
 the exam id and the seed. Every item is graded at submission with the five part

@@ -1,6 +1,6 @@
 # Regler från Årsredovisningslag (1995:1554) and Inkomstskattelag (1999:1229), checked on
 # riksdagen.se, and Bokföringsnämndens allmänna råd BFNAR 2016:10 (K2), checked on bfn.se,
-# on the date in "kontrollerad"; see docs/KALLKONTROLL.md.
+# on the date in "kontrollerad"; see docs/METHODOLOGY.md section 5.
 regler:
   - id: arl.2.1
     namn: "Årsredovisningslag (1995:1554)"

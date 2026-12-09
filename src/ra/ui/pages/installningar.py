@@ -1,5 +1,5 @@
 """Inställningar: language, the sparkod with a copy button, Återställ simulatorn and
-Radera min progression, each with a confirmation (architecture section 6).
+Radera min progression, each with a confirmation (methodology section 3.6).
 
 Layout and widgets only; the actions are services.simulator.reset and
 services.learner.delete_all. Återställ starts a new simulator run; the old

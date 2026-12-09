@@ -1,4 +1,4 @@
-"""XP, nivåer and svit (streak), as in PRD section 9. Points follow demonstrated skill.
+"""XP, nivåer and svit (streak), as in methodology section 2.6. Points follow demonstrated skill.
 
 XP per graded attempt by difficulty: full on a correct first attempt without
 hints, half (rounded down) on a correct first attempt with hints, none for a
@@ -26,7 +26,7 @@ class Level:
     role: str | None = None
 
 
-# XP thresholds are the app's own choice (PRD section 9 names the levels only).
+# XP thresholds are the app's own choice (methodology section 2.6 names the levels only).
 LEVELS: tuple[Level, ...] = (
     Level("Praktikant", 0),
     Level("Bokföringsbiträde", 250),

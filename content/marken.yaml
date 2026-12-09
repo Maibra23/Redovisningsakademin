@@ -1,4 +1,4 @@
-# Märken (docs/PRD.md section 9): seven badges for competence events. They are not
+# Märken (docs/METHODOLOGY.md section 2.6): seven badges for competence events. They are not
 # stored; the app derives them from attempts, simulator verifikationer and exam
 # results each time the Prestationer page loads.
 # villkor.typ:

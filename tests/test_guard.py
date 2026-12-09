@@ -1,4 +1,4 @@
-"""The guard (architecture section 10): model text may only use supplied amounts."""
+"""The guard (methodology section 3.10): model text may only use supplied amounts."""
 
 from ra.llm.guard import Problem, check
 

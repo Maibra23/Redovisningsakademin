@@ -1,4 +1,4 @@
-"""Förklara med andra ord and Fråga handledaren (PRD section 10, architecture section 10).
+"""Förklara med andra ord and Fråga handledaren (methodology sections 2.7 and 3.10).
 
 Both work on an exercise the grader has already decided; Förklara med andra ord
 also works on a booking in the simulator (``explain_booking``), with the

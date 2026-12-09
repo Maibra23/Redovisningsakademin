@@ -321,7 +321,7 @@ class BadgeRule(_Content):
 
 
 class Badge(_Content):
-    """Märke (PRD section 9), derived from the learner's history, never stored."""
+    """Märke (methodology section 2.6), derived from the learner's history, never stored."""
 
     id: NonEmpty
     namn: NonEmpty

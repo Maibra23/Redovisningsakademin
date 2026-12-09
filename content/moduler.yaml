@@ -1,4 +1,4 @@
-# Moduler (modules) as in docs/PRD.md section 7. Lessons refer to a module by id.
+# Moduler (modules) as in docs/METHODOLOGY.md section 2.4. Lessons refer to a module by id.
 moduler:
   - id: m1
     titel: "Grunderna"

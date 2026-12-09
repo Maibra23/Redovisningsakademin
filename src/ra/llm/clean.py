@@ -1,4 +1,4 @@
-"""Cleaning step for model text, run before the guard (architecture section 10).
+"""Cleaning step for model text, run before the guard (methodology section 3.10).
 
 Adapted from utils/humanizer.py in the owner's ekonomistyrning repository. It
 never calls the model: it removes known stiff phrases, Markdown headings and

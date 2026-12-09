@@ -1,4 +1,4 @@
-"""Runs scripts/validate_content.py on content/ (architecture section 11)."""
+"""Runs scripts/validate_content.py on content/ (methodology section 3.11)."""
 
 import subprocess
 import sys

@@ -1,4 +1,4 @@
-"""Prompts for the model (DEVELOPMENT.md section 9, architecture section 10).
+"""Prompts for the model (DEVELOPMENT.md section 9, methodology section 3.10).
 
 The system prompt carries the glossary so the model uses the app's terms and
 no synonyms. Facts come from the engine; the model only writes text around them.

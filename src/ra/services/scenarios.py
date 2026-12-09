@@ -1,4 +1,4 @@
-"""Nytt scenario on the Övningar page (PRD section 10, architecture section 10).
+"""Nytt scenario on the Övningar page (methodology sections 2.7 and 3.10).
 
 A new instance of the same exercise, with new figures from the recipe and a
 story from ``llm.scenario_text`` around them. The story only replaces the

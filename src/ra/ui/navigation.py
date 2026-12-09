@@ -1,4 +1,4 @@
-"""Grouped navigation (PRD section 11) and the sidebar links below it.
+"""Grouped navigation (methodology section 2.8) and the sidebar links below it.
 
 Page titles and group headers are translated on every run, so the menu
 follows the language switch. URL paths are fixed ASCII and do not change

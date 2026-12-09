@@ -1,4 +1,4 @@
-"""Hugging Face Inference Providers client (architecture section 10).
+"""Hugging Face Inference Providers client (methodology section 3.10).
 
 Adapted from utils/llm.py in the owner's ekonomistyrning repository: token,
 model and provider from the environment or Streamlit secrets, Qwen3 as the

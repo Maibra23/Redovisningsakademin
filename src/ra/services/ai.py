@@ -1,4 +1,4 @@
-"""The one way to the language model (DEVELOPMENT.md section 9, architecture section 10).
+"""The one way to the language model (DEVELOPMENT.md section 9, methodology section 3.10).
 
 ``ask`` sends engine facts and a task, then cleans the answer and runs the guard.
 The caller gets text only when the guard passes; otherwise a status that says
