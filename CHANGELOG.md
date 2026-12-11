@@ -69,7 +69,7 @@ Known gaps are in `docs/LIMITATIONS.md`.
 ### Day 7: review, English, polish and presentation (D7.1 to D7.5)
 
 Added
-* `docs/REVIEW_D7.md`: the content and accounting review, done by the assistant acting as the owner. Every recipe on five seeds checked by hand, every exercise answered with its key in both languages, every worked example rendered, all Swedish text read; nine findings, none in the engine or the recipes (D7.1).
+* `docs/REVIEW_D7.md`: the content and accounting review, done by an AI assistant acting as the owner. Every recipe on five seeds checked by hand, every exercise answered with its key in both languages, every worked example rendered, all Swedish text read; nine findings, none in the engine or the recipes (D7.1).
 * English content under `content/en`: all 20 lessons, the rule entries, the feedback texts, the exams, the modules, the skills and the märken. Swedish accounting terms, account names, law names and document contents stay in Swedish with the English meaning beside them. `scripts/validate_content.py` now checks every English file against its Swedish source, not only the lessons: the same structure, ids, recipes, parameters, answers and status, with only the text fields free to differ (D7.3).
 * README in Swedish with an English summary, places for four screenshots, the architecture diagram, how keys are computed, how the AI guard works, the source checking routine and how to run the app. `docs/LIMITATIONS.md` rewritten for version 1.0 from PRD sections 15 and 16 and the gaps found during the week. Version 1.0.0 in `pyproject.toml` (D7.5).
 

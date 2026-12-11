@@ -20,3 +20,7 @@ dist/
 .vscode/
 .idea/
 .DS_Store
+
+# Local development settings
+.cursor/
+.claude/
