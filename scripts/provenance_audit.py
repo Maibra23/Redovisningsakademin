@@ -42,7 +42,9 @@ _ENCODED = [
 ]
 VENDOR = re.compile("|".join(codecs.decode(p, "rot13") for p in _ENCODED), re.I)
 
-SKIP_DIRS = re.compile(r"(^|/)(\.venv|venv|node_modules|site-packages|site_libs|dist|build|vendor)/")
+SKIP_DIRS = re.compile(
+    r"(^|/)(\.venv|venv|node_modules|site-packages|site_libs|dist|build|vendor)/"
+)
 SELF = "scripts/provenance_audit.py"
 
 
@@ -54,7 +56,8 @@ def load_allow(root):
     path = os.path.join(root, ".provenance-allow")
     if not os.path.exists(path):
         return None
-    pats = [l.strip() for l in open(path, encoding="utf-8") if l.strip() and not l.startswith("#")]
+    with open(path, encoding="utf-8") as lines:
+        pats = [line.strip() for line in lines if line.strip() and not line.startswith("#")]
     return re.compile("|".join(pats)) if pats else None
 
 

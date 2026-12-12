@@ -4,6 +4,11 @@ Notable changes, newest first, grouped by day and task.
 
 ## Unreleased (version 1.1)
 
+### Interface redesign, phase 0: preparation (U0.1 to U0.4)
+
+Fixed
+* `ruff check .` passes again, so CI on `main` is green: `scripts/provenance_audit.py` splits a line over 100 characters and no longer uses the variable name `l`; the allow file is now closed after reading. The audit's behaviour is unchanged (U0.1).
+
 ### Documentation
 
 Changed
