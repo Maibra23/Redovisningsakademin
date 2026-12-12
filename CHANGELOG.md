@@ -9,6 +9,9 @@ Notable changes, newest first, grouped by day and task.
 Fixed
 * `ruff check .` passes again, so CI on `main` is green: `scripts/provenance_audit.py` splits a line over 100 characters and no longer uses the variable name `l`; the allow file is now closed after reading. The audit's behaviour is unchanged (U0.1).
 
+Changed
+* Streamlit is pinned to `~=1.68.0` in `pyproject.toml`, instead of any version from 1.60, because the planned redesign styles Streamlit's own elements and a deploy could otherwise install a release that was never checked. `pytest`, `ruff`, the content validator and `scripts/simulate_month.py` for January and February pass on Streamlit 1.68.0 and Plotly 7.2.0. `DEVELOPMENT.md` section 3 and methodology section 3.3 name the pinned version (U0.2).
+
 ### Documentation
 
 Changed

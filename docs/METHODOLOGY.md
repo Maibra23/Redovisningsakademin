@@ -190,7 +190,7 @@ flowchart TB
 
 ### 3.3 Technology stack
 
-* Python 3.12 and Streamlit 1.60 or later (`st.navigation`, `st.data_editor`, `st.fragment`, and `width="stretch"` with right aligned grid columns).
+* Python 3.12 and Streamlit 1.68, pinned to its patch releases (`~=1.68.0`) because the interface styles some of Streamlit's own elements, which can change between releases; an upgrade is its own task with a check of every page (`st.navigation`, `st.data_editor`, `st.fragment`, and `width="stretch"` with right aligned grid columns).
 * SQLAlchemy 2. PostgreSQL in production (Supabase free tier) through the psycopg 3 driver (`psycopg[binary]`, address prefix `postgresql+psycopg://`), SQLite locally. Tables are created with `create_all` at start; a migration tool is added only when the schema first has to change after launch.
 * Pydantic 2 and PyYAML for content.
 * Plotly for the few charts.
