@@ -12,6 +12,10 @@ Fixed
 Changed
 * Streamlit is pinned to `~=1.68.0` in `pyproject.toml`, instead of any version from 1.60, because the planned redesign styles Streamlit's own elements and a deploy could otherwise install a release that was never checked. `pytest`, `ruff`, the content validator and `scripts/simulate_month.py` for January and February pass on Streamlit 1.68.0 and Plotly 7.2.0. `DEVELOPMENT.md` section 3 and methodology section 3.3 name the pinned version (U0.2).
 
+Documentation
+* `docs/UX_UI_MODERNIZATION_PLAN.md`: the plan for the interface redesign, revised after the history cleanup. New baseline commit for the accounting invariance check, references to `DEVELOPMENT.md`, two sidebar colour tokens that meet AA (the first version's group labels were 2.8 to 1), the path to the reference design system, decisions D8 (Streamlit version) and D9 (lesson stepper and typed input), a recommended order in two releases, and a list of related work outside the plan. The facts the plan relies on were checked in the running app on Streamlit 1.68.0: `aria-current="page"` on the active sidebar link, the visible Deploy button, the "Page not found" dialog on `/oversikt`, and the 17 theme keys (U0.3, U0.4).
+* Methodology section 3.4 lists the plan as a working document, to be removed when the redesign is done.
+
 ### Documentation
 
 Changed

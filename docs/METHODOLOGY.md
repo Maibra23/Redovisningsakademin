@@ -212,6 +212,7 @@ redovisningsakademin/
         secrets.toml.example
     docs/
         METHODOLOGY.md          this document
+        UX_UI_MODERNIZATION_PLAN.md  working plan for the interface redesign, removed when done
     src/
         ra/
             core/
