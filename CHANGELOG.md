@@ -4,6 +4,14 @@ Notable changes, newest first, grouped by day and task.
 
 ## Unreleased (version 1.1)
 
+### Interface redesign, phase 2: navigation and Översikt (U2.1 to U2.3)
+
+Changed
+* Sidebar: the wordmark at the top, Översikt on its own without the "Hem" label, group labels in small capitals in a quieter colour, and the active page marked by a white bar, a lighter row and semibold text, styled on the `aria-current="page"` that Streamlit sets, so screen readers get it too. The footer starts with the language switch and ends with "Om appen och integritet" and the error report links as one text row instead of buttons (U2.1).
+
+Fixed
+* A typed or shared `/oversikt` address no longer shows "Page not found": Streamlit serves the default page at the root and reserves its own path without serving it, so the home page now reserves `hem` and a hidden page at `oversikt` passes on to the root, keeping the sparkod (U2.1).
+
 ### Interface redesign, phase 1: design foundation (U1.1 to U1.4)
 
 Changed

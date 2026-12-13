@@ -109,7 +109,7 @@ A language model (Qwen3-14B through Hugging Face Inference Providers) does two k
 
 ### 2.8 Navigation and design
 
-* **Hem:** Översikt.
+* **Översikt** on its own at the top, without a group label. It is the default page, served at the root address; the address `/oversikt` passes on to it.
 * **Lär:** Lektioner, Övningar, Repetition, Prov, Placeringstest.
 * **Praktik:** Bokföringssimulatorn, Regelbibliotek, Konteringsguide, Kontoplan, Ordlista.
 * **Min utveckling:** Kompetensprofil, Prestationer, Inställningar.

@@ -465,6 +465,13 @@ div[data-testid="stDecoration"] {display: none;}
     letter-spacing: 0.1em;
     color: var(--sidebar-muted);
 }
+[data-testid="stSidebarUserContent"] [data-testid="stPageLink-NavLink"] {
+    padding-left: 0;
+    padding-right: 0;
+}
+[data-testid="stSidebarUserContent"] [data-testid="stPageLink-NavLink"] p {
+    font-size: var(--fs-meta);
+}
 .ra-sidebar-links { font-size: var(--fs-meta); color: var(--sidebar-muted); margin: 0; }
 .ra-sidebar-links a { color: var(--sidebar-ink); text-decoration: underline;
                       text-underline-offset: 2px; }

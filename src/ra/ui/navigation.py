@@ -1,12 +1,15 @@
-"""Grouped navigation (methodology section 2.8) and the sidebar links below it.
+"""Grouped navigation (methodology section 2.8) and the sidebar footer below it.
 
 Page titles and group headers are translated on every run, so the menu
 follows the language switch. URL paths are fixed ASCII and do not change
-with the language.
+with the language. Översikt is the default page and is served at the root
+address; Streamlit still reserves the default page's own path without serving
+it, so a hidden page answers the address /oversikt and passes on to the root.
 """
 
 from collections.abc import Callable
 from functools import partial
+from html import escape
 
 import streamlit as st
 
@@ -30,6 +33,7 @@ from ra.ui.pages import (
     simulator,
 )
 
+HOME = ""  # Översikt stands alone at the top of the menu, without a group label
 LEARN = "Lär"
 PRACTICE = "Praktik"
 PROGRESS = "Min utveckling"
@@ -76,28 +80,46 @@ def build_pages() -> dict[str, tuple[str, st.Page, Render]]:
         render = linked.get(path) or RENDERS[path]
         pages[path] = (group, st.Page(render, title=t(title), url_path=path), render)
     home = partial(oversikt.render, {path: entry[1] for path, entry in pages.items()})
-    pages["oversikt"] = ("Hem", st.Page(home, title=t("Översikt"), url_path="oversikt",
-                                        default=True), home)
-    pages["om-appen"] = ("Hem", st.Page(om_appen.render, title=t("Om appen och integritet"),
-                                        url_path="om-appen", visibility="hidden"),
+    home_page = st.Page(home, title=t("Översikt"), url_path="hem", default=True)
+    pages["oversikt"] = (HOME, home_page, home)
+    pages["om-appen"] = (HOME, st.Page(om_appen.render, title=t("Om appen och integritet"),
+                                       url_path="om-appen", visibility="hidden"),
                          om_appen.render)
+    to_home = partial(st.switch_page, home_page)
+    pages["oversikt-adress"] = (HOME, st.Page(to_home, title=t("Översikt"), url_path="oversikt",
+                                              visibility="hidden"), to_home)
     return pages
 
 
-def build_navigation() -> st.Page:
-    """Register all pages, draw the sidebar menu and return the selected page."""
+def _footer_links(selected: st.Page) -> None:
+    """Rapportera fel, and by e-mail when the owner has set an address, as one text row."""
+    links = [(t("Rapportera fel"), om_appen.ISSUES_URL)]
+    email = report.mailto(selected.url_path or "oversikt")
+    if email is not None:
+        links.append((t("Rapportera fel via e-post"), email))
+    new_tab = ' target="_blank" rel="noopener"'
+    row = " · ".join(
+        f'<a href="{escape(url)}"{new_tab if url.startswith("https:") else ""}>{escape(label)}</a>'
+        for label, url in links)
+    st.html(f'<p class="ra-sidebar-links">{row}</p>')
+
+
+def build_navigation(before_footer: Callable[[], None] | None = None) -> st.Page:
+    """Register all pages, draw the sidebar menu and footer, and return the selected page.
+
+    ``before_footer`` draws what comes first in the footer: the language switch,
+    since it changes the whole interface.
+    """
     pages = build_pages()
-    sections: dict[str, list[st.Page]] = {t("Hem"): []}
+    sections: dict[str, list[st.Page]] = {HOME: []}
     for name in (LEARN, PRACTICE, PROGRESS):
         sections[t(name)] = []
     for group, page, _ in pages.values():
-        sections[t(group)].append(page)
+        sections[t(group) if group else HOME].append(page)
     selected = st.navigation(sections, expanded=True)
-    about = pages["om-appen"][1]
+    if before_footer is not None:
+        before_footer()
     with st.sidebar:
-        st.page_link(about, label=t("Om appen och integritet"))
-        st.link_button(t("Rapportera fel"), om_appen.ISSUES_URL)
-        email = report.mailto(selected.url_path or "oversikt")
-        if email is not None:
-            st.link_button(t("Rapportera fel via e-post"), email, icon=":material/mail:")
+        st.page_link(pages["om-appen"][1], label=t("Om appen och integritet"))
+        _footer_links(selected)
     return selected

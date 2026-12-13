@@ -13,7 +13,6 @@ APP_NAME = "Redovisningsakademin"
 st.set_page_config(page_title=APP_NAME, layout="wide")
 apply_theme()
 learner_id = learner.get_or_create()
-page = build_navigation()
-render_language_switch()
+page = build_navigation(before_footer=render_language_switch)
 bookmark_notice(learner_id)
 page.run()
