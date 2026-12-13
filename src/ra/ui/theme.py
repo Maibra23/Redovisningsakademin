@@ -448,6 +448,24 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-qitem { font-family: var(--font-serif); font-size: var(--fs-card); font-weight: 600;
             color: var(--ink); scroll-margin-top: calc(3.75rem + var(--s4)); }
 
+/* --- Repetition planner: today, then a timeline of the next six days --- */
+.ra-plan { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ra-plan-day { display: grid; grid-template-columns: 11rem 1fr; gap: var(--s3);
+               padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+.ra-plan-date { font-weight: 600; color: var(--ink); }
+.ra-plan-day .ra-muted { margin: 0; }
+.ra-plan-list { list-style: none; margin: var(--s2) 0 0 0; padding: 0; }
+.ra-plan-day .ra-plan-list { margin: 0; }
+.ra-plan-list li { display: flex; justify-content: space-between; gap: var(--s3);
+                   flex-wrap: wrap; padding: 2px 0; }
+.ra-plan-skill { color: var(--ink); }
+.ra-plan-reps { color: var(--muted); font-size: var(--fs-meta); }
+.ra-plan, .ra-plan-list { padding-left: 0 !important; }
+.ra-plan li, .ra-plan-list li { margin: 0 !important; }
+@media (max-width: 767.98px) {
+    .ra-plan-day { grid-template-columns: 1fr; gap: var(--s1); }
+}
+
 /* --- Accounting equation strip --- */
 .ra-equation { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap;
                background: var(--panel); border: 1px solid var(--line);

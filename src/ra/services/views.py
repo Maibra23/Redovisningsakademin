@@ -154,6 +154,29 @@ class SkillView:
 
 
 @dataclass(frozen=True)
+class PlannedSkillView:
+    """A skill planned for repetition, with its successful repetitions so far."""
+
+    skill_id: str
+    name: str
+    repetitions_ok: int
+
+
+@dataclass(frozen=True)
+class RepetitionDayView:
+    on: dt.date
+    label: str
+    skills: tuple[PlannedSkillView, ...]
+
+
+@dataclass(frozen=True)
+class RepetitionPlanView:
+    """Today first, holding every skill due today or earlier, then the next six days."""
+
+    days: tuple[RepetitionDayView, ...]
+
+
+@dataclass(frozen=True)
 class FeedbackView:
     correct: bool
     heading: str

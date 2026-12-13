@@ -60,6 +60,9 @@ from ra.services.views import (
     FeedbackView,
     InputProblem,
     KedjaInput,
+    PlannedSkillView,
+    RepetitionDayView,
+    RepetitionPlanView,
     RowInput,
     SkillChoice,
     SkillView,
@@ -80,6 +83,7 @@ CONTEXT = "ovning"
 SEED_LIMIT = 2**31
 DIFFICULTIES = ("grund", "medel", "avancerad")
 STORY_PREFIX = "story_"
+PLAN_DAYS = 7  # today and the next six days on the Repetition page
 ACCOUNT_LABEL = re.compile(r"^\s*(\d{4})\b")
 
 Answer = (Sequence[RowInput] | AvstamningInput | KedjaInput | str | Mapping[str, str] | int
@@ -311,6 +315,26 @@ def due_skills(learner_id: uuid.UUID, lang: str) -> tuple[SkillView, ...]:
                 if r.due_on is not None and r.due_on <= on_date and r.skill_id in practised]
         rows.sort(key=lambda r: (r.due_on, r.skill_id))
         return tuple(skill_view_of(lang, r.skill_id, progress_of(r)) for r in rows)
+
+
+def repetition_plan(learner_id: uuid.UUID, lang: str) -> RepetitionPlanView:
+    """Skills to repeat today (overdue ones included) and on each of the next six days,
+    from one query of the skill states; only skills with published övningar, as in
+    due_skills."""
+    on_date, practised = today(), {c.skill_id for c in available_skills(lang)}
+    skills = library(lang).skills
+    with new_session() as session:
+        rows = [(r.due_on, r.skill_id, r.repetitions_ok)
+                for r in queries.skill_states(session, learner_id)
+                if r.due_on is not None and r.skill_id in practised]
+    days: dict[dt.date, list[PlannedSkillView]] = {
+        on_date + dt.timedelta(days=offset): [] for offset in range(PLAN_DAYS)}
+    for due_on, skill_id, repetitions_ok in sorted(rows):
+        day = max(due_on, on_date)
+        if day in days:
+            days[day].append(PlannedSkillView(skill_id, skills[skill_id].namn, repetitions_ok))
+    return RepetitionPlanView(tuple(RepetitionDayView(day, format_date(day, lang), tuple(planned))
+                                    for day, planned in days.items()))
 
 
 def parse_rows(

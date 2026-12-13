@@ -1,5 +1,6 @@
-"""Repetition: today's due skills as a short session of exercises with new numbers,
-and a summary at the end.
+"""Repetition: a planner with today's due skills, the next six days and the successful
+repetitions per skill, and today's skills as a short session of exercises with new
+numbers, with a summary at the end.
 
 The queue of skills, the position and the first result per skill live in
 session state. Layout and widgets only; due skills, exercises and grading
@@ -7,14 +8,15 @@ come from services.practice.
 """
 
 import uuid
+from html import escape
 
 import streamlit as st
 
 from ra.services import learner, practice
-from ra.services.views import SkillView
+from ra.services.views import PlannedSkillView, RepetitionDayView
 from ra.ui.components.exercise import exercise_body, forget_instance, stored_result
 from ra.ui.i18n import get_lang, t
-from ra.ui.theme import info_box, page_title
+from ra.ui.theme import page_header, panel, section_heading
 
 QUEUE_KEY = "rep_ko"
 INDEX_KEY = "rep_position"
@@ -48,16 +50,49 @@ def _next() -> None:
     st.session_state[INDEX_KEY] += 1
 
 
-def _due_list(due: tuple[SkillView, ...]) -> None:
-    session = due[:MAX_SKILLS]
-    st.write(t("I dag är det dags att repetera {0} färdigheter.", len(due)))
-    if len(due) > len(session):
-        st.write(t("En repetition tar högst {0} färdigheter åt gången. De övriga finns kvar "
-                   "nästa gång du öppnar sidan.", MAX_SKILLS))
-    for skill in session:
-        st.write(t("{0} {1}, planerad {2}", skill.skill_id, skill.name, skill.due_on))
-    st.button(t("Starta repetitionen"), type="primary", on_click=_start,
-              args=([s.skill_id for s in session],))
+def _repetitions(skill: PlannedSkillView) -> str:
+    return (t("{0} lyckad repetition", skill.repetitions_ok) if skill.repetitions_ok == 1
+            else t("{0} lyckade repetitioner", skill.repetitions_ok))
+
+
+def _skill_items(skills: tuple[PlannedSkillView, ...]) -> str:
+    return "".join(f'<li><span class="ra-plan-skill">{escape(s.skill_id)} {escape(s.name)}</span>'
+                   f'<span class="ra-plan-reps">{escape(_repetitions(s))}</span></li>'
+                   for s in skills)
+
+
+def _today(day: RepetitionDayView) -> None:
+    """Today's skills and Starta repetitionen, the page's one primary action."""
+    label = f'<div class="ra-hero-label">{escape(t("I dag"))}</div>'
+    with panel("ra-hero"):
+        if not day.skills:
+            text = t("Du har inget att repetera i dag. När du har övat på en färdighet kommer "
+                     "den tillbaka här efter en dag.")
+            st.html(f'<div class="ra-hero">{label}<p>{escape(text)}</p></div>')
+            return
+        session = day.skills[:MAX_SKILLS]
+        text = (t("I dag är det dags att repetera en färdighet.") if len(day.skills) == 1 else
+                t("I dag är det dags att repetera {0} färdigheter.", len(day.skills)))
+        st.html(f'<div class="ra-hero">{label}<p>{escape(text)}</p>'
+                f'<ul class="ra-plan-list">{_skill_items(session)}</ul></div>')
+        if len(day.skills) > len(session):
+            st.caption(t("En repetition tar högst {0} färdigheter åt gången. De övriga finns kvar "
+                         "nästa gång du öppnar sidan.", MAX_SKILLS))
+        st.button(t("Starta repetitionen"), type="primary", on_click=_start,
+                  args=([s.skill_id for s in session],))
+
+
+def _coming(days: tuple[RepetitionDayView, ...]) -> None:
+    """The next six days as a timeline, with the skills planned for each day."""
+    section_heading(t("De kommande sex dagarna"))
+    rows = []
+    for offset, day in enumerate(days, start=1):
+        name = t("I morgon") if offset == 1 else day.label
+        planned = (f'<ul class="ra-plan-list">{_skill_items(day.skills)}</ul>' if day.skills
+                   else f'<p class="ra-muted">{escape(t("Inget planerat"))}</p>')
+        rows.append(f'<li class="ra-plan-day"><span class="ra-plan-date">{escape(name)}</span>'
+                    f"<div>{planned}</div></li>")
+    st.html(f'<ol class="ra-plan">{"".join(rows)}</ol>')
 
 
 def _summary(learner_id: uuid.UUID, lang: str) -> None:
@@ -102,14 +137,11 @@ def _session(learner_id: uuid.UUID, lang: str) -> None:
 def render() -> None:
     lang = get_lang()
     learner_id = learner.get_or_create()
-    page_title(t("Lär"), t("Repetition"),
-               t("Det du har övat kommer tillbaka efter en, tre och sju dagar, med nya siffror."))
+    page_header(t("Lär"), t("Repetition"),
+                t("Det du har övat kommer tillbaka efter en, tre och sju dagar, med nya siffror."))
     if QUEUE_KEY in st.session_state:
         _session(learner_id, lang)
         return
-    due = practice.due_skills(learner_id, lang)
-    if not due:
-        info_box(t("Du har inget att repetera i dag. När du har övat på en färdighet kommer "
-                   "den tillbaka här efter en dag."))
-        return
-    _due_list(due)
+    plan = practice.repetition_plan(learner_id, lang)
+    _today(plan.days[0])
+    _coming(plan.days[1:])

@@ -38,6 +38,14 @@ EN: dict[str, str] = {
     "Efter inlämningen": "After you hand in",
     "Påverkar din nivå": "Affects your level",
     "Nej": "No",
+    # Repetition planner
+    "I dag": "Today",
+    "I morgon": "Tomorrow",
+    "De kommande sex dagarna": "The next six days",
+    "Inget planerat": "Nothing planned",
+    "{0} lyckad repetition": "{0} successful review",
+    "{0} lyckade repetitioner": "{0} successful reviews",
+    "I dag är det dags att repetera en färdighet.": "Today one skill is due for review.",
     "Föregående steg": "Previous step",
     "Ett svar som du inte har rättat sparas inte när du byter steg.":
         "An answer you have not checked is not kept when you change step.",
@@ -247,7 +255,6 @@ EN: dict[str, str] = {
         "Each lesson explains, shows a worked example, lets you practise and ends with a check.",
     "Det finns inga publicerade lektioner ännu.": "There are no published lessons yet.",
     "{0} av {1} lektioner klara": "{0} of {1} lessons done",
-    "✓ Klar": "✓ Done",
     "Inte klar": "Not done",
     "Öppna": "Open",
     "Till alla lektioner": "All lessons",
@@ -344,7 +351,6 @@ EN: dict[str, str] = {
         "You have nothing to review today. When you have practised a skill it comes back here "
         "after one day.",
     "I dag är det dags att repetera {0} färdigheter.": "Today {0} skills are due for review.",
-    "{0} {1}, planerad {2}": "{0} {1}, due {2}",
     "Starta repetitionen": "Start the review",
     "En repetition tar högst {0} färdigheter åt gången. De övriga finns kvar nästa gång du "
     "öppnar sidan.":
@@ -523,7 +529,6 @@ EN: dict[str, str] = {
         "app's own accounting engine.",
     # Prov (D6.4)
     "Avbryt provet": "Cancel the exam",
-    "Bästa resultat {0}. {1}. Antal försök: {2}.": "Best result {0}. {1}. Attempts: {2}.",
     "Det finns inga publicerade prov ännu.": "There are no published exams yet.",
     "Godkänt": "Passed",
     "Godkänt från {0} %": "Pass mark {0} %",
