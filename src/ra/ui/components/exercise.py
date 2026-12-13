@@ -15,7 +15,6 @@ from ra.services import practice, report
 from ra.services.views import (
     AvstamningInput,
     ExerciseView,
-    InputProblem,
     KedjaInput,
     SubmitResult,
 )
@@ -26,6 +25,7 @@ from ra.ui.components.statement import statement_marker, statement_table
 from ra.ui.components.tutor import state_key, tutor_controls
 from ra.ui.components.voucher import voucher_grid, voucher_table
 from ra.ui.i18n import t
+from ra.ui.labels import PROBLEM_TEXTS
 
 RESULT_PREFIX = "resultat_"
 STORY_LABEL = ("Sammanhanget i underlaget är skrivet av AI. Belopp och konton kommer från "
@@ -33,15 +33,6 @@ STORY_LABEL = ("Sammanhanget i underlaget är skrivet av AI. Belopp och konton k
 HINT_PREFIX = "tips_"
 HINT_USED_SUFFIX = "_visad"  # the suffix hint_button adds to its key
 
-PROBLEM_TEXTS = {
-    InputProblem.BELOPP_OLASLIGT:
-        "Ett belopp kunde inte läsas. Skriv beloppet med siffror, till exempel 1 250,50.",
-    InputProblem.KONTO_SAKNAS:
-        "En rad har ett belopp men inget konto. Välj ett konto för varje rad med belopp.",
-    InputProblem.BADA_SIDOR:
-        "En rad har belopp i både debet och kredit. Skriv varje belopp på en egen rad.",
-    InputProblem.TOMT_SVAR: "Du har inte skrivit något svar ännu.",
-}
 DEFAULT_INSTRUCTIONS = {
     "kontering": "Bokför underlaget.",
     "berakning": "Beräkna beloppet som saknas.",

@@ -274,6 +274,7 @@ redovisningsakademin/
                 navigation.py           grouped st.navigation and sidebar links
                 theme.py                design tokens, global CSS and layout primitives; palette mirrored in config.toml
                 i18n.py                 t() and the language switch
+                labels.py               interface labels shared by pages: skill states, refused answers
                 texts_en.py             English interface texts
     static/
         fonts/                  self-hosted Inter and IBM Plex Mono, registered in config.toml

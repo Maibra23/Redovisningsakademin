@@ -14,14 +14,13 @@ from ra.services import learner, practice, scenarios
 from ra.services.views import ExerciseView, SkillView
 from ra.ui.components.exercise import exercise_body, forget_instance
 from ra.ui.i18n import get_lang, t
+from ra.ui.labels import STATE_NAMES
 from ra.ui.theme import info_box, kpi_tile, page_title
 
 CURRENT_KEY = "ovning_aktuell"
 SKILL_KEY = "ovning_kompetens"
 
 DIFFICULTY_NAMES = {"grund": "Grund", "medel": "Medel", "avancerad": "Avancerad"}
-STATE_NAMES = {"ej_paborjad": "Ej påbörjad", "ovar": "Övar", "kompetent": "Kompetent",
-               "befast": "Befäst"}
 STATE_VARIANTS = {"ej_paborjad": "default", "ovar": "warning", "kompetent": "success",
                   "befast": "success"}
 

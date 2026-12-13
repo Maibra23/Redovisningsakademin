@@ -10,9 +10,10 @@ import streamlit as st
 
 from ra.services import learner, placement
 from ra.services.views import PlacementResultView, PlacementView
-from ra.ui.components.exercise import PROBLEM_TEXTS, exercise_question
+from ra.ui.components.exercise import exercise_question
 from ra.ui.components.feedback_panel import feedback_panel
 from ra.ui.i18n import get_lang, t
+from ra.ui.labels import PROBLEM_TEXTS
 from ra.ui.pages.lektioner import SELECTED_KEY as LESSON_KEY
 from ra.ui.theme import info_box, kpi_tile, page_title
 

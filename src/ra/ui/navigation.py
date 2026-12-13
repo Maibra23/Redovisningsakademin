@@ -22,7 +22,6 @@ from ra.ui.pages import (
     ordlista,
     oversikt,
     ovningar,
-    placeholder,
     placeringstest,
     prestationer,
     prov,
@@ -35,52 +34,33 @@ LEARN = "Lär"
 PRACTICE = "Praktik"
 PROGRESS = "Min utveckling"
 
-# (group, url path, title, one sentence about the page)
-PLACEHOLDERS: tuple[tuple[str, str, str, str], ...] = (
-    (LEARN, "lektioner", "Lektioner",
-     "Lektionerna förklarar varje moment med ett genomräknat exempel."),
-    (LEARN, "ovningar", "Övningar",
-     "Övningarna ger dig nya siffror varje gång och återkoppling på varje svar."),
-    (LEARN, "repetition", "Repetition",
-     "Repetitionen tar tillbaka det du har övat efter en, tre och sju dagar."),
-    (LEARN, "prov", "Prov",
-     "Proven visar vad du kan utan ledtrådar."),
-    (LEARN, "placeringstest", "Placeringstest",
-     "Placeringstestet visar var i kursen du kan börja."),
-    (PRACTICE, "simulator", "Bokföringssimulatorn",
-     "I simulatorn bokför du en hel månad för ett fiktivt aktiebolag."),
-    (PRACTICE, "regelbibliotek", "Regelbibliotek",
-     "Regelbiblioteket samlar reglerna som övningarna hänvisar till, med källa."),
-    (PRACTICE, "konteringsguide", "Konteringsguide",
-     "Konteringsguiden visar hur vanliga affärshändelser bokförs."),
-    (PRACTICE, "kontoplan", "Kontoplan",
-     "Kontoplanen visar de konton i BAS-kontoplanen som appen använder."),
-    (PRACTICE, "ordlista", "Ordlista",
-     "Ordlistan förklarar begreppen som lektionerna och övningarna använder."),
-    (PROGRESS, "kompetensprofil", "Kompetensprofil",
-     "Kompetensprofilen visar hur säker du är på varje färdighet."),
-    (PROGRESS, "prestationer", "Prestationer",
-     "Här ser du dina prestationer och din XP."),
-    (PROGRESS, "installningar", "Inställningar",
-     "Här hittar du din sparkod och kan återställa eller radera din progression."),
+# (group, url path, title) in menu order
+MENU: tuple[tuple[str, str, str], ...] = (
+    (LEARN, "lektioner", "Lektioner"),
+    (LEARN, "ovningar", "Övningar"),
+    (LEARN, "repetition", "Repetition"),
+    (LEARN, "prov", "Prov"),
+    (LEARN, "placeringstest", "Placeringstest"),
+    (PRACTICE, "simulator", "Bokföringssimulatorn"),
+    (PRACTICE, "regelbibliotek", "Regelbibliotek"),
+    (PRACTICE, "konteringsguide", "Konteringsguide"),
+    (PRACTICE, "kontoplan", "Kontoplan"),
+    (PRACTICE, "ordlista", "Ordlista"),
+    (PROGRESS, "kompetensprofil", "Kompetensprofil"),
+    (PROGRESS, "prestationer", "Prestationer"),
+    (PROGRESS, "installningar", "Inställningar"),
 )
-
-
-# Pages that are built; the rest still show their placeholder.
-IMPLEMENTED = {"ovningar": ovningar.render, "repetition": repetition.render,
-               "regelbibliotek": regelbibliotek.render, "kontoplan": kontoplan.render,
-               "simulator": simulator.render, "prov": prov.render,
-               "kompetensprofil": kompetensprofil.render, "prestationer": prestationer.render,
-               "installningar": installningar.render, "ordlista": ordlista.render}
-
 
 Render = Callable[[], None]
 
-
-def _render_for(path: str, group: str, title: str, sentence: str) -> Render:
-    if path in IMPLEMENTED:
-        return IMPLEMENTED[path]
-    return partial(placeholder.render, group, title, sentence)
+# Pages that draw themselves; pages that link to other pages are built in build_pages.
+RENDERS: dict[str, Render] = {
+    "ovningar": ovningar.render, "repetition": repetition.render, "prov": prov.render,
+    "simulator": simulator.render, "regelbibliotek": regelbibliotek.render,
+    "kontoplan": kontoplan.render, "ordlista": ordlista.render,
+    "kompetensprofil": kompetensprofil.render, "prestationer": prestationer.render,
+    "installningar": installningar.render,
+}
 
 
 def build_pages() -> dict[str, tuple[str, st.Page, Render]]:
@@ -92,8 +72,8 @@ def build_pages() -> dict[str, tuple[str, st.Page, Render]]:
                                                           pages["regelbibliotek"][1]),
         "placeringstest": lambda: placeringstest.render(pages["lektioner"][1]),
     }
-    for group, path, title, sentence in PLACEHOLDERS:
-        render = linked.get(path) or _render_for(path, group, title, sentence)
+    for group, path, title in MENU:
+        render = linked.get(path) or RENDERS[path]
         pages[path] = (group, st.Page(render, title=t(title), url_path=path), render)
     home = partial(oversikt.render, {path: entry[1] for path, entry in pages.items()})
     pages["oversikt"] = ("Hem", st.Page(home, title=t("Översikt"), url_path="oversikt",

@@ -38,6 +38,7 @@ from ra.ui.components.statement import statement_marker, statement_table
 from ra.ui.components.tutor import booking_explanation
 from ra.ui.components.voucher import voucher_grid, voucher_table
 from ra.ui.i18n import get_lang, t
+from ra.ui.labels import SIM_PROBLEM_TEXTS
 from ra.ui.theme import info_box, kpi_tile, page_title
 
 VIEW_KEY = "sim_vy"
@@ -53,23 +54,6 @@ RESULT_KEY = "sim_resultat"
 GRID_ROUND_KEY = "sim_omgang"
 MONTH_KEY = "sim_manad_val"
 STATUS_NAMES = {"ny": "Ny", "bokford": "Bokförd", "rattad": "Rättad"}
-PROBLEM_TEXTS = {
-    InputProblem.BELOPP_OLASLIGT:
-        "Ett belopp kunde inte läsas. Skriv beloppet med siffror, till exempel 1 250,50.",
-    InputProblem.KONTO_SAKNAS:
-        "En rad har ett belopp men inget konto. Välj ett konto för varje rad med belopp.",
-    InputProblem.BADA_SIDOR:
-        "En rad har belopp i både debet och kredit. Skriv varje belopp på en egen rad.",
-    InputProblem.TOMT_SVAR: "Verifikationen har inga rader ännu.",
-    InputProblem.TEXT_SAKNAS:
-        "Verifikationen saknar text. Skriv kort vad affärshändelsen gäller.",
-    InputProblem.DATUM_UTANFOR: "Datumet ligger utanför månaden du bokför.",
-    InputProblem.REDAN_BOKFORD:
-        "Dokumentet är redan bokfört. Rätta verifikationen i stället för att bokföra igen.",
-    InputProblem.INTE_I_INKORGEN: "Dokumentet finns inte i inkorgen ännu.",
-    InputProblem.FOR_MANGA:
-        "Du har nått gränsen för antalet verifikationer. Återställ simulatorn för att börja om.",
-}
 
 
 def _company(company: CompanyView) -> None:
@@ -135,7 +119,7 @@ def _choose(inbox: InboxView) -> InboxItemView:
 def _show_problems(result: SimSubmitResult) -> None:
     for problem in result.problems:
         if problem is not InputProblem.OBALANS:
-            st.warning(t(PROBLEM_TEXTS[problem]), icon=":material/edit:")
+            st.warning(t(SIM_PROBLEM_TEXTS[problem]), icon=":material/edit:")
     if InputProblem.OBALANS in result.problems and result.totals is not None:
         st.error(t("Verifikationen balanserar inte: summa debet {0} och summa kredit {1} "
                    "skiljer sig med {2}. Ett bokföringsprogram tar inte emot en verifikation "

@@ -29,28 +29,6 @@ EN: dict[str, str] = {
     "Kompetensprofil": "Skills profile",
     "Prestationer": "Achievements",
     "Inställningar": "Settings",
-    # Placeholder sentences
-    "Lektionerna förklarar varje moment med ett genomräknat exempel.":
-        "The lessons explain each topic with a worked example.",
-    "Övningarna ger dig nya siffror varje gång och återkoppling på varje svar.":
-        "The exercises give you new figures every time and feedback on every answer.",
-    "Repetitionen tar tillbaka det du har övat efter en, tre och sju dagar.":
-        "Review brings back what you have practised after one, three and seven days.",
-    "Proven visar vad du kan utan ledtrådar.":
-        "The exams show what you can do without hints.",
-    "I simulatorn bokför du en hel månad för ett fiktivt aktiebolag.":
-        "In the simulator you keep the books for a whole month of a fictional "
-        "limited company (aktiebolag).",
-    "Regelbiblioteket samlar reglerna som övningarna hänvisar till, med källa.":
-        "The rule library collects the rules the exercises refer to, with their sources.",
-    "Kontoplanen visar de konton i BAS-kontoplanen som appen använder.":
-        "The chart of accounts shows the accounts from BAS-kontoplanen that the app uses.",
-    "Kompetensprofilen visar hur säker du är på varje färdighet.":
-        "The skills profile shows how confident you are in each skill.",
-    "Här ser du dina prestationer och din XP.":
-        "Here you see your achievements and your XP.",
-    "Här hittar du din sparkod och kan återställa eller radera din progression.":
-        "Here you find your save code (sparkod) and can reset or delete your progress.",
     # Start view
     "Välkommen till Redovisningsakademin": "Welcome to Redovisningsakademin",
     "Öva svensk bokföring med BAS-kontoplanen och få veta exakt vad som blev fel "
@@ -651,8 +629,6 @@ EN: dict[str, str] = {
     "Öva på färdigheten": "Practise the skill",
     # Ordlista
     "Ordlista": "Glossary (ordlista)",
-    "Ordlistan förklarar begreppen som lektionerna och övningarna använder.":
-        "The glossary explains the terms the lessons and exercises use.",
     "Begreppen som lektionerna och övningarna använder, med en kort förklaring och den engelska "
     "termen.":
         "The terms the lessons and exercises use, with a short explanation and the English term.",
@@ -661,8 +637,6 @@ EN: dict[str, str] = {
     "Inget begrepp matchar sökningen.": "No term matches the search.",
     # Konteringsguide
     "Konteringsguide": "Booking guide (konteringsguide)",
-    "Konteringsguiden visar hur vanliga affärshändelser bokförs.":
-        "The booking guide shows how common business transactions are booked.",
     "Vanliga affärshändelser och hur de bokförs, med ett exempel på varje verifikation.":
         "Common business transactions and how they are booked, with an example of each "
         "verifikation.",
@@ -687,8 +661,6 @@ EN: dict[str, str] = {
     "Händelse {0}": "Event {0}",
     # Placeringstest
     "Placeringstest": "Placement test",
-    "Placeringstestet visar var i kursen du kan börja.":
-        "The placement test shows where in the course you can start.",
     "Tio uppgifter som visar var i kursen du kan börja.":
         "Ten items that show where in the course you can start.",
     "Placeringstestet finns inte ännu.": "The placement test is not available yet.",

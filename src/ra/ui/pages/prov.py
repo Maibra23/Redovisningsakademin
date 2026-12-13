@@ -14,9 +14,10 @@ import streamlit as st
 
 from ra.services import exams, learner
 from ra.services.views import ExamAttemptView, ExamResultView, ExamSummaryView, ExamView
-from ra.ui.components.exercise import PROBLEM_TEXTS, exercise_question
+from ra.ui.components.exercise import exercise_question
 from ra.ui.components.feedback_panel import feedback_panel
 from ra.ui.i18n import get_lang, t
+from ra.ui.labels import PROBLEM_TEXTS
 from ra.ui.theme import info_box, kpi_tile, page_title
 
 ACTIVE_KEY = "prov_aktivt"

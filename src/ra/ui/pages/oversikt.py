@@ -13,14 +13,13 @@ from ra.services import learner, placement, practice, profile
 from ra.services.views import ChallengeView, NextStep, NextStepView, OverviewView
 from ra.ui.components.exercise import exercise_body, forget_instance, stored_result
 from ra.ui.i18n import get_lang, t
+from ra.ui.labels import STATE_NAMES
 from ra.ui.pages.lektioner import SELECTED_KEY as LESSON_KEY
 from ra.ui.pages.ovningar import SKILL_KEY
 from ra.ui.theme import TOKENS, info_box, kpi_tile, page_title
 
 CHALLENGE_KEY = "utmaning_aktuell"
 CHALLENGE_CONTEXT = "utmaning"
-STATE_NAMES = {"ej_paborjad": "Ej påbörjad", "ovar": "Övar", "kompetent": "Kompetent",
-               "befast": "Befäst"}
 
 
 def _choice(title: str, text: str, target: st.Page, link_label: str) -> None:

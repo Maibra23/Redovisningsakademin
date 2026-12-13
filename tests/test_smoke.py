@@ -7,11 +7,11 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from ra.ui.navigation import PLACEHOLDERS
+from ra.ui.navigation import MENU
 from ra.ui.texts_en import EN
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("oversikt", "om-appen", *(path for _, path, _, _ in PLACEHOLDERS))
+PAGES = ("oversikt", "om-appen", *(path for _, path, _ in MENU))
 UI_DIR = ROOT / "src" / "ra" / "ui"
 
 
