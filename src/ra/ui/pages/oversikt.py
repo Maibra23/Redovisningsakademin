@@ -15,7 +15,7 @@ from ra.ui.components.exercise import exercise_body, forget_instance, stored_res
 from ra.ui.i18n import get_lang, t
 from ra.ui.pages.lektioner import SELECTED_KEY as LESSON_KEY
 from ra.ui.pages.ovningar import SKILL_KEY
-from ra.ui.theme import COLORS, info_box, kpi_tile, page_title
+from ra.ui.theme import TOKENS, info_box, kpi_tile, page_title
 
 CHALLENGE_KEY = "utmaning_aktuell"
 CHALLENGE_CONTEXT = "utmaning"
@@ -124,16 +124,16 @@ def _activity(view: OverviewView) -> None:
     labels = [day.label for day in view.activity]
     figure = go.Figure([
         go.Bar(name=t("Rätt"), x=labels, y=[d.correct for d in view.activity],
-               marker_color=COLORS["success"]),
+               marker_color=TOKENS["success"]),
         go.Bar(name=t("Fel"), x=labels, y=[d.wrong for d in view.activity],
-               marker_color=COLORS["danger"]),
+               marker_color=TOKENS["error"]),
     ])
     figure.update_layout(
         barmode="stack", height=260, margin={"l": 10, "r": 10, "t": 10, "b": 10},
         legend={"orientation": "h", "y": 1.12}, font={"family": "Inter"},
         yaxis={"title": t("Antal svar"), "rangemode": "tozero", "dtick": 5},
         xaxis={"type": "category", "tickangle": -45, "nticks": 10},
-        plot_bgcolor=COLORS["card_bg"], paper_bgcolor=COLORS["card_bg"])
+        plot_bgcolor=TOKENS["panel"], paper_bgcolor=TOKENS["panel"])
     st.plotly_chart(figure, config={"displayModeBar": False})
 
 

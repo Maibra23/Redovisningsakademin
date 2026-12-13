@@ -4,6 +4,16 @@ Notable changes, newest first, grouped by day and task.
 
 ## Unreleased (version 1.1)
 
+### Interface redesign, phase 1: design foundation (U1.1 to U1.4)
+
+Changed
+* A new visual identity from design tokens: parchment background, white panels, ink text, one blue for actions and links, gold kept for rule references, and green, amber and red only for right, incomplete and wrong. Every colour, size and space is a CSS variable built from `TOKENS` in `ui/theme.py`; the stylesheet uses only the variables, which removes the `UP031` lint exception. `.streamlit/config.toml` carries the same palette, so Streamlit's own widgets, messages and the dark sidebar follow it without overrides. Every text colour is 4.5 to 1 or more against its background, and input, checkbox and radio edges are 3 to 1 (U1.1).
+* Focus is always visible (a 2 pixel outline), motion is turned off for learners who ask for reduced motion, and printing shows only the content in black on white. Streamlit's Deploy button is hidden (`toolbarMode = "minimal"`). Rules that style Streamlit's own markup are collected in one marked block (U1.1).
+* Typography: headings, the page title and lesson reading text in a system serif, the interface in Inter, amounts and account numbers in IBM Plex Mono. No new font files and no external font request (U1.2).
+
+Added
+* Shared layout primitives: `page_header` (eyebrow, serif title, lead and an optional "Så använder du sidan"), `section_heading`, `panel`, `stat_strip`, `notice` in four kinds, `status_mark` (a CSS shape beside a word), `progress_bar` with `role="progressbar"` (`ui/components/progress.py`), and `empty_state`, `error_state` and `confirm_dialog` (`ui/components/states.py`). `page_title`, `info_box` and `kpi_tile` keep their signatures, so every page works unchanged (U1.3).
+
 ### Interface redesign, phase 0: preparation (U0.1 to U0.4)
 
 Fixed

@@ -1,31 +1,75 @@
-"""Design system: colours, global CSS and the basic display components.
+"""Design system: tokens, global CSS and the basic display components.
 
-Adapted and trimmed from the owner's ekonomistyrning app (MIT). Call
-apply_theme() right after st.set_page_config(). Every component escapes
-its text before building HTML, so no text is ever rendered as markup.
-CSS classes use the "ra-" prefix. GLOBAL_CSS uses % interpolation against
-COLORS, so a literal percent sign in CSS is written %%.
+Call apply_theme() right after st.set_page_config(). Every colour, font, size and
+space is a CSS variable in the :root block built from TOKENS; the rules below it
+use only var(--...), so no colour value appears outside TOKENS. The same palette
+is in .streamlit/config.toml for Streamlit's own widgets; change both together.
+Every component escapes its text before building HTML, so no text is ever
+rendered as markup. CSS classes use the "ra-" prefix.
 """
 
+from collections.abc import Sequence
 from html import escape
 
 import streamlit as st
+from streamlit.delta_generator import DeltaGenerator
 
-COLORS: dict[str, str] = {
-    "primary": "#1E40AF",
-    "primary_light": "#3B82F6",
-    "sidebar_bg": "#1E3A8A",
-    "success": "#059669",
-    "danger": "#DC2626",
-    "warning": "#D97706",
-    "bg": "#F3F4F6",
-    "card_bg": "#FFFFFF",
-    "text_primary": "#111827",
-    "text_secondary": "#6B7280",
-    "border": "#E5E7EB",
+from ra.ui.i18n import t
+
+# Contrast against the background they are used on is in
+# docs/UX_UI_MODERNIZATION_PLAN.md section 5.1; every text colour is 4.5 to 1 or more.
+TOKENS: dict[str, str] = {
+    # Colour
+    "bg": "#FAF7F2",
+    "panel": "#FFFFFF",
+    "sunken": "#F1ECE4",
+    "ink": "#1A2332",
+    "muted": "#6B6459",
+    "blue": "#2C5F8A",
+    "blue-bg": "#EAF1F7",
+    "gold": "#B8860B",
+    "gold-text": "#8A6608",
+    "line": "#E5E0D8",
+    "control-line": "#8F877A",
+    "success": "#2E7D4F",
+    "success-bg": "#F1F7F3",
+    "warning": "#8A6914",
+    "warning-bg": "#FFF8E1",
+    "error": "#B3402A",
+    "error-bg": "#FBEDEA",
+    "sidebar": "#0B1F3F",
+    "sidebar-ink": "#FFFFFF",
+    "sidebar-muted": "#94A3BB",
+    "sidebar-active": "#16305A",
+    "sidebar-line": "#2A4470",
+    # Type
+    "font-serif": '"Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif',
+    "font-sans": '"Inter", system-ui, sans-serif',
+    "font-mono": '"IBM Plex Mono", ui-monospace, monospace',
+    "fs-title": "28px",
+    "fs-section": "22px",
+    "fs-card": "18px",
+    "fs-read": "17px",
+    "fs-ui": "15px",
+    "fs-meta": "13px",
+    "fs-label": "12px",
+    "read-width": "46rem",
+    # Space, radius, shadow
+    "s1": "4px",
+    "s2": "8px",
+    "s3": "12px",
+    "s4": "16px",
+    "s5": "24px",
+    "s6": "32px",
+    "s7": "48px",
+    "r1": "6px",
+    "r2": "10px",
+    "shadow": "0 1px 2px rgba(26, 35, 50, 0.06), 0 2px 8px rgba(26, 35, 50, 0.04)",
 }
 
 KPI_VARIANTS = ("default", "success", "danger", "warning")
+NOTICE_KINDS = ("info", "success", "warning", "error")
+STATUS_KINDS = ("done", "active", "open", "due", "error")
 
 _FONT_RANGE = (
     "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, "
@@ -47,266 +91,436 @@ def _font_face(family: str, weight: int) -> str:
 
 
 # Self-hosted fonts in static/fonts, served by Streamlit static serving:
-# no third-party font request, so no visitor address leaves the app.
+# no third-party font request, so no visitor address leaves the app. The serif
+# is a system font stack, so it needs no file.
 FONT_CSS: str = "\n".join(_font_face(family, weight) for family, weight in _FONTS)
 
-GLOBAL_CSS: str = (
-    """
+ROOT_CSS: str = ":root {\n" + "\n".join(
+    f"    --{name}: {value};" for name, value in TOKENS.items()) + "\n}"
+
+GLOBAL_CSS: str = """
 #MainMenu {visibility: hidden;}
 footer {visibility: hidden;}
 div[data-testid="stDecoration"] {display: none;}
 
-.main .block-container { padding: 32px 40px; max-width: 1200px; }
-@media (max-width: 767.98px) {
-    .main .block-container { padding: 20px 16px; }
+/* --- Accessibility: visible focus, reduced motion --- */
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
-/* --- Sidebar --- */
-section[data-testid="stSidebar"] { background-color: %(sidebar_bg)s; }
-section[data-testid="stSidebar"],
-section[data-testid="stSidebar"] * { color: rgba(255,255,255,0.85); }
-section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] {
-    color: rgba(255,255,255,0.6);
-    font-size: 10.5px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-section[data-testid="stSidebar"] [data-testid^="stBaseLinkButton"] {
-    background: transparent;
-    border-color: rgba(255,255,255,0.4);
-}
-
-/* --- Page title --- */
-.ra-page-title { margin-bottom: 24px; }
+/* --- Page header: eyebrow, serif title, lead --- */
+.ra-header { margin: 0 0 var(--s5) 0; }
 .ra-eyebrow {
-    font-size: 11px;
+    font-family: var(--font-sans);
+    font-size: var(--fs-label);
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: %(primary_light)s;
-    margin-bottom: 4px;
+    letter-spacing: 0.12em;
+    color: var(--blue);
+    margin-bottom: var(--s1);
 }
-.ra-page-title h1 {
-    font-size: 26px;
-    font-weight: 700;
-    color: %(text_primary)s;
-    margin: 0 0 4px 0;
+.ra-header h1 {
+    font-family: var(--font-serif);
+    font-size: var(--fs-title);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+    margin: 0 0 var(--s2) 0;
     padding: 0;
 }
-.ra-subtitle { font-size: 14px; color: %(text_secondary)s; }
+.ra-lead { font-size: 16px; line-height: 1.55; color: var(--muted); max-width: var(--read-width); }
+.ra-help { margin: 0; padding-left: 20px; font-size: var(--fs-ui); line-height: 1.6;
+           color: var(--ink); }
+.ra-help li { margin-bottom: var(--s1); }
+
+/* --- Section heading --- */
+.ra-section { display: flex; align-items: baseline; justify-content: space-between;
+              gap: var(--s3); flex-wrap: wrap; margin: var(--s6) 0 var(--s3) 0; }
+.ra-section h2 {
+    font-family: var(--font-serif);
+    font-size: var(--fs-section);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 0;
+    padding: 0;
+}
+.ra-section-meta { font-size: var(--fs-meta); color: var(--muted); }
 
 /* --- Card --- */
 .ra-card {
-    background: %(card_bg)s;
-    border: 1px solid %(border)s;
-    border-radius: 4px;
-    padding: 22px 24px;
-    margin-bottom: 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r2);
+    padding: var(--s5);
+    margin-bottom: var(--s5);
 }
 .ra-card h3 {
-    font-size: 15px;
-    font-weight: 700;
-    color: %(text_primary)s;
-    margin: 0 0 12px 0;
-    padding: 0 0 12px 0;
-    border-bottom: 1px solid %(border)s;
+    font-family: var(--font-serif);
+    font-size: var(--fs-card);
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 var(--s2) 0;
+    padding: 0;
 }
-.ra-card p {
-    font-size: 14px;
-    line-height: 1.6;
-    color: %(text_primary)s;
-    margin: 0;
-}
+.ra-card p { font-size: var(--fs-ui); line-height: 1.6; color: var(--ink); margin: 0; }
 
-/* --- KPI tile --- */
+/* --- KPI tile: the label carries the meaning, the value stays modest --- */
 .ra-kpi {
-    background: %(card_bg)s;
-    border: 1px solid %(border)s;
-    border-left: 3px solid %(primary)s;
-    border-radius: 4px;
-    padding: 18px 20px;
-    margin-bottom: 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r2);
+    padding: var(--s3) var(--s4);
+    margin-bottom: var(--s4);
 }
-.ra-kpi.variant-success { border-left-color: %(success)s; }
-.ra-kpi.variant-danger  { border-left-color: %(danger)s; }
-.ra-kpi.variant-warning { border-left-color: %(warning)s; }
+.ra-kpi.variant-success { border-left: 3px solid var(--success); }
+.ra-kpi.variant-danger  { border-left: 3px solid var(--error); }
+.ra-kpi.variant-warning { border-left: 3px solid var(--warning); }
 .ra-kpi-label {
-    font-size: 10.5px;
+    font-size: var(--fs-label);
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: %(text_secondary)s;
-    margin-bottom: 6px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: var(--s1);
 }
 .ra-kpi-value {
-    font-size: clamp(19px, 2.1vw, 30px);
-    font-weight: 700;
-    color: %(text_primary)s;
-    line-height: 1.15;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.25;
     overflow-wrap: anywhere;
 }
+.ra-kpi-note { font-size: var(--fs-meta); color: var(--muted); margin-top: var(--s1); }
+
+/* --- Stat strip: a quiet row of label and value pairs --- */
+.ra-stats { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6);
+            padding: var(--s3) 0; margin-bottom: var(--s4);
+            border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ra-stat { display: flex; flex-direction: column; min-width: 8rem; }
+.ra-stat-label { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
+                 letter-spacing: 0.06em; color: var(--muted); }
+.ra-stat-value { font-size: var(--fs-ui); font-weight: 600; color: var(--ink); }
 
 /* --- Amounts: tabular figures, right aligned --- */
 .ra-amount {
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     text-align: right;
 }
 .ra-kpi-value.ra-amount { text-align: left; }
 
-/* --- Info box --- */
-.ra-info {
-    font-size: 14px;
+/* --- Notice: info, success, warning, error; the text carries the meaning --- */
+.ra-notice, .ra-info {
+    font-size: var(--fs-ui);
     line-height: 1.6;
-    color: %(text_secondary)s;
-    background: %(bg)s;
-    border-left: 3px solid %(primary_light)s;
-    border-radius: 0 4px 4px 0;
-    padding: 14px 20px;
-    margin-bottom: 24px;
+    color: var(--ink);
+    background: var(--blue-bg);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 var(--r1) var(--r1) 0;
+    padding: var(--s3) var(--s4);
+    margin-bottom: var(--s5);
 }
-.ra-info strong { color: %(text_primary)s; }
+.ra-notice.success { background: var(--success-bg); border-left-color: var(--success); }
+.ra-notice.warning { background: var(--warning-bg); border-left-color: var(--warning); }
+.ra-notice.error { background: var(--error-bg); border-left-color: var(--error); }
+.ra-notice a, .ra-info a { color: var(--blue); }
 
-/* --- Lesson text and muted notes --- */
-.ra-lesson-text {
-    font-size: 16px;
-    line-height: 1.65;
-    color: %(text_primary)s;
-    max-width: 72ch;
-    margin: 0 0 0.5rem 0;
+/* --- Status mark: a CSS shape beside a word, never colour alone --- */
+.ra-status { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-meta);
+             color: var(--ink); white-space: nowrap; }
+.ra-status-shape { width: 10px; height: 10px; flex: none; border-radius: 50%;
+                   box-sizing: border-box; }
+.ra-status.done .ra-status-shape { background: var(--success); }
+.ra-status.active .ra-status-shape {
+    border: 2px solid var(--blue);
+    background: linear-gradient(90deg, var(--blue) 50%, transparent 50%);
 }
-.ra-muted { font-size: 13px; color: %(text_secondary)s; }
+.ra-status.open .ra-status-shape { border: 2px solid var(--control-line); }
+.ra-status.due .ra-status-shape { background: var(--warning); border-radius: 2px;
+                                  transform: rotate(45deg); width: 9px; height: 9px; }
+.ra-status.error .ra-status-shape { background: var(--error); border-radius: 2px; }
+
+/* --- Progress bar: text and role="progressbar" with values --- */
+.ra-progress { margin: 0 0 var(--s3) 0; }
+.ra-progress-head { display: flex; justify-content: space-between; gap: var(--s3);
+                    font-size: var(--fs-meta); margin-bottom: var(--s1); }
+.ra-progress-label { color: var(--ink); }
+.ra-progress-count { color: var(--muted); white-space: nowrap;
+                     font-variant-numeric: tabular-nums; }
+.ra-progress-track { height: 8px; background: var(--line); border-radius: 4px;
+                     overflow: hidden; }
+.ra-progress-fill { height: 100%; background: var(--blue); border-radius: 4px; }
+
+/* --- Empty state --- */
+.ra-empty { border: 1px dashed var(--control-line); border-radius: var(--r2);
+            padding: var(--s5); margin-bottom: var(--s4); background: var(--panel); }
+.ra-empty h3 { font-family: var(--font-serif); font-size: var(--fs-card); font-weight: 600;
+               color: var(--ink); margin: 0 0 var(--s1) 0; padding: 0; }
+.ra-empty p { font-size: var(--fs-ui); color: var(--muted); margin: 0; }
+
+/* --- Reading text and muted notes --- */
+.ra-lesson-text {
+    font-family: var(--font-serif);
+    font-size: var(--fs-read);
+    line-height: 1.65;
+    color: var(--ink);
+    max-width: var(--read-width);
+    margin: 0 0 var(--s2) 0;
+}
+.ra-muted { font-size: var(--fs-meta); color: var(--muted); }
 
 /* --- Document (underlag) --- */
 .ra-doc {
-    background: %(card_bg)s;
-    border: 1px solid %(border)s;
-    border-radius: 4px;
-    padding: 20px 24px;
-    margin-bottom: 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r1);
+    padding: var(--s5);
+    margin-bottom: var(--s4);
+    box-shadow: var(--shadow);
 }
-.ra-doc-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ra-doc-head { display: flex; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; }
 .ra-doc-kind {
-    font-size: 10.5px;
+    font-size: var(--fs-label);
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: %(text_secondary)s;
+    letter-spacing: 0.06em;
+    color: var(--muted);
 }
-.ra-doc-title { font-size: 18px; font-weight: 700; color: %(text_primary)s; }
-.ra-doc-meta { font-size: 13px; color: %(text_secondary)s; text-align: right; }
-.ra-doc-text { font-size: 13px; color: %(text_secondary)s; margin: 12px 0 0 0; }
+.ra-doc-title { font-family: var(--font-serif); font-size: var(--fs-card); font-weight: 600;
+                color: var(--ink); }
+.ra-doc-meta { font-size: var(--fs-meta); color: var(--muted); text-align: right; }
+.ra-doc-text { font-size: var(--fs-meta); color: var(--muted); margin: var(--s3) 0 0 0; }
 
 /* --- Tables: verifikation, document rows, kontoutdrag --- */
-.ra-table { width: 100%%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+.ra-table { width: 100%; border-collapse: collapse; margin-top: var(--s3);
+            font-size: 14px; }
 .ra-table th {
     text-align: left;
-    font-size: 10.5px;
+    font-size: var(--fs-label);
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: %(text_secondary)s;
-    border-bottom: 1px solid %(border)s;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--control-line);
     padding: 6px 8px;
 }
-.ra-table td { padding: 6px 8px; border-bottom: 1px solid %(border)s; color: %(text_primary)s; }
+.ra-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--ink); }
 .ra-table th.ra-amount, .ra-table td.ra-amount { text-align: right; white-space: nowrap; }
-.ra-table tr.ra-total td { font-weight: 600; border-bottom: none; }
-.ra-hidden-amount { color: %(warning)s; font-weight: 600; }
+.ra-table tr.ra-total td { font-weight: 600; border-top: 1px solid var(--ink);
+                           border-bottom: none; }
+.ra-hidden-amount { color: var(--warning); font-weight: 600; }
 
 /* --- Balance indicator: colour always with text and a sign --- */
 .ra-balance {
-    font-size: 13px;
+    font-size: var(--fs-meta);
     font-weight: 600;
-    padding: 8px 12px;
-    border-radius: 4px;
-    margin: 8px 0 16px 0;
-    border-left: 3px solid;
+    padding: var(--s2) var(--s3);
+    border-radius: 0 var(--r1) var(--r1) 0;
+    margin: var(--s2) 0 var(--s4) 0;
+    border-left: 3px solid var(--control-line);
+    color: var(--muted);
+    background: var(--bg);
 }
-.ra-balance { color: %(text_secondary)s; border-color: %(border)s; background: %(bg)s; }
-.ra-balance.ok { color: %(success)s; border-color: %(success)s; background: #ECFDF5; }
-.ra-balance.off { color: %(danger)s; border-color: %(danger)s; background: #FEF2F2; }
+.ra-balance.ok { color: var(--success); border-color: var(--success);
+                 background: var(--success-bg); }
+.ra-balance.off { color: var(--error); border-color: var(--error); background: var(--error-bg); }
 
 /* --- Row reasons under a worked example --- */
-.ra-reasons { margin: 4px 0 12px 0; padding-left: 20px; font-size: 15px; line-height: 1.6;
-              color: %(text_primary)s; }
+.ra-reasons { margin: var(--s1) 0 var(--s3) 0; padding-left: 20px; font-size: var(--fs-ui);
+              line-height: 1.6; color: var(--ink); }
 .ra-reasons li { margin-bottom: 6px; }
-.ra-form-row { font-size: 15px; font-variant-numeric: tabular-nums; }
+.ra-form-row { font-size: var(--fs-ui); font-variant-numeric: tabular-nums; }
 
 /* --- T-konton: debet left, kredit right --- */
-.ra-t-grid { display: flex; flex-wrap: wrap; gap: 16px 24px; margin: 12px 0 16px 0; }
+.ra-t-grid { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s5);
+             margin: var(--s3) 0 var(--s4) 0; }
 .ra-t { flex: 1 1 220px; max-width: 320px; font-size: 14px; }
 .ra-t-title {
-    text-align: center; font-weight: 600; padding-bottom: 4px;
-    border-bottom: 2px solid %(text_primary)s; color: %(text_primary)s;
+    text-align: center; font-weight: 600; padding-bottom: var(--s1);
+    border-bottom: 2px solid var(--ink); color: var(--ink);
 }
 .ra-t-body { display: flex; min-height: 48px; }
-.ra-t-side { flex: 1; padding: 4px 8px; }
-.ra-t-right { border-left: 2px solid %(text_primary)s; }
-.ra-t-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px;
-              color: %(text_secondary)s; }
+.ra-t-side { flex: 1; padding: var(--s1) var(--s2); }
+.ra-t-right { border-left: 2px solid var(--ink); }
+.ra-t-label { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em;
+              color: var(--muted); }
 .ra-t-right .ra-t-label { text-align: right; }
-.ra-t-amount { text-align: right; white-space: nowrap; font-family: 'IBM Plex Mono', monospace;
-               color: %(text_primary)s; }
-.ra-t-sum { border-top: 1px solid %(border)s; font-weight: 600; margin-top: 2px; }
+.ra-t-amount { text-align: right; white-space: nowrap; font-family: var(--font-mono);
+               color: var(--ink); }
+.ra-t-sum { border-top: 1px solid var(--line); font-weight: 600; margin-top: 2px; }
 
 /* --- Feedback panel: five parts in fixed order --- */
 .ra-feedback {
-    background: %(card_bg)s;
-    border: 1px solid %(border)s;
-    border-left: 3px solid %(danger)s;
-    border-radius: 4px;
-    padding: 18px 22px;
-    margin: 16px 0 24px 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--error);
+    border-radius: 0 var(--r2) var(--r2) 0;
+    padding: var(--s4) var(--s5);
+    margin: var(--s4) 0 var(--s5) 0;
 }
-.ra-feedback.correct { border-left-color: %(success)s; }
-.ra-feedback-heading { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
-.ra-feedback.correct .ra-feedback-heading { color: %(success)s; }
-.ra-feedback.wrong .ra-feedback-heading { color: %(danger)s; }
-.ra-feedback-part { margin-top: 14px; }
+.ra-feedback.correct { border-left-color: var(--success); }
+.ra-feedback-heading { font-family: var(--font-serif); font-size: var(--fs-card);
+                       font-weight: 600; margin-bottom: var(--s2); }
+.ra-feedback.correct .ra-feedback-heading { color: var(--success); }
+.ra-feedback.wrong .ra-feedback-heading { color: var(--error); }
+.ra-feedback-part { margin-top: var(--s3); }
 .ra-feedback-label {
-    font-size: 10.5px;
+    font-size: var(--fs-label);
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: %(text_secondary)s;
-    margin-bottom: 4px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: var(--s1);
 }
-.ra-feedback p { font-size: 14px; line-height: 1.6; color: %(text_primary)s; margin: 0; }
-.ra-feedback a { color: %(primary)s; }
+.ra-feedback p { font-size: var(--fs-ui); line-height: 1.6; color: var(--ink); margin: 0; }
+.ra-feedback a { color: var(--blue); }
 
 /* --- AI text: labelled, below the built in feedback --- */
 .ra-ai {
-    background: %(card_bg)s;
-    border: 1px solid %(border)s;
-    border-left: 3px solid %(primary_light)s;
-    border-radius: 4px;
-    padding: 14px 18px;
-    margin: 8px 0 16px 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 var(--r1) var(--r1) 0;
+    padding: var(--s3) var(--s4);
+    margin: var(--s2) 0 var(--s4) 0;
 }
-.ra-ai p { font-size: 14px; line-height: 1.6; color: %(text_primary)s; margin: 0 0 8px 0; }
-.ra-ai p.ra-ai-label { font-size: 12px; color: %(text_secondary)s; margin: 8px 0 0 0; }
-.ra-ai-question { font-size: 14px; color: %(text_secondary)s; margin: 8px 0 4px 0; }
+.ra-ai p { font-size: var(--fs-ui); line-height: 1.6; color: var(--ink); margin: 0 0 var(--s2) 0; }
+.ra-ai p.ra-ai-label { font-size: var(--fs-label); color: var(--muted); margin: var(--s2) 0 0 0; }
+.ra-ai-question { font-size: 14px; color: var(--muted); margin: var(--s2) 0 var(--s1) 0; }
+
+/* ==== Streamlit internals ================================================
+   These rules target Streamlit's own markup (data-testid attributes) and can
+   break when Streamlit changes. Streamlit is pinned to 1.68 for this reason;
+   check every page after an upgrade.
+   ========================================================================= */
+[data-testid="stMainBlockContainer"] { padding: var(--s6) var(--s6) var(--s7) var(--s6);
+                                       max-width: 1200px; }
+@media (max-width: 767.98px) {
+    [data-testid="stMainBlockContainer"] { padding: var(--s5) var(--s4) var(--s6) var(--s4); }
+}
+
+/* Inputs need a 3 to 1 edge (WCAG 1.4.11); config.toml's borderColor is the light line
+   that cards and containers use. */
+[data-baseweb="input"], [data-baseweb="select"] > div, [data-baseweb="textarea"],
+[data-testid="stNumberInputContainer"] { border-color: var(--control-line) !important; }
+[data-testid="stCheckbox"] label:not([data-selected]) > span + div,
+[data-testid="stRadioOption"]:not([data-selected]) > span + div {
+    border-color: var(--control-line) !important;
+}
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:not([data-selected]) > span + div {
+    border-color: var(--sidebar-muted) !important;
+}
+[data-testid="stSidebar"] [data-baseweb="input"],
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    border-color: var(--sidebar-muted) !important;
+}
+
+/* Sidebar: wordmark, group labels, active page, footer */
+[data-testid="stSidebar"] :focus-visible { outline-color: var(--sidebar-ink); }
+[data-testid="stSidebarHeader"]::before {
+    content: "Redovisningsakademin";
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--sidebar-ink);
+    align-self: center;
+    margin-right: auto;
+}
+[data-testid="stNavSectionHeader"] { margin-top: var(--s4); }
+[data-testid="stSidebarNavSeparator"] { display: none; }
+[data-testid="stNavSectionHeader"] p {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sidebar-muted);
+}
+[data-testid="stSidebarNavLink"] {
+    border-left: 3px solid transparent;
+    border-radius: 0 var(--r1) var(--r1) 0;
+}
+[data-testid="stSidebarNavLink"]:hover { background: var(--sidebar-active); }
+[data-testid="stSidebarNavLink"][aria-current="page"] {
+    background: var(--sidebar-active);
+    border-left-color: var(--sidebar-ink);
+}
+[data-testid="stSidebarNavLink"][aria-current="page"] p { font-weight: 600; }
+[data-testid="stSidebarUserContent"] {
+    border-top: 1px solid var(--sidebar-line);
+    margin-top: var(--s3);
+    padding-top: var(--s4);
+}
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sidebar-muted);
+}
+.ra-sidebar-links { font-size: var(--fs-meta); color: var(--sidebar-muted); margin: 0; }
+.ra-sidebar-links a { color: var(--sidebar-ink); text-decoration: underline;
+                      text-underline-offset: 2px; }
+
+/* --- Print: content only, black on white --- */
+@media print {
+    [data-testid="stSidebar"], [data-testid="stHeader"], [data-testid="stToolbar"],
+    [data-testid="stButton"], [data-testid="stPageLink"], [data-testid="stLinkButton"],
+    [data-testid="stExpander"] { display: none !important; }
+    [data-testid="stApp"], [data-testid="stMain"] { background: white !important; }
+    [data-testid="stMainBlockContainer"] { padding: 0 !important; max-width: none !important; }
+    .ra-doc, .ra-table, .ra-table td, .ra-table th, .ra-t, .ra-t-title, .ra-t-amount {
+        color: black !important;
+        background: white !important;
+        box-shadow: none !important;
+    }
+    .ra-table, .ra-doc, .ra-t { break-inside: avoid; }
+}
 """
-    % COLORS
-)
 
 
 def apply_theme() -> None:
-    """Inject fonts and global CSS. Call right after st.set_page_config()."""
-    st.html(f"<style>{FONT_CSS}{GLOBAL_CSS}</style>")
+    """Inject fonts, tokens and global CSS. Call right after st.set_page_config()."""
+    st.html(f"<style>{FONT_CSS}{ROOT_CSS}{GLOBAL_CSS}</style>")
+
+
+def page_header(eyebrow: str, title: str, lead: str = "",
+                help_points: Sequence[str] = ()) -> None:
+    """Page header: eyebrow, serif title, a lead of at most two lines and, on pages
+    whose controls need it, a collapsed "Så använder du sidan" with a few points."""
+    lead_html = f'<div class="ra-lead">{escape(lead)}</div>' if lead else ""
+    st.html(
+        f'<div class="ra-header">'
+        f'<div class="ra-eyebrow">{escape(eyebrow)}</div>'
+        f"<h1>{escape(title)}</h1>{lead_html}</div>"
+    )
+    if help_points:
+        with st.expander(t("Så använder du sidan")):
+            items = "".join(f"<li>{escape(point)}</li>" for point in help_points)
+            st.html(f'<ul class="ra-help">{items}</ul>')
 
 
 def page_title(eyebrow: str, title: str, subtitle: str = "") -> None:
-    """Page header: small eyebrow label, title and optional subtitle."""
-    sub_html = f'<div class="ra-subtitle">{escape(subtitle)}</div>' if subtitle else ""
-    st.html(
-        f'<div class="ra-page-title">'
-        f'<div class="ra-eyebrow">{escape(eyebrow)}</div>'
-        f"<h1>{escape(title)}</h1>{sub_html}</div>"
-    )
+    """The earlier name of page_header, kept while the pages move over."""
+    page_header(eyebrow, title, subtitle)
+
+
+def section_heading(title: str, meta: str = "") -> None:
+    """Second level heading in serif, with an optional muted note on the right."""
+    meta_html = f'<span class="ra-section-meta">{escape(meta)}</span>' if meta else ""
+    st.html(f'<div class="ra-section"><h2>{escape(title)}</h2>{meta_html}</div>')
+
+
+def panel(key: str | None = None) -> DeltaGenerator:
+    """A bordered region for one part of a workspace; use it as a context manager."""
+    return st.container(border=True, key=key)
 
 
 def card(title: str, body: str) -> None:
@@ -314,23 +528,53 @@ def card(title: str, body: str) -> None:
     st.html(f'<div class="ra-card"><h3>{escape(title)}</h3><p>{escape(body)}</p></div>')
 
 
-def kpi_tile(label: str, value: str, variant: str = "default", amount: bool = False) -> None:
-    """Key figure tile with a coloured left border.
-
-    The label always carries the meaning, so colour is never the only signal.
-    Set ``amount`` for money so the value uses the tabular font.
-    """
+def kpi_tile(label: str, value: str, variant: str = "default", amount: bool = False,
+             note: str = "") -> None:
+    """Key figure tile. The label always carries the meaning, so colour is never the only
+    signal; a variant adds a coloured left border. Set ``amount`` for money so the value
+    uses the tabular font."""
     if variant not in KPI_VARIANTS:
         raise ValueError(f"Unknown KPI variant: {variant}")
     variant_class = f" variant-{variant}" if variant != "default" else ""
     value_class = "ra-kpi-value ra-amount" if amount else "ra-kpi-value"
+    note_html = f'<div class="ra-kpi-note">{escape(note)}</div>' if note else ""
     st.html(
         f'<div class="ra-kpi{variant_class}">'
         f'<div class="ra-kpi-label">{escape(label)}</div>'
-        f'<div class="{value_class}">{escape(value)}</div></div>'
+        f'<div class="{value_class}">{escape(value)}</div>{note_html}</div>'
     )
 
 
+def stat_strip(items: Sequence[tuple[str, str]]) -> None:
+    """A compact row of label and value pairs, for counts that should not shout."""
+    cells = "".join(
+        f'<div class="ra-stat"><span class="ra-stat-label">{escape(label)}</span>'
+        f'<span class="ra-stat-value">{escape(value)}</span></div>'
+        for label, value in items)
+    st.html(f'<div class="ra-stats">{cells}</div>')
+
+
+def notice(kind: str, text: str) -> None:
+    """A tinted box for context (info), a done step (success), something missing
+    (warning) or a real error (error). The text says which; colour only supports it."""
+    if kind not in NOTICE_KINDS:
+        raise ValueError(f"Unknown notice kind: {kind}")
+    st.html(f'<div class="ra-notice {kind}">{escape(text)}</div>')
+
+
 def info_box(text: str) -> None:
-    """Muted box with a blue left border for context and hints."""
-    st.html(f'<div class="ra-info">{escape(text)}</div>')
+    """The earlier name of notice("info", ...), kept while the pages move over."""
+    notice("info", text)
+
+
+def status_mark_html(kind: str, text: str) -> str:
+    """A small CSS shape beside a word, as HTML to place inside other markup."""
+    if kind not in STATUS_KINDS:
+        raise ValueError(f"Unknown status kind: {kind}")
+    return (f'<span class="ra-status {kind}"><span class="ra-status-shape" '
+            f'aria-hidden="true"></span>{escape(text)}</span>')
+
+
+def status_mark(kind: str, text: str) -> None:
+    """A status mark on its own line."""
+    st.html(status_mark_html(kind, text))

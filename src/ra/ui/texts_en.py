@@ -9,6 +9,10 @@ EN: dict[str, str] = {
     # Sidebar
     "Språk": "Language",
     "Rapportera fel": "Report an error",
+    # Shared components
+    "Så använder du sidan": "How to use this page",
+    "Avbryt": "Cancel",
+    "{0} av {1}": "{0} of {1}",
     # Navigation groups and pages
     "Hem": "Home",
     "Lär": "Learn",

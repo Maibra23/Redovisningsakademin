@@ -39,6 +39,3 @@ select = ["E", "W", "F", "I", "B", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
-[tool.ruff.lint.per-file-ignores]
-# GLOBAL_CSS uses % interpolation against COLORS so CSS braces stay unescaped.
-"src/ra/ui/theme.py" = ["UP031"]

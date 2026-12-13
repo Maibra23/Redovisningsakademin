@@ -270,9 +270,9 @@ redovisningsakademin/
             paths.py                content folder and local database: environment, then working directory
             ui/
                 pages/
-                components/
+                components/             shared parts: verifikation, underlag, feedback, states, progress bar
                 navigation.py           grouped st.navigation and sidebar links
-                theme.py
+                theme.py                design tokens, global CSS and layout primitives; palette mirrored in config.toml
                 i18n.py                 t() and the language switch
                 texts_en.py             English interface texts
     static/
