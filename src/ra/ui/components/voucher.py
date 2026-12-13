@@ -56,6 +56,16 @@ def voucher_table_html(view: VoucherView, with_balance: bool = False) -> str:
     return table + (balance_html(view) if with_balance else "")
 
 
+def grid_totals_html(view: VoucherView) -> str:
+    """Summa debet and summa kredit as a footer row in the grid's column proportions."""
+    if not view.rows:
+        return ""
+    return (f'<div class="ra-grid-totals"><span></span>'
+            f'<span class="ra-grid-totals-label">{escape(t("Summa"))}</span>'
+            f'<span class="ra-amount">{escape(view.total_debet)}</span>'
+            f'<span class="ra-amount">{escape(view.total_kredit)}</span></div>')
+
+
 def voucher_table(view: VoucherView, with_balance: bool = False) -> None:
     st.html(voucher_table_html(view, with_balance))
 
@@ -80,7 +90,12 @@ def voucher_grid(key: str, options: Sequence[AccountOption]) -> list[RowInput]:
                     format_func=lambda m: t(MODE_LABELS[m]), on_change=_remember_mode,
                     args=(mode_key,))
     rows = _form_rows(key, options) if mode == FORM else _grid_rows(key, options)
-    st.html(balance_html(practice.totals(rows)))
+    totals = practice.totals(rows)
+    footer = grid_totals_html(totals) if mode == GRID else ""
+    st.html(footer + balance_html(totals))
+    if mode == GRID:
+        st.caption(t("Markera en cell och tryck Enter för att skriva. Skriv kontonumret för att "
+                     "hitta kontot. Lägg till rader med plustecknet."))
     return rows
 
 
@@ -149,14 +164,11 @@ def _grid_rows(key: str, options: Sequence[AccountOption]) -> list[RowInput]:
                 help=t("Skriv kontonummer eller kontonamn för att söka.")),
             "debet": st.column_config.TextColumn(
                 t("Debet"), help=t("Belopp i kronor, till exempel 1 250,50."),
-                alignment="right"),
+                alignment="right", width="medium"),
             "kredit": st.column_config.TextColumn(
                 t("Kredit"), help=t("Belopp i kronor, till exempel 1 250,50."),
-                alignment="right"),
+                alignment="right", width="medium"),
         },
     )
-    rows = [RowInput(_text(r.get("konto")) or None, _text(r.get("debet")), _text(r.get("kredit")))
+    return [RowInput(_text(r.get("konto")) or None, _text(r.get("debet")), _text(r.get("kredit")))
             for r in edited]
-    st.caption(t("Markera en cell och tryck Enter för att skriva. Skriv kontonumret för att "
-                 "hitta kontot. Lägg till rader med plustecknet."))
-    return rows

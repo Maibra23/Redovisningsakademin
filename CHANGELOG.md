@@ -4,6 +4,13 @@ Notable changes, newest first, grouped by day and task.
 
 ## Unreleased (version 1.1)
 
+### Interface redesign, phase 3: learning experience (U3.1 to U3.7)
+
+Changed
+* Exercise workspace: every exercise (Övningar, lessons, Repetition, Dagens utmaning, and the items of Prov and Placeringstest) has the same fixed regions: Uppgift in the reading font, the underlag, Ditt svar, then the tip and the buttons, and Återkoppling. The verifikation grid has a totals row under the debet and kredit columns, sized like the grid's own columns, with the balance indicator under it; the grid's help text moved below the totals (U3.4).
+* Övningar shows the skill's state, share right and next repetition as one quiet strip instead of three large tiles above the exercise (U3.4).
+* Feedback panel: the heading is larger, "Vad som blev fel" weighs most, "Rätt hantering" sits in its own box, the rule is a gold rule reference with a link to the source, and the tip is quiet. The five parts and their order are unchanged (U3.5).
+
 ### Interface redesign, phase 2: navigation and Översikt (U2.1 to U2.3)
 
 Changed

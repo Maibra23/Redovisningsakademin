@@ -1,4 +1,5 @@
-"""One exercise instance: instruction, underlag, answer widget, tip, buttons and feedback.
+"""One exercise instance in a workspace with fixed regions: the task, the underlag, the
+answer, then the tip and the buttons, and the feedback.
 
 Shared by Övningar, the Gör and Kontroll steps of a lesson, and Repetition.
 Layout and widgets only; grading happens in services.practice. The result
@@ -8,6 +9,7 @@ of the latest answer is kept in session state under the instance key
 
 import uuid
 from collections.abc import Callable
+from html import escape
 
 import streamlit as st
 
@@ -26,6 +28,7 @@ from ra.ui.components.tutor import state_key, tutor_controls
 from ra.ui.components.voucher import voucher_grid, voucher_table
 from ra.ui.i18n import t
 from ra.ui.labels import PROBLEM_TEXTS
+from ra.ui.theme import region_label
 
 RESULT_PREFIX = "resultat_"
 STORY_LABEL = ("Sammanhanget i underlaget är skrivet av AI. Belopp och konton kommer från "
@@ -154,11 +157,14 @@ def exercise_question(view: ExerciseView) -> object:
 
     Also used alone by Prov, where there are no tips, buttons or feedback per item.
     """
-    st.write(view.instruction or t(DEFAULT_INSTRUCTIONS[view.typ]))
+    region_label(t("Uppgift"))
+    instruction = view.instruction or t(DEFAULT_INSTRUCTIONS[view.typ])
+    st.html(f'<p class="ra-task">{escape(instruction)}</p>')
     if view.document:
         document_viewer(view.document)
         if view.story_by_ai:
             st.caption(t(STORY_LABEL))
+    region_label(t("Ditt svar"))
     return ANSWER_WIDGETS[view.typ](view, instance_key(view))
 
 
@@ -192,6 +198,7 @@ def exercise_body(learner_id: uuid.UUID, view: ExerciseView, lang: str, *, hints
                            icon=":material/auto_awesome:", on_click=on_scenario)
     stored = st.session_state.get(result_key)
     if stored is not None:
+        region_label(t("Återkoppling"))
         show_result(stored, view, lang)
         email = report.mailto("övning", view.exercise_id, view.seed)
         if email is not None:

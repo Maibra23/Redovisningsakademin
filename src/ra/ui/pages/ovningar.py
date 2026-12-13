@@ -15,14 +15,12 @@ from ra.services.views import ExerciseView, SkillView
 from ra.ui.components.exercise import exercise_body, forget_instance
 from ra.ui.i18n import get_lang, t
 from ra.ui.labels import STATE_NAMES
-from ra.ui.theme import info_box, kpi_tile, page_title
+from ra.ui.theme import info_box, page_title, stat_strip
 
 CURRENT_KEY = "ovning_aktuell"
 SKILL_KEY = "ovning_kompetens"
 
 DIFFICULTY_NAMES = {"grund": "Grund", "medel": "Medel", "avancerad": "Avancerad"}
-STATE_VARIANTS = {"ej_paborjad": "default", "ovar": "warning", "kompetent": "success",
-                  "befast": "success"}
 
 
 def _new_exercise(learner_id: uuid.UUID, skill_id: str, difficulty: str, lang: str) -> None:
@@ -54,17 +52,13 @@ def _current(learner_id: uuid.UUID, skill_id: str, difficulty: str,
     return practice.exercise_view(lang, current["exercise_id"], current["seed"])
 
 
-def _skill_tiles(view: SkillView) -> None:
-    state, recent, due = st.columns(3)
-    with state:
-        kpi_tile(t("Din nivå"), t(STATE_NAMES[view.state.value]),
-                 STATE_VARIANTS[view.state.value])
-    with recent:
-        share = (t("{0} % av {1} försök", view.recent_percent, view.total)
-                 if view.recent_percent is not None else t("Inga försök ännu"))
-        kpi_tile(t("Rätt bland de senaste"), share)
-    with due:
-        kpi_tile(t("Nästa repetition"), view.due_on or t("Inte planerad"))
+def _skill_status(view: SkillView) -> None:
+    """The skill's state as a quiet strip, so the exercise stays the main thing."""
+    share = (t("{0} % av {1} försök", view.recent_percent, view.total)
+             if view.recent_percent is not None else t("Inga försök ännu"))
+    stat_strip(((t("Din nivå"), t(STATE_NAMES[view.state.value])),
+                (t("Rätt bland de senaste"), share),
+                (t("Nästa repetition"), view.due_on or t("Inte planerad"))))
 
 
 @st.fragment
@@ -79,7 +73,7 @@ def _exercise(learner_id: uuid.UUID, skill_id: str, difficulty: str, lang: str) 
                   on_new=partial(_new_exercise, learner_id, skill_id, difficulty, lang),
                   on_scenario=partial(_new_scenario, lang) if story else None)
     with tiles:
-        _skill_tiles(practice.skill_view(learner_id, skill_id, lang))
+        _skill_status(practice.skill_view(learner_id, skill_id, lang))
 
 
 def render() -> None:

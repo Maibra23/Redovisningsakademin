@@ -242,8 +242,7 @@ div[data-testid="stDecoration"] {display: none;}
 
 /* --- Stat strip: a quiet row of label and value pairs --- */
 .ra-stats { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6);
-            padding: var(--s3) 0; margin-bottom: var(--s4);
-            border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+            padding: var(--s3) 0; border-top: 1px solid var(--line); }
 .ra-stat { display: flex; flex-direction: column; min-width: 8rem; }
 .ra-stat-label { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
                  letter-spacing: 0.06em; color: var(--muted); }
@@ -396,7 +395,41 @@ div[data-testid="stDecoration"] {display: none;}
                color: var(--ink); }
 .ra-t-sum { border-top: 1px solid var(--line); font-weight: 600; margin-top: 2px; }
 
-/* --- Feedback panel: five parts in fixed order --- */
+/* --- Exercise workspace: task, source, answer, support, actions, feedback --- */
+.ra-region {
+    font-size: var(--fs-label);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: var(--s3);
+    margin-top: var(--s3);
+}
+.ra-task { font-family: var(--font-serif); font-size: var(--fs-read); line-height: 1.6;
+           color: var(--ink); max-width: var(--read-width); margin: 0; }
+
+/* --- Totals footer under the verifikation grid. The grid gives the row marker 34px,
+   konto 400px and debet and kredit 200px each, and shares the extra width equally, so
+   the footer's columns follow the same rule. On a phone the grid scrolls sideways and
+   the footer is hidden; the balance sentence below still states both totals. --- */
+.ra-grid-totals { display: grid;
+                  grid-template-columns: 34px calc(400px + (100% - 834px) / 3) 1fr 1fr;
+                  border: 1px solid var(--line); border-top: 2px solid var(--ink);
+                  background: var(--panel); font-size: 14px; margin-top: -8px; }
+.ra-grid-totals > span { padding: 6px 8px; }
+.ra-grid-totals .ra-grid-totals-label { font-weight: 600; color: var(--ink); }
+.ra-grid-totals .ra-amount { font-weight: 600; color: var(--ink); white-space: nowrap; }
+@media (max-width: 767.98px) { .ra-grid-totals { display: none; } }
+
+/* --- Rule reference: gold means a rule or legal reference, and nothing else --- */
+.ra-rule { border-left: 3px solid var(--gold); background: var(--panel);
+           padding: var(--s2) var(--s3); border-radius: 0 var(--r1) var(--r1) 0; }
+.ra-rule-ref { color: var(--gold-text); font-weight: 600; margin-right: 6px; }
+.ra-rule-title { color: var(--ink); }
+.ra-rule a { color: var(--blue); font-size: var(--fs-meta); margin-left: 6px; }
+
+/* --- Feedback panel: five parts in fixed order, the first two weigh most --- */
 .ra-feedback {
     background: var(--panel);
     border: 1px solid var(--line);
@@ -406,11 +439,16 @@ div[data-testid="stDecoration"] {display: none;}
     margin: var(--s4) 0 var(--s5) 0;
 }
 .ra-feedback.correct { border-left-color: var(--success); }
-.ra-feedback-heading { font-family: var(--font-serif); font-size: var(--fs-card);
+.ra-feedback-heading { font-family: var(--font-serif); font-size: var(--fs-section);
                        font-weight: 600; margin-bottom: var(--s2); }
 .ra-feedback.correct .ra-feedback-heading { color: var(--success); }
 .ra-feedback.wrong .ra-feedback-heading { color: var(--error); }
 .ra-feedback-part { margin-top: var(--s3); }
+.ra-feedback-part.lead .ra-feedback-label { color: var(--ink); }
+.ra-feedback-part.lead p { font-size: 16px; font-weight: 600; }
+.ra-feedback-part.treatment { background: var(--bg); border-radius: var(--r1);
+                              padding: var(--s3) var(--s4); }
+.ra-feedback-part.tip p { color: var(--muted); }
 .ra-feedback-label {
     font-size: var(--fs-label);
     font-weight: 600;
@@ -574,6 +612,11 @@ def section_heading(title: str, meta: str = "") -> None:
 def panel(key: str | None = None) -> DeltaGenerator:
     """A bordered region for one part of a workspace; use it as a context manager."""
     return st.container(border=True, key=key)
+
+
+def region_label(text: str) -> None:
+    """The small label over one region of a workspace, with a thin rule above it."""
+    st.html(f'<div class="ra-region">{escape(text)}</div>')
 
 
 def card(title: str, body: str) -> None:

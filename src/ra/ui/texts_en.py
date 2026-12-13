@@ -13,6 +13,8 @@ EN: dict[str, str] = {
     "Så använder du sidan": "How to use this page",
     "Avbryt": "Cancel",
     "{0} av {1}": "{0} of {1}",
+    "Uppgift": "Task",
+    "Återkoppling": "Feedback",
     # Navigation groups and pages
     "Lär": "Learn",
     "Praktik": "Practice",
