@@ -354,8 +354,7 @@ div[data-testid="stDecoration"] {display: none;}
 }
 .ra-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--ink); }
 .ra-table th.ra-amount, .ra-table td.ra-amount { text-align: right; white-space: nowrap; }
-.ra-table tr.ra-total td { font-weight: 600; border-top: 1px solid var(--ink);
-                           border-bottom: none; }
+.ra-table tr.ra-total td { font-weight: 600; border-bottom: none; }
 .ra-hidden-amount { color: var(--warning); font-weight: 600; }
 
 /* --- Balance indicator: colour always with text and a sign --- */
