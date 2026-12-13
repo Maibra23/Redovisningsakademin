@@ -7,6 +7,8 @@ Notable changes, newest first, grouped by day and task.
 ### Interface redesign, phase 2: navigation and Översikt (U2.1 to U2.3)
 
 Changed
+* Översikt for a new learner: one recommended way in as the page's only primary button, in a highlighted panel (the lesson the placeringstest suggested, otherwise the first lesson, which now opens directly); "Jag har erfarenhet" and the placeringstest as quieter links under "Andra vägar in"; Dagens utmaning as an optional row with a secondary button (U2.2).
+* Översikt for a returning learner: "Fortsätt där du slutade" with the recommended next step as the only primary button; four smaller key figures that sit two across on a phone instead of four stacked tiles; progress bars per module; the weakest skills with a bar for the share right and an "Öva" button each; and a 30 day calendar grid of activity, drawn in HTML instead of the Plotly bar chart, with a sentence giving active days, right and wrong answers. The grid's shading thresholds and the summary are counted in the page from the service's day rows; no service changed. On a phone the content now starts below Streamlit's fixed header instead of under it (U2.3).
 * Sidebar: the wordmark at the top, Översikt on its own without the "Hem" label, group labels in small capitals in a quieter colour, and the active page marked by a white bar, a lighter row and semibold text, styled on the `aria-current="page"` that Streamlit sets, so screen readers get it too. The footer starts with the language switch and ends with "Om appen och integritet" and the error report links as one text row instead of buttons (U2.1).
 
 Fixed

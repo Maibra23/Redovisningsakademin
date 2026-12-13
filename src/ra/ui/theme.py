@@ -42,6 +42,11 @@ TOKENS: dict[str, str] = {
     "sidebar-muted": "#94A3BB",
     "sidebar-active": "#16305A",
     "sidebar-line": "#2A4470",
+    # Activity heatmap: more answers, darker blue; the text summary carries the figures
+    "heat-0": "#E5E0D8",
+    "heat-1": "#C5D7E8",
+    "heat-2": "#7FA3C3",
+    "heat-3": "#2C5F8A",
     # Type
     "font-serif": '"Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif',
     "font-sans": '"Inter", system-ui, sans-serif',
@@ -198,6 +203,42 @@ div[data-testid="stDecoration"] {display: none;}
     overflow-wrap: anywhere;
 }
 .ra-kpi-note { font-size: var(--fs-meta); color: var(--muted); margin-top: var(--s1); }
+
+.ra-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3);
+              margin-bottom: var(--s3); }
+.ra-kpi-row .ra-kpi { margin-bottom: 0; }
+@media (max-width: 767.98px) {
+    .ra-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* --- Hero: the one recommended next step --- */
+.st-key-ra-hero { background: var(--panel); border-left: 3px solid var(--blue) !important;
+                  box-shadow: var(--shadow); }
+.ra-hero-label { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
+                 letter-spacing: 0.12em; color: var(--blue); margin-bottom: var(--s1); }
+.ra-hero h2 { font-family: var(--font-serif); font-size: var(--fs-section); font-weight: 600;
+              line-height: 1.3; color: var(--ink); margin: 0 0 var(--s2) 0; padding: 0; }
+.ra-hero p { font-size: 16px; line-height: 1.55; color: var(--ink); margin: 0;
+             max-width: var(--read-width); }
+
+/* --- Activity heatmap: weeks as columns, Monday at the top --- */
+.ra-heat { display: flex; flex-direction: column; gap: var(--s3); margin-bottom: var(--s4); }
+.ra-heat-grid { display: grid; grid-template-rows: repeat(7, 20px); grid-auto-flow: column;
+                grid-auto-columns: 20px; gap: 4px; }
+.ra-heat-cell { border-radius: 4px; background: var(--heat-0); position: relative;
+                width: 20px; height: 20px; }
+.ra-heat-cell.l1 { background: var(--heat-1); }
+.ra-heat-cell.l2 { background: var(--heat-2); }
+.ra-heat-cell.l3 { background: var(--heat-3); }
+.ra-heat-cell.pad { background: transparent; }
+.ra-heat-cell.wrong::after { content: ""; position: absolute; left: 6px; top: 6px;
+                             width: 8px; height: 8px; border-radius: 50%;
+                             background: var(--error); box-shadow: 0 0 0 2px var(--panel); }
+.ra-heat-summary { font-size: var(--fs-ui); color: var(--ink); margin: 0; }
+.ra-heat-legend { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap;
+                  font-size: var(--fs-meta); color: var(--muted); }
+.ra-heat-legend .ra-heat-cell { display: inline-block; flex: none; }
+.ra-heat-legend .ra-heat-gap { width: var(--s3); }
 
 /* --- Stat strip: a quiet row of label and value pairs --- */
 .ra-stats { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6);
@@ -400,10 +441,16 @@ div[data-testid="stDecoration"] {display: none;}
    break when Streamlit changes. Streamlit is pinned to 1.68 for this reason;
    check every page after an upgrade.
    ========================================================================= */
-[data-testid="stMainBlockContainer"] { padding: var(--s6) var(--s6) var(--s7) var(--s6);
-                                       max-width: 1200px; }
+/* The top padding clears Streamlit's fixed header (3.75rem), which holds the sidebar
+   button on a phone. */
+[data-testid="stMainBlockContainer"] {
+    padding: calc(3.75rem + var(--s2)) var(--s6) var(--s7) var(--s6);
+    max-width: 1200px;
+}
 @media (max-width: 767.98px) {
-    [data-testid="stMainBlockContainer"] { padding: var(--s5) var(--s4) var(--s6) var(--s4); }
+    [data-testid="stMainBlockContainer"] {
+        padding: calc(3.75rem + var(--s1)) var(--s4) var(--s6) var(--s4);
+    }
 }
 
 /* Inputs need a 3 to 1 edge (WCAG 1.4.11); config.toml's borderColor is the light line
@@ -535,21 +582,37 @@ def card(title: str, body: str) -> None:
     st.html(f'<div class="ra-card"><h3>{escape(title)}</h3><p>{escape(body)}</p></div>')
 
 
-def kpi_tile(label: str, value: str, variant: str = "default", amount: bool = False,
-             note: str = "") -> None:
-    """Key figure tile. The label always carries the meaning, so colour is never the only
-    signal; a variant adds a coloured left border. Set ``amount`` for money so the value
-    uses the tabular font."""
+def _kpi_html(label: str, value: str, variant: str = "default", amount: bool = False,
+              note: str = "") -> str:
     if variant not in KPI_VARIANTS:
         raise ValueError(f"Unknown KPI variant: {variant}")
     variant_class = f" variant-{variant}" if variant != "default" else ""
     value_class = "ra-kpi-value ra-amount" if amount else "ra-kpi-value"
     note_html = f'<div class="ra-kpi-note">{escape(note)}</div>' if note else ""
-    st.html(
-        f'<div class="ra-kpi{variant_class}">'
-        f'<div class="ra-kpi-label">{escape(label)}</div>'
-        f'<div class="{value_class}">{escape(value)}</div>{note_html}</div>'
-    )
+    return (f'<div class="ra-kpi{variant_class}">'
+            f'<div class="ra-kpi-label">{escape(label)}</div>'
+            f'<div class="{value_class}">{escape(value)}</div>{note_html}</div>')
+
+
+def kpi_tile(label: str, value: str, variant: str = "default", amount: bool = False,
+             note: str = "") -> None:
+    """Key figure tile. The label always carries the meaning, so colour is never the only
+    signal; a variant adds a coloured left border. Set ``amount`` for money so the value
+    uses the tabular font."""
+    st.html(_kpi_html(label, value, variant, amount, note))
+
+
+def kpi_row(tiles: Sequence[tuple[str, str, str]]) -> None:
+    """Key figure tiles (label, value, variant) in one grid: four across on a laptop and
+    two across on a phone, where separate columns would stack into a tall list."""
+    cells = "".join(_kpi_html(label, value, variant) for label, value, variant in tiles)
+    st.html(f'<div class="ra-kpi-row">{cells}</div>')
+
+
+def hero_text(label: str, title: str, text: str) -> None:
+    """The text of the one recommended next step; the page adds its primary button."""
+    st.html(f'<div class="ra-hero"><div class="ra-hero-label">{escape(label)}</div>'
+            f"<h2>{escape(title)}</h2><p>{escape(text)}</p></div>")
 
 
 def stat_strip(items: Sequence[tuple[str, str]]) -> None:

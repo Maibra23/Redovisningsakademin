@@ -14,7 +14,6 @@ EN: dict[str, str] = {
     "Avbryt": "Cancel",
     "{0} av {1}": "{0} of {1}",
     # Navigation groups and pages
-    "Hem": "Home",
     "Lär": "Learn",
     "Praktik": "Practice",
     "Min utveckling": "My progress",
@@ -30,6 +29,25 @@ EN: dict[str, str] = {
     "Prestationer": "Achievements",
     "Inställningar": "Settings",
     # Start view
+    "Välkommen tillbaka": "Welcome back",
+    "Här ser du ditt nästa steg, dina repetitioner och hur det går.":
+        "Here you see your next step, your reviews and how you are doing.",
+    "Fortsätt där du slutade": "Pick up where you left off",
+    "Börja med grunderna": "Start with the basics",
+    "Lektionerna förklarar varje moment med ett exempel. Den första lektionen heter ”{0}”.":
+        "The lessons explain each topic with an example. The first lesson is called “{0}”.",
+    "Börja med första lektionen": "Start the first lesson",
+    "Andra vägar in": "Other ways in",
+    "Moduler": "Modules",
+    "Öva": "Practise",
+    "{0}: {1} rätt och {2} fel": "{0}: {1} right and {2} wrong",
+    "{0} aktiv dag av {1}. {2} rätt och {3} fel.":
+        "{0} active day out of {1}. {2} right and {3} wrong.",
+    "{0} aktiva dagar av {1}. {2} rätt och {3} fel.":
+        "{0} active days out of {1}. {2} right and {3} wrong.",
+    "Färre svar": "Fewer answers",
+    "Fler svar": "More answers",
+    "Fler fel än rätt": "More wrong than right",
     "Välkommen till Redovisningsakademin": "Welcome to Redovisningsakademin",
     "Öva svensk bokföring med BAS-kontoplanen och få veta exakt vad som blev fel "
     "och varför.":
@@ -501,7 +519,6 @@ EN: dict[str, str] = {
     "Aktivitet de senaste 30 dagarna": "Activity over the last 30 days",
     "Alla färdigheter för rollen är Kompetent eller Befäst.":
         "Every skill for the role is Kompetent (competent) or Befäst (consolidated).",
-    "Antal svar": "Answers",
     "Dagens repetition": "Today's repetition",
     "Din profil fylls i när du svarar på övningar. Varje rättat svar räknas, och nivån för en "
     "färdighet ändras bara genom svar.":
@@ -513,7 +530,6 @@ EN: dict[str, str] = {
         "You have worked through the lessons. Book a whole month in the simulator.",
     "Du har {0} färdigheter att repetera i dag. Börja med {1}.":
         "You have {0} skills to repeat today. Start with {1}.",
-    "Fel": "Wrong",
     "Färdighet": "Skill",
     "Färdigheter": "Skills",
     "Försök": "Attempts",
@@ -540,7 +556,6 @@ EN: dict[str, str] = {
     "Nästa nivå, {0}, kräver också att alla färdigheter för {1} är Kompetent.":
         "The next level, {0}, also needs every skill for {1} at Kompetent.",
     "Nästa steg": "Next step",
-    "Rätt": "Right",
     "Senast övad": "Last practised",
     "Svagaste färdigheterna": "Weakest skills",
     "Svit": "Streak (svit)",

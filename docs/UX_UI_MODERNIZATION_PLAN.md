@@ -1,6 +1,6 @@
 # UX and UI modernization plan: Redovisningsakademin
 
-Status: proposal for the owner's review. Phase 0 (preparation) is done; phases 1 to 6 are not started.
+Status: phases 0 (preparation), 1 (design foundation) and 2 (navigation and Översikt) are done, as of 13 December 2026; phases 3 to 6 are not started.
 Written 11 December 2026 against commit `b013cc7`. Revised 12 December 2026 against commit `7328c11`, after the history cleanup that replaced every commit hash and renamed the working rules to `DEVELOPMENT.md`. `b013cc7` no longer exists on GitHub; `7328c11` holds the same code with reworded comments and documentation.
 
 This is a working document. When phase 6 is done, its outcome is summarised in `docs/METHODOLOGY.md` section 7 and this file is removed, in line with the consolidation of the documents into one methodology (task U6.3).
