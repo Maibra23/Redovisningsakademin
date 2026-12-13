@@ -216,6 +216,8 @@ class ExamItemResultView:
     feedback: FeedbackView
     problems: tuple[InputProblem, ...]
     answer: tuple[str, ...] = ()  # the answer given, as text lines
+    skill_id: str = ""  # the item's skill, for the result per skill (U3.6)
+    skill_name: str = ""
 
 
 @dataclass(frozen=True)

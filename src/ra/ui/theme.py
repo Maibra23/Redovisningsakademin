@@ -353,6 +353,15 @@ div[data-testid="stDecoration"] {display: none;}
 }
 .ra-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--ink); }
 .ra-table th.ra-amount, .ra-table td.ra-amount { text-align: right; white-space: nowrap; }
+/* A wide table scrolls inside its own box instead of widening the page: the table is a
+   scrolling block and the body the browser always inserts lays out the rows. */
+.ra-table { display: block; overflow-x: auto; }
+.ra-table > tbody, .ra-table > thead { display: table; width: 100%; border-collapse: collapse; }
+@media (max-width: 767.98px) {
+    .ra-doc { padding: var(--s3); }
+    .ra-table { font-size: 13px; }
+    .ra-table th, .ra-table td { padding: 6px 4px; }
+}
 .ra-table tr.ra-total td { font-weight: 600; border-bottom: none; }
 .ra-hidden-amount { color: var(--warning); font-weight: 600; }
 
@@ -425,6 +434,19 @@ div[data-testid="stDecoration"] {display: none;}
     justify-content: flex-start;
 }
 [class*="st-key-ra-lessonlist"] [data-testid="stButton"] button:hover { background: var(--panel); }
+
+/* --- Exam: question navigator and item headings; the scroll margin keeps a heading
+   clear of Streamlit's fixed header after a jump --- */
+.ra-qnav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2);
+           margin: var(--s2) 0 var(--s3) 0; }
+.ra-qnav-label { font-size: var(--fs-meta); color: var(--muted); margin-right: var(--s1); }
+.ra-qnav a { display: inline-flex; align-items: center; justify-content: center;
+             min-width: 36px; height: 36px; border: 1px solid var(--control-line);
+             border-radius: var(--r1); background: var(--panel); color: var(--blue);
+             font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
+.ra-qnav a:hover { background: var(--blue-bg); }
+.ra-qitem { font-family: var(--font-serif); font-size: var(--fs-card); font-weight: 600;
+            color: var(--ink); scroll-margin-top: calc(3.75rem + var(--s4)); }
 
 /* --- Accounting equation strip --- */
 .ra-equation { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap;

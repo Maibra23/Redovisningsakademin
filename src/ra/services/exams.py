@@ -148,10 +148,13 @@ def _graded_items(lang: str, items: Sequence[exams.ExamItem],
 
 def _item_views(lang: str, items: Sequence[exams.ExamItem], answers: Sequence[practice.Answer],
                 graded: Sequence[practice.ItemGrade]) -> tuple[ExamItemResultView, ...]:
+    skills = practice.library(lang).skills
     return tuple(
         ExamItemResultView(number, g.grade.correct, g.feedback, g.problems,
                            practice.answer_lines(practice.instance(lang, item.exercise_id,
-                                                                   item.seed), answer))
+                                                                   item.seed), answer),
+                           skill_id=g.exercise.kompetens,
+                           skill_name=skills[g.exercise.kompetens].namn)
         for number, (item, answer, g) in enumerate(zip(items, answers, graded, strict=True),
                                                     start=1))
 

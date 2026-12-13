@@ -65,11 +65,14 @@ def submit(learner_id: uuid.UUID, lang: str, seed: int,
                                              correct, _lesson_order(lang))
     with new_session() as session, session.begin():
         queries.save_setting(session, learner_id, START_SETTING, lesson_id)
-    lesson = practice.library(lang).lessons[lesson_id]
+    library = practice.library(lang)
+    lesson = library.lessons[lesson_id]
     return PlacementResultView(
         correct=sum(correct), total=len(items), lesson_id=lesson_id, lesson_title=lesson.titel,
         all_right=all(correct),
-        items=tuple(ExamItemResultView(n, g.grade.correct, g.feedback, g.problems)
+        items=tuple(ExamItemResultView(n, g.grade.correct, g.feedback, g.problems,
+                                       skill_id=g.exercise.kompetens,
+                                       skill_name=library.skills[g.exercise.kompetens].namn)
                     for n, g in enumerate(graded, start=1)))
 
 

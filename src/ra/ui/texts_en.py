@@ -17,6 +17,27 @@ EN: dict[str, str] = {
     "Återkoppling": "Feedback",
     "Steg": "Step",
     "Klara steg: {0}.": "Steps done: {0}.",
+    # Prov and Placeringstest
+    "Gå till uppgift": "Go to task",
+    "Resultat per färdighet": "Result per skill",
+    "Uppgifter": "Tasks",
+    "Bästa resultat": "Best result",
+    "Godkänt från": "Pass mark",
+    "Antal försök": "Attempts",
+    "Svaren finns bara i webbläsaren tills du lämnar in. Om du laddar om sidan börjar provet "
+    "om med tomma svar.":
+        "Your answers exist only in the browser until you hand in. If you reload the page, "
+        "the exam starts again with empty answers.",
+    "Inga tips och ingen återkoppling förrän du lämnar in.":
+        "No tips and no feedback until you hand in.",
+    "Avbryt provet?": "Cancel the exam?",
+    "Dina svar sparas inte och provet räknas inte som ett försök.":
+        "Your answers are not saved and the exam does not count as an attempt.",
+    "Avbryt testet?": "Cancel the test?",
+    "Dina svar sparas inte.": "Your answers are not saved.",
+    "Efter inlämningen": "After you hand in",
+    "Påverkar din nivå": "Affects your level",
+    "Nej": "No",
     "Föregående steg": "Previous step",
     "Ett svar som du inte har rättat sparas inte när du byter steg.":
         "An answer you have not checked is not kept when you change step.",
