@@ -1,11 +1,13 @@
 """Lektioner: the module list with progress, and one lesson in four steps.
 
-Förklara (the four fields and the rules), Visa (worked example with
-underlag, verifikation and the effect on the reports), Gör (exercises with
-new numbers and tips) and Kontroll (a short check without tips). Exercises
-answered right are marked, and a finished lesson leads on to the next lesson
-and to Övningar. Layout and widgets only; the content and the progress come
-from services.lessons.
+The list shows each module with a progress bar and its lessons as one compact row
+each. A lesson shows one step at a time, chosen in a step control that marks the done
+steps: Förklara (the four fields and the rules), Visa (worked example with underlag,
+verifikation, reasons, T-konton, the accounting equation and the effect on the
+reports), Gör (exercises with new numbers and tips) and Kontroll (a short check
+without tips). Exercises answered right are marked, and a finished lesson leads on to
+the next lesson and to Övningar. Layout and widgets only; the content and the progress
+come from services.lessons.
 """
 
 import uuid
@@ -18,18 +20,24 @@ from ra.services import learner, lessons, practice
 from ra.services.lessons import LessonView, ModuleView
 from ra.ui.components.document_viewer import document_viewer
 from ra.ui.components.exercise import exercise_body, forget_instance, stored_result
+from ra.ui.components.progress import progress_bar
 from ra.ui.components.report_effect import effect_table
+from ra.ui.components.stepper import DONE_ICON, step_buttons, step_control
 from ra.ui.components.t_account import t_accounts
 from ra.ui.components.voucher import voucher_table
 from ra.ui.i18n import get_lang, t
 from ra.ui.pages.ovningar import SKILL_KEY
-from ra.ui.theme import info_box, page_title
+from ra.ui.theme import info_box, page_title, section_heading
 
 SELECTED_KEY = "lektion_vald"
 SLOT_PREFIX = "lektion_instans_"
 RULE_PARAM = "regel"
 FIELDS = (("vad", "Vad"), ("varfor", "Varför"), ("hur", "Hur"), ("nar", "När"))
 SIDE_NAMES = {"debet": "debet", "kredit": "kredit"}
+STEP_PREFIX = "steg_"
+VISITED_PREFIX = "lektion_besokt_"
+STEPS = ("1 Förklara", "2 Visa", "3 Gör", "4 Kontroll")
+EXPLAIN, SHOW, PRACTISE, CHECK = range(4)
 
 
 def _paragraph(text: str) -> None:
@@ -44,18 +52,20 @@ def _open(lesson_id: str | None) -> None:
 
 
 def _module(view: ModuleView) -> None:
-    with st.container(border=True):
-        st.subheader(f"{view.module_id.upper()} {view.title}", anchor=False)
-        st.write(view.description)
-        total = len(view.lessons)
-        st.progress(view.done_count / total,
-                    text=t("{0} av {1} lektioner klara", view.done_count, total))
+    """A module with its progress and one row per lesson: the whole row opens the lesson,
+    so it stays one row on a phone too."""
+    section_heading(f"{view.module_id.upper()} {view.title}")
+    st.html(f'<p class="ra-lead">{escape(view.description)}</p>')
+    total = len(view.lessons)
+    progress_bar(view.done_count, total, t("Lektioner klara"),
+                 t("{0} av {1} lektioner klara", view.done_count, total))
+    with st.container(key=f"ra-lessonlist-{view.module_id}"):
         for summary in view.lessons:
-            title_col, state_col, open_col = st.columns([6, 2, 2], vertical_alignment="center")
-            title_col.write(summary.title)
-            state_col.write(t("✓ Klar") if summary.done else t("Inte klar"))
-            open_col.button(t("Öppna"), key=f"oppna_{summary.lesson_id}", width="stretch",
-                            on_click=_open, args=(summary.lesson_id,))
+            state = t("Klar") if summary.done else t("Inte klar")
+            st.button(f"{summary.title} · {state}", key=f"oppna_{summary.lesson_id}",
+                      type="tertiary", width="stretch", on_click=_open,
+                      args=(summary.lesson_id,),
+                      icon=DONE_ICON if summary.done else ":material/radio_button_unchecked:")
 
 
 def _overview(learner_id: uuid.UUID, lang: str) -> None:
@@ -77,33 +87,53 @@ def _simplification(view: LessonView) -> None:
 
 def _explain(view: LessonView, rules_page: st.Page) -> None:
     for field, label in FIELDS:
-        st.subheader(t(label), anchor=False)
+        section_heading(t(label))
         _paragraph(getattr(view, field))
     _simplification(view)
     if view.rules:
-        st.subheader(t("Regler"), anchor=False)
+        section_heading(t("Regler"))
         for rule in view.rules:
             st.page_link(rules_page, label=f"{rule.reference}: {rule.title}",
                          icon=":material/gavel:", query_params={RULE_PARAM: rule.rule_id})
 
 
+def _equation(view: LessonView) -> None:
+    """Tillgångar = Eget kapital och skulder, with both totals after the example."""
+    example = view.example
+    label = escape(t("Bokföringsekvationen"))
+    st.html(
+        f'<div class="ra-equation" role="group" aria-label="{label}">'
+        f'<div class="ra-equation-side"><span class="ra-equation-label">'
+        f'{escape(t("Tillgångar"))}</span>'
+        f'<span class="ra-amount">{escape(example.total_assets)}</span></div>'
+        f'<span class="ra-equation-sign" aria-hidden="true">=</span>'
+        f'<div class="ra-equation-side"><span class="ra-equation-label">'
+        f'{escape(t("Eget kapital och skulder"))}</span>'
+        f'<span class="ra-amount">{escape(example.total_equity_liabilities)}</span></div></div>')
+    st.caption(t("Tillgångarna är alltid lika stora som eget kapital och skulder tillsammans, "
+                 "efter varje verifikation."))
+
+
 def _show(view: LessonView) -> None:
+    """The worked example in reading order: story, underlag, verifikation, reasons,
+    T-konton, the accounting equation and the effect on the reports."""
     example = view.example
     _paragraph(example.text)
     _simplification(view)
     document_viewer(example.document)
-    st.subheader(t("Verifikation"), anchor=False)
+    section_heading(t("Verifikation"))
     voucher_table(example.voucher, with_balance=True)
     if example.reasons:
-        st.subheader(t("Varför varje rad"), anchor=False)
+        section_heading(t("Varför varje rad"))
         st.html('<ul class="ra-reasons">' + "".join(
             f"<li><strong>{reason.account} {escape(reason.name)}, "
             f"{escape(t(SIDE_NAMES[reason.side]))}:</strong> {escape(reason.text)}</li>"
             for reason in example.reasons) + "</ul>")
-    st.subheader(t("Som T-konton"), anchor=False)
+    section_heading(t("Som T-konton"))
     st.caption(t("Varje konto som en T: debet till vänster och kredit till höger."))
     t_accounts(example.voucher)
-    st.subheader(t("Effekt på rapporterna"), anchor=False)
+    section_heading(t("Effekt på rapporterna"))
+    _equation(view)
     income_col, balance_col = st.columns(2)
     with income_col:
         effect_table(t("Resultaträkning"), example.income_lines)
@@ -205,17 +235,25 @@ def _lesson(learner_id: uuid.UUID, lang: str, lesson_id: str, rules_page: st.Pag
     if view.done:
         st.success(t("Du har klarat kontrollen i den här lektionen."),
                    icon=":material/check_circle:")
-    explain, show, practise, check = st.tabs(
-        [t("1 Förklara"), t("2 Visa"), t("3 Gör"), t("4 Kontroll")],
-        key=f"steg_{view.lesson_id}")
-    with explain:
+    key = STEP_PREFIX + view.lesson_id
+    visited: set[int] = st.session_state.setdefault(VISITED_PREFIX + view.lesson_id, set())
+    shown = st.session_state.get(key, EXPLAIN)  # the step about to be drawn
+    if shown in (EXPLAIN, SHOW):
+        visited.add(shown)
+    done = (EXPLAIN in visited, SHOW in visited,
+            any(e in view.correct_ids for e in view.exercise_ids), view.done)
+    step = step_control(key, [t(label) for label in STEPS], done)
+    if step in (PRACTISE, CHECK):
+        st.caption(t("Ett svar som du inte har rättat sparas inte när du byter steg."))
+    if step == EXPLAIN:
         _explain(view, rules_page)
-    with show:
+    elif step == SHOW:
         _show(view)
-    with practise:
+    elif step == PRACTISE:
         _practise(learner_id, lang, view)
-    with check:
+    else:
         _check(learner_id, lang, view, practice_page)
+    step_buttons(key, step, len(STEPS), primary_next=step in (EXPLAIN, SHOW))
 
 
 def render(rules_page: st.Page, practice_page: st.Page) -> None:

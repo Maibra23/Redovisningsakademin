@@ -9,6 +9,9 @@ Notable changes, newest first, grouped by day and task.
 Changed
 * Exercise workspace: every exercise (Övningar, lessons, Repetition, Dagens utmaning, and the items of Prov and Placeringstest) has the same fixed regions: Uppgift in the reading font, the underlag, Ditt svar, then the tip and the buttons, and Återkoppling. The verifikation grid has a totals row under the debet and kredit columns, sized like the grid's own columns, with the balance indicator under it; the grid's help text moved below the totals (U3.4).
 * Övningar shows the skill's state, share right and next repetition as one quiet strip instead of three large tiles above the exercise (U3.4).
+* Lesson list: each module has a serif heading, its description and a progress bar, and each lesson is one row that opens it, with its state in words ("Klar", "Inte klar"), so a module no longer needs three rows per lesson on a phone (U3.1).
+* A lesson shows one step at a time instead of four tabs. A step control marks the done steps (Förklara and Visa once visited, Gör once an exercise of the lesson is right, Kontroll once the lesson is done) and a line of text names them; every step ends with "Föregående steg" and "Nästa steg". An answer typed but not graded is not kept when the learner changes step, and the lesson says so; graded results are kept, as before (U3.2, decision D9).
+* Visa step: the worked example in one reading order with serif section headings, and the accounting equation, summa tillgångar equal to summa eget kapital och skulder, above the effect tables (U3.3).
 * Feedback panel: the heading is larger, "Vad som blev fel" weighs most, "Rätt hantering" sits in its own box, the rule is a gold rule reference with a link to the source, and the tip is quiet. The five parts and their order are unchanged (U3.5).
 
 ### Interface redesign, phase 2: navigation and Översikt (U2.1 to U2.3)

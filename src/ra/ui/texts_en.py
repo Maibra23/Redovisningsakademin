@@ -15,6 +15,18 @@ EN: dict[str, str] = {
     "{0} av {1}": "{0} of {1}",
     "Uppgift": "Task",
     "Återkoppling": "Feedback",
+    "Steg": "Step",
+    "Klara steg: {0}.": "Steps done: {0}.",
+    "Föregående steg": "Previous step",
+    "Ett svar som du inte har rättat sparas inte när du byter steg.":
+        "An answer you have not checked is not kept when you change step.",
+    "Klar": "Done",
+    "Lektioner klara": "Lessons done",
+    "Bokföringsekvationen": "The accounting equation (bokföringsekvationen)",
+    "Tillgångarna är alltid lika stora som eget kapital och skulder tillsammans, "
+    "efter varje verifikation.":
+        "Assets (tillgångar) always equal equity and liabilities (eget kapital och skulder) "
+        "together, after every verifikation.",
     # Navigation groups and pages
     "Lär": "Learn",
     "Praktik": "Practice",

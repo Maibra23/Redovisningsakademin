@@ -409,6 +409,33 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-task { font-family: var(--font-serif); font-size: var(--fs-read); line-height: 1.6;
            color: var(--ink); max-width: var(--read-width); margin: 0; }
 
+/* --- Lesson list: one row per lesson, the whole row opens it --- */
+[class*="st-key-ra-lessonlist"] { gap: 0 !important; margin-top: var(--s2);
+                                  border-top: 1px solid var(--line); }
+[class*="st-key-ra-lessonlist"] [data-testid="stButton"] button {
+    justify-content: flex-start;
+    text-align: left;
+    width: 100%;
+    min-height: 44px;
+    padding: var(--s2) var(--s2);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+}
+[class*="st-key-ra-lessonlist"] [data-testid="stButton"] button > div {
+    justify-content: flex-start;
+}
+[class*="st-key-ra-lessonlist"] [data-testid="stButton"] button:hover { background: var(--panel); }
+
+/* --- Accounting equation strip --- */
+.ra-equation { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap;
+               background: var(--panel); border: 1px solid var(--line);
+               border-radius: var(--r2); padding: var(--s3) var(--s4); margin: var(--s2) 0; }
+.ra-equation-side { display: flex; flex-direction: column; gap: 2px; }
+.ra-equation-label { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
+                     letter-spacing: 0.06em; color: var(--muted); }
+.ra-equation .ra-amount { font-size: 18px; font-weight: 600; color: var(--ink); text-align: left; }
+.ra-equation-sign { font-family: var(--font-serif); font-size: 28px; color: var(--muted); }
+
 /* --- Totals footer under the verifikation grid. The grid gives the row marker 34px,
    konto 400px and debet and kredit 200px each, and shares the extra width equally, so
    the footer's columns follow the same rule. On a phone the grid scrolls sideways and
