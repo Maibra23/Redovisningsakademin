@@ -39,6 +39,7 @@ from ra.simulator.scenario import (
 DEFAULT_ROOT = Path(__file__).resolve().parents[1] / "content"
 SAMPLED_SEEDS = range(5)
 KEY_POINTS = 3
+ACCOUNT_USES_FILE = "kontoanvandning.yaml"
 
 # Common ASCII misspellings of Swedish words (å, ä, ö written as a or o, or as aa, ae, oe).
 MISSPELLINGS = re.compile(
@@ -250,7 +251,8 @@ def _mirror_diffs(english: Any, swedish: Any, where: str, text: bool) -> list[st
                 for diff in _mirror_diffs(english[key], value, f"{where}.{key}",
                                           key in MIRROR_TEXT_KEYS
                                           or where.endswith(("texter", "berakningssteg",
-                                                             "forklaringar", "motivering")))]
+                                                             "forklaringar", "motivering",
+                                                             "konton")))]
     if isinstance(swedish, list):
         if not isinstance(english, list) or len(english) != len(swedish):
             return [f"{where}: list length differs from the Swedish source"]
@@ -277,6 +279,21 @@ def check_english_mirror(root: Path) -> list[str]:
         swedish = yaml.safe_load(source.read_text(encoding="utf-8"))
         errors += _mirror_diffs(english, swedish, where, False)
     return errors
+
+
+def check_account_uses(root: Path, ctx: recipes.RecipeContext) -> list[str]:
+    """kontoanvandning.yaml has one non-empty text for exactly the accounts in the kontoplan;
+    the English file mirrors its keys (check_english_mirror)."""
+    path = root / ACCOUNT_USES_FILE
+    if not path.exists():
+        return [f"{ACCOUNT_USES_FILE} is missing"]
+    texts = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("konton") or {}
+    accounts = set(ctx.chart)
+    return ([f"{ACCOUNT_USES_FILE}: no text for account {n}" for n in sorted(accounts - set(texts))]
+            + [f"{ACCOUNT_USES_FILE}: {n} is not in the kontoplan"
+               for n in sorted(set(texts) - accounts)]
+            + [f"{ACCOUNT_USES_FILE}: empty text for account {n}"
+               for n, text in texts.items() if not str(text or "").strip()])
 
 
 def check_feedback(library: ContentLibrary) -> list[str]:
@@ -322,6 +339,7 @@ def validate_content(root: Path) -> tuple[list[str], str]:
     ctx = recipes.load_context(root)
     errors += check_recipes(ctx, library)
     errors += check_feedback(library)
+    errors += check_account_uses(root, ctx)
     errors += check_guide(ctx, library)
     errors += check_english_mirror(root)
     for lesson in library.lessons.values():

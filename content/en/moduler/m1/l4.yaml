@@ -102,6 +102,66 @@ ovningar:
       kostnad: [it_tjanster, redovisning, annonsering]
     regel: arl.3.1
     tips: "The expense belongs in kontoklass 5 or 6. Search the chart of accounts for what the invoice is for, for example IT, accounting or advertising."
+  - id: m1.l4.e6
+    typ: resonemang
+    kompetens: A3
+    niva: grund
+    fraga: "The company receives an invoice for the subscriptions of the employees' mobile phones. Which account fits the cost?"
+    alternativ:
+      - "6212 Mobiltelefon"
+      - "6230 Datakommunikation"
+      - "6110 Kontorsmateriel"
+    ratt: 0
+    forklaringar:
+      1: "6230 Datakommunikation is for internet and other data communication. Subscriptions and calls for mobile phones have an account of their own, 6212."
+      2: "6110 Kontorsmateriel is for paper, pens and other office supplies. A phone subscription is a service and is booked on 6212."
+    regel: arl.3.1
+    tips: "Search the chart of accounts for what the invoice is for. Costs for telephone and communication are in account group 62."
+  - id: m1.l4.e7
+    typ: resonemang
+    kompetens: A3
+    niva: grund
+    fraga: "An employee travels by train to a customer on business. Which account fits the ticket?"
+    alternativ:
+      - "5800 Resekostnader (gruppkonto)"
+      - "5010 Lokalhyra"
+      - "7210 Löner till tjänstemän"
+    ratt: 0
+    forklaringar:
+      1: "5010 Lokalhyra is for the rent of the company's premises. A train ticket is business travel and is booked on 5800."
+      2: "7210 is for salaries. The ticket is not a salary but a cost of business travel, 5800."
+    regel: arl.3.1
+    tips: "Business travel is an external cost in kontoklass 5."
+  - id: m1.l4.e8
+    typ: resonemang
+    kompetens: A3
+    niva: medel
+    fraga: "The company pays interest on a bank loan that is to be repaid in five years. Which account fits the interest?"
+    alternativ:
+      - "8410 Räntekostnader för långfristiga skulder"
+      - "2350 Andra långfristiga skulder till kreditinstitut"
+      - "6570 Bankkostnader"
+    ratt: 0
+    forklaringar:
+      1: "2350 is the loan itself, a liability in kontoklass 2. The interest is the price of borrowing and a cost, so it is booked in kontoklass 8."
+      2: "6570 Bankkostnader is for the bank's fees, for example the monthly fee. Interest on a loan is a financial item and is booked on 8410."
+    regel: arl.3.1
+    tips: "Tell the loan, which is a liability, from the interest, which is a cost among the financial items."
+  - id: m1.l4.e9
+    typ: resonemang
+    kompetens: A3
+    niva: grund
+    fraga: "The shop has cash in the till after the day's sales. Which account shows the cash?"
+    alternativ:
+      - "1910 Kassa"
+      - "1930 Företagskonto"
+      - "3001 Försäljning inom Sverige, 25 % moms"
+    ratt: 0
+    forklaringar:
+      1: "1930 Företagskonto is the money in the bank. Cash kept in the shop is booked on 1910 until it is deposited in the bank."
+      2: "3001 is the revenue from the sale. The cash itself is an asset and belongs in kontoklass 1."
+    regel: arl.3.1
+    tips: "Cash and money in the bank are both assets in account group 19, but on different accounts."
 kontroll:
   - id: m1.l4.k1
     typ: kontering

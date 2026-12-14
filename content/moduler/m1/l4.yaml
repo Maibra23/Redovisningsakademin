@@ -100,6 +100,66 @@ ovningar:
       kostnad: [it_tjanster, redovisning, annonsering]
     regel: arl.3.1
     tips: "Kostnaden hör till kontoklass 5 eller 6. Sök i kontoplanen på det fakturan gäller, till exempel IT, redovisning eller annonsering."
+  - id: m1.l4.e6
+    typ: resonemang
+    kompetens: A3
+    niva: grund
+    fraga: "Företaget får en faktura för abonnemangen på de anställdas mobiltelefoner. Vilket konto passar för kostnaden?"
+    alternativ:
+      - "6212 Mobiltelefon"
+      - "6230 Datakommunikation"
+      - "6110 Kontorsmateriel"
+    ratt: 0
+    forklaringar:
+      1: "6230 Datakommunikation är för internet och annan datakommunikation. Abonnemang och samtal för mobiltelefoner har ett eget konto, 6212."
+      2: "6110 Kontorsmateriel är för papper, pennor och annat material för kontoret. Ett telefonabonnemang är en tjänst och bokförs på 6212."
+    regel: arl.3.1
+    tips: "Sök i kontoplanen på det fakturan gäller. Kostnader för tele och kommunikation finns i kontogrupp 62."
+  - id: m1.l4.e7
+    typ: resonemang
+    kompetens: A3
+    niva: grund
+    fraga: "En anställd reser med tåg till en kund i tjänsten. Vilket konto passar för biljetten?"
+    alternativ:
+      - "5800 Resekostnader (gruppkonto)"
+      - "5010 Lokalhyra"
+      - "7210 Löner till tjänstemän"
+    ratt: 0
+    forklaringar:
+      1: "5010 Lokalhyra är för hyran av företagets lokaler. En tågbiljett är en resa i tjänsten och bokförs på 5800."
+      2: "7210 är för löner. Biljetten är ingen lön utan en kostnad för en resa i tjänsten, 5800."
+    regel: arl.3.1
+    tips: "Resor i tjänsten är en extern kostnad i kontoklass 5."
+  - id: m1.l4.e8
+    typ: resonemang
+    kompetens: A3
+    niva: medel
+    fraga: "Företaget betalar ränta på ett banklån som ska betalas tillbaka om fem år. Vilket konto passar för räntan?"
+    alternativ:
+      - "8410 Räntekostnader för långfristiga skulder"
+      - "2350 Andra långfristiga skulder till kreditinstitut"
+      - "6570 Bankkostnader"
+    ratt: 0
+    forklaringar:
+      1: "2350 är själva lånet, en skuld i kontoklass 2. Räntan är priset för att låna och en kostnad, så den bokförs i kontoklass 8."
+      2: "6570 Bankkostnader är för bankens avgifter, till exempel månadsavgiften. Ränta på ett lån är en finansiell post och bokförs på 8410."
+    regel: arl.3.1
+    tips: "Skilj på lånet, som är en skuld, och räntan, som är en kostnad bland de finansiella posterna."
+  - id: m1.l4.e9
+    typ: resonemang
+    kompetens: A3
+    niva: grund
+    fraga: "Butiken har kontanter i kassan efter dagens försäljning. Vilket konto visar kontanterna?"
+    alternativ:
+      - "1910 Kassa"
+      - "1930 Företagskonto"
+      - "3001 Försäljning inom Sverige, 25 % moms"
+    ratt: 0
+    forklaringar:
+      1: "1930 Företagskonto är pengarna på banken. Kontanter som finns i butiken bokförs på 1910 tills de sätts in på banken."
+      2: "3001 är intäkten från försäljningen. Kontanterna själva är en tillgång och hör till kontoklass 1."
+    regel: arl.3.1
+    tips: "Kontanter och pengar på banken är båda tillgångar i kontogrupp 19, men på olika konton."
 kontroll:
   - id: m1.l4.k1
     typ: kontering
