@@ -19,6 +19,7 @@ import streamlit as st
 from ra.services import learner, lessons, practice
 from ra.services.lessons import LessonView, ModuleView
 from ra.ui.components.document_viewer import document_viewer
+from ra.ui.components.equation import equation_html
 from ra.ui.components.exercise import exercise_body, forget_instance, stored_result
 from ra.ui.components.progress import progress_bar
 from ra.ui.components.report_effect import effect_table
@@ -100,16 +101,7 @@ def _explain(view: LessonView, rules_page: st.Page) -> None:
 def _equation(view: LessonView) -> None:
     """Tillgångar = Eget kapital och skulder, with both totals after the example."""
     example = view.example
-    label = escape(t("Bokföringsekvationen"))
-    st.html(
-        f'<div class="ra-equation" role="group" aria-label="{label}">'
-        f'<div class="ra-equation-side"><span class="ra-equation-label">'
-        f'{escape(t("Tillgångar"))}</span>'
-        f'<span class="ra-amount">{escape(example.total_assets)}</span></div>'
-        f'<span class="ra-equation-sign" aria-hidden="true">=</span>'
-        f'<div class="ra-equation-side"><span class="ra-equation-label">'
-        f'{escape(t("Eget kapital och skulder"))}</span>'
-        f'<span class="ra-amount">{escape(example.total_equity_liabilities)}</span></div></div>')
+    st.html(equation_html(example.total_assets, example.total_equity_liabilities))
     st.caption(t("Tillgångarna är alltid lika stora som eget kapital och skulder tillsammans, "
                  "efter varje verifikation."))
 

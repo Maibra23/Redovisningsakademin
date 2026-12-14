@@ -19,6 +19,9 @@ from ra.ui.i18n import t
 
 EMPTY_ROWS = 1
 COLUMNS = ("konto", "debet", "kredit")
+ROW_MARKER = 34  # pixels the grid gives its row marker column
+WIDE = (400, 200)  # konto and each amount column, in pixels
+COMPACT = (260, 130)  # beside a document, as in the simulator
 MODE_KEY = "radinmatning"  # grid or form, chosen once for every grid in the session
 GRID, FORM = "tabell", "formular"
 MODE_LABELS = {GRID: "Tabell", FORM: "Formulär, en rad i taget"}
@@ -56,11 +59,15 @@ def voucher_table_html(view: VoucherView, with_balance: bool = False) -> str:
     return table + (balance_html(view) if with_balance else "")
 
 
-def grid_totals_html(view: VoucherView) -> str:
-    """Summa debet and summa kredit as a footer row in the grid's column proportions."""
+def grid_totals_html(view: VoucherView, widths: tuple[int, int] = WIDE) -> str:
+    """Summa debet and summa kredit as a footer row in the grid's column proportions: the
+    grid gives each column its width and shares the extra width equally between them."""
     if not view.rows:
         return ""
-    return (f'<div class="ra-grid-totals"><span></span>'
+    konto, amount = widths
+    fixed = ROW_MARKER + konto + 2 * amount
+    columns = (f"{ROW_MARKER}px calc({konto}px + (100% - {fixed}px) / 3) 1fr 1fr")
+    return (f'<div class="ra-grid-totals" style="grid-template-columns: {columns}"><span></span>'
             f'<span class="ra-grid-totals-label">{escape(t("Summa"))}</span>'
             f'<span class="ra-amount">{escape(view.total_debet)}</span>'
             f'<span class="ra-amount">{escape(view.total_kredit)}</span></div>')
@@ -78,20 +85,23 @@ def _remember_mode(mode_key: str) -> None:
     st.session_state[MODE_KEY] = st.session_state[mode_key]
 
 
-def voucher_grid(key: str, options: Sequence[AccountOption]) -> list[RowInput]:
+def voucher_grid(key: str, options: Sequence[AccountOption],
+                 compact: bool = False) -> list[RowInput]:
     """Editable verifikation with running totals; returns the rows as typed.
 
     The learner writes the rows in a grid or, on a narrow screen, in a form with one row
     at a time. Both give the same rows; the choice holds for every grid in the session.
+    ``compact`` gives narrower columns, for a grid that stands beside a document.
     """
+    widths = COMPACT if compact else WIDE
     mode_key = f"{key}_inmatning"
     st.session_state[mode_key] = st.session_state.get(MODE_KEY, GRID)
     mode = st.radio(t("Skriv raderna i"), (GRID, FORM), key=mode_key, horizontal=True,
                     format_func=lambda m: t(MODE_LABELS[m]), on_change=_remember_mode,
                     args=(mode_key,))
-    rows = _form_rows(key, options) if mode == FORM else _grid_rows(key, options)
+    rows = _form_rows(key, options) if mode == FORM else _grid_rows(key, options, widths)
     totals = practice.totals(rows)
-    footer = grid_totals_html(totals) if mode == GRID else ""
+    footer = grid_totals_html(totals, widths) if mode == GRID else ""
     st.html(footer + balance_html(totals))
     if mode == GRID:
         st.caption(t("Markera en cell och tryck Enter för att skriva. Skriv kontonumret för att "
@@ -149,7 +159,8 @@ def _form_rows(key: str, options: Sequence[AccountOption]) -> list[RowInput]:
     return [*added, pending] if pending.account or pending.debet or pending.kredit else [*added]
 
 
-def _grid_rows(key: str, options: Sequence[AccountOption]) -> list[RowInput]:
+def _grid_rows(key: str, options: Sequence[AccountOption],
+               widths: tuple[int, int] = WIDE) -> list[RowInput]:
     initial = [{"konto": "", "debet": "", "kredit": ""} for _ in range(EMPTY_ROWS)]
     edited = st.data_editor(
         initial,
@@ -157,17 +168,18 @@ def _grid_rows(key: str, options: Sequence[AccountOption]) -> list[RowInput]:
         num_rows="dynamic",
         hide_index=True,
         width="stretch",
+        placeholder="",
         column_order=COLUMNS,
         column_config={
             "konto": st.column_config.SelectboxColumn(
-                t("Konto och kontonamn"), options=[o.label for o in options], width="large",
+                t("Konto och kontonamn"), options=[o.label for o in options], width=widths[0],
                 help=t("Skriv kontonummer eller kontonamn för att söka.")),
             "debet": st.column_config.TextColumn(
                 t("Debet"), help=t("Belopp i kronor, till exempel 1 250,50."),
-                alignment="right", width="medium"),
+                alignment="right", width=widths[1]),
             "kredit": st.column_config.TextColumn(
                 t("Kredit"), help=t("Belopp i kronor, till exempel 1 250,50."),
-                alignment="right", width="medium"),
+                alignment="right", width=widths[1]),
         },
     )
     return [RowInput(_text(r.get("konto")) or None, _text(r.get("debet")), _text(r.get("kredit")))

@@ -17,14 +17,21 @@ def statement_table(lines: Sequence[StatementLineView]) -> None:
     st.html(f'<table class="ra-table">{head}{body}</table>')
 
 
+ROW_HEIGHT = 35  # pixels per row in Streamlit's grid
+
+
 def statement_marker(key: str, lines: Sequence[StatementLineView]) -> frozenset[int]:
-    """Kontoutdrag with a checkbox per line; returns the indexes of the marked lines."""
+    """Kontoutdrag with a checkbox per line; returns the indexes of the marked lines.
+
+    Every line is shown without scrolling, and the amount comes before the text, so a
+    narrow column cuts the text and never the amount."""
     edited = st.data_editor(
-        [{"markera": False, "datum": ln.date, "text": ln.text, "belopp": ln.amount}
+        [{"markera": False, "datum": ln.date, "belopp": ln.amount, "text": ln.text}
          for ln in lines],
         key=key,
         hide_index=True,
         width="stretch",
+        height=ROW_HEIGHT * (len(lines) + 1) + 3,
         disabled=("datum", "text", "belopp"),
         column_config={
             "markera": st.column_config.CheckboxColumn(t("Skiljer sig")),

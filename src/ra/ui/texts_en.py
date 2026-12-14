@@ -773,4 +773,169 @@ EN: dict[str, str] = {
     "Din startpunkt": "Your starting point",
     "Placeringstestet föreslår att du börjar med lektionen {0}.":
         "The placement test suggests that you start with the lesson {0}.",
+    # Simulator redesign (U4.1 to U4.7)
+    "Alla dokument som rör företagskontot är bokförda. Jämför kontoutdraget med bankkontot och "
+    "bokför det som saknas.":
+        "Every document that moves the företagskonto (business account) is booked. Compare the "
+        "kontoutdrag (bank statement) with the bank account and book what is missing.",
+    "Alla uppdrag är klara. Månadens resultat står nedanför, och rapporterna visar hela "
+    "bokföringen.":
+        "Every uppdrag (mission) is done. The month's result is below, and the reports show all "
+        "the bookkeeping.",
+    "Alla verifikationer i nummerordning, med sina rader. En rättelse visar vilken verifikation "
+    "den rättar.":
+        "Every verifikation in number order, with its rows. A rättelse (correction) shows which "
+        "verifikation it corrects.",
+    "Bankkontot 1930 i huvudboken":
+        "Bank account 1930 in the huvudbok",
+    "Bokför en rättelse":
+        "Book a rättelse",
+    "Bokfört":
+        "Booked",
+    "Börja om med nya siffror?":
+        "Start again with new figures?",
+    "Delsumma":
+        "Subtotal",
+    "Dokument kvar":
+        "Documents left",
+    "Dokument rätt bokförda":
+        "Documents booked right",
+    "Dokumentet är daterat {0}. Öppna det och bokför det.":
+        "The document is dated {0}. Open it and book it.",
+    "Du kan vända den felaktiga verifikationen och bokföra rätt, eller bokföra bara skillnaden. "
+    "Båda sätten godtas.":
+        "You can reverse the wrong verifikation and book it right, or book only the difference. "
+        "Both ways are accepted.",
+    "En bokförd verifikation får inte ändras. En rättelse är en ny verifikation som hänvisar till"
+    " den gamla. Dokumentet bedöms på vad verifikationerna gör tillsammans.":
+        "A booked verifikation must not be changed. A rättelse (correction) is a new verifikation"
+        " that refers to the old one. The document is graded on what the verifikationer do "
+        "together.",
+    "Ett konto i taget: ingående balans, varje bokning på kontot och utgående balans.":
+        "One account at a time: ingående balans (opening balance), every entry on the account and"
+        " utgående balans (closing balance).",
+    "Finansiella poster":
+        "Financial items",
+    "Från intäkter till periodens resultat":
+        "From revenue to the result for the period",
+    "Företag":
+        "Company",
+    "Inga dokument med den statusen ännu.":
+        "No documents with that status yet.",
+    "Ingående moms":
+        "Ingående moms (input VAT)",
+    "Ingående saldo {0}. Utgående saldo {1}. Markera raderna som saknas i bokföringen.":
+        "Opening balance {0}. Closing balance {1}. Mark the lines that are missing in the books.",
+    "Inkorg ({0} nya)":
+        "Inbox ({0} new)",
+    "Inte rätt ännu":
+        "Not right yet",
+    "Kontoutdraget, utgående saldo":
+        "Bank statement, closing balance",
+    "Minskar resultatet":
+        "Lowers the result",
+    "Moms att dra av":
+        "Moms to deduct",
+    "Moms på försäljning och EU-inköp":
+        "Moms on sales and EU purchases",
+    "Momsen som månadens verifikationer ger, i momsdeklarationens fält.":
+        "The moms (VAT) from the month's verifikationer, in the fields of the momsdeklaration "
+        "(VAT return).",
+    "Månadens resultat":
+        "The month's result",
+    "Ny rättelse":
+        "New rättelse",
+    "Period":
+        "Period",
+    "Periodens intäkter minus kostnader, steg för steg ned till periodens resultat.":
+        "The period's revenue minus costs, step by step down to the result for the period.",
+    "Rätt bokfört":
+        "Booked right",
+    "Rätta verifikationen":
+        "Correct the verifikation",
+    "Rättelser":
+        "Rättelser (corrections)",
+    "Rörelsens intäkter och kostnader":
+        "Operating revenue and costs",
+    "Samlad effekt på kontona":
+        "Combined effect on the accounts",
+    "Simulatorn börjar om med nya belopp. Det du har bokfört sparas men visas inte längre.":
+        "The simulator starts again with new amounts. What you have booked is kept but no longer "
+        "shown.",
+    "Simulatorns datum":
+        "Simulator date",
+    "Skatt":
+        "Tax",
+    "Skillnad":
+        "Difference",
+    "Skriv en text. En verifikation utan text tas inte emot.":
+        "Write a text. A verifikation without a text is not accepted.",
+    "Stäng rättelsen":
+        "Close the rättelse",
+    "Uppdrag klara":
+        "Missions done",
+    "Ursprunglig verifikation":
+        "Original verifikation",
+    "Utgående moms":
+        "Utgående moms (output VAT)",
+    "Utgående moms minus ingående moms":
+        "Output VAT minus input VAT",
+    "Vad företaget äger och hur det är finansierat, med eget kapital och skulder, när perioden "
+    "slutar.":
+        "What the company owns and how it is financed, with equity and liabilities, when the "
+        "period ends.",
+    "Varje kontos utgående balans i debet eller kredit. Summa debet och summa kredit ska vara "
+    "lika stora.":
+        "Every account's closing balance in debet or kredit. Total debet and total kredit must be"
+        " equal.",
+    "Verifikationen för dokumentet är inte rätt. Rätta den med en ny verifikation.":
+        "The verifikation for the document is not right. Correct it with a new verifikation.",
+    "Verifikationer":
+        "Verifikationer",
+    "Verifikationerna för dokumentet":
+        "The document's verifikationer",
+    "Verifikationerna tar ut varandra helt, så de påverkar inget konto.":
+        "The verifikationer cancel each other out completely, so they change no account.",
+    "Visa dokument":
+        "Show documents",
+    "Visa rapporterna":
+        "Show the reports",
+    "Välj en rad för att öppna dokumentet.":
+        "Choose a row to open the document.",
+    "{0} av {1} dokument":
+        "{0} of {1} documents",
+    "{0} till {1}":
+        "{0} to {1}",
+    "Ökar resultatet":
+        "Lifts the result",
+    "Öppna dokumentet":
+        "Open the document",
+    "Öppna och rätta":
+        "Open and correct",
+    "Klart":
+        "Done",
+    "Alla ({0})":
+        "All ({0})",
+    "Nya ({0})":
+        "New ({0})",
+    "Bokförda ({0})":
+        "Booked ({0})",
+    "Rättade ({0})":
+        "Corrected ({0})",
+    "Börja i Uppdrag. Knappen överst leder alltid till nästa steg i månaden.":
+        "Start in Missions. The button at the top always leads to the next step in the month.",
+    "I Inkorgen väljer du en rad för att öppna dokumentet. Filtren visar nya, bokförda eller "
+    "rättade dokument.":
+        "In the Inbox, choose a row to open the document. The filters show new, booked or "
+        "corrected documents.",
+    "Bokför dokumentet i verifikationen bredvid. En verifikation som inte balanserar tas inte "
+    "emot, precis som i ett bokföringsprogram.":
+        "Book the document in the verifikation beside it. A verifikation that does not balance is"
+        " not accepted, just as in accounting software.",
+    "En bokförd verifikation kan inte ändras. Du rättar den med en ny verifikation, en rättelse, "
+    "som hänvisar till den gamla.":
+        "A booked verifikation cannot be changed. You correct it with a new verifikation, a "
+        "rättelse, that refers to the old one.",
+    "Rapporterna räknas fram ur dina egna verifikationer och ändras så fort du bokför.":
+        "The reports are computed from your own verifikationer and change as soon as you book.",
 }

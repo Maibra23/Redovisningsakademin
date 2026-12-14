@@ -1,11 +1,13 @@
 """The simulator's reports as tables: verifikationslista, huvudbok per konto, råbalans,
 resultaträkning, balansräkning and momsrapport.
 
-Every figure comes formatted from services.simulator, computed by core from the
-learner's stored verifikationer. Amounts are right aligned in the tabular font.
-Account names, report line names and the momsdeklaration fält stay in Swedish,
-as in Swedish bookkeeping and on Skatteverket's form.
-Verifikation texts were typed by the learner, so everything is escaped.
+Every report starts with one sentence on what it is for, and the rows say what they
+are: a section row names a group, a subtotal row closes it and the total row ends the
+report. Negative amounts carry a real minus sign. Every figure comes formatted from
+services.simulator, computed by core from the learner's stored verifikationer. Account
+names, report line names and the momsdeklaration fält stay in Swedish, as in Swedish
+bookkeeping and on Skatteverket's form. Verifikation texts were typed by the learner,
+so everything is escaped.
 """
 
 from html import escape
@@ -21,6 +23,8 @@ from ra.services.views import (
     TrialBalanceView,
     VatReportView,
 )
+from ra.ui.components.charts import result_bridge, signed, vat_balance
+from ra.ui.components.equation import equation_html
 from ra.ui.i18n import t
 
 VAT_FIELDS = {
@@ -34,12 +38,19 @@ VAT_FIELDS = {
     "39": "Försäljning av tjänster till ett annat EU-land enligt huvudregeln",
     "48": "Ingående moms att dra av",
 }
-
-
-def _cell(text: str, amount: bool = False, css: str = "") -> str:
+# The momsdeklaration's own sections, in the order of the form
+VAT_SECTIONS = (
+    ("Utgående moms på försäljning", ("10", "11", "12")),
+    ("Inköp med omvänd betalningsskyldighet", ("20", "21")),
+    ("Utgående moms på inköp", ("30",)),
+    ("Försäljning som är undantagen från moms", ("35", "39")),
+    ("Ingående moms", ("48",)),
+)
+def _cell(text: str, amount: bool = False, css: str = "", colspan: int = 1) -> str:
     classes = " ".join(c for c in ("ra-amount" if amount else "", css) if c)
     attribute = f' class="{classes}"' if classes else ""
-    return f"<td{attribute}>{escape(text)}</td>"
+    span = f' colspan="{colspan}"' if colspan > 1 else ""
+    return f"<td{attribute}{span}>{escape(signed(text) if amount else text)}</td>"
 
 
 def _head(*labels: str, amounts: int = 0) -> str:
@@ -50,8 +61,16 @@ def _head(*labels: str, amounts: int = 0) -> str:
     return f"<tr>{cells}</tr>"
 
 
+def _section(label: str, columns: int) -> str:
+    return f'<tr class="ra-row-section"><td colspan="{columns}">{escape(label)}</td></tr>'
+
+
 def _table(rows: str) -> None:
-    st.html(f'<table class="ra-table">{rows}</table>')
+    st.html(f'<table class="ra-table ra-report">{rows}</table>')
+
+
+def _about(text: str) -> None:
+    st.html(f'<p class="ra-report-about">{escape(text)}</p>')
 
 
 def _check(ok: bool, good: str, bad: str) -> None:
@@ -62,6 +81,8 @@ def _check(ok: bool, good: str, bad: str) -> None:
 
 def voucher_list(vouchers: tuple[SimVoucherView, ...]) -> None:
     """Verifikationslista: each verifikation with its rows and its rättelse links."""
+    _about(t("Alla verifikationer i nummerordning, med sina rader. En rättelse visar vilken "
+             "verifikation den rättar."))
     rows = _head("Ver", "Datum", "Konto", "Debet", "Kredit", amounts=2)
     for view in vouchers:
         links = []
@@ -70,8 +91,8 @@ def voucher_list(vouchers: tuple[SimVoucherView, ...]) -> None:
         if view.corrected_by:
             links.append(t("Rättas av verifikation {0}.", ", ".join(view.corrected_by)))
         title = " ".join([view.text, *links])
-        rows += (f'<tr class="ra-total">{_cell(view.label)}{_cell(view.date)}'
-                 f'<td colspan="3">{escape(title)}</td></tr>')
+        rows += (f'<tr class="ra-row-head">{_cell(view.label)}{_cell(view.date)}'
+                 f'{_cell(title, colspan=3)}</tr>')
         rows += "".join(
             f"<tr>{_cell('')}{_cell('')}{_cell(f'{r.account} {r.name}')}"
             f"{_cell(r.debet, True)}{_cell(r.kredit, True)}</tr>" for r in view.voucher.rows)
@@ -80,26 +101,30 @@ def voucher_list(vouchers: tuple[SimVoucherView, ...]) -> None:
 
 def ledger_account(account: LedgerAccountView) -> None:
     """Huvudbok for one konto: ingående balans, each entry, the movements and utgående balans."""
+    _about(t("Ett konto i taget: ingående balans, varje bokning på kontot och utgående "
+             "balans."))
     rows = _head("Datum", "Ver", "Text", "Debet", "Kredit", amounts=2)
-    rows += (f"<tr>{_cell('')}{_cell('')}{_cell(t('Ingående balans'))}"
-             f'<td class="ra-amount" colspan="2">{escape(account.opening)}</td></tr>')
+    rows += (f'<tr class="ra-row-section">{_cell("")}{_cell("")}{_cell(t("Ingående balans"))}'
+             f"{_cell(account.opening, True, colspan=2)}</tr>")
     rows += "".join(f"<tr>{_cell(e.date)}{_cell(e.label)}{_cell(e.text)}"
                     f"{_cell(e.debet, True)}{_cell(e.kredit, True)}</tr>"
                     for e in account.entries)
-    rows += (f'<tr class="ra-total">{_cell("")}{_cell("")}{_cell(t("Summa rörelser"))}'
+    rows += (f'<tr class="ra-row-subtotal">{_cell("")}{_cell("")}{_cell(t("Summa rörelser"))}'
              f"{_cell(account.debet, True)}{_cell(account.kredit, True)}</tr>")
-    rows += (f'<tr class="ra-total">{_cell("")}{_cell("")}{_cell(t("Utgående balans"))}'
-             f'<td class="ra-amount" colspan="2">{escape(account.closing)}</td></tr>')
+    rows += (f'<tr class="ra-row-total">{_cell("")}{_cell("")}{_cell(t("Utgående balans"))}'
+             f"{_cell(account.closing, True, colspan=2)}</tr>")
     _table(rows)
     st.caption(t("Balanser med minustecken är kreditsaldon."))
 
 
 def trial_balance(view: TrialBalanceView) -> None:
     """Råbalans: every account's utgående balans in the debet or the kredit column."""
+    _about(t("Varje kontos utgående balans i debet eller kredit. Summa debet och summa "
+             "kredit ska vara lika stora."))
     rows = _head("Konto", "Kontonamn", "Debet", "Kredit", amounts=2)
     rows += "".join(f"<tr>{_cell(str(r.number))}{_cell(r.name)}{_cell(r.debet, True)}"
                     f"{_cell(r.kredit, True)}</tr>" for r in view.rows)
-    rows += (f'<tr class="ra-total">{_cell("")}{_cell(t("Summa"))}'
+    rows += (f'<tr class="ra-row-total">{_cell("")}{_cell(t("Summa"))}'
              f"{_cell(view.total_debet, True)}{_cell(view.total_kredit, True)}</tr>")
     _table(rows)
     _check(view.balanced, t("Summa debet är lika med summa kredit."),
@@ -110,30 +135,50 @@ def _lines(lines: tuple[ReportLineView, ...]) -> str:
     return "".join(f"<tr>{_cell(ln.label)}{_cell(ln.amount, True)}</tr>" for ln in lines)
 
 
-def _subtotal(label: str, amount: str) -> str:
-    return f'<tr class="ra-total">{_cell(label)}{_cell(amount, True)}</tr>'
+def _subtotal(label: str, amount: str, css: str = "ra-row-subtotal") -> str:
+    return f'<tr class="{css}">{_cell(label)}{_cell(amount, True)}</tr>'
 
 
-def income_statement(view: IncomeStatementView) -> None:
-    """Resultaträkning for the period, kostnadsslagsindelad."""
+def income_table(view: IncomeStatementView) -> None:
+    """Resultaträkning as a table, kostnadsslagsindelad, with a section per group."""
     rows = _head("Post", "Belopp", amounts=1)
-    rows += _lines(view.operating) + _subtotal(t("Rörelseresultat"), view.operating_result)
-    rows += _lines(view.financial) + _subtotal(t("Resultat efter finansiella poster"),
-                                               view.result_after_financial)
-    rows += _lines(view.tax) + _subtotal(t("Periodens resultat"), view.net_result)
+    rows += _section(t("Rörelsens intäkter och kostnader"), 2) + _lines(view.operating)
+    rows += _subtotal(t("Rörelseresultat"), view.operating_result)
+    rows += _section(t("Finansiella poster"), 2) + _lines(view.financial)
+    rows += _subtotal(t("Resultat efter finansiella poster"), view.result_after_financial)
+    if view.tax:
+        rows += _section(t("Skatt"), 2) + _lines(view.tax)
+    rows += _subtotal(t("Periodens resultat"), view.net_result, "ra-row-total")
     _table(rows)
     st.caption(t("Intäkter visas med plustecken och kostnader med minustecken."))
 
 
+def income_statement(view: IncomeStatementView, chart: bool = True) -> None:
+    """Resultaträkning for the period: what it shows, the bridge chart and the table."""
+    _about(t("Periodens intäkter minus kostnader, steg för steg ned till periodens "
+             "resultat."))
+    if chart:
+        result_bridge(view)
+    income_table(view)
+
+
+def balance_table(view: BalanceSheetView) -> None:
+    """Balansräkning as one table: tillgångar, then eget kapital och skulder."""
+    rows = _head("Post", "Belopp", amounts=1)
+    rows += _section(t("Tillgångar"), 2) + _lines(view.assets)
+    rows += _subtotal(t("Summa tillgångar"), view.total_assets, "ra-row-total")
+    rows += _section(t("Eget kapital och skulder"), 2) + _lines(view.equity_and_liabilities)
+    rows += _subtotal(t("Summa eget kapital och skulder"), view.total_equity_and_liabilities,
+                      "ra-row-total")
+    _table(rows)
+
+
 def balance_sheet(view: BalanceSheetView) -> None:
     """Balansräkning with the period's result in Årets resultat, before the bokslut."""
-    rows = _head("Tillgångar", "Belopp", amounts=1)
-    rows += _lines(view.assets) + _subtotal(t("Summa tillgångar"), view.total_assets)
-    _table(rows)
-    rows = _head("Eget kapital och skulder", "Belopp", amounts=1)
-    rows += _lines(view.equity_and_liabilities) + _subtotal(
-        t("Summa eget kapital och skulder"), view.total_equity_and_liabilities)
-    _table(rows)
+    _about(t("Vad företaget äger och hur det är finansierat, med eget kapital och skulder, "
+             "när perioden slutar."))
+    st.html(equation_html(view.total_assets, view.total_equity_and_liabilities))
+    balance_table(view)
     _check(view.balanced, t("Balansräkningen balanserar: tillgångarna är lika stora som eget "
                             "kapital och skulder."),
            t("Balansräkningen balanserar inte."))
@@ -142,11 +187,18 @@ def balance_sheet(view: BalanceSheetView) -> None:
 
 
 def vat_report(view: VatReportView) -> None:
-    """Momsrapport by momsdeklaration fält."""
+    """Momsrapport by momsdeklaration fält, grouped as on the form."""
+    _about(t("Momsen som månadens verifikationer ger, i momsdeklarationens fält."))
+    vat_balance(view)
+    amounts = dict(view.rows)
     rows = _head("Fält", "Post", "Belopp", amounts=1)
-    rows += "".join(f"<tr>{_cell(code)}{_cell(VAT_FIELDS[code])}{_cell(amount, True)}</tr>"
-                    for code, amount in view.rows)
+    for title, codes in VAT_SECTIONS:
+        present = [code for code in codes if code in amounts]
+        if present:
+            rows += _section(title, 3)  # the form's own words, in Swedish like the fält
+            rows += "".join(f"<tr>{_cell(code)}{_cell(VAT_FIELDS[code])}"
+                            f"{_cell(amounts[code], True)}</tr>" for code in present)
     net = t("Moms att betala") if view.to_pay else t("Moms att få tillbaka")
-    rows += f'<tr class="ra-total">{_cell("49")}{_cell(net)}{_cell(view.net, True)}</tr>'
+    rows += f'<tr class="ra-row-total">{_cell("49")}{_cell(net)}{_cell(view.net, True)}</tr>'
     _table(rows)
     st.caption(t("Momsrapporten gäller månadens verifikationer utom momsomföringen."))

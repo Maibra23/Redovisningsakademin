@@ -47,6 +47,11 @@ TOKENS: dict[str, str] = {
     "heat-1": "#C5D7E8",
     "heat-2": "#7FA3C3",
     "heat-3": "#2C5F8A",
+    # Charts: blue lifts a result, warm grey lowers it, ink is a subtotal; every bar has
+    # its amount in text beside it, so colour is never the only signal
+    "chart-up": "#2C5F8A",
+    "chart-down": "#8F877A",
+    "chart-total": "#1A2332",
     # Type
     "font-serif": '"Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif',
     "font-sans": '"Inter", system-ui, sans-serif',
@@ -207,8 +212,9 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3);
               margin-bottom: var(--s3); }
 .ra-kpi-row .ra-kpi { margin-bottom: 0; }
+.ra-kpi-row.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 767.98px) {
-    .ra-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ra-kpi-row, .ra-kpi-row.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* --- Hero: the one recommended next step --- */
@@ -477,9 +483,10 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-equation-sign { font-family: var(--font-serif); font-size: 28px; color: var(--muted); }
 
 /* --- Totals footer under the verifikation grid. The grid gives the row marker 34px,
-   konto 400px and debet and kredit 200px each, and shares the extra width equally, so
-   the footer's columns follow the same rule. On a phone the grid scrolls sideways and
-   the footer is hidden; the balance sentence below still states both totals. --- */
+   konto 400px and debet and kredit 200px each (less in the compact grid), and shares the
+   extra width equally, so the footer's columns follow the same rule; voucher.py sets the
+   columns of a compact grid inline. On a phone the grid scrolls sideways and the footer
+   is hidden; the balance sentence below still states both totals. --- */
 .ra-grid-totals { display: grid;
                   grid-template-columns: 34px calc(400px + (100% - 834px) / 3) 1fr 1fr;
                   border: 1px solid var(--line); border-top: 2px solid var(--ink);
@@ -488,6 +495,65 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-grid-totals .ra-grid-totals-label { font-weight: 600; color: var(--ink); }
 .ra-grid-totals .ra-amount { font-weight: 600; color: var(--ink); white-space: nowrap; }
 @media (max-width: 767.98px) { .ra-grid-totals { display: none; } }
+
+/* --- Simulator: overview strip, missions, booked verifikationer --- */
+.st-key-ra-simhead { background: var(--panel); }
+.st-key-ra-simhead .ra-stats { border-top: none; padding-top: 0; }
+.ra-mission { padding: var(--s2) 0; }
+.ra-mission-head { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.ra-mission-no { display: inline-flex; align-items: center; justify-content: center;
+                 width: 26px; height: 26px; border-radius: 50%; flex: none;
+                 border: 1px solid var(--control-line); font-size: var(--fs-meta);
+                 font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ra-mission .ra-muted { margin: var(--s1) 0 0 38px; }
+.ra-voucher-head { margin-top: var(--s3); }
+.ra-voucher-head p { margin: var(--s1) 0 0 0; font-size: var(--fs-ui); color: var(--ink); }
+.ra-voucher-head p.ra-voucher-link { font-size: var(--fs-meta); color: var(--blue);
+                                     font-weight: 600; }
+
+/* --- Reports: a sentence on what each is for, section, subtotal and total rows --- */
+.ra-report-about { font-size: var(--fs-ui); color: var(--muted); margin: var(--s2) 0 0 0;
+                   max-width: var(--read-width); }
+.ra-table tr.ra-row-section td { font-size: var(--fs-label); font-weight: 600;
+                                 text-transform: uppercase; letter-spacing: 0.06em;
+                                 color: var(--muted); background: var(--sunken);
+                                 border-bottom: 1px solid var(--line); }
+.ra-table tr.ra-row-head td { font-weight: 600; background: var(--sunken); }
+.ra-table tr.ra-row-head td:nth-child(-n+2) { white-space: nowrap; }
+.ra-table tr.ra-row-subtotal td { font-weight: 600; border-top: 1px solid var(--control-line); }
+.ra-table tr.ra-row-total td { font-weight: 700; border-top: 2px solid var(--ink);
+                               border-bottom: 3px double var(--ink); }
+
+/* --- Charts: one row per post, a bar on a common scale, the amount in text --- */
+.ra-chart { margin: var(--s4) 0; padding: var(--s4); background: var(--panel);
+            border: 1px solid var(--line); border-radius: var(--r2); }
+.ra-chart figcaption { font-family: var(--font-serif); font-size: var(--fs-card);
+                       font-weight: 600; color: var(--ink); margin-bottom: var(--s3); }
+.ra-bar-row { display: grid; grid-template-columns: minmax(9rem, 15rem) 1fr minmax(8rem, auto);
+              align-items: center; gap: var(--s3); padding: 3px 0; font-size: 14px; }
+.ra-bar-label { color: var(--ink); }
+.ra-bar-row.total .ra-bar-label, .ra-bar-row.total .ra-bar-amount { font-weight: 600; }
+.ra-bar-track { position: relative; height: 18px; }
+.ra-bar-zero { position: absolute; top: -3px; bottom: -3px; width: 1px;
+               background: var(--control-line); }
+.ra-bar { position: absolute; top: 2px; bottom: 2px; min-width: 2px; border-radius: 2px;
+          background: var(--chart-up); -webkit-print-color-adjust: exact;
+          print-color-adjust: exact; }
+.ra-bar-row.down .ra-bar { background: var(--chart-down); }
+.ra-bar-row.total .ra-bar { background: var(--chart-total); top: 0; bottom: 0; }
+.ra-bar-amount { color: var(--ink); white-space: nowrap; }
+.ra-bar-legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4);
+                 margin-top: var(--s3); font-size: var(--fs-meta); color: var(--muted); }
+.ra-bar-key { display: inline-flex; align-items: center; gap: 6px; }
+.ra-bar-key span { width: 12px; height: 12px; border-radius: 2px; background: var(--chart-up);
+                   -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ra-bar-key.down span { background: var(--chart-down); }
+.ra-bar-key.total span { background: var(--chart-total); }
+@media (max-width: 767.98px) {
+    .ra-chart { padding: var(--s3); }
+    .ra-bar-row { grid-template-columns: 1fr auto; row-gap: 2px; }
+    .ra-bar-track { grid-column: 1 / -1; grid-row: 2; }
+}
 
 /* --- Rule reference: gold means a rule or legal reference, and nothing else --- */
 .ra-rule { border-left: 3px solid var(--gold); background: var(--panel);
@@ -639,7 +705,10 @@ div[data-testid="stDecoration"] {display: none;}
         background: white !important;
         box-shadow: none !important;
     }
-    .ra-table, .ra-doc, .ra-t { break-inside: avoid; }
+    .ra-table, .ra-doc, .ra-t, .ra-chart { break-inside: avoid; }
+    [data-testid="stTabs"] [role="tablist"], [data-testid="stSegmentedControl"],
+    [data-testid="stDataFrame"] { display: none !important; }
+    .ra-table tr.ra-row-section td { background: white !important; color: black !important; }
 }
 """
 
@@ -711,11 +780,14 @@ def kpi_tile(label: str, value: str, variant: str = "default", amount: bool = Fa
     st.html(_kpi_html(label, value, variant, amount, note))
 
 
-def kpi_row(tiles: Sequence[tuple[str, str, str]]) -> None:
-    """Key figure tiles (label, value, variant) in one grid: four across on a laptop and
-    two across on a phone, where separate columns would stack into a tall list."""
-    cells = "".join(_kpi_html(label, value, variant) for label, value, variant in tiles)
-    st.html(f'<div class="ra-kpi-row">{cells}</div>')
+def kpi_row(tiles: Sequence[tuple[str, str, str]], amounts: bool = False,
+            columns: int = 4) -> None:
+    """Key figure tiles (label, value, variant) in one grid: four (or three) across on a
+    laptop and two across on a phone, where separate columns would stack into a tall list.
+    Set ``amounts`` when every value is money, so the values use the tabular font."""
+    cells = "".join(_kpi_html(label, value, variant, amounts) for label, value, variant in tiles)
+    css = "ra-kpi-row cols-3" if columns == 3 else "ra-kpi-row"
+    st.html(f'<div class="{css}">{cells}</div>')
 
 
 def hero_text(label: str, title: str, text: str) -> None:

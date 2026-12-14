@@ -4,6 +4,21 @@ Notable changes, newest first, grouped by day and task.
 
 ## Unreleased (version 1.1)
 
+### Interface redesign, phase 4: the bookkeeping simulator (U4.1 to U4.7)
+
+Changed
+* The simulator opens with an overview strip: the company, the period, the simulator's date, uppdrag done, documents left, verifikationer and rättelser, and a bar for the documents booked right. On Uppdrag the month's next step is the view's one primary action: the earliest document not booked, then the bankavstämning once every bank document is booked, then a document booked wrong, and finally the month's result (U4.1).
+* Uppdrag is a numbered workflow list with each mission's status as a shape and a word (Klart, Pågår, Väntar) and its action. The month's summary shows the result as a chart, the resultaträkning and the balansräkning as report tables and the share right per skill as bars. "Börja om med nya siffror" asks for confirmation in a dialog (U4.2).
+* Inkorg: a table with date, type, document, counterparty, amount, status and verifikation, with the open document's row selected; choosing a row opens the document. Filters Alla, Nya, Bokförda and Rättade carry their counts, and the toolbar shows "Inkorg (n nya)" (U4.3).
+* Booking workspace: the document on the left with its type, counterparty, date, amount and status, the verifikation on the right. A missing text or a date outside the month is explained right under those fields, and other refusals above the rows; an empty text is pointed out before booking. Beside a document the grid uses narrower columns, so debet and kredit stay in view, and its totals row follows them (U4.4).
+* Rättelse: a booked document shows whether it is right and one primary action, "Rätta verifikationen" when it is wrong and "Nästa dokument" when it is right; the rättelse form opens on demand. A corrected document shows the original and its rättelser side by side with their links, and their combined effect per account, which is what is graded (U4.5).
+* Bankavstämning: the kontoutdrag's closing balance, the bank account's balance and the difference as three figures; the kontoutdrag shows every line with the amount before the text, beside the bank account in the huvudbok, then the bookings and the form (U4.6).
+* Reports: every report starts with one sentence on what it is for, rows are marked as section, subtotal and total rows, and negative amounts have a real minus sign. The resultaträkning has a bridge chart from intäkter to periodens resultat, the balansräkning the accounting equation above one table with a section per side, and the momsrapport a chart of utgående against ingående moms above the fält grouped as on the form. The tabs, toolbar and tables' controls are left out when printing (U4.7).
+* Services, read only (redesign plan section 7.2 items 1, 5 and 7, decision D1): each Inkorg item carries the total the document shows; `simulator.overview` gives the counts and the next step in one call; `simulator.correction_view` gives a corrected document's verifikationer and their combined effect, built by `voucher_view`; report lines, the resultaträkning's totals and the momsrapport carry their amounts in öre for the charts, next to the formatted text (U4.1, U4.3, U4.5, U4.7).
+
+Fixed
+* The empty account cell of the verifikation grid no longer shows Streamlit's grey "None": Streamlit 1.68's `placeholder` leaves it empty (methodology section 6.6) (U4.4).
+
 ### Interface redesign, phase 3: learning experience (U3.1 to U3.7)
 
 Changed
