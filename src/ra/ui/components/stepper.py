@@ -2,7 +2,7 @@
 steg and Nästa steg at the end of a step.
 
 Only the chosen step is drawn, so an answer typed but not yet graded in a step is not
-kept when the learner moves to another step (decision D9 in the redesign plan); graded
+kept when the learner moves to another step (decision D9, methodology section 7.3); graded
 results are kept in session state and stay.
 """
 

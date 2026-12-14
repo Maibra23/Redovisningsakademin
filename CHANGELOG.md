@@ -4,6 +4,15 @@ Notable changes, newest first, grouped by day and task.
 
 ## Unreleased (version 1.1)
 
+### Interface redesign, phase 6: verification (U6.1 to U6.4)
+
+Checked
+* Every page loaded at 1440, 1024, 768 and 390 pixels, in Swedish and English, for a new learner and for a learner with history, a half booked month with a rättelse, a passed and a failed exam: no error and no sideways page scroll (U6.1).
+* The accounting is unchanged: the diff against `7328c11` over the engine, learning, simulator, model and storage code, the content and the hand calculated tests is empty; 90 tests pass, the content validator reports 0 problems, and `scripts/simulate_month.py` books January and February (U6.2).
+
+Documentation
+* Methodology: the design system with its contrast table (section 2.8), the components (3.4), the exercise grid, reference pages, Kompetensprofil and simulator page (3.8, 3.9), two interface limitations instead of the grid placeholder that Streamlit 1.68 fixed (6.6), and the redesign with its decisions and the open work outside it (new section 7.3; the reviews are now 7.4). The working plan `docs/UX_UI_MODERNIZATION_PLAN.md` is removed, as it said it would be; code comments point to the methodology instead (U6.3).
+
 ### Interface redesign, phase 5: progress and reference pages (U5.1 to U5.4)
 
 Changed

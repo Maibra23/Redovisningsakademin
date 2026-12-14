@@ -1,6 +1,6 @@
 """Rule reference: the law or norm in gold, its title and a link to the official source.
 
-Gold has one meaning in the app, a rule or legal reference (plan section 5.1).
+Gold has one meaning in the app, a rule or legal reference (methodology section 2.8).
 """
 
 from html import escape

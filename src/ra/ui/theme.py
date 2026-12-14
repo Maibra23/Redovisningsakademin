@@ -16,8 +16,8 @@ from streamlit.delta_generator import DeltaGenerator
 
 from ra.ui.i18n import t
 
-# Contrast against the background they are used on is in
-# docs/UX_UI_MODERNIZATION_PLAN.md section 5.1; every text colour is 4.5 to 1 or more.
+# Contrast against the background they are used on is in docs/METHODOLOGY.md
+# section 2.8; every text colour is 4.5 to 1 or more.
 TOKENS: dict[str, str] = {
     # Colour
     "bg": "#FAF7F2",
