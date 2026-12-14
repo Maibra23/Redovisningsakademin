@@ -4,6 +4,16 @@ Notable changes, newest first, grouped by day and task.
 
 ## Unreleased (version 1.1)
 
+### Interface redesign, phase 5: progress and reference pages (U5.1 to U5.4)
+
+Changed
+* Kompetensprofil: the two role targets first, each as a panel with a bar and the skills still missing by name; then every skill grouped by module in tables that line up, with the state as a shape and a word (Befäst has its own ringed mark), the share right as a small bar, attempts, the day last practised and the next repetition with the successful repetitions so far; then the passed exams. The rules for Kompetent and Befäst are under "Så använder du sidan" (U5.1).
+* Services, read only: each skill in the competence profile carries its next repetition and its successful repetitions, which the service already read (redesign plan section 7.2 item 2, decision D1) (U5.1).
+* Prestationer: nivå, XP and the XP left to the next level as three figures with a bar toward the next level; the märken as a quiet two column list with what each one asks for and its state in words instead of ★ and ☆; the nivåer as a table with the reached ones marked (U5.2).
+* Reference pages on one layout: a search field, a filter where it helps and a count. Regelbibliotek: each entry starts with the gold rule reference and a row with source, lagrum, normtyp and the check date, then the explanation, example and practice as a definition list. Konteringsguide: each entry reads as a worked example, Affärshändelse, Verifikation, then Regel och lektion. Kontoplan: one compact table with a section row per kontoklass, account numbers in the tabular font and a kontoklass filter. Ordlista: a letter index that stays at the top while scrolling and jumps to each letter, and the terms as a definition list with the English term beside each (U5.3).
+* Inställningar in three sections, Språk, Spara och fortsätt and Börja om; Återställ simulatorn and Radera min progression sit apart in a marked panel and each asks for confirmation in a dialog instead of a checkbox. Om appen och integritet is a reading page with serif text (U5.4).
+* 13 English texts no page uses any more are removed.
+
 ### Interface redesign, phase 4: the bookkeeping simulator (U4.1 to U4.7)
 
 Changed

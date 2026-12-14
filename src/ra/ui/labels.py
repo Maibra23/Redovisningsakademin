@@ -14,6 +14,14 @@ STATE_NAMES: dict[str, str] = {
     "befast": "Befäst",
 }
 
+# The status mark shape for each skill state (theme.status_mark_html kinds).
+STATE_MARKS: dict[str, str] = {
+    "ej_paborjad": "open",
+    "ovar": "active",
+    "kompetent": "done",
+    "befast": "mastered",
+}
+
 # Answers the service refused to grade, and why (exercises, prov, placeringstest).
 PROBLEM_TEXTS: dict[InputProblem, str] = {
     InputProblem.BELOPP_OLASLIGT:

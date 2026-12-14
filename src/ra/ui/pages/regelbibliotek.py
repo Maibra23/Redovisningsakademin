@@ -1,18 +1,19 @@
 """Regelbibliotek: the rule entries with search, a filter by type of norm and each entry
-in full, with its source link and the date it was last checked.
+in full: the gold rule reference, the source, the type of norm and the date it was last
+checked in one line, then the explanation, an example and what it means in practice.
 
 A lesson links to an entry with ?regel=<id>; that entry opens expanded.
 Layout and widgets only; the entries come from services.reference.
 """
 
-from html import escape
-
 import streamlit as st
 
 from ra.services import reference
 from ra.services.reference import RuleView
+from ra.ui.components.reference_entry import fields_html, meta_html
+from ra.ui.components.rule_ref import rule_reference_html
 from ra.ui.i18n import get_lang, t
-from ra.ui.theme import info_box, page_title
+from ra.ui.theme import notice, page_header
 
 RULE_PARAM = "regel"
 NORM_NAMES = {
@@ -26,32 +27,22 @@ NOTICE = ("Materialet är till för utbildning och är inte juridisk eller skatt
           "rådgivning. Läs alltid den aktuella texten hos källan.")
 
 
-def _field(label: str, text: str) -> str:
-    return (f'<div class="ra-feedback-part"><div class="ra-feedback-label">{escape(label)}'
-            f"</div><p>{escape(text)}</p></div>")
-
-
 def _entry(rule: RuleView) -> None:
-    link = (f'<a href="{escape(rule.source_url, quote=True)}" target="_blank" '
-            f'rel="noopener noreferrer">{escape(t("Läs regeln hos källan"))}</a>')
     st.html(
-        _field(t("Källa"), rule.name)
-        + _field(t("Lagrum"), rule.section)
-        + _field(t("Normtyp"), t(NORM_NAMES.get(rule.norm_type, rule.norm_type)))
-        + _field(t("Förklaring"), rule.explanation)
-        + _field(t("Exempel"), rule.example)
-        + _field(t("I praktiken"), rule.in_practice)
-        + f"<p>{link}</p>"
-        + f'<p class="ra-muted">{escape(t("Senast kontrollerad: {0}", rule.checked_on))}</p>'
-    )
+        rule_reference_html(rule.reference, rule.title, rule.source_url)
+        + meta_html(((t("Källa"), rule.name), (t("Lagrum"), rule.section),
+                     (t("Normtyp"), t(NORM_NAMES.get(rule.norm_type, rule.norm_type))),
+                     (t("Senast kontrollerad"), rule.checked_on)))
+        + fields_html(((t("Förklaring"), rule.explanation), (t("Exempel"), rule.example),
+                       (t("I praktiken"), rule.in_practice))))
 
 
 def render() -> None:
     lang = get_lang()
-    page_title(t("Praktik"), t("Regelbibliotek"),
-               t("Reglerna som lektionerna och övningarna hänvisar till, med källa och datum "
-                 "för den senaste kontrollen."))
-    info_box(t(NOTICE))
+    page_header(t("Praktik"), t("Regelbibliotek"),
+                t("Reglerna som lektionerna och övningarna hänvisar till, med källa och datum "
+                  "för den senaste kontrollen."))
+    notice("info", t(NOTICE))
     selected = st.query_params.get(RULE_PARAM)
     search_col, filter_col = st.columns([3, 2])
     with search_col:
@@ -64,7 +55,7 @@ def render() -> None:
     found = reference.rules(lang, query, types or ())
     st.caption(t("{0} regler", len(found)))
     if not found:
-        info_box(t("Ingen regel matchar sökningen."))
+        notice("info", t("Ingen regel matchar sökningen."))
     for rule in found:
         with st.expander(f"{rule.reference}: {rule.title}", expanded=rule.rule_id == selected):
             _entry(rule)

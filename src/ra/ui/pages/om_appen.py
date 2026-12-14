@@ -1,10 +1,14 @@
-"""About the app and privacy: what is stored, the sparkod, the AI tutor, the notice."""
+"""About the app and privacy, as a reading page: what the app is, what is stored, the
+sparkod, the AI tutor, the notice that the material is educational, and how to report
+an error."""
+
+from html import escape
 
 import streamlit as st
 
 from ra.services import report
 from ra.ui.i18n import t
-from ra.ui.theme import card, info_box, page_title
+from ra.ui.theme import notice, page_header, section_heading
 
 ISSUES_URL = "https://github.com/Maibra23/Redovisningsakademin/issues"
 
@@ -37,18 +41,17 @@ SECTIONS: tuple[tuple[str, str], ...] = (
 
 
 def render() -> None:
-    page_title(t("Om appen"), t("Om appen och integritet"))
+    page_header(t("Om appen"), t("Om appen och integritet"))
     for title, body in SECTIONS:
-        card(t(title), t(body))
-    info_box(
-        t(
-            "Materialet är avsett för utbildning och är inte professionell rådgivning. "
-            "Kontrollera alltid aktuella regler innan du tillämpar dem i ett företag."
-        )
-    )
-    st.write(t("Har du hittat ett fel? Skriv ett ärende på GitHub. Har du inget konto där kan "
-               "du skicka ett e-postmeddelande i stället. Meddelandet innehåller sidan men "
-               "inte din sparkod."))
+        section_heading(t(title))
+        st.html(f'<p class="ra-lesson-text">{escape(t(body))}</p>')
+    notice("info", t("Materialet är avsett för utbildning och är inte professionell rådgivning. "
+                     "Kontrollera alltid aktuella regler innan du tillämpar dem i ett företag."))
+    section_heading(t("Rapportera fel"))
+    how = t("Har du hittat ett fel? Skriv ett ärende på GitHub. Har du inget konto där kan du "
+            "skicka ett e-postmeddelande i stället. Meddelandet innehåller sidan men inte din "
+            "sparkod.")
+    st.html(f'<p class="ra-lesson-text">{escape(how)}</p>')
     st.link_button(t("Rapportera fel"), ISSUES_URL)
     email = report.mailto("om-appen")
     if email is not None:

@@ -79,7 +79,7 @@ TOKENS: dict[str, str] = {
 
 KPI_VARIANTS = ("default", "success", "danger", "warning")
 NOTICE_KINDS = ("info", "success", "warning", "error")
-STATUS_KINDS = ("done", "active", "open", "due", "error")
+STATUS_KINDS = ("done", "mastered", "active", "open", "due", "error")
 
 _FONT_RANGE = (
     "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, "
@@ -284,6 +284,10 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-status-shape { width: 10px; height: 10px; flex: none; border-radius: 50%;
                    box-sizing: border-box; }
 .ra-status.done .ra-status-shape { background: var(--success); }
+.ra-status.mastered .ra-status-shape {
+    background: var(--success);
+    box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--success);
+}
 .ra-status.active .ra-status-shape {
     border: 2px solid var(--blue);
     background: linear-gradient(90deg, var(--blue) 50%, transparent 50%);
@@ -554,6 +558,73 @@ div[data-testid="stDecoration"] {display: none;}
     .ra-bar-row { grid-template-columns: 1fr auto; row-gap: 2px; }
     .ra-bar-track { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* --- Kompetensprofil: role targets and the skill matrix --- */
+.ra-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.ra-role { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r2);
+           padding: var(--s4); }
+.ra-role h3, .ra-subheading { font-family: var(--font-serif); font-size: var(--fs-card);
+                              font-weight: 600; color: var(--ink); margin: 0 0 var(--s3) 0;
+                              padding: 0; }
+.ra-subheading { margin-top: var(--s5); }
+.ra-role .ra-muted { margin: 0; }
+@media (max-width: 767.98px) { .ra-roles { grid-template-columns: 1fr; } }
+.ra-matrix td { vertical-align: middle; }
+/* The same column widths in every module's table, so the tables line up */
+.ra-matrix > tbody { table-layout: fixed; min-width: 720px; }
+.ra-matrix th:nth-child(1) { width: 32%; }
+.ra-matrix th:nth-child(2) { width: 13%; }
+.ra-matrix th:nth-child(3) { width: 19%; }
+.ra-matrix th:nth-child(4) { width: 9%; }
+.ra-matrix th:nth-child(5) { width: 13%; }
+.ra-matrix th:nth-child(6) { width: 14%; }
+.ra-matrix-bar { white-space: nowrap; }
+.ra-minibar { display: inline-block; width: 80px; height: 8px; border-radius: 4px;
+              background: var(--line); vertical-align: middle; overflow: hidden;
+              margin-right: var(--s2); }
+.ra-minibar span { display: block; height: 100%; background: var(--blue);
+                   -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ra-minibar-value { font-variant-numeric: tabular-nums; }
+.ra-list { list-style: none; margin: 0; padding: 0 !important; }
+.ra-list li { margin: 0 0 var(--s2) 0 !important; }
+
+/* --- Prestationer: the märken as a quiet list --- */
+.ra-badges { list-style: none; margin: 0; padding: 0 !important;
+             display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.ra-badge { margin: 0 !important; padding: var(--s3) var(--s4); background: var(--panel);
+            border: 1px solid var(--line); border-radius: var(--r2); }
+.ra-badge.earned { border-left: 3px solid var(--success); }
+.ra-badge-head { display: flex; justify-content: space-between; gap: var(--s3);
+                 flex-wrap: wrap; align-items: baseline; color: var(--ink); }
+.ra-badge .ra-muted { margin: var(--s1) 0 0 0; }
+@media (max-width: 767.98px) { .ra-badges { grid-template-columns: 1fr; } }
+
+/* --- Reference pages: facts, fields, letter index, account numbers --- */
+.ra-meta { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); margin: var(--s3) 0;
+           font-size: var(--fs-meta); color: var(--ink); }
+.ra-meta-label { color: var(--muted); font-weight: 600; text-transform: uppercase;
+                 font-size: var(--fs-label); letter-spacing: 0.06em; }
+.ra-fields { margin: 0 !important; padding: 0 !important; }
+.ra-fields dt { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
+                letter-spacing: 0.06em; color: var(--muted); margin-top: var(--s3); }
+.ra-fields dd { margin: var(--s1) 0 0 0; font-size: var(--fs-ui); line-height: 1.6;
+                color: var(--ink); max-width: var(--read-width); }
+.ra-glossary dt { font-size: var(--fs-ui); text-transform: none; letter-spacing: 0;
+                  color: var(--ink); margin-top: var(--s4); }
+.ra-term-en { font-weight: 400; color: var(--muted); font-size: var(--fs-meta); }
+.ra-term-en::before { content: "("; }
+.ra-term-en::after { content: ")"; }
+.ra-letter { font-family: var(--font-serif); font-size: var(--fs-section); font-weight: 600;
+             color: var(--ink); margin: var(--s6) 0 0 0; padding: 0 0 var(--s1) 0;
+             border-bottom: 1px solid var(--line);
+             scroll-margin-top: calc(3.75rem + var(--s4)); }
+.ra-index { position: sticky; top: 3.75rem; z-index: 2; background: var(--bg);
+            padding: var(--s2) 0; }
+.ra-index a { min-width: 32px; height: 32px; }
+.ra-account { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* --- Inställningar: the actions that cannot be undone, apart from the rest --- */
+.st-key-ra-danger { border-left: 3px solid var(--error) !important; background: var(--panel); }
 
 /* --- Rule reference: gold means a rule or legal reference, and nothing else --- */
 .ra-rule { border-left: 3px solid var(--gold); background: var(--panel);

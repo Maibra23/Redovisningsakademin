@@ -1,5 +1,5 @@
-"""Kontoplan: the accounts the app uses, grouped by kontoklass, with search and a clear
-credit to BAS as the source of the kontoplan.
+"""Kontoplan: the accounts the app uses in one compact table with a row per kontoklass,
+a search field and a filter by kontoklass, and a clear credit to BAS as the source.
 
 Layout and widgets only; the accounts come from services.reference.
 """
@@ -11,7 +11,7 @@ import streamlit as st
 from ra.services import reference
 from ra.services.reference import AccountClassView
 from ra.ui.i18n import get_lang, t
-from ra.ui.theme import info_box, page_title
+from ra.ui.theme import notice, page_header
 
 BAS_URL = "https://www.bas.se/kontoplaner/"
 CLASS_NAMES = {
@@ -37,34 +37,49 @@ def _credit() -> None:
              source.publication, source.checked_on)
     link = (f'<a href="{escape(BAS_URL, quote=True)}" target="_blank" '
             f'rel="noopener noreferrer">{escape(t("BAS-kontoplanen hos BAS"))}</a>')
-    st.html(f'<div class="ra-info">{escape(text)} {link}</div>')
+    st.html(f'<div class="ra-notice">{escape(text)} {link}</div>')
 
 
-def _class_table(group: AccountClassView) -> None:
+def _class_name(number: int) -> str:
+    return t("Kontoklass {0}: {1}", number, t(CLASS_NAMES[number]))
+
+
+def _table(groups: tuple[AccountClassView, ...]) -> None:
+    """One table: a section row per kontoklass, then its accounts."""
     head = (f"<tr><th>{escape(t('Konto'))}</th><th>{escape(t('Kontonamn'))}</th>"
             f"<th>{escape(t('Typ'))}</th><th>{escape(t('Ökar i'))}</th></tr>")
-    body = "".join(
-        f'<tr><td class="ra-amount">{a.number}</td><td>{escape(a.name)}</td>'
-        f"<td>{escape(t(KIND_NAMES[a.kind]))}</td>"
-        f"<td>{escape(t(SIDE_NAMES[a.normal_side]))}</td></tr>"
-        for a in group.accounts)
-    st.html(f'<table class="ra-table">{head}{body}</table>')
+    rows = ""
+    for group in groups:
+        rows += (f'<tr class="ra-row-section"><td colspan="4">'
+                 f"{escape(_class_name(group.account_class))}</td></tr>")
+        rows += "".join(
+            f'<tr><td class="ra-account">{a.number}</td><td>{escape(a.name)}</td>'
+            f"<td>{escape(t(KIND_NAMES[a.kind]))}</td>"
+            f"<td>{escape(t(SIDE_NAMES[a.normal_side]))}</td></tr>"
+            for a in group.accounts)
+    st.html(f'<table class="ra-table ra-report">{head}{rows}</table>')
 
 
 def render() -> None:
     get_lang()
-    page_title(t("Praktik"), t("Kontoplan"),
-               t("Kontona i BAS-kontoplanen som appen använder, ordnade efter kontoklass."))
+    page_header(t("Praktik"), t("Kontoplan"),
+                t("Kontona i BAS-kontoplanen som appen använder, ordnade efter kontoklass."))
     _credit()
-    query = st.text_input(
-        t("Sök konto"), key="konto_sok",
-        placeholder=t("Kontonummer eller kontonamn, till exempel 1930 eller moms"))
-    groups = reference.accounts(query)
-    if not groups:
-        info_box(t("Inget konto matchar sökningen."))
-    for group in groups:
-        st.subheader(t("Kontoklass {0}: {1}", group.account_class,
-                       t(CLASS_NAMES[group.account_class])), anchor=False)
-        _class_table(group)
+    search_col, filter_col = st.columns([3, 2])
+    with search_col:
+        query = st.text_input(
+            t("Sök konto"), key="konto_sok",
+            placeholder=t("Kontonummer eller kontonamn, till exempel 1930 eller moms"))
+    with filter_col:
+        classes = st.pills(t("Kontoklass"), sorted(CLASS_NAMES), selection_mode="multi",
+                           key="konto_klass", format_func=str,
+                           help=t("Välj en eller flera kontoklasser. Utan val visas alla."))
+    shown = tuple(g for g in reference.accounts(query)
+                  if not classes or g.account_class in classes)
+    st.caption(t("{0} konton", sum(len(g.accounts) for g in shown)))
+    if not shown:
+        notice("info", t("Inget konto matchar sökningen."))
+    else:
+        _table(shown)
     st.caption(t("Typ och sidan där kontot ökar är appens egen indelning och ingår inte i "
                  "BAS publikation."))

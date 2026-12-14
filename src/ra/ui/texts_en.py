@@ -311,7 +311,6 @@ EN: dict[str, str] = {
     "Förklaring": "Explanation",
     "Exempel": "Example",
     "I praktiken": "In practice",
-    "Senast kontrollerad: {0}": "Last checked: {0}",
     # Chart of accounts
     "Kontona i BAS-kontoplanen som appen använder, ordnade efter kontoklass.":
         "The accounts in the BAS chart of accounts that the app uses, grouped by account "
@@ -373,12 +372,6 @@ EN: dict[str, str] = {
     "Bokfört som verifikation {0}.": "Booked as voucher (verifikation) {0}.",
     "Du är redovisningsansvarig på Nordvik Kontorsmiljö AB och bokför en hel månad.":
         "You are the accountant of Nordvik Kontorsmiljö AB and keep the books for a whole month.",
-    "En bokförd verifikation får inte ändras. Du rättar den med en ny verifikation som hänvisar "
-    "till den gamla, till exempel genom att vända den felaktiga och bokföra rätt, eller genom att "
-    "bokföra bara skillnaden.":
-        "A booked voucher (verifikation) must not be changed. You correct it with a new voucher "
-        "that refers to the old one, for example by reversing the wrong one and booking it "
-        "correctly, or by booking only the difference.",
     "Företaget, personerna och alla nummer är påhittade.":
         "The company, the people and all numbers are invented.",
     "Nordvik bokför allt i en verifikationsserie, A.":
@@ -398,7 +391,6 @@ EN: dict[str, str] = {
     "{1} dokument har inte kommit än.":
         "Simulator date: {0}. New documents arrive when you have booked every document up to "
         "that date. {1} documents have not arrived yet.",
-    "Underlag: {0}. Motpart: {1}.": "Source document: {0}. Counterparty: {1}.",
     "Verifikation att rätta": "Voucher to correct",
     "Verifikation {0}": "Voucher (verifikation) {0}",
     "Verifikationen balanserar inte: summa debet {0} och summa kredit {1} skiljer sig med {2}. Ett "
@@ -407,7 +399,6 @@ EN: dict[str, str] = {
         "The voucher does not balance: total debit (debet) {0} and total credit (kredit) {1} "
         "differ by {2}. Accounting software does not accept a voucher that does not balance, so "
         "nothing has been booked.",
-    "Öppna dokument": "Open document",
     "Verifikationen har inga rader ännu.": "The voucher has no rows yet.",
     "Verifikationen saknar text. Skriv kort vad affärshändelsen gäller.":
         "The voucher has no text. Write briefly what the business event is.",
@@ -480,7 +471,6 @@ EN: dict[str, str] = {
     "visas inte längre.":
         "You get a new month for the same company with new amounts. What you have booked so far "
         "is kept but no longer shown.",
-    "Ingående saldo {0}. Utgående saldo {1}.": "Opening balance {0}. Closing balance {1}.",
     "Märke: Månaden avslutad. Du har bokfört, stämt av och avslutat hela månaden.":
         "Badge: Månaden avslutad (month closed). You have booked, reconciled and closed the "
         "whole month.",
@@ -497,7 +487,6 @@ EN: dict[str, str] = {
     "{0} % ({1} av {2})": "{0} % ({1} of {2})",
     "{0} av {1} dokument rätt bokförda.": "{0} of {1} documents booked correctly.",
     "Öppna nästa dokument": "Open the next document",
-    "✓ Klart": "✓ Done",
     # Handledaren (D6.2)
     "Förklara med andra ord": "Explain in other words",
     "Förklaring skapad av AI. Facit och belopp kommer från appens bokföringsmotor.":
@@ -583,13 +572,7 @@ EN: dict[str, str] = {
     "Inga färdigheter övade ännu.": "No skills practised yet.",
     "Inga godkända prov ännu. Proven finns under Prov.":
         "No passed exams yet. The exams are under Prov.",
-    "Kompetent kräver minst 5 försök och minst 80 % rätt utan tips bland de 8 senaste, varav en "
-    "kontering. Befäst kräver två lyckade repetitioner.":
-        "Kompetent (competent) needs at least 5 attempts and at least 80 % right without hints "
-        "among the latest 8, one of them a kontering. Befäst (consolidated) needs two successful "
-        "repetitions.",
     "Kvar till Kompetent: {0}": "Still to reach Kompetent: {0}",
-    "Modul": "Module",
     "Mot rollmålen": "Toward the role targets",
     "Mot {0}": "Toward {0}",
     "Nästa lektion är {0}.": "The next lesson is {0}.",
@@ -610,7 +593,6 @@ EN: dict[str, str] = {
     "{0} dagar": "{0} days",
     "{0} färdigheter": "{0} skills",
     "Öva på {0}": "Practise {0}",
-    "✓ {0}: {1} av {2} rätt ({3} %), godkänt {4}.": "✓ {0}: {1} of {2} right ({3} %), passed {4}.",
     "Du har en färdighet att repetera i dag: {0}.": "You have one skill to repeat today: {0}.",
     "{0} färdighet": "{0} skill",
     "{0} dag": "{0} day",
@@ -638,9 +620,6 @@ EN: dict[str, str] = {
         "right.",
     "Fortsätt utmaningen": "Continue the challenge",
     "Inte uppnått ännu": "Not earned yet",
-    "Jag förstår att min progression raderas och inte går att få tillbaka":
-        "I understand that my progress is deleted and cannot be recovered",
-    "Jag vill börja om simulatorn": "I want to start the simulator over",
     "Kopiera länken med knappen till höger i rutan.":
         "Copy the link with the button at the right of the box.",
     "Kräver Kompetent i": "Needs Kompetent in",
@@ -653,7 +632,6 @@ EN: dict[str, str] = {
     "Märken": "Badges (märken)",
     "Märken och nivåer visar vad du har visat att du kan.":
         "Badges and levels show what you have shown you can do.",
-    "Nivå och XP": "Level and XP",
     "Radera min progression": "Delete my progress",
     "Simulatorn börjar om med samma företag och nya belopp. Din övriga progression påverkas inte.":
         "The simulator starts over with the same company and new amounts. Your other progress is "
@@ -662,7 +640,6 @@ EN: dict[str, str] = {
     "Starta dagens utmaning": "Start today's challenge",
     "Uppnått": "Earned",
     "XP från": "XP from",
-    "{0} XP kvar till nivån {1}.": "{0} XP left to the level {1}.",
     "{0} av {1} märken": "{0} of {1} badges",
     "Återställ simulatorn": "Reset the simulator",
     "Simulatorn har börjat om med nya belopp.": "The simulator has started over with new amounts.",
@@ -938,4 +915,68 @@ EN: dict[str, str] = {
         "rättelse, that refers to the old one.",
     "Rapporterna räknas fram ur dina egna verifikationer och ändras så fort du bokför.":
         "The reports are computed from your own verifikationer and change as soon as you book.",
+    # Progress and reference pages (U5.1 to U5.4)
+    "1 lyckad repetition":
+        "1 successful repetition",
+    "Affärshändelse":
+        "Affärshändelse (business transaction)",
+    "Allt du har gjort raderas och går inte att få tillbaka. Sparkoden slutar att fungera.":
+        "Everything you have done is deleted and cannot be restored. The sparkod stops working.",
+    "Bokstäver":
+        "Letters",
+    "Gå till":
+        "Go to",
+    "Högsta nivån":
+        "The highest level",
+    "Kontoklass":
+        "Kontoklass (account class)",
+    "Kvar till nästa nivå":
+        "Left to the next level",
+    "Mot nivån {0}":
+        "Toward the level {0}",
+    "Märkena räknas fram ur dina svar varje gång sidan laddas, så de har inget datum.":
+        "The badges are worked out from your answers each time the page loads, so they have no "
+        "date.",
+    "Nivåer":
+        "Levels",
+    "Profilen fylls i när du svarar":
+        "The profile fills in as you answer",
+    "Radera din progression?":
+        "Delete your progress?",
+    "Regel och lektion":
+        "Rule and lesson",
+    "Senast kontrollerad":
+        "Last checked",
+    "Spara och fortsätt":
+        "Save and continue",
+    "Uppnådd":
+        "Reached",
+    "Välj en eller flera kontoklasser. Utan val visas alla.":
+        "Choose one or more account classes. With none chosen, all are shown.",
+    "{0} XP":
+        "{0} XP",
+    "{0} affärshändelser":
+        "{0} transactions",
+    "{0} av {1} XP":
+        "{0} of {1} XP",
+    "{0} av {1} rätt ({2} %), godkänt {3}.":
+        "{0} of {1} right ({2} %), passed {3}.",
+    "{0} konton":
+        "{0} accounts",
+    "{0} st":
+        "{0}",
+    "Återställ simulatorn?":
+        "Reset the simulator?",
+    "Nivån för en färdighet ändras bara genom rättade svar. Att läsa en lektion räknas inte.":
+        "A skill's level changes only through graded answers. Reading a lesson does not count.",
+    "Kompetent kräver minst 5 försök och minst 80 % rätt utan tips bland de 8 senaste, varav en "
+    "kontering.":
+        "Kompetent needs at least 5 attempts and at least 80 % right without tips among the "
+        "latest 8, one of them a kontering.",
+    "Befäst kräver två lyckade repetitioner på senare dagar. Repetitionen kommer tillbaka efter "
+    "en, tre och sju dagar.":
+        "Befäst needs two successful repetitions on later days. Repetitions come back after one, "
+        "three and seven days.",
+    "Rollmålen visar hur många av rollens färdigheter som är Kompetent eller Befäst.":
+        "The role targets show how many of the role's skills are Kompetent or Befäst.",
 }
