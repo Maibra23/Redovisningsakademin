@@ -348,6 +348,8 @@ class ProfileSkillView:
     recent_percent: int | None
     total: int
     last_on: str | None
+    due_on: str | None = None  # the next repetition (U5.1)
+    repetitions_ok: int = 0  # successful repetitions on later days, toward Befäst
 
 
 @dataclass(frozen=True)

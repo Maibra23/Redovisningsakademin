@@ -170,7 +170,8 @@ def competence_profile(learner_id: uuid.UUID, lang: str) -> ProfileView:
         skills.append(ProfileSkillView(
             skill.id, skill.namn, module.titel if module else skill.modul, own.state,
             view.recent_percent, own.total,
-            format_date(_local_date(last[skill.id]), lang) if skill.id in last else None))
+            format_date(_local_date(last[skill.id]), lang) if skill.id in last else None,
+            view.due_on, own.repetitions_ok))
     competent = _competent(progress)
     roles = tuple(RoleProgressView(role.namn, len(set(role.kompetenser) & competent),
                                    len(role.kompetenser),
