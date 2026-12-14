@@ -42,6 +42,7 @@ from ra.services.formatting import format_date, format_ore, month_label
 from ra.services.views import (
     BalanceSheetView,
     CompanyView,
+    CorrectionView,
     DocumentView,
     InboxItemView,
     InboxView,
@@ -55,6 +56,8 @@ from ra.services.views import (
     ReportLineView,
     RowInput,
     SimMonthView,
+    SimNextActionView,
+    SimOverviewView,
     SimReportsView,
     SimSubmitResult,
     SimVoucherView,
@@ -254,6 +257,17 @@ def _grade(sc: Scenario, month: Month, event: Event, group: Sequence[Stored],
     return grade, solution
 
 
+def _document_total(sc: Scenario, month: Month, event: Event) -> str:
+    """The amount the document itself shows as its total: its last total row, or its one row
+    when it has no total rows (a bank line, a hyresavi). Empty when that figure is still to
+    be computed by the learner (the momsomföring)."""
+    realised = next(r for r in month.events if r.event.id == event.id)
+    doc = documents.render(sc, practice.library("sv").templates, realised)
+    rows = doc.totals or (doc.rows if len(doc.rows) == 1 else ())
+    amount = rows[-1].amount if rows else None
+    return format_ore(amount.ore) if amount is not None else ""
+
+
 def _item(sc: Scenario, month: Month, event: Event, groups: dict[str, list[Stored]],
           stored: Sequence[Stored], lang: str) -> InboxItemView:
     group = groups.get(event.id, [])
@@ -266,7 +280,8 @@ def _item(sc: Scenario, month: Month, event: Event, groups: dict[str, list[Store
     party = sc.party(event.motpart) if event.motpart else None
     return InboxItemView(event.id, format_date(event.datum, lang), event.titel, event.dokument,
                          party.namn if party else sc.company.namn, status, correct,
-                         tuple(_label(g.voucher) for g in group), event.datum)
+                         tuple(_label(g.voucher) for g in group), event.datum,
+                         _document_total(sc, month, event))
 
 
 def inbox(learner_id: uuid.UUID, lang: str = "sv") -> InboxView:
@@ -542,6 +557,52 @@ def missions(learner_id: uuid.UUID) -> tuple[MissionView, ...]:
     return _mission_views(sc, month, stored, _journal(month, stored))
 
 
+def _next_action(sc: Scenario, month: Month, shown: Sequence[Event], right: set[str],
+                 groups: dict[str, list[Stored]], journal: Journal,
+                 lang: str) -> SimNextActionView:
+    """In order: the earliest document not booked, the bankavstämning once it is ready,
+    the earliest document booked but not right, and otherwise the finished month."""
+    def document_step(event: Event) -> SimNextActionView:
+        return SimNextActionView("dokument", event.id, event.titel,
+                                 format_date(event.datum, lang), event.id in groups)
+
+    new = next((e for e in shown if e.id not in groups), None)
+    if new is not None:
+        return document_step(new)
+    reconciled = ledger(journal)[BANK].closing == month.statement_closing
+    if _bank_ready(month, groups) and not reconciled:
+        return SimNextActionView("avstamning")
+    wrong = next((e for e in shown if e.id not in right), None)
+    if wrong is not None:
+        return document_step(wrong)
+    return SimNextActionView("klar")
+
+
+def overview(learner_id: uuid.UUID, lang: str = "sv") -> SimOverviewView:
+    """Counts for the month and the one next step, read in one call: uppdrag done,
+    documents right, booked, new and not yet arrived, verifikationer and rättelser."""
+    sc, seed, stored = _run(learner_id)
+    month = _month(sc, seed)
+    groups = _groups(stored)
+    shown = documents.visible(sc, set(groups))
+    right = {e.id for e in sc.events if e.id in groups
+             and _grade(sc, month, e, groups[e.id], stored)[0].correct}
+    journal = _journal(month, stored)
+    missions = _mission_views(sc, month, stored, journal)
+    return SimOverviewView(
+        current_day=format_date(documents.current_day(sc, set(groups)), lang),
+        missions_done=sum(m.status == MISSION_DONE for m in missions),
+        missions_total=len(missions),
+        documents_total=len(sc.events),
+        documents_right=len(right),
+        documents_booked=sum(e.id in groups for e in sc.events),
+        documents_new=sum(e.id not in groups for e in shown),
+        documents_waiting=len(sc.events) - len(shown),
+        vouchers=len(stored),
+        corrections=sum(s.corrects_id is not None for s in stored),
+        next_action=_next_action(sc, month, shown, right, groups, journal, lang))
+
+
 def _complete(sc: Scenario, seed: int, stored: Sequence[Stored]) -> bool:
     month = _month(sc, seed)
     return all(m.status == MISSION_DONE
@@ -619,6 +680,32 @@ def vouchers(learner_id: uuid.UUID, lang: str = "sv") -> tuple[SimVoucherView, .
     return _voucher_views(sc, _month(sc, seed), stored, lang)
 
 
+def _net_lines(group: Sequence[Stored]) -> tuple[VoucherLine, ...]:
+    """The combined effect per account of a verifikation and its rättelser: debet minus
+    kredit, on the side of the net, in the order the accounts first appear."""
+    net: dict[int, int] = {}
+    for item in group:
+        for line in item.voucher.lines:
+            signed = line.amount.ore if line.side is Side.DEBET else -line.amount.ore
+            net[line.account] = net.get(line.account, 0) + signed
+    return tuple(VoucherLine(account, Side.DEBET if ore > 0 else Side.KREDIT, Money(abs(ore)))
+                 for account, ore in net.items() if ore)
+
+
+def correction_view(learner_id: uuid.UUID, event_id: str,
+                    lang: str = "sv") -> CorrectionView | None:
+    """A document's original verifikation, its rättelser and their combined effect; None
+    while the document has no rättelse."""
+    sc, seed, stored = _run(learner_id)
+    group = _groups(stored).get(event_id, [])
+    if len(group) < 2:
+        return None
+    views = [v for v in _voucher_views(sc, _month(sc, seed), stored, lang)
+             if v.event_id == event_id]
+    return CorrectionView(views[0], tuple(views[1:]),
+                          voucher_view(practice.recipe_context().chart, _net_lines(group)))
+
+
 def _ledger_views(journal: Journal, lang: str) -> tuple[LedgerAccountView, ...]:
     chart = journal.chart
     views = []
@@ -647,7 +734,8 @@ def _trial_balance_view(journal: Journal) -> TrialBalanceView:
 
 
 def _lines(lines: Sequence[core_reports.ReportLine]) -> tuple[ReportLineView, ...]:
-    return tuple(ReportLineView(ln.label, format_ore(ln.amount.ore)) for ln in lines)
+    return tuple(ReportLineView(ln.label, format_ore(ln.amount.ore), ln.amount.ore)
+                 for ln in lines)
 
 
 def _vat_view(sc: Scenario, journal: Journal) -> VatReportView:
@@ -661,7 +749,9 @@ def _vat_view(sc: Scenario, journal: Journal) -> VatReportView:
         ("39", month.eu_services_sales), ("48", month.input_vat),
     )
     return VatReportView(tuple((code, format_ore(amount.ore)) for code, amount in rows),
-                         format_ore(abs(month.net.ore)), month.net.ore >= 0)
+                         format_ore(abs(month.net.ore)), month.net.ore >= 0,
+                         format_ore(month.output_total.ore), format_ore(month.input_vat.ore),
+                         month.output_total.ore, month.input_vat.ore, month.net.ore)
 
 
 def _income_view(journal: Journal) -> IncomeStatementView:
@@ -669,7 +759,9 @@ def _income_view(journal: Journal) -> IncomeStatementView:
     return IncomeStatementView(
         _lines(income.operating), format_ore(income.operating_result.ore),
         _lines(income.financial), format_ore(income.result_after_financial_items.ore),
-        _lines(income.tax), format_ore(income.net_result.ore))
+        _lines(income.tax), format_ore(income.net_result.ore),
+        income.operating_result.ore, income.result_after_financial_items.ore,
+        income.net_result.ore)
 
 
 def _balance_view(journal: Journal) -> BalanceSheetView:

@@ -483,6 +483,36 @@ class InboxItemView:
     correct: bool | None
     vouchers: tuple[str, ...]
     on: dt.date
+    amount: str = ""  # the document's total as the document shows it (U4.3)
+
+
+@dataclass(frozen=True)
+class SimNextActionView:
+    """The one next step in the month: ``kind`` is dokument (book or correct ``event_id``),
+    avstamning (the bankavstämning) or klar (every uppdrag is done)."""
+
+    kind: str
+    event_id: str | None = None
+    title: str = ""
+    date: str = ""
+    booked: bool = False  # the document is booked but not right: the step is a rättelse
+
+
+@dataclass(frozen=True)
+class SimOverviewView:
+    """Where the learner stands in the month, for the simulator's overview strip (U4.1)."""
+
+    current_day: str
+    missions_done: int
+    missions_total: int
+    documents_total: int
+    documents_right: int
+    documents_booked: int
+    documents_new: int  # arrived and not booked
+    documents_waiting: int  # not arrived yet
+    vouchers: int  # booked this month, the ingående balanser not counted
+    corrections: int
+    next_action: SimNextActionView
 
 
 @dataclass(frozen=True)
@@ -565,6 +595,7 @@ class TrialBalanceView:
 class ReportLineView:
     label: str
     amount: str
+    ore: int = 0  # the same amount in öre, for the report charts (U4.7)
 
 
 @dataclass(frozen=True)
@@ -575,6 +606,9 @@ class IncomeStatementView:
     result_after_financial: str
     tax: tuple[ReportLineView, ...]
     net_result: str
+    operating_result_ore: int = 0  # the totals in öre, for the result chart (U4.7)
+    result_after_financial_ore: int = 0
+    net_result_ore: int = 0
 
 
 @dataclass(frozen=True)
@@ -594,6 +628,11 @@ class VatReportView:
     rows: tuple[tuple[str, str], ...]
     net: str
     to_pay: bool
+    output_vat: str = ""  # utgående moms in all, fält 10 to 12 and 30 (U4.7)
+    input_vat: str = ""  # ingående moms, fält 48
+    output_ore: int = 0
+    input_ore: int = 0
+    net_ore: int = 0  # utgående minus ingående moms, positive when there is moms to pay
 
 
 @dataclass(frozen=True)
@@ -604,6 +643,16 @@ class SimReportsView:
     income: IncomeStatementView
     balance: BalanceSheetView
     vat: VatReportView
+
+
+@dataclass(frozen=True)
+class CorrectionView:
+    """A corrected document: the original verifikation, its rättelser, and their combined
+    effect per account, which is what the document is graded on (U4.5)."""
+
+    original: SimVoucherView
+    corrections: tuple[SimVoucherView, ...]
+    combined: VoucherView
 
 
 @dataclass(frozen=True)
