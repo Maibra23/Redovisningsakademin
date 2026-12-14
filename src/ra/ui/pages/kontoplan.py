@@ -1,5 +1,6 @@
 """Kontoplan: the accounts the app uses in one compact table with a row per kontoklass,
-a search field and a filter by kontoklass, and a clear credit to BAS as the source.
+what each account is used for, a search field and a filter by kontoklass, and a clear
+credit to BAS as the source.
 
 Layout and widgets only; the accounts come from services.reference.
 """
@@ -47,13 +48,16 @@ def _class_name(number: int) -> str:
 def _table(groups: tuple[AccountClassView, ...]) -> None:
     """One table: a section row per kontoklass, then its accounts."""
     head = (f"<tr><th>{escape(t('Konto'))}</th><th>{escape(t('Kontonamn'))}</th>"
-            f"<th>{escape(t('Typ'))}</th><th>{escape(t('Ökar i'))}</th></tr>")
+            f"<th>{escape(t('Används för'))}</th>"
+            f"<th>{escape(t('Typ'))}</th>"
+            f'<th class="ra-nowrap">{escape(t("Ökar i"))}</th></tr>')
     rows = ""
     for group in groups:
-        rows += (f'<tr class="ra-row-section"><td colspan="4">'
+        rows += (f'<tr class="ra-row-section"><td colspan="5">'
                  f"{escape(_class_name(group.account_class))}</td></tr>")
         rows += "".join(
             f'<tr><td class="ra-account">{a.number}</td><td>{escape(a.name)}</td>'
+            f'<td class="ra-account-use">{escape(a.use)}</td>'
             f"<td>{escape(t(KIND_NAMES[a.kind]))}</td>"
             f"<td>{escape(t(SIDE_NAMES[a.normal_side]))}</td></tr>"
             for a in group.accounts)
@@ -61,7 +65,7 @@ def _table(groups: tuple[AccountClassView, ...]) -> None:
 
 
 def render() -> None:
-    get_lang()
+    lang = get_lang()
     page_header(t("Praktik"), t("Kontoplan"),
                 t("Kontona i BAS-kontoplanen som appen använder, ordnade efter kontoklass."))
     _credit()
@@ -74,12 +78,12 @@ def render() -> None:
         classes = st.pills(t("Kontoklass"), sorted(CLASS_NAMES), selection_mode="multi",
                            key="konto_klass", format_func=str,
                            help=t("Välj en eller flera kontoklasser. Utan val visas alla."))
-    shown = tuple(g for g in reference.accounts(query)
+    shown = tuple(g for g in reference.accounts(query, lang)
                   if not classes or g.account_class in classes)
     st.caption(t("{0} konton", sum(len(g.accounts) for g in shown)))
     if not shown:
         notice("info", t("Inget konto matchar sökningen."))
     else:
         _table(shown)
-    st.caption(t("Typ och sidan där kontot ökar är appens egen indelning och ingår inte i "
-                 "BAS publikation."))
+    st.caption(t("Typ, sidan där kontot ökar och vad kontot används för är appens egen "
+                 "beskrivning och ingår inte i BAS publikation."))

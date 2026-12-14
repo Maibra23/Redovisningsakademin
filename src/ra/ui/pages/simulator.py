@@ -601,7 +601,8 @@ def _reconciliation(learner_id: uuid.UUID, company: CompanyView, lang: str) -> N
 def _reports(learner_id: uuid.UUID) -> None:
     reports = simulator.reports(learner_id, get_lang())
     tabs = st.tabs([t("Verifikationslista"), t("Huvudbok"), t("Råbalans"),
-                    t("Resultaträkning"), t("Balansräkning"), t("Momsrapport")])
+                    t("Resultaträkning"), t("Balansräkning"), t("Momsrapport"),
+                    t("Mot facit")])
     with tabs[0]:
         sim_reports.voucher_list(reports.vouchers)
     with tabs[1]:
@@ -616,8 +617,12 @@ def _reports(learner_id: uuid.UUID) -> None:
         sim_reports.income_statement(reports.income)
     with tabs[4]:
         sim_reports.balance_sheet(reports.balance)
+        sim_reports.balance_changes(reports.balance_changes)
     with tabs[5]:
         sim_reports.vat_report(reports.vat)
+    with tabs[6]:
+        if reports.comparison is not None:
+            sim_reports.comparison(reports.comparison)
 
 
 def _view_name(view: str, overview: SimOverviewView) -> str:

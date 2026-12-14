@@ -12,6 +12,7 @@ from html import escape
 import streamlit as st
 
 from ra.services.views import FeedbackView
+from ra.ui.components.calc_chain import chain_html
 from ra.ui.components.rule_ref import rule_reference_html
 from ra.ui.components.t_account import t_accounts_html
 from ra.ui.components.voucher import voucher_table_html
@@ -36,8 +37,28 @@ def _treatment(view: FeedbackView) -> str:
                    + t_accounts_html(view.treatment_voucher))
     steps = "".join(_paragraph(title) + voucher_table_html(step)
                     for title, step in view.treatment_steps)
-    notes = "".join(_paragraph(note) for note in view.notes)
-    return _paragraph(view.treatment) + voucher + steps + notes
+    return _paragraph(view.treatment) + voucher + steps + _notes(view)
+
+
+def _notes(view: FeedbackView) -> str:
+    """The notes, or for a beräkning the calculation as a chain, which says the same as
+    the notes in boxes."""
+    if view.calc_steps:
+        return chain_html(view.calc_steps)
+    return "".join(_paragraph(note) for note in view.notes)
+
+
+def _what(view: FeedbackView) -> str:
+    """What was wrong, and for a mixed up account which one was chosen, which one fits
+    and what each is used for."""
+    mixes = []
+    for mix in view.account_mix:
+        uses = "".join(f"<li><strong>{escape(account)}:</strong> {escape(use)}</li>"
+                       for account, use in ((mix.chosen, mix.chosen_use),
+                                            (mix.right, mix.right_use)) if use)
+        sentence = t("Du valde {0}. Här passar {1}.", mix.chosen, mix.right)
+        mixes.append(f'<div class="ra-mix"><p>{escape(sentence)}</p><ul>{uses}</ul></div>')
+    return _paragraph(view.what) + "".join(mixes)
 
 
 def _rule(view: FeedbackView) -> str:
@@ -46,13 +67,13 @@ def _rule(view: FeedbackView) -> str:
 
 def feedback_panel(view: FeedbackView) -> None:
     if view.correct:
-        parts = [_paragraph(note) for note in view.notes]
+        parts = [_notes(view)]
         parts += [_part(t("Regel"), _rule(view)), _part(t("Tips"), _paragraph(view.tip), "tip")]
         heading = f"✓ {view.heading}"
         css = "correct"
     else:
         parts = [
-            _part(t("Vad som blev fel"), _paragraph(view.what), "lead"),
+            _part(t("Vad som blev fel"), _what(view), "lead"),
             _part(t("Varför"), _paragraph(view.why)),
             _part(t("Rätt hantering"), _treatment(view), "treatment"),
             _part(t("Regel"), _rule(view)),

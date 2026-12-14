@@ -626,6 +626,46 @@ div[data-testid="stDecoration"] {display: none;}
 /* --- Inställningar: the actions that cannot be undone, apart from the rest --- */
 .st-key-ra-danger { border-left: 3px solid var(--error) !important; background: var(--panel); }
 
+/* --- Calculation chain in beräkning feedback: boxes, operations, the result --- */
+.ra-chain { margin: var(--s3) 0 0 0; }
+.ra-chain figcaption { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
+                       letter-spacing: 0.06em; color: var(--muted); margin-bottom: var(--s2); }
+.ra-chain-row { margin-bottom: var(--s3); }
+.ra-chain-title { font-size: var(--fs-meta); font-weight: 600; color: var(--ink);
+                  margin-bottom: var(--s1); }
+.ra-chain-items { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.ra-chain-box { display: inline-flex; flex-direction: column; padding: 6px var(--s3);
+                background: var(--panel); border: 1px solid var(--line);
+                border-radius: var(--r1); min-width: 7rem; }
+.ra-chain-box.total { border: 2px solid var(--blue); }
+.ra-chain-label { font-size: var(--fs-label); color: var(--muted); }
+.ra-chain-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+                  font-weight: 600; color: var(--ink); white-space: nowrap; }
+.ra-chain-op { font-size: 20px; color: var(--muted); }
+.ra-chain-note { display: block; font-size: var(--fs-meta); color: var(--muted);
+                 margin-top: var(--s1); }
+
+/* --- A mixed up account in "Vad som blev fel": both accounts and what each is for --- */
+.ra-mix { margin-top: var(--s2); }
+.ra-mix ul { margin: var(--s1) 0 0 0; padding-left: 20px; }
+.ra-feedback-part.lead .ra-mix ul li { font-size: var(--fs-ui); font-weight: 400;
+                                       color: var(--ink); margin-bottom: 2px; }
+.ra-table th.ra-nowrap { white-space: nowrap; }
+.ra-account-use { color: var(--muted); font-size: var(--fs-meta); }
+
+/* --- Change tables: two versions of a line with a bar cell --- */
+.ra-change .ra-barcell { width: 22%; min-width: 120px; position: relative; }
+.ra-pair-bar { display: block; height: 7px; border-radius: 2px; margin: 2px 0;
+               -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ra-pair-bar.first { background: var(--heat-1); }
+.ra-pair-bar.second { background: var(--blue); }
+.ra-diff-axis { position: absolute; left: 50%; top: 4px; bottom: 4px; width: 1px;
+                background: var(--control-line); }
+.ra-diff-bar { position: absolute; top: 50%; height: 10px; margin-top: -5px; border-radius: 2px;
+               -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ra-diff-bar.right { left: 50%; background: var(--chart-up); }
+.ra-diff-bar.left { right: 50%; background: var(--chart-down); }
+
 /* --- Rule reference: gold means a rule or legal reference, and nothing else --- */
 .ra-rule { border-left: 3px solid var(--gold); background: var(--panel);
            padding: var(--s2) var(--s3); border-radius: 0 var(--r1) var(--r1) 0; }
@@ -851,12 +891,14 @@ def kpi_tile(label: str, value: str, variant: str = "default", amount: bool = Fa
     st.html(_kpi_html(label, value, variant, amount, note))
 
 
-def kpi_row(tiles: Sequence[tuple[str, str, str]], amounts: bool = False,
+def kpi_row(tiles: Sequence[tuple[str, ...]], amounts: bool = False,
             columns: int = 4) -> None:
-    """Key figure tiles (label, value, variant) in one grid: four (or three) across on a
-    laptop and two across on a phone, where separate columns would stack into a tall list.
-    Set ``amounts`` when every value is money, so the values use the tabular font."""
-    cells = "".join(_kpi_html(label, value, variant, amounts) for label, value, variant in tiles)
+    """Key figure tiles (label, value, variant and an optional note) in one grid: four (or
+    three) across on a laptop and two across on a phone, where separate columns would stack
+    into a tall list. Set ``amounts`` when every value is money, so the values use the
+    tabular font."""
+    cells = "".join(_kpi_html(tile[0], tile[1], tile[2], amounts, tile[3] if len(tile) > 3
+                              else "") for tile in tiles)
     css = "ra-kpi-row cols-3" if columns == 3 else "ra-kpi-row"
     st.html(f'<div class="{css}">{cells}</div>')
 

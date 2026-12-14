@@ -4,6 +4,17 @@ Notable changes, newest first, grouped by day and task.
 
 ## Unreleased (version 1.1)
 
+### Account choice and visuals from the ekonomistyrning app
+
+Added
+* What each account is used for: one sentence per account in the kontoplan (`content/kontoanvandning.yaml`, with an English version), shown in a new "Används för" column on the Kontoplan page and searchable there. The content validator checks that every account has exactly one text. Written by an AI assistant on the owner's authority, without a review by a qualified accountant; the texts hold no figures and no legal references.
+* When a kontering is graded "Fel konto" or "Kontot är av fel slag", Vad som blev fel now names the account chosen and the account that fits, and what each is used for ("Du valde 6230 Datakommunikation. Här passar 6110 Kontorsmateriel."), in Övningar, lessons, Repetition, exam results and the simulator. The comparison is made in the service after grading, with accepted alternative accounts counted as right; the grader and its codes are unchanged.
+* Four resonemang exercises in lesson M1 L4 on choosing an account (m1.l4.e6 to e9), for accounts no exercise used before: 6212 against 6230, 5800, 8410 against the loan on 2350 and the bank fees on 6570, and 1910 against 1930. 155 exercises in all; the module exam and the slutprov draw from the larger pool of skill A3.
+* Beräkning feedback draws the calculation as a chain of boxes, the figures a step starts from, the operation and the result, adapted from the formula chains of the ekonomistyrning app (`ui/components/calc_chain.py`). The steps and figures are the recipe's own; the sentences stay in the feedback for the AI tutor.
+* Simulator, Rapporter: a "Mot facit" tab compares the learner's books with the correct bookings of the same documents, first the accounts whose balance differs, which also catches a wrong account inside one report line, then the report lines that differ, each with a bar for the difference; and under the balansräkning, every line from ingående balans to now with the change and two bars on one scale, adapted from the bar tables of the ekonomistyrning app.
+* Översikt: the key figure "Rätt svar, 7 dagar" with the change from the week before as an arrow and in words; the nivå tile shows the XP under the level.
+* Services, read only: `practice.calc_steps`, `services/accounts.py` (`uses`, `mixups`), `simulator.reports` with `balance_changes` and `comparison`, and the week's right answers in `profile.overview`, all built from existing data or by engine functions.
+
 ### Interface redesign, phase 6: verification (U6.1 to U6.4)
 
 Checked

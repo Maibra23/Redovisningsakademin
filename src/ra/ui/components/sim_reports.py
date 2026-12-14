@@ -16,14 +16,16 @@ import streamlit as st
 
 from ra.services.views import (
     BalanceSheetView,
+    FacitComparisonView,
     IncomeStatementView,
     LedgerAccountView,
+    ReportChangeView,
     ReportLineView,
     SimVoucherView,
     TrialBalanceView,
     VatReportView,
 )
-from ra.ui.components.charts import result_bridge, signed, vat_balance
+from ra.ui.components.charts import change_table_html, result_bridge, signed, vat_balance
 from ra.ui.components.equation import equation_html
 from ra.ui.i18n import t
 
@@ -184,6 +186,51 @@ def balance_sheet(view: BalanceSheetView) -> None:
            t("Balansräkningen balanserar inte."))
     st.caption(t("Årets resultat är resultatet hittills i år, alla bokförda månader. Det står "
                  "kvar på resultatkontona tills bokslutet är gjort."))
+
+
+def balance_changes(rows: tuple[ReportChangeView, ...]) -> None:
+    """Every balansräkning line at the start of the month and now, with the change."""
+    moved = tuple(row for row in rows if row.first_ore or row.second_ore)
+    if not moved:
+        return
+    st.html(f'<h3 class="ra-subheading">{escape(t("Från ingående till utgående balans"))}</h3>')
+    _about(t("Varje post när månaden började och nu. Den ljusa stapeln är ingående balans och "
+             "den mörka balansen nu."))
+    st.html(change_table_html(moved, (t("Post"), t("Ingående"), t("Nu"), t("Förändring"))))
+
+
+def comparison(view: FacitComparisonView) -> None:
+    """The learner's reports and accounts against facit for the same documents."""
+    _about(t("Dina rapporter jämförda med vad rätt bokföring av samma {0} dokument ger. En "
+             "skillnad visar var ett fel i bokföringen syns.", view.documents))
+    if not view.documents:
+        st.caption(t("Bokför ett dokument först. Jämförelsen gäller bara det du har bokfört."))
+        return
+    differing = [row for row in (*view.income, *view.balance) if row.difference_ore]
+    if not differing and not view.accounts:
+        st.html(f'<div class="ra-balance ok">{escape(t("✓ Dina rapporter och alla konton "
+                                                         "stämmer med facit."))}</div>')
+        return
+    headings = (t("Post"), t("Facit"), t("Din bokföring"), t("Skillnad"))
+    if view.accounts:
+        st.html(f'<h3 class="ra-subheading">{escape(t("Konton som skiljer sig"))}</h3>')
+        _about(t("Kontots utgående balans enligt facit och enligt din bokföring. Ett fel konto "
+                 "inom samma post syns bara här, inte i rapporterna."))
+        st.html(change_table_html(view.accounts, (t("Konto"), *headings[1:]), paired=False))
+        st.caption(t("Balanser med minustecken är kreditsaldon."))
+    if differing:
+        st.html(f'<h3 class="ra-subheading">{escape(t("Poster som skiljer sig"))}</h3>')
+        st.html(change_table_html(differing, headings, paired=False))
+    else:
+        st.caption(t("Rapporterna stämmer med facit trots att kontona skiljer sig: felen ligger "
+                     "inom samma post."))
+    if view.net_result.difference_ore:
+        st.caption(t("Periodens resultat: facit {0}, din bokföring {1}.", signed(
+            view.net_result.first), signed(view.net_result.second)))
+    st.caption(t("Ett konto som godtas i stället för facits konto syns också här, fast "
+                 "bokningen är rätt."))
+    if not view.reconciled:
+        st.caption(t("Bankavstämningen är inte bokförd ännu och ingår inte."))
 
 
 def vat_report(view: VatReportView) -> None:

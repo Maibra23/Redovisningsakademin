@@ -118,13 +118,24 @@ def _next_step(step: NextStepView, due_count: int, pages: Mapping[str, st.Page])
                 _go(pages["simulator"])
 
 
+def _trend(view: OverviewView) -> str:
+    """This week's right answers against last week's, with an arrow and in words, so the
+    direction never rests on colour. Fewer answers is not an error, so there is no red."""
+    change = view.right_this_week - view.right_last_week
+    if change > 0:
+        return t("▲ {0} fler än veckan innan", change)
+    if change < 0:
+        return t("▼ {0} färre än veckan innan", -change)
+    return t("Lika många som veckan innan")
+
+
 def _tiles(view: OverviewView) -> None:
     kpi_row((
         (t("Dagens repetition"), _count(view.due_count, "{0} färdighet", "{0} färdigheter"),
          "warning" if view.due_count else "default"),
         (t("Svit"), _count(view.streak, "{0} dag", "{0} dagar"), "default"),
-        (t("Nivå"), view.level.name, "default"),
-        (t("XP"), str(view.level.xp), "default"),
+        (t("Rätt svar, 7 dagar"), str(view.right_this_week), "default", _trend(view)),
+        (t("Nivå"), view.level.name, "default", t("{0} XP", view.level.xp)),
     ))
     if view.level.next_needs_role:
         st.caption(t("Nästa nivå, {0}, kräver också att alla färdigheter för {1} är Kompetent.",

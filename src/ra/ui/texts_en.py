@@ -979,4 +979,75 @@ EN: dict[str, str] = {
         "three and seven days.",
     "Rollmålen visar hur många av rollens färdigheter som är Kompetent eller Befäst.":
         "The role targets show how many of the role's skills are Kompetent or Befäst.",
+    # Charts, account uses and the comparison with facit
+    "Antal månader":
+        "Number of months",
+    "Används för":
+        "Used for",
+    "Avrundat nedåt till hela ören. Resten tas med i den sista månaden.":
+        "Rounded down to whole öre. The remainder is taken in the last month.",
+    "Bankavstämningen är inte bokförd ännu och ingår inte.":
+        "The bank reconciliation is not booked yet and is not included.",
+    "Bokför ett dokument först. Jämförelsen gäller bara det du har bokfört.":
+        "Book a document first. The comparison covers only what you have booked.",
+    "Din bokföring":
+        "Your books",
+    "Dina rapporter jämförda med vad rätt bokföring av samma {0} dokument ger. En skillnad visar "
+    "var ett fel i bokföringen syns.":
+        "Your reports compared with what booking the same {0} documents correctly gives. A "
+        "difference shows where a mistake in the books appears.",
+    "Du valde {0}. Här passar {1}.":
+        "You chose {0}. The account that fits here is {1}.",
+    "Ett konto som godtas i stället för facits konto syns också här, fast bokningen är rätt.":
+        "An account accepted in place of the key's account also shows here, although the booking "
+        "is right.",
+    "Facit":
+        "Key",
+    "Från ingående till utgående balans":
+        "From opening to closing balance",
+    "Ingående":
+        "Opening",
+    "Konton som skiljer sig":
+        "Accounts that differ",
+    "Kontots utgående balans enligt facit och enligt din bokföring. Ett fel konto inom samma post"
+    " syns bara här, inte i rapporterna.":
+        "The account's closing balance in the key and in your books. A wrong account within the "
+        "same report line shows only here, not in the reports.",
+    "Lika många som veckan innan":
+        "As many as the week before",
+    "Momssats":
+        "VAT rate",
+    "Mot facit":
+        "Against the key",
+    "Nu":
+        "Now",
+    "Periodens resultat: facit {0}, din bokföring {1}.":
+        "Result for the period: key {0}, your books {1}.",
+    "Poster som skiljer sig":
+        "Report lines that differ",
+    "Rapporterna stämmer med facit trots att kontona skiljer sig: felen ligger inom samma post.":
+        "The reports agree with the key although the accounts differ: the mistakes are within the"
+        " same report line.",
+    "Rätt svar, 7 dagar":
+        "Right answers, 7 days",
+    "Sats":
+        "Rate",
+    "Så räknas beloppet":
+        "How the amount is calculated",
+    "Typ, sidan där kontot ökar och vad kontot används för är appens egen beskrivning och ingår "
+    "inte i BAS publikation.":
+        "Type, the side where the account increases and what the account is used for are the "
+        "app's own description and not part of the BAS publication.",
+    "Varje post när månaden började och nu. Den ljusa stapeln är ingående balans och den mörka "
+    "balansen nu.":
+        "Each line when the month began and now. The light bar is the opening balance and the "
+        "dark bar the balance now.",
+    "{0} månader":
+        "{0} months",
+    "▲ {0} fler än veckan innan":
+        "▲ {0} more than the week before",
+    "▼ {0} färre än veckan innan":
+        "▼ {0} fewer than the week before",
+    "✓ Dina rapporter och alla konton stämmer med facit.":
+        "✓ Your reports and every account agree with the key.",
 }
