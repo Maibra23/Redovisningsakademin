@@ -37,13 +37,14 @@ from ra.learning.loader import DRAFT
 from ra.learning.recipes import RecipeResult
 from ra.learning.schemas import Exercise
 from ra.paths import content_root
-from ra.services import practice
+from ra.services import accounts, practice
 from ra.services.formatting import format_date, format_ore, month_label
 from ra.services.views import (
     BalanceSheetView,
     CompanyView,
     CorrectionView,
     DocumentView,
+    FacitComparisonView,
     InboxItemView,
     InboxView,
     IncomeStatementView,
@@ -53,6 +54,7 @@ from ra.services.views import (
     MissionView,
     MonthSummaryView,
     ReconciliationView,
+    ReportChangeView,
     ReportLineView,
     RowInput,
     SimMonthView,
@@ -346,11 +348,15 @@ def _answer(group: Sequence[Stored]) -> tuple[str, ...]:
 
 def _result(lang: str, exercise: Exercise, grade: Grade, treatment: feedback.Treatment,
             label: str, recorded: practice.Recorded, document_id: str = "",
-            group: Sequence[Stored] = ()) -> SimSubmitResult:
+            group: Sequence[Stored] = (),
+            solution: RecipeResult | None = None) -> SimSubmitResult:
     chart, texts = practice.recipe_context().chart, practice.feedback_texts(lang)
     built = feedback.build(grade, exercise, practice.library(lang).rules[exercise.regel], texts,
                            treatment)
-    return SimSubmitResult(feedback=feedback_view(chart, built), voucher_label=label,
+    mix = (accounts.mixups(chart, [ln for g in group for ln in g.voucher.lines], solution,
+                           built.codes, lang) if solution is not None else ())
+    return SimSubmitResult(feedback=feedback_view(chart, built, account_mix=mix),
+                           voucher_label=label,
                            xp=recorded.xp, total_xp=recorded.total_xp,
                            attempt_no=recorded.attempt_no, document_id=document_id,
                            rule_id=exercise.regel, answer=_answer(group))
@@ -389,7 +395,7 @@ def submit(learner_id: uuid.UUID, event_id: str, rows: Sequence[RowInput],
         recorded = practice.record_graded(session, learner_id, evaluate.as_exercise(event),
                                           seed, grade, 0, CONTEXT, practice.today())
     return _result(lang, evaluate.as_exercise(event), grade, _kontering(lang, solution),
-                   _label(numbered), recorded, event.id, booked)
+                   _label(numbered), recorded, event.id, booked, solution)
 
 
 def correct(learner_id: uuid.UUID, voucher_id: int, rows: Sequence[RowInput],
@@ -421,6 +427,7 @@ def correct(learner_id: uuid.UUID, voucher_id: int, rows: Sequence[RowInput],
         group_id = document_id or ""
         group = [*_groups(stored)[group_id], Stored(0, numbered, group_id, target.row_id)]
         month = _month(sc, seed)
+        solution: RecipeResult | None = None
         if event is None:
             grade, treatment = _reconciliation_grade(lang, sc, month, stored, group, None)
             exercise = evaluate.reconciliation_exercise(sc)
@@ -431,7 +438,7 @@ def correct(learner_id: uuid.UUID, voucher_id: int, rows: Sequence[RowInput],
         recorded = practice.record_graded(session, learner_id, exercise, seed, grade, 0,
                                           CONTEXT, practice.today())
     return _result(lang, exercise, grade, treatment, _label(numbered), recorded,
-                   event.id if event is not None else "", group)
+                   event.id if event is not None else "", group, solution)
 
 
 def _bank_ready(month: Month, groups: dict[str, list[Stored]]) -> bool:
@@ -773,9 +780,87 @@ def _balance_view(journal: Journal) -> BalanceSheetView:
         balance.total_assets == balance.total_equity_and_liabilities)
 
 
+def _change(label: str, first: Money, second: Money) -> ReportChangeView:
+    return ReportChangeView(label, format_ore(first.ore), format_ore(second.ore),
+                            format_ore((second - first).ore), first.ore, second.ore,
+                            (second - first).ore)
+
+
+def _changes(first: Sequence[core_reports.ReportLine],
+             second: Sequence[core_reports.ReportLine]) -> tuple[ReportChangeView, ...]:
+    """The lines of two versions of one report, paired by their report line, in the order
+    of the first."""
+    seconds = {line.code: line for line in second}
+    labels = {line.code: line.label for line in (*first, *second)}
+    firsts = {line.code: line for line in first}
+    codes = list(dict.fromkeys([*firsts, *seconds]))
+    return tuple(_change(labels[code],
+                         firsts[code].amount if code in firsts else Money.zero(),
+                         seconds[code].amount if code in seconds else Money.zero())
+                 for code in codes)
+
+
+def _reference_journal(sc: Scenario, month: Month, groups: dict[str, list[Stored]]) -> Journal:
+    """The month as the correct bookings of the documents the learner has booked give it,
+    with the bankavstämning when the learner has booked one."""
+    journal = open_journal(practice.recipe_context().chart, dict(month.journal.opening))
+    for realised in month.events:
+        if realised.event.id in groups:
+            journal = post(journal, replace(realised.result.voucher, number=None,
+                                            corrects=None))
+    if sc.reconciliation_id in groups:
+        journal = post(journal, evaluate.reconciliation_key(sc, month).voucher)
+    return journal
+
+
+def _income_lines(report: core_reports.IncomeStatement) -> tuple[core_reports.ReportLine, ...]:
+    return (*report.operating, *report.financial, *report.tax)
+
+
+def _comparison(sc: Scenario, month: Month, stored: Sequence[Stored],
+                journal: Journal) -> FacitComparisonView:
+    groups = _groups(stored)
+    chart, facit = journal.chart, _reference_journal(sc, month, groups)
+    income = core_reports.income_statement(chart, facit), core_reports.income_statement(
+        chart, journal)
+    balance = core_reports.balance_sheet(chart, facit), core_reports.balance_sheet(
+        chart, journal)
+    return FacitComparisonView(
+        documents=sum(e.id in groups for e in sc.events),
+        reconciled=sc.reconciliation_id in groups,
+        income=_changes(_income_lines(income[0]), _income_lines(income[1])),
+        balance=_changes((*balance[0].assets, *balance[0].equity_and_liabilities),
+                         (*balance[1].assets, *balance[1].equity_and_liabilities)),
+        net_result=_change("", income[0].net_result, income[1].net_result),
+        accounts=_account_differences(facit, journal))
+
+
+def _account_differences(facit: Journal, journal: Journal) -> tuple[ReportChangeView, ...]:
+    """The accounts whose utgående balans differs from facit, in account order. A wrong
+    account inside the same report line shows here and not in the reports."""
+    chart, right, own = journal.chart, ledger(facit), ledger(journal)
+    rows = []
+    for number in sorted(set(right) | set(own)):
+        first = right[number].closing if number in right else Money.zero()
+        second = own[number].closing if number in own else Money.zero()
+        if first != second:
+            rows.append(_change(f"{number} {chart[number].name}", first, second))
+    return tuple(rows)
+
+
+def _balance_changes(month: Month, journal: Journal) -> tuple[ReportChangeView, ...]:
+    """Every balansräkning line at the start of the month and now."""
+    opening = open_journal(journal.chart, dict(month.journal.opening))
+    start = core_reports.balance_sheet(journal.chart, opening)
+    now = core_reports.balance_sheet(journal.chart, journal)
+    return _changes((*start.assets, *start.equity_and_liabilities),
+                    (*now.assets, *now.equity_and_liabilities))
+
+
 def reports(learner_id: uuid.UUID, lang: str = "sv") -> SimReportsView:
     """Verifikationslista, huvudbok, råbalans, resultaträkning, balansräkning and momsrapport,
-    all computed by core from the learner's stored verifikationer for the month."""
+    all computed by core from the learner's stored verifikationer for the month, with the
+    balansräkning's change since the month began and the reports against facit."""
     sc, seed, stored = _run(learner_id)
     month = _month(sc, seed)
     journal = _journal(month, stored)
@@ -785,4 +870,6 @@ def reports(learner_id: uuid.UUID, lang: str = "sv") -> SimReportsView:
         trial_balance=_trial_balance_view(journal),
         income=_income_view(journal),
         balance=_balance_view(journal),
-        vat=_vat_view(sc, journal))
+        vat=_vat_view(sc, journal),
+        balance_changes=_balance_changes(month, journal),
+        comparison=_comparison(sc, month, stored, journal))

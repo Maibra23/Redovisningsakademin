@@ -19,6 +19,7 @@ from ra.learning import recipes
 from ra.learning.loader import natural_key
 from ra.learning.schemas import Rule
 from ra.paths import content_root
+from ra.services import accounts as account_uses
 from ra.services import practice
 from ra.services.formatting import format_date
 from ra.services.lessons import rule_reference
@@ -48,6 +49,7 @@ class AccountView:
     name: str
     kind: str
     normal_side: str
+    use: str = ""  # what the account is used for (content/kontoanvandning.yaml)
 
 
 @dataclass(frozen=True)
@@ -125,15 +127,17 @@ def rules(lang: str, query: str = "", types: Collection[str] = ()) -> tuple[Rule
     return tuple(_rule_view(r, lang) for r in ordered)
 
 
-def accounts(query: str = "") -> tuple[AccountClassView, ...]:
-    """Accounts grouped by kontoklass; ``query`` matches number or name."""
-    chart = practice.recipe_context().chart
+def accounts(query: str = "", lang: str = "sv") -> tuple[AccountClassView, ...]:
+    """Accounts grouped by kontoklass with what each is used for; ``query`` matches the
+    number, the name or that text."""
+    chart, uses = practice.recipe_context().chart, account_uses.uses(lang)
     groups: dict[int, list[AccountView]] = {}
     for number in chart:
         account = chart[number]
-        if _matches(query, str(number), account.name):
+        if _matches(query, str(number), account.name, uses.get(number, "")):
             groups.setdefault(account.account_class, []).append(AccountView(
-                number, account.name, account.kind.value, account.normal_side.value))
+                number, account.name, account.kind.value, account.normal_side.value,
+                uses.get(number, "")))
     return tuple(AccountClassView(c, tuple(a)) for c, a in sorted(groups.items()))
 
 

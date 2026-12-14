@@ -41,6 +41,7 @@ from ra.storage.db import new_session
 CHALLENGE_CONTEXT = "utmaning"
 SIMULATOR_ITEM_PREFIX = "sim."
 ACTIVITY_DAYS = 30
+WEEK = 7
 WEAKEST_COUNT = 3
 COMPETENT = (SkillLevel.KOMPETENT, SkillLevel.BEFAST)
 
@@ -132,12 +133,15 @@ def overview(learner_id: uuid.UUID, lang: str) -> OverviewView:
         xp = queries.total_xp(session, learner_id)
     streak = learner.streak_current if learner else 0
     longest = learner.streak_longest if learner else 0
+    activity = _activity(learner_id, lang)
     return OverviewView(
         has_history=any(p.total for p in progress.values()),
         next_step=_next_step(learner_id, lang, due, weakest),
         due_count=len(due), streak=streak, longest_streak=longest,
         level=_level(lang, xp, _competent(progress)), weakest=weakest,
-        activity=_activity(learner_id, lang))
+        activity=activity,
+        right_this_week=sum(day.correct for day in activity[-WEEK:]),
+        right_last_week=sum(day.correct for day in activity[-2 * WEEK:-WEEK]))
 
 
 def _passed_exams(learner_id: uuid.UUID, lang: str) -> tuple[PassedExamView, ...]:

@@ -18,6 +18,7 @@ import secrets
 import uuid
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
+from fractions import Fraction
 from functools import lru_cache
 from zoneinfo import ZoneInfo
 
@@ -50,11 +51,14 @@ from ra.learning.loader import ContentLibrary, load_content
 from ra.learning.schemas import Exercise, FeedbackTexts
 from ra.llm.scenario_text import ScenarioText
 from ra.paths import content_root
+from ra.services import accounts
 from ra.services import progress as progress_service
 from ra.services.formatting import format_date, format_ore
 from ra.services.views import (
+    AccountMixView,
     AccountOption,
     AvstamningInput,
+    CalcStepView,
     DocumentView,
     ExerciseView,
     FeedbackView,
@@ -515,6 +519,51 @@ def _required[T](value: T | None, inst: Instance) -> T:
     return value
 
 
+def _step_value(value: Money | Fraction | int) -> str:
+    if isinstance(value, Money):
+        return format_ore(value.ore)
+    if isinstance(value, Fraction):
+        return recipes.percent_text(value)
+    return str(value)
+
+
+def calc_steps(lang: str, inst: Instance) -> tuple[CalcStepView, ...]:
+    """A beräkning's calculation, step by step with the recipe's own values, for the chain
+    in the feedback; the same steps the feedback writes as sentences."""
+    if inst.exercise.typ != "berakning" or inst.generated is None:
+        return ()
+    names = feedback_texts(lang).berakningssteg
+    steps = inst.generated.result.steps.get(inst.exercise.svar or "", ())
+    return tuple(CalcStepView(
+        name=names.get(step.name, step.name), left_name=names.get(step.left_name, step.left_name),
+        left=format_ore(step.left.ore), operation=step.operation.value,
+        right_name=names.get(step.right_name, step.right_name), right=_step_value(step.right),
+        base=(recipes.percent_text(100 + step.right) if isinstance(step.right, Fraction)
+              and step.operation is recipes.Operation.VAT_IN_GROSS else ""),
+        result=format_ore(step.result.ore),
+        rounded=(step.operation is recipes.Operation.MONTHS and isinstance(step.right, int)
+                 and step.left.ore % step.right != 0))
+        for step in steps)
+
+
+def account_mix(lang: str, inst: Instance, answer: Answer,
+                codes: Sequence[str]) -> tuple[AccountMixView, ...]:
+    """For a kontering graded FEL_KONTO or FEL_KONTOKLASS: the accounts chosen instead of a
+    key account, each with the account that fits and what both are used for."""
+    if inst.exercise.typ != "kontering" or inst.generated is None:
+        return ()
+    lines, problems = parse_rows(_rows(answer))
+    if problems:
+        return ()
+    return accounts.mixups(_context().chart, lines, inst.generated.result, codes, lang)
+
+
+def _feedback_view(lang: str, inst: Instance, answer: Answer,
+                   built: feedback.Feedback) -> FeedbackView:
+    return feedback_view(_context().chart, built, calc_steps(lang, inst),
+                         account_mix(lang, inst, answer, built.codes))
+
+
 def _grade(lang: str, inst: Instance, answer: Answer) -> GradeOutcome:
     grader = GRADERS.get(inst.exercise.typ)
     if grader is None:
@@ -579,7 +628,7 @@ def grade_item(lang: str, exercise_id: str, seed: int, answer: Answer) -> ItemGr
               else Graded(Grade(False), _treatment(texts, inst)))
     built = feedback.build(graded.grade, inst.exercise, library(lang).rules[inst.exercise.regel],
                            texts, graded.treatment, graded.what)
-    return ItemGrade(inst.exercise, graded.grade, feedback_view(_context().chart, built),
+    return ItemGrade(inst.exercise, graded.grade, _feedback_view(lang, inst, answer, built),
                      () if isinstance(outcome, Graded) else outcome)
 
 
@@ -631,7 +680,7 @@ def submit(learner_id: uuid.UUID, exercise_id: str, seed: int, answer: Answer,
         recorded = record_graded(session, learner_id, exercise, seed, graded.grade, hints_used,
                                  context, on_date)
     return SubmitResult(
-        feedback=feedback_view(_context().chart, built), xp=recorded.xp,
+        feedback=_feedback_view(lang, inst, answer, built), xp=recorded.xp,
         total_xp=recorded.total_xp, attempt_no=recorded.attempt_no,
         xp_capped=recorded.xp_capped,
         skill=skill_view_of(lang, exercise.kompetens, recorded.progress),

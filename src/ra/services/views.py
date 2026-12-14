@@ -177,6 +177,34 @@ class RepetitionPlanView:
 
 
 @dataclass(frozen=True)
+class CalcStepView:
+    """One step of a beräkning for the calculation chain in the feedback: ``left`` combined
+    with ``right`` gives ``result``. The names are in the feedback's language, the values
+    are the recipe's own, formatted."""
+
+    name: str
+    left_name: str
+    left: str
+    operation: str  # procent, moms_i_brutto, manader, minus or plus
+    right_name: str
+    right: str  # an amount, a rate in procent or a number of months
+    base: str  # moms_i_brutto: 100 plus the rate; empty otherwise
+    result: str
+    rounded: bool = False  # manader: rounded down to whole öre, the rest in the last month
+
+
+@dataclass(frozen=True)
+class AccountMixView:
+    """An account the learner chose where the key has another one on the same side, with
+    what each account is used for (empty when the account has no text)."""
+
+    chosen: str
+    right: str
+    chosen_use: str
+    right_use: str
+
+
+@dataclass(frozen=True)
 class FeedbackView:
     correct: bool
     heading: str
@@ -191,6 +219,8 @@ class FeedbackView:
     tip: str
     codes: tuple[str, ...]
     treatment_steps: tuple[tuple[str, VoucherView], ...] = ()  # kedja: title and verifikation
+    calc_steps: tuple[CalcStepView, ...] = ()  # beräkning: the calculation as a chain
+    account_mix: tuple[AccountMixView, ...] = ()  # kontering: the accounts mixed up
 
 
 @dataclass(frozen=True)
@@ -337,6 +367,8 @@ class OverviewView:
     level: LevelView
     weakest: tuple[SkillView, ...]
     activity: tuple[ActivityDayView, ...]
+    right_this_week: int = 0  # right answers in the last 7 days, today included
+    right_last_week: int = 0  # right answers in the 7 days before those
 
 
 @dataclass(frozen=True)
@@ -638,6 +670,34 @@ class VatReportView:
 
 
 @dataclass(frozen=True)
+class ReportChangeView:
+    """One report line in two versions, for a comparison: ``first`` and ``second`` as
+    formatted amounts, ``difference`` as second minus first, and all three in öre for the
+    bars."""
+
+    label: str
+    first: str
+    second: str
+    difference: str
+    first_ore: int
+    second_ore: int
+    difference_ore: int
+
+
+@dataclass(frozen=True)
+class FacitComparisonView:
+    """The learner's reports beside what the correct bookings of the same documents give,
+    line by line; ``first`` is the facit and ``second`` the learner's figure."""
+
+    documents: int  # documents booked so far, which the comparison covers
+    reconciled: bool  # the bankavstämning is booked and included
+    income: tuple[ReportChangeView, ...]
+    balance: tuple[ReportChangeView, ...]
+    net_result: ReportChangeView
+    accounts: tuple[ReportChangeView, ...] = ()  # only the accounts whose balance differs
+
+
+@dataclass(frozen=True)
 class SimReportsView:
     vouchers: tuple[SimVoucherView, ...]
     ledger: tuple[LedgerAccountView, ...]
@@ -645,6 +705,8 @@ class SimReportsView:
     income: IncomeStatementView
     balance: BalanceSheetView
     vat: VatReportView
+    balance_changes: tuple[ReportChangeView, ...] = ()  # ingående to utgående per line
+    comparison: FacitComparisonView | None = None  # the learner's reports against facit
 
 
 @dataclass(frozen=True)
@@ -765,7 +827,9 @@ def document_view(document: Document, lang: str = "sv") -> DocumentView:
                         rows(document.totals))
 
 
-def feedback_view(chart: Chart, feedback: Feedback) -> FeedbackView:
+def feedback_view(chart: Chart, feedback: Feedback,
+                  calc_steps: tuple[CalcStepView, ...] = (),
+                  account_mix: tuple[AccountMixView, ...] = ()) -> FeedbackView:
     lines = feedback.treatment.lines
     return FeedbackView(
         correct=feedback.correct,
@@ -782,4 +846,6 @@ def feedback_view(chart: Chart, feedback: Feedback) -> FeedbackView:
         codes=feedback.codes,
         treatment_steps=tuple((title, voucher_view(chart, step_lines))
                               for title, step_lines in feedback.treatment.steps),
+        calc_steps=calc_steps,
+        account_mix=account_mix,
     )
