@@ -133,11 +133,11 @@ EN: dict[str, str] = {
     "AI-handledaren": "The AI tutor",
     "Frågor som du ställer till AI-handledaren behandlas av Hugging Face. Frågan skickas "
     "med fakta om övningen men utan din sparkod. Skriv inga personuppgifter i dina frågor. "
-    "Facit och belopp kommer alltid från appens egen beräkningsmotor.":
+    "Facit och belopp kommer alltid från appen själv, aldrig från AI.":
         "Questions you ask the AI tutor are processed by Hugging Face. The question is "
         "sent with facts about the exercise but without your save code. Do not write "
         "personal data in your questions. Answer keys and amounts always come from the "
-        "app's own calculation engine.",
+        "app itself, never from the AI.",
     "Materialet är avsett för utbildning och är inte professionell rådgivning. "
     "Kontrollera alltid aktuella regler innan du tillämpar dem i ett företag.":
         "The material is for education and is not professional advice. Always check "

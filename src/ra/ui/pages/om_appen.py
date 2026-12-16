@@ -35,7 +35,7 @@ SECTIONS: tuple[tuple[str, str], ...] = (
         "AI-handledaren",
         "Frågor som du ställer till AI-handledaren behandlas av Hugging Face. Frågan skickas "
         "med fakta om övningen men utan din sparkod. Skriv inga personuppgifter i dina frågor. "
-        "Facit och belopp kommer alltid från appens egen beräkningsmotor.",
+        "Facit och belopp kommer alltid från appen själv, aldrig från AI.",
     ),
 )
 

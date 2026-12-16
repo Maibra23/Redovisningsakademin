@@ -10,7 +10,7 @@ Redovisningsakademin är en gratis app på svenska för dig som vill lära dig e
 
 ## In English
 
-Redovisningsakademin is a free training app for Swedish financial accounting. Learners book realistic documents for a fictional limited company using the official BAS chart of accounts, and get precise feedback in five parts: what was wrong, why, the correct entry, the rule with its official source, and a tip. A pure Python accounting engine computes every answer key and amount, so the feedback is always consistent with the books. An optional language model only rephrases feedback and writes story text, behind a guard that rejects any amount, account or legal reference the engine did not supply. The interface and lessons are also available in English. Version 1.0 was built in one week as a portfolio piece; version 1.1 added a second simulator month, a placement test, a konteringsguide, a glossary, exam review and more feedback. The test suite is small and targeted, every legal reference is checked against its official source, and the method behind it all is documented in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+Redovisningsakademin is a free training app for Swedish financial accounting. Learners book realistic documents for a fictional limited company using the official BAS chart of accounts, and get precise feedback in five parts: what was wrong, why, the correct entry, the rule with its official source, and a tip. A pure Python accounting engine computes every amount and every booking key, so the feedback is always consistent with the books; the keys of the fixed multiple choice and sorting questions are written in the content files and were reviewed by hand. An optional language model only rephrases feedback and writes story text, behind a guard that rejects any amount, account or legal reference the engine did not supply. The interface and lessons are also available in English. Version 1.0 was built in one week as a portfolio piece; version 1.1 added a second simulator month, a placement test, a konteringsguide, a glossary, exam review and more feedback. The test suite is small and targeted, every legal reference is checked against its official source, and the method behind it all is documented in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
 ## Vad appen innehåller
 
@@ -59,7 +59,7 @@ Beroenden pekar inåt. Gränssnittet anropar bara `services`, och bokföringsmot
 
 ## Så räknas facit fram
 
-Inget facit är inskrivet för hand. Varje övning pekar på ett **recept** i `src/ra/learning/recipes.py`. Receptet drar parametrar från ett slumpfrö, anropar bokföringsmotorn och får tillbaka underlagets belopp, den godkända verifikationen och eventuella alternativa konton som också godtas. Därför stämmer facit alltid med motorn, och varje försök får nya siffror.
+Inget facit med belopp eller kontering är inskrivet för hand. Varje sådan övning pekar på ett **recept** i `src/ra/learning/recipes.py`. Receptet drar parametrar från ett slumpfrö, anropar bokföringsmotorn och får tillbaka underlagets belopp, den godkända verifikationen och eventuella alternativa konton som också godtas. Därför stämmer facit alltid med motorn, och varje försök får nya siffror. Undantaget är 33 resonemangsfrågor och 12 klassificeringar utan belopp, där rätt svar står i innehållsfilen tillsammans med en förklaring till varje fel alternativ. De är granskade för hand.
 
 * **Belopp** lagras som heltal i öre. Procent räknas bara genom `Money.percent` och avrundas till hela öre, där hälften avrundas uppåt.
 * **Momssatser och avgifter** läses efter transaktionens datum ur `content/momssatser.yaml` och `content/parametrar.yaml`. Den tillfälliga momsen på 6 procent för livsmedel från 1 april 2026 till 31 december 2027 är därför en datarad och ingen kod.
@@ -111,7 +111,7 @@ Utan `DATABASE_URL` sparar appen i en lokal SQLite-fil. Utan `HF_TOKEN` körs ap
 
 Felstatistik för ägaren: `python scripts/error_stats.py` läser alla sparade försök i databasen i `DATABASE_URL` (annars den lokala SQLite-filen) och skriver en tabell med antal försök, andel rätt och de vanligaste felkoderna per övning, de svåraste först. Skriptet läser varken elev-id, sparkod eller datum, och en övning med färre än fem försök visas inte, så att ingen enskild elev kan pekas ut. `--kontext ovning` begränsar till ett sammanhang (ovning, kontroll, repetition, utmaning, prov eller simulator), `--min` ändrar gränsen och `--koder` antalet felkoder per övning.
 
-**Teknik:** Python 3.12, Streamlit, SQLAlchemy 2 med PostgreSQL (Supabase) i produktion, Pydantic 2, PyYAML, Plotly, huggingface_hub, pytest och ruff.
+**Teknik:** Python 3.12, Streamlit, SQLAlchemy 2 med PostgreSQL (Supabase) i produktion, Pydantic 2, PyYAML, huggingface_hub, pytest och ruff.
 
 ## Dokument
 
@@ -123,7 +123,7 @@ Felstatistik för ägaren: `python scripts/error_stats.py` läser alla sparade f
 4. **Hur bokföringen kontrolleras:** recept, handräknade tester, innehållskontrollen och den handräknade februarimånaden.
 5. **Källkontroll:** logg över varje kontrollerad källa med datum, vad, var och resultat.
 6. **Begränsningar:** vad appen inte gör, förenklingar och risker.
-7. **Hur appen byggdes och granskades:** veckoplanen, version 1.1 och de tre granskningarna.
+7. **Hur appen byggdes och granskades:** veckoplanen, version 1.1 och de fyra granskningarna.
 
 Dessutom [CHANGELOG.md](CHANGELOG.md) med ändringar per dag och version, och [DEVELOPMENT.md](DEVELOPMENT.md) med arbetsreglerna för koden och språket.
 

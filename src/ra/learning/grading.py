@@ -32,11 +32,14 @@ class ErrorCode(StrEnum):
     EXTRA_RAD = "EXTRA_RAD"
 
 
-# The first code in this order is the one the feedback is worded around.
+# The first code in this order is the one the feedback is worded around. A missing row
+# comes before OBALANS and FEL_BELOPP, as a missing moms row does: an answer that leaves
+# out a row, such as the skatteavdrag on 2710, is unbalanced or has its amount on another
+# row because the row is missing.
 PRIORITY: tuple[ErrorCode, ...] = (
     ErrorCode.FEL_SIDA, ErrorCode.MOMS_PA_BRUTTO, ErrorCode.MOMS_FEL_RIKTNING,
     ErrorCode.MOMS_FEL_SATS, ErrorCode.MOMS_SAKNAS, ErrorCode.FEL_KONTOKLASS,
-    ErrorCode.FEL_KONTO, ErrorCode.OBALANS, ErrorCode.FEL_BELOPP, ErrorCode.RAD_SAKNAS,
+    ErrorCode.FEL_KONTO, ErrorCode.RAD_SAKNAS, ErrorCode.OBALANS, ErrorCode.FEL_BELOPP,
     ErrorCode.EXTRA_RAD,
 )
 SALE_RATES = (25, 12, 6)

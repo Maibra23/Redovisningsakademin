@@ -4,6 +4,20 @@ Notable changes, newest first, grouped by day and task.
 
 ## Unreleased (version 1.1)
 
+### External review (15 and 16 December 2026)
+
+Checked
+* A second reading of the finished app: the 59 accounts against the BAS file again, the dated rates and limits against official sources, all recipes on 300 seeds with every amount recalculated independently, more than 50 000 wrong answers through the grader, the fixed questions, rules, account texts and new exercises, the exams through the services, January and February for run seed 3 derived again outside the engine (all 48 verifikationer and every balance and report line agree), and every page at 1440 and 390 pixels in both languages. No answer key or amount was wrong. Method and findings in `docs/METHODOLOGY.md` section 7.4.
+
+Changed
+* An answer that leaves out a row, such as the skatteavdrag on 2710 with the bruttolön on 1930, now leads with "En rad saknas" instead of "Fel belopp" or "Verifikationen balanserar inte": `RAD_SAKNAS` comes before `OBALANS` and `FEL_BELOPP` in the grader's order, as `MOMS_SAKNAS` already did. Which answers are right is unchanged.
+* The förenkling of lesson M5 L2 names the lower arbetsgivaravgifter the app does not model: 20,81 procent for employees aged 19 to 23 on salary up to 25 000 kronor a month, paid 1 April 2026 to 30 September 2027, and only the ålderspensionsavgift, 10,21 procent, from the year an employee has turned 67.
+* Four account texts corrected: 1220 (furniture and machinery, as BAS keeps computers on an account of their own), 2510 (the tax calculated on the year's profit), 2621 (also restaurant and catering services) and 2631 (also livsmedel from 1 April 2026 to 31 December 2027).
+* README, methodology and Om appen no longer say that no key is written by hand: the 33 resonemang and 12 klassificering items have their key in the content files, reviewed by hand; every key with an amount or a kontering still comes from the engine.
+
+Removed
+* Plotly, unused since the interface redesign, from the dependencies.
+
 ### Account choice and visuals from the ekonomistyrning app
 
 Added
