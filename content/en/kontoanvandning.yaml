@@ -1,7 +1,7 @@
 # English version of content/kontoanvandning.yaml: what each account is used for.
 # The account names stay in Swedish in the app; only these sentences are translated.
 konton:
-  1220: "Equipment the company buys to use for several years, such as furniture and computers, at its acquisition cost."
+  1220: "Equipment the company buys to use for several years, such as furniture and machinery, at its acquisition cost."
   1229: "The depreciation booked on the equipment so far. The account reduces the asset and so increases on the kredit side."
   1460: "Goods in stock that the company has bought to sell on."
   1510: "Invoices that customers have not yet paid."
@@ -16,11 +16,11 @@ konton:
   2099: "The year's profit or loss, once the year-end closing is done."
   2350: "Bank loans to be repaid after more than one year."
   2440: "Supplier invoices the company has not yet paid."
-  2510: "The company's own income tax to pay, for example preliminary tax charged."
+  2510: "The company's own income tax to pay, for example the tax calculated on the year's profit."
   2611: "VAT on sales in Sweden at 25 percent. The VAT is a debt to the state until it is reported."
   2614: "Output VAT the company calculates itself under the reverse charge, for example on purchases from another EU country."
-  2621: "VAT on sales in Sweden at 12 percent, for example on hotel rooms."
-  2631: "VAT on sales in Sweden at 6 percent, for example on books and passenger transport."
+  2621: "VAT on sales in Sweden at 12 percent, for example on hotel rooms and on restaurant and catering services."
+  2631: "VAT on sales in Sweden at 6 percent, for example on books and passenger transport, and on food from 1 April 2026 to 31 December 2027."
   2641: "VAT on the company's purchases that may be deducted from output VAT."
   2645: "Input VAT the company calculates itself on purchases from another EU country. It cancels the output VAT on the same purchase."
   2650: "The account the month's output and input VAT are moved to. Its balance is paid to or received from Skatteverket."

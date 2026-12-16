@@ -1,10 +1,11 @@
 # Kontoanvändning: what each account in kontoplan.yaml is used for, one sentence each.
 # Shown on the Kontoplan page and in the feedback when a learner chooses another account
-# than the key. Written by the app's author from the account names and the BAS
-# publication's structure; no figures, so nothing here needs a source check of its own.
+# than the key. Written on the owner's authority from the account names and the BAS
+# publication's structure, and reviewed on 16 December 2026 (docs/METHODOLOGY.md
+# section 6). The only figures are the moms rates, checked with momssatser.yaml.
 # Every account in kontoplan.yaml has exactly one text (scripts/validate_content.py).
 konton:
-  1220: "Inventarier som företaget köper för att använda i flera år, till exempel möbler och datorer, till sitt anskaffningsvärde."
+  1220: "Inventarier som företaget köper för att använda i flera år, till exempel möbler och maskiner, till sitt anskaffningsvärde."
   1229: "Avskrivningarna som hittills har gjorts på inventarierna. Kontot minskar tillgången och ökar därför i kredit."
   1460: "Varor i lager som företaget har köpt för att sälja vidare."
   1510: "Fakturor som kunderna ännu inte har betalat."
@@ -19,11 +20,11 @@ konton:
   2099: "Årets vinst eller förlust, när bokslutet är gjort."
   2350: "Banklån som ska betalas tillbaka efter mer än ett år."
   2440: "Fakturor från leverantörer som företaget ännu inte har betalat."
-  2510: "Företagets egen inkomstskatt som ska betalas, till exempel debiterad preliminärskatt."
+  2510: "Företagets egen inkomstskatt som ska betalas, till exempel den beräknade skatten på årets vinst."
   2611: "Moms på försäljning i Sverige med 25 procent. Momsen är en skuld till staten tills den redovisas."
   2614: "Utgående moms som företaget själv räknar fram vid omvänd betalningsskyldighet, till exempel vid inköp från ett annat EU-land."
-  2621: "Moms på försäljning i Sverige med 12 procent, till exempel på hotellrum."
-  2631: "Moms på försäljning i Sverige med 6 procent, till exempel på böcker och persontransporter."
+  2621: "Moms på försäljning i Sverige med 12 procent, till exempel på hotellrum och på restaurang- och cateringtjänster."
+  2631: "Moms på försäljning i Sverige med 6 procent, till exempel på böcker och persontransporter, och på livsmedel från 1 april 2026 till och med 31 december 2027."
   2641: "Moms på företagets inköp som får dras av från den utgående momsen."
   2645: "Ingående moms som företaget själv räknar fram vid inköp från ett annat EU-land. Den tar ut den utgående momsen på samma inköp."
   2650: "Kontot dit månadens utgående och ingående moms förs över. Saldot ska betalas till eller fås tillbaka från Skatteverket."

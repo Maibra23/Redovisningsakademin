@@ -24,8 +24,13 @@ nar: >-
   beskattningsunderlag för moms har andra deklarationsdagar.
 regler: [skv.arbetsgivardeklaration, skv.skattekonto]
 forenkling: >-
-  Avgiften är den fulla arbetsgivaravgiften. Lägre avgifter för vissa åldersgrupper
-  ingår inte. Skatteavdraget är givet, och semester, förmåner och pension ingår inte.
+  Avgiften är den fulla arbetsgivaravgiften, 31,42 procent. Lägre avgifter för vissa
+  åldersgrupper ingår inte. För lön som betalas ut från 1 april 2026 till och med 30
+  september 2027 är avgiften 20,81 procent för anställda som är 19 till 23 år, födda
+  2003 till 2007 under 2026 och 2004 till 2008 under 2027, på lön upp till 25 000 kronor
+  i månaden. För anställda som vid årets ingång har fyllt 67 år betalas bara
+  ålderspensionsavgiften, 10,21 procent. Skatteavdraget är givet, och semester, förmåner
+  och pension ingår inte.
 sammanfattning:
   - "Arbetsgivaravgifterna är en kostnad utöver bruttolönen och en skuld till staten tills de betalas."
   - "Avgifterna bokförs samma månad som lönen, i debet på 7510 och i kredit på 2731."

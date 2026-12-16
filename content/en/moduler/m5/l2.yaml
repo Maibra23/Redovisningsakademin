@@ -30,9 +30,13 @@ nar: >-
   in taxable amount for moms have other filing dates.
 regler: [skv.arbetsgivardeklaration, skv.skattekonto]
 forenkling: >-
-  The contribution is the full arbetsgivaravgift. Lower contributions for certain age
-  groups are not included. The skatteavdrag is given, and holiday pay, benefits and
-  pension are not included.
+  The contribution is the full arbetsgivaravgift, 31,42 percent. Lower contributions for
+  certain age groups are not included. For salary paid from 1 April 2026 to 30 September
+  2027 the contribution is 20,81 percent for employees aged 19 to 23, born 2003 to 2007
+  in 2026 and 2004 to 2008 in 2027, on salary up to 25 000 kronor a month. For employees
+  who are 67 or older at the start of the year only the ålderspensionsavgift, 10,21
+  percent, is paid. The skatteavdrag is given, and holiday pay, benefits and pension are
+  not included.
 sammanfattning:
   - "The employer contributions are an expense on top of the gross salary and a liability to the state until they are paid."
   - "The contributions are booked in the same month as the salary, in debet on 7510 and in kredit on 2731."
