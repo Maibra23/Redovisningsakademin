@@ -1,13 +1,15 @@
 """Hugging Face Inference Providers client (methodology section 3.10).
 
-Adapted from utils/llm.py in the owner's ekonomistyrning repository: token,
-model and provider from the environment or Streamlit secrets, Qwen3 as the
-default with its thinking switched off and any thinking block removed, a
-timeout, and a cache so an identical prompt is sent only once per process.
-Every failure is raised as ModelUnavailable, so callers handle one error type.
+Adapted from utils/llm.py in the owner's ekonomistyrning repository, with the
+same models and provider: the token from the environment or Streamlit secrets,
+Qwen3-14B on DeepInfra with Qwen3-Next-80B-A3B-Instruct as the fallback, Qwen3's
+thinking switched off and any thinking block removed, a timeout, and a cache so
+an identical prompt is sent only once per process. Every failure is logged and
+raised as ModelUnavailable, so callers handle one error type.
 """
 
 import hashlib
+import logging
 import os
 import re
 import threading
@@ -16,13 +18,25 @@ from dataclasses import dataclass
 
 import streamlit as st
 
+logger = logging.getLogger(__name__)
+
 TOKEN_KEY = "HF_TOKEN"
-MODEL_KEY = "LLM_MODEL"
-PROVIDER_KEY = "LLM_PROVIDER"
-# Qwen3-8B, the ekonomistyrning default, is served only by featherless-ai, which
-# the owner's token has not enabled; Qwen3-14B is served by deepinfra.
+# The same models and provider as ekonomistyrning and Juridikverkstan, through
+# the provider Wraith uses. Both are fixed: LLM_MODEL and LLM_PROVIDER are not
+# read, so no secret can move the app to a model no provider serves.
 DEFAULT_MODEL = "Qwen/Qwen3-14B"
-DEFAULT_PROVIDER = "auto"
+# Tried when the default model fails for any reason but the token or the
+# account, for example when the provider stops serving it, as happened to
+# Qwen3-8B.
+FALLBACK_MODEL = "Qwen/Qwen3-Next-80B-A3B-Instruct"
+MODEL_CHAIN = (DEFAULT_MODEL, FALLBACK_MODEL)
+DEFAULT_PROVIDER = "deepinfra"
+# The router's OpenAI compatible endpoint takes "model:provider". huggingface_hub
+# has no deepinfra client: provider="deepinfra" is refused, and "auto" resolves
+# Qwen3-14B to deepinfra and then fails the same way on the 0.x versions.
+ROUTER_URL = "https://router.huggingface.co/v1"
+# Unauthorized, payment required, forbidden: another model would fail the same way.
+NO_FALLBACK_STATUS = frozenset({401, 402, 403})
 TIMEOUT_SECONDS = 30
 DEFAULT_MAX_TOKENS = 500
 TEMPERATURE = 0.2
@@ -57,11 +71,7 @@ class ModelConfig:
 
 
 def load_config() -> ModelConfig:
-    return ModelConfig(
-        token=setting(TOKEN_KEY),
-        model=setting(MODEL_KEY) or DEFAULT_MODEL,
-        provider=setting(PROVIDER_KEY) or DEFAULT_PROVIDER,
-    )
+    return ModelConfig(token=setting(TOKEN_KEY), model=DEFAULT_MODEL, provider=DEFAULT_PROVIDER)
 
 
 def is_configured() -> bool:
@@ -76,10 +86,32 @@ def strip_thinking(text: str) -> str:
 
 
 def _with_no_think(user_prompt: str, model: str) -> str:
-    """Switch off Qwen3's reasoning so the whole token budget goes to the answer."""
-    if "qwen3" not in model.lower() or NO_THINK in user_prompt:
+    """Switch off Qwen3's reasoning so the whole token budget goes to the answer.
+
+    Instruct models such as the fallback never think and get the prompt unchanged.
+    """
+    name = model.lower()
+    if "qwen3" not in name or "instruct" in name or NO_THINK in user_prompt:
         return user_prompt
     return f"{user_prompt}\n{NO_THINK}"
+
+
+def routed_model(model: str, provider: str = DEFAULT_PROVIDER) -> str:
+    """The model id for the router, "Qwen/Qwen3-14B:deepinfra"; an id with a provider is kept."""
+    if ":" in model or not provider or provider == "auto":
+        return model
+    return f"{model}:{provider}"
+
+
+def models(config: ModelConfig) -> list[str]:
+    """The models to try, in order: the configured one, then the rest of the chain."""
+    return [config.model] + [model for model in MODEL_CHAIN if model != config.model]
+
+
+def status_code(error: BaseException) -> int | None:
+    """The HTTP status of a failed call, if the error carries a response."""
+    status = getattr(getattr(error, "response", None), "status_code", None)
+    return status if isinstance(status, int) else None
 
 
 def prompt_key(config: ModelConfig, system_prompt: str, user_prompt: str,
@@ -120,16 +152,21 @@ def chat(config: ModelConfig, system_prompt: str, user_prompt: str,
         from huggingface_hub import InferenceClient
     except ImportError as error:
         raise ModelUnavailable("huggingface_hub is not installed") from error
-    client = InferenceClient(provider=config.provider, api_key=config.token,
-                             timeout=TIMEOUT_SECONDS)
-    messages = [
-        {"role": "system", "content": system_prompt},
-        {"role": "user", "content": _with_no_think(user_prompt, config.model)},
-    ]
-    try:
-        response = client.chat_completion(messages=messages, model=config.model,
-                                          max_tokens=max_tokens, temperature=temperature)
-        raw = response.choices[0].message.content or ""
-    except Exception as error:  # every library or network failure means the model is off
-        raise ModelUnavailable(f"{type(error).__name__}: {error}") from error
-    return strip_thinking(raw)
+    client = InferenceClient(base_url=ROUTER_URL, api_key=config.token, timeout=TIMEOUT_SECONDS)
+    last: Exception | None = None
+    for model in models(config):
+        messages = [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": _with_no_think(user_prompt, model)},
+        ]
+        try:
+            response = client.chat_completion(messages=messages,
+                                              model=routed_model(model, config.provider),
+                                              max_tokens=max_tokens, temperature=temperature)
+            return strip_thinking(response.choices[0].message.content or "")
+        except Exception as error:  # every library or network failure means the model is off
+            last = error
+            logger.warning("model call to %s failed: %s", model, error)
+            if status_code(error) in NO_FALLBACK_STATUS:
+                break
+    raise ModelUnavailable(f"{type(last).__name__}: {last}") from last

@@ -208,7 +208,7 @@ flowchart TB
 * SQLAlchemy 2. PostgreSQL in production (Supabase free tier) through the psycopg 3 driver (`psycopg[binary]`, address prefix `postgresql+psycopg://`), SQLite locally. Tables are created with `create_all` at start; a migration tool is added only when the schema first has to change after launch.
 * Pydantic 2 and PyYAML for content.
 * No chart library: the charts are drawn in HTML and CSS so they follow the theme and print. Plotly, unused since the interface redesign (U2.3), was removed as a dependency on 16 December 2026 on the owner's decision.
-* `huggingface_hub` for the model, Qwen3 as default (Qwen3-14B, because Qwen3-8B is served only by a provider the owner's token has not enabled), model name and provider set in secrets (same setup as the owner's ekonomistyrning app).
+* `huggingface_hub` for the model: Qwen3-14B on DeepInfra with Qwen3-Next-80B-A3B-Instruct as the fallback, both fixed in code (same setup as the owner's ekonomistyrning and Juridikverkstan apps; Qwen3-8B is no longer served by any provider).
 * pytest and ruff. Nothing more.
 
 ### 3.4 Directory structure
@@ -485,7 +485,7 @@ flowchart LR
 * `tutor.answer`: answers a learner question about the current exercise, from the supplied facts only; declines other topics.
 * `scenario_text.generate`: returns JSON with company type, counterparty name, goods or service description and one situation sentence for a chosen recipe. The JSON is validated with Pydantic and its text is placed in the document template. Amounts and accounts are filled in by the recipe afterwards.
 
-**Client (`client.py`).** `HF_TOKEN`, `LLM_MODEL` and `LLM_PROVIDER` are read from the environment, then Streamlit secrets. `chat` sends one request through `huggingface_hub.InferenceClient` with a 30 second timeout and temperature 0.2, switches Qwen3's thinking off with `/no_think` and removes any `<think>` block from the answer; every failure is raised as `ModelUnavailable`. Identical prompts (same model, provider, system prompt, user prompt and token limit) are answered from a process wide cache of 256 entries.
+**Client (`client.py`).** `HF_TOKEN` is read from the environment, then Streamlit secrets. The model and provider are fixed and match ekonomistyrning and Juridikverkstan: Qwen3-14B on DeepInfra (the provider Wraith uses), reached through the Hugging Face router as `Qwen/Qwen3-14B:deepinfra`, because `huggingface_hub` has no DeepInfra client of its own. `chat` sends the request through `huggingface_hub.InferenceClient` with a 30 second timeout and temperature 0.2, switches Qwen3's thinking off with `/no_think` and removes any `<think>` block from the answer. If Qwen3-14B fails for any reason but the token or the account (401, 402, 403), the same request goes once to Qwen3-Next-80B-A3B-Instruct on DeepInfra. Every failure is logged and the last one is raised as `ModelUnavailable`. Identical prompts (same model, provider, system prompt, user prompt and token limit) are answered from a process wide cache of 256 entries.
 
 **Guard (`guard.py`).** An answer is shown only if all hold: every amount in it exists among the supplied facts; every four digit account number exists among the supplied facts; no paragraph sign or law name appears that was not supplied; length within the limit; the text is Swedish (contains no long runs of English and no Chinese characters); the model's thinking block is removed. Otherwise the built in explanation is used and the failure is logged. "Supplied" means written in the facts text the model received: `read_claims` reads the facts and the answer with the same rules. A number before "kr", "kronor" or "SEK", or with a decimal comma or space grouped thousands, is an amount, compared in öre; a number before "%" or "procent" is a rate; another four digit number is an account number or a year; any other number of three or more digits must also be in the facts. Law names (bokföringslagen, mervärdesskattelagen and the others the content cites), their abbreviations, K2 and K3, chapters and paragraphs must appear in the facts. A run of English is three English function words within eight words; in English mode only the Chinese, Japanese and Korean check applies.
 
@@ -532,7 +532,7 @@ flowchart LR
     KW["keep_warm workflow"] ==> SCC
 ```
 
-Secrets: `DATABASE_URL`, `HF_TOKEN`, `LLM_MODEL`, `LLM_PROVIDER`, `LLM_DAILY_CAP`. The repository secret `APP_URL` holds the app address for `keep_warm.yml`. A scheduled workflow requests the app during European daytime to reduce cold starts and keep the database active.
+Secrets: `DATABASE_URL`, `HF_TOKEN`, `LLM_DAILY_CAP`. The repository secret `APP_URL` holds the app address for `keep_warm.yml`. A scheduled workflow requests the app during European daytime to reduce cold starts and keep the database active.
 
 ### 3.14 Growth path
 
