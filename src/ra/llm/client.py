@@ -1,9 +1,10 @@
 """Hugging Face Inference Providers client (methodology section 3.10).
 
 Adapted from utils/llm.py in the owner's ekonomistyrning repository, with the
-same models and provider: the token from the environment or Streamlit secrets,
-Qwen3-14B on DeepInfra with Qwen3-Next-80B-A3B-Instruct as the fallback, Qwen3's
-thinking switched off and any thinking block removed, a timeout, and a cache so
+same models and providers: the token from the environment or Streamlit secrets,
+Qwen3-14B at DeepInfra, then at NextBit, with Qwen3-Next-80B-A3B-Instruct as the
+last fallback, Qwen3's thinking switched off and any thinking block removed, a
+timeout, and a cache so
 an identical prompt is sent only once per process. Every failure is logged and
 raised as ModelUnavailable, so callers handle one error type.
 """
@@ -21,16 +22,22 @@ import streamlit as st
 logger = logging.getLogger(__name__)
 
 TOKEN_KEY = "HF_TOKEN"
-# The same models and provider as ekonomistyrning and Juridikverkstan, through
-# the provider Wraith uses. Both are fixed: LLM_MODEL and LLM_PROVIDER are not
+# The same models and providers as ekonomistyrning and Juridikverkstan, with
+# the provider Wraith uses first. All fixed: LLM_MODEL and LLM_PROVIDER are not
 # read, so no secret can move the app to a model no provider serves.
 DEFAULT_MODEL = "Qwen/Qwen3-14B"
-# Tried when the default model fails for any reason but the token or the
-# account, for example when the provider stops serving it, as happened to
-# Qwen3-8B.
-FALLBACK_MODEL = "Qwen/Qwen3-Next-80B-A3B-Instruct"
-MODEL_CHAIN = (DEFAULT_MODEL, FALLBACK_MODEL)
 DEFAULT_PROVIDER = "deepinfra"
+# The same model at a second provider, tried before the fallback model.
+BACKUP_PROVIDER = "nextbit"
+# Much more expensive, so tried only when Qwen3-14B fails at both providers for
+# any reason but the token or the account.
+FALLBACK_MODEL = "Qwen/Qwen3-Next-80B-A3B-Instruct"
+# Every call walks these "model:provider" routes in order.
+ROUTES = (
+    f"{DEFAULT_MODEL}:{DEFAULT_PROVIDER}",
+    f"{DEFAULT_MODEL}:{BACKUP_PROVIDER}",
+    f"{FALLBACK_MODEL}:{DEFAULT_PROVIDER}",
+)
 # The router's OpenAI compatible endpoint takes "model:provider". huggingface_hub
 # has no deepinfra client: provider="deepinfra" is refused, and "auto" resolves
 # Qwen3-14B to deepinfra and then fails the same way on the 0.x versions.
@@ -103,9 +110,10 @@ def routed_model(model: str, provider: str = DEFAULT_PROVIDER) -> str:
     return f"{model}:{provider}"
 
 
-def models(config: ModelConfig) -> list[str]:
-    """The models to try, in order: the configured one, then the rest of the chain."""
-    return [config.model] + [model for model in MODEL_CHAIN if model != config.model]
+def routes(config: ModelConfig) -> list[str]:
+    """The "model:provider" routes to try, in order: the configured one first."""
+    first = routed_model(config.model, config.provider)
+    return [first] + [route for route in ROUTES if route != first]
 
 
 def status_code(error: BaseException) -> int | None:
@@ -154,19 +162,18 @@ def chat(config: ModelConfig, system_prompt: str, user_prompt: str,
         raise ModelUnavailable("huggingface_hub is not installed") from error
     client = InferenceClient(base_url=ROUTER_URL, api_key=config.token, timeout=TIMEOUT_SECONDS)
     last: Exception | None = None
-    for model in models(config):
+    for route in routes(config):
         messages = [
             {"role": "system", "content": system_prompt},
-            {"role": "user", "content": _with_no_think(user_prompt, model)},
+            {"role": "user", "content": _with_no_think(user_prompt, route)},
         ]
         try:
-            response = client.chat_completion(messages=messages,
-                                              model=routed_model(model, config.provider),
+            response = client.chat_completion(messages=messages, model=route,
                                               max_tokens=max_tokens, temperature=temperature)
             return strip_thinking(response.choices[0].message.content or "")
         except Exception as error:  # every library or network failure means the model is off
             last = error
-            logger.warning("model call to %s failed: %s", model, error)
+            logger.warning("model call to %s failed: %s", route, error)
             if status_code(error) in NO_FALLBACK_STATUS:
                 break
     raise ModelUnavailable(f"{type(last).__name__}: {last}") from last
