@@ -19,16 +19,16 @@ def _levels(view: AchievementsView) -> None:
     level = view.level
     left = (t("{0} XP", level.xp_to_next) if level.xp_to_next is not None
             else t("Högsta nivån"))
-    kpi_row(((t("Nivå"), level.name, "default"), (t("XP"), str(level.xp), "default"),
+    kpi_row(((t("Nivå"), t(level.name), "default"), (t("XP"), str(level.xp), "default"),
              (t("Kvar till nästa nivå"), left, "default")), columns=3)
     if level.next_name and level.xp_to_next is not None:
         next_row = next(r for r in view.levels if r.name == level.next_name)
         progress_bar(min(level.xp, next_row.min_xp), next_row.min_xp,
-                     t("Mot nivån {0}", level.next_name),
+                     t("Mot nivån {0}", t(level.next_name)),
                      t("{0} av {1} XP", level.xp, next_row.min_xp))
     if level.next_needs_role:
         st.caption(t("Nästa nivå, {0}, kräver också att alla färdigheter för {1} är Kompetent.",
-                     level.next_name, level.next_needs_role))
+                     t(level.next_name), level.next_needs_role))
 
 
 def _badges(view: AchievementsView) -> None:
@@ -52,13 +52,15 @@ def _level_table(view: AchievementsView) -> None:
             f'<th class="ra-amount">{escape(t("XP från"))}</th>'
             f"<th>{escape(t('Kräver Kompetent i'))}</th><th>{escape(t('Status'))}</th></tr>")
     rows = "".join(
-        f"<tr><td>{escape(row.name)}</td><td class=\"ra-amount\">{row.min_xp}</td>"
+        f"<tr><td>{escape(t(row.name))}</td><td class=\"ra-amount\">{row.min_xp}</td>"
         f"<td>{escape(row.role or '')}</td>"
         f"<td>{status_mark_html('done', t('Uppnådd')) if row.reached else ''}</td></tr>"
         for row in view.levels)
     st.html(f'<table class="ra-table">{head}{rows}</table>')
     st.caption(t("Du får XP för rätta svar: full XP utan tips på första försöket, halv XP med "
                  "tips. Ett fel svar och ett nytt försök på samma uppgift ger ingen XP."))
+    st.caption(t("Nivåer, rollmål och Kompetent är appens egen bedömning av vad du har övat. "
+                 "De är ingen examen, certifiering eller behörighet."))
 
 
 def render() -> None:

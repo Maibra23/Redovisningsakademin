@@ -135,14 +135,15 @@ def _tiles(view: OverviewView) -> None:
          "warning" if view.due_count else "default"),
         (t("Svit"), _count(view.streak, "{0} dag", "{0} dagar"), "default"),
         (t("Rätt svar, 7 dagar"), str(view.right_this_week), "default", _trend(view)),
-        (t("Nivå"), view.level.name, "default", t("{0} XP", view.level.xp)),
+        (t("Nivå"), t(view.level.name), "default", t("{0} XP", view.level.xp)),
     ))
     if view.level.next_needs_role:
         st.caption(t("Nästa nivå, {0}, kräver också att alla färdigheter för {1} är Kompetent.",
-                     view.level.next_name, view.level.next_needs_role))
+                     t(view.level.next_name), view.level.next_needs_role))
     elif view.level.next_name:
         st.caption(t("{0} XP kvar till nivån {1}. Längsta svit: {2}.", view.level.xp_to_next,
-                     view.level.next_name, _count(view.longest_streak, "{0} dag", "{0} dagar")))
+                     t(view.level.next_name),
+                     _count(view.longest_streak, "{0} dag", "{0} dagar")))
 
 
 def _modules(modules: tuple[ModuleView, ...]) -> None:

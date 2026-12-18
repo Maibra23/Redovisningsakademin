@@ -129,7 +129,7 @@ Dessutom [CHANGELOG.md](CHANGELOG.md) med ändringar per dag och version, och [D
 
 ## Ansvar och rättigheter
 
-Materialet är till för utbildning och är inte professionell rådgivning. Kontonummer och kontonamn kommer från BAS-kontoplanen 2026, och upphovsrätten till kontoplanen tillhör BAS. Kända luckor står i [metoddokumentets avsnitt 6](docs/METHODOLOGY.md#6-limitations). Har du hittat ett fel? [Rapportera det här](https://github.com/Maibra23/Redovisningsakademin/issues).
+Materialet är till för utbildning och är inte professionell rådgivning. Appen är en utbildnings- och övningsplattform: nivåer, rollmål och märken är appens egen bedömning och ingen examen, certifiering eller behörighet. Kontonummer och kontonamn kommer från BAS-kontoplanen 2026, och upphovsrätten till kontoplanen tillhör BAS. Kända luckor står i [metoddokumentets avsnitt 6](docs/METHODOLOGY.md#6-limitations). Har du hittat ett fel? [Rapportera det här](https://github.com/Maibra23/Redovisningsakademin/issues).
 
 ## Licens
 

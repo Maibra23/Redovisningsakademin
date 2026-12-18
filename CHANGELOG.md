@@ -4,6 +4,14 @@ Notable changes, newest first, grouped by day and task.
 
 ## Unreleased (version 1.1)
 
+### Levels and the notice on qualifications (18 December 2026)
+
+Changed
+* The highest nivå, Redovisningsekonom, is now Avancerad nivå: the course does not cover bokslut, årsredovisning or skatt, so a professional title promised more than it held. It still needs 3 000 XP and every skill of Redovisningsassistent at Kompetent. In English mode the level names carry an English gloss, as the role targets already did.
+
+Added
+* Prestationer, Kompetensprofil, Om appen and the README say that levels, role targets and Kompetent are the app's own assessment and not a qualification, certification or authorisation.
+
 ### External review (15 and 16 December 2026)
 
 Checked

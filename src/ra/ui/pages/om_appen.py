@@ -47,6 +47,9 @@ def render() -> None:
         st.html(f'<p class="ra-lesson-text">{escape(t(body))}</p>')
     notice("info", t("Materialet är avsett för utbildning och är inte professionell rådgivning. "
                      "Kontrollera alltid aktuella regler innan du tillämpar dem i ett företag."))
+    notice("info", t("Appen är en utbildnings- och övningsplattform. Nivåer, rollmål och "
+                     "märken är appens egen bedömning och ingen examen, certifiering eller "
+                     "behörighet."))
     section_heading(t("Rapportera fel"))
     how = t("Har du hittat ett fel? Skriv ett ärende på GitHub. Har du inget konto där kan du "
             "skicka ett e-postmeddelande i stället. Meddelandet innehåller sidan men inte din "

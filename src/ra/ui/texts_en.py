@@ -1050,4 +1050,23 @@ EN: dict[str, str] = {
         "▼ {0} fewer than the week before",
     "✓ Dina rapporter och alla konton stämmer med facit.":
         "✓ Your reports and every account agree with the key.",
+    # Level names and the notice that levels are not a qualification
+    "Nivåer, rollmål och Kompetent är appens egen bedömning av vad du har övat. De är ingen "
+    "examen, certifiering eller behörighet.":
+        "Levels, role targets and Kompetent are the app's own assessment of what you have "
+        "practised. They are not a qualification, a certification or an authorisation.",
+    "Appen är en utbildnings- och övningsplattform. Nivåer, rollmål och märken är appens egen "
+    "bedömning och ingen examen, certifiering eller behörighet.":
+        "The app is an education and practice platform. Levels, role targets and badges are the "
+        "app's own assessment and not a qualification, a certification or an authorisation.",
+    "Praktikant":
+        "Praktikant (trainee)",
+    "Bokföringsbiträde":
+        "Bokföringsbiträde (bookkeeping clerk)",
+    "Ekonomiassistent":
+        "Ekonomiassistent (finance assistant)",
+    "Redovisningsassistent":
+        "Redovisningsassistent (accounting assistant)",
+    "Avancerad nivå":
+        "Advanced level",
 }

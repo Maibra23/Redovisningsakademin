@@ -94,7 +94,7 @@ The learner is the accountant of Nordvik Kontorsmiljö AB, a fictional company i
 Points follow demonstrated skill only.
 
 * **XP** per graded first attempt by difficulty (Grund 10, Medel 20, Avancerad 35): full when right without tips, half otherwise, none after the solution has been shown.
-* **Nivåer:** Praktikant, Bokföringsbiträde, Ekonomiassistent, Redovisningsassistent, Redovisningsekonom, at 250, 750, 1 500 and 3 000 XP (the thresholds are the app's own choice). Ekonomiassistent and Redovisningsassistent also need the skills of the matching role target at Kompetent.
+* **Nivåer:** Praktikant, Bokföringsbiträde, Ekonomiassistent, Redovisningsassistent, Avancerad nivå, at 250, 750, 1 500 and 3 000 XP (the thresholds are the app's own choice). Ekonomiassistent needs the skills of its role target at Kompetent, and Redovisningsassistent and Avancerad nivå those of Redovisningsassistent. The highest level was called Redovisningsekonom until 18 December 2026; it was renamed because the course has no bokslut, årsredovisning or skatt, so a professional title would promise more than it covers. In English mode the level names carry an English gloss. The Prestationer, Kompetensprofil and Om appen pages, and the README, say that levels, role targets and Kompetent are the app's own assessment and not a qualification, certification or authorisation.
 * **Svit:** days in a row with at least one graded activity.
 * **Märken:** seven badges for competence events, for example "Första balanserade verifikationen", "Månaden avslutad" and "Godkänt slutprov".
 * **Dagens utmaning:** five mixed items chosen from the date, the same for everyone.

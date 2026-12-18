@@ -27,12 +27,14 @@ class Level:
 
 
 # XP thresholds are the app's own choice (methodology section 2.6 names the levels only).
+# The highest level has a general name: a professional title belongs to a role target
+# that covers bokslut, årsredovisning and skatt, which the course does not have yet.
 LEVELS: tuple[Level, ...] = (
     Level("Praktikant", 0),
     Level("Bokföringsbiträde", 250),
     Level("Ekonomiassistent", 750, "ekonomiassistent"),
     Level("Redovisningsassistent", 1500, "redovisningsassistent"),
-    Level("Redovisningsekonom", 3000, "redovisningsassistent"),
+    Level("Avancerad nivå", 3000, "redovisningsassistent"),
 )
 
 
