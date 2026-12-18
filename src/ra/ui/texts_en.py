@@ -1072,4 +1072,11 @@ EN: dict[str, str] = {
     # Account kind for periodiseringsfonder
     "Obeskattad reserv":
         "Untaxed reserve (obeskattad reserv)",
+    # Calculation chain: count and rounding steps
+    "Antal":
+        "Number",
+    "Avrundning":
+        "Rounding",
+    "Nedåt till hela tiotal kronor":
+        "Down to whole tens of kronor",
 }

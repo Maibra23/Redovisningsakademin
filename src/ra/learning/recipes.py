@@ -25,7 +25,7 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
-from ra.core import depreciation, payroll, reports
+from ra.core import closing, depreciation, payroll, reports, tax
 from ra.core.chart import Chart, load_chart
 from ra.core.ledger import Journal, open_journal, post
 from ra.core.money import Money, total
@@ -93,6 +93,8 @@ class Operation(enum.Enum):
     MONTHS = "manader"  # left / right months, rounded down to whole öre
     MINUS = "minus"
     PLUS = "plus"
+    TIMES = "ganger"  # left x right, a whole number such as persons
+    ROUND_TENS = "tiotal"  # left rounded down to whole tiotal kronor
 
 
 @dataclass(frozen=True)
@@ -824,3 +826,329 @@ def balance_sheet_month(ctx: RecipeContext, on_date: dt.date,
     result = CalcStep("arets_resultat", "eget_kapital", equity.result, Operation.MINUS,
                       share_capital, equity.result - share_capital, "aktiekapital")
     return RecipeResult(MappingProxyType(figures), last, steps=_steps((debts, equity, result)))
+
+# --- Bokslut, bolagsskatt and resultatdisposition --------------------------------------
+
+INVENTORY = 1460  # Lager av handelsvaror
+INVENTORY_CHANGE = 4960  # Förändring av lager av handelsvaror
+ACCUMULATED_DEPRECIATION = 1229  # Ackumulerade avskrivningar på inventarier
+SALE_GAIN = 3973  # Vinst vid avyttring av maskiner och inventarier
+SALE_LOSS = 7973  # Förlust vid avyttring av maskiner och inventarier
+TAX_INTEREST_INCOME = 8314  # Skattefria ränteintäkter
+TAX_INTEREST_COST = 8423  # Räntekostnader för skatter och avgifter
+OUTPUT_VAT_25 = 2611  # Utgående moms på försäljning inom Sverige, 25 %
+ALLOCATION = 8811  # Avsättning till periodiseringsfond
+ALLOCATION_FUND = 2126  # Periodiseringsfond 2026
+TAX_COST = 8910  # Skatt som belastar årets resultat
+ESTIMATED_TAX = 2512  # Beräknad inkomstskatt
+NON_DEDUCTIBLE_ENTERTAINMENT = 6072  # Representation, ej avdragsgill
+CORPORATE_TAX_KEY = "bolagsskatt"
+ALLOCATION_KEY = "periodiseringsfond_juridisk_person"
+GOVERNMENT_RATE_KEY = "statslaneranta_schablonintakt"
+GOVERNMENT_RATE_FLOOR_KEY = "statslaneranta_golv"
+VAT_12 = "moms_12"
+# Skatteverket: moms on måltider at representation is deductible on at most 300 kronor
+# exklusive moms per person and tillfälle (docs/METHODOLOGY.md section 5).
+ENTERTAINMENT_VAT_CAP_PER_PERSON = Money(30_000)
+STOCK_DIRECTIONS = ("okning", "minskning")
+
+
+@recipe("lagerforandring", bokfort_ore=RangeSpec(min=4_000_000, max=12_000_000, steg=10_000),
+        skillnad_ore=RangeSpec(min=200_000, max=1_500_000, steg=10_000),
+        riktning=STOCK_DIRECTIONS)
+def stock_change(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """Lagerförändring after the inventering: the counted value replaces the booked value on
+    1460, against 4960. A larger stock is debet 1460, kredit 4960; a smaller the other way."""
+    booked, difference = _amount(p, "bokfort_ore"), _amount(p, "skillnad_ore")
+    larger = _choice(p, "riktning", {d: d == "okning" for d in STOCK_DIRECTIONS})
+    counted = booked + difference if larger else booked - difference
+    if counted.ore <= 0:
+        raise RecipeError("The counted stock must be positive")
+    figures = {"lager_bokfort": booked, "lager_inventerat": counted,
+               "lagerforandring": difference}
+    lines = ((INVENTORY, D, difference), (INVENTORY_CHANGE, K, difference)) if larger \
+        else ((INVENTORY_CHANGE, D, difference), (INVENTORY, K, difference))
+    step = CalcStep("lagerforandring", "lager_inventerat", counted, Operation.MINUS, booked,
+                    difference if larger else -difference, "lager_bokfort")
+    return RecipeResult(MappingProxyType(figures), _voucher(on_date, "Lagerförändring", *lines),
+                        steps=_steps((step,)))
+
+
+PROCEEDS_ACCOUNTS: Mapping[str, int] = MappingProxyType({
+    "kundfordran": CUSTOMERS, "bank": BANK, "oklar_inbetalning": OTHER_SHORT_TERM_LIABILITIES,
+})
+PROCEEDS_TEXTS: Mapping[str, str] = MappingProxyType({
+    "kundfordran": "Köparen betalar mot faktura.",
+    "bank": "Köparen har betalat till företagskontot.",
+    "oklar_inbetalning": "Köparen har betalat. Inbetalningen är bokförd på 2890 Övriga "
+                         "kortfristiga skulder i väntan på underlag.",
+})
+
+
+@recipe("avyttring_inventarie",
+        anskaffning_ore=RangeSpec(min=1_000_000, max=8_000_000, steg=500_000),
+        avskrivna_ar=(1, 2, 3, 4), pris_ore=RangeSpec(min=200_000, max=4_000_000, steg=50_000),
+        motkonto=("kundfordran", "bank"))
+def equipment_sale(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """Avyttring av inventarie, linjär plan över fem år: the anskaffningsvärde leaves 1220,
+    the avskrivningar so far leave 1229, the price with 25 procent moms is the fordran or
+    the payment, and the difference to the bokfört värde is a vinst on 3973 or a förlust
+    on 7973."""
+    cost = _amount(p, "anskaffning_ore")
+    years = _choice(p, "avskrivna_ar", {y: y for y in (1, 2, 3, 4)})
+    written_off = Money(cost.ore * years // 5)
+    price = _amount(p, "pris_ore")
+    counter = _choice(p, "motkonto", PROCEEDS_ACCOUNTS)
+    amounts = ctx.vat.add(price, VAT_25, on_date)
+    rate = ctx.vat.rate_for(VAT_25, on_date)
+    book_value = cost - written_off
+    outcome = price - book_value
+    figures: dict[str, Money | int | str] = {
+        "anskaffningsvarde": cost, "ackumulerade_avskrivningar": written_off,
+        "bokfort_varde": book_value, "netto": price, "moms": amounts.vat,
+        "brutto": amounts.gross, "momssats": int(rate),
+        "resultat_avyttring": outcome if outcome.ore >= 0 else -outcome,
+        "betalning": PROCEEDS_TEXTS[p["motkonto"]],
+    }
+    lines = [(counter, D, amounts.gross), (ACCUMULATED_DEPRECIATION, D, written_off),
+             (EQUIPMENT, K, cost), (OUTPUT_VAT_25, K, amounts.vat)]
+    if outcome.ore > 0:
+        lines.append((SALE_GAIN, K, outcome))
+    elif outcome.ore < 0:
+        lines.append((SALE_LOSS, D, -outcome))
+    value_step = CalcStep("bokfort_varde", "anskaffningsvarde", cost, Operation.MINUS,
+                          written_off, book_value, "ackumulerade_avskrivningar")
+    outcome_step = CalcStep("resultat_avyttring", "netto", price, Operation.MINUS, book_value,
+                            outcome, "bokfort_varde")
+    return RecipeResult(MappingProxyType(figures),
+                        _voucher(on_date, "Avyttring av inventarie", *lines),
+                        steps=_steps((value_step, outcome_step), (_vat_step(amounts, rate),)))
+
+
+TAX_ACCOUNT_INTEREST = ("kostnadsranta", "intaktsranta")
+
+
+@recipe("ranta_skattekonto", belopp_ore=RangeSpec(min=1_000, max=60_000, steg=100),
+        typ=TAX_ACCOUNT_INTEREST)
+def tax_account_interest(ctx: RecipeContext, on_date: dt.date,
+                         p: Mapping[str, Any]) -> RecipeResult:
+    """Ränta on the skattekonto from Skatteverket's statement: kostnadsränta is debet 8423
+    and kredit 1630, intäktsränta debet 1630 and kredit 8314."""
+    amount = _amount(p, "belopp_ore")
+    cost = _choice(p, "typ", {t: t == "kostnadsranta" for t in TAX_ACCOUNT_INTEREST})
+    lines = ((TAX_INTEREST_COST, D, amount), (TAX_ACCOUNT, K, amount)) if cost \
+        else ((TAX_ACCOUNT, D, amount), (TAX_INTEREST_INCOME, K, amount))
+    figures = {"belopp": amount, "rantetyp": "Kostnadsränta" if cost else "Intäktsränta"}
+    return RecipeResult(MappingProxyType(figures),
+                        _voucher(on_date, "Ränta på skattekontot", *lines))
+
+
+@recipe("momsomforing_belopp",
+        utgaende_ore=RangeSpec(min=2_000_000, max=9_000_000, steg=100),
+        ingaende_ore=RangeSpec(min=500_000, max=1_900_000, steg=100))
+def vat_transfer_amounts(ctx: RecipeContext, on_date: dt.date,
+                         p: Mapping[str, Any]) -> RecipeResult:
+    """Momsomföring from the momsrapport's amounts at 25 procent: 2611 and 2641 emptied,
+    the difference to 2650 Redovisningskonto för moms."""
+    output, input_vat = _amount(p, "utgaende_ore"), _amount(p, "ingaende_ore")
+    difference = output - input_vat
+    lines = [(OUTPUT_VAT_25, D, output), (INPUT_VAT, K, input_vat)]
+    if difference.ore > 0:
+        lines.append((VAT_SETTLEMENT, K, difference))
+    elif difference.ore < 0:
+        lines.append((VAT_SETTLEMENT, D, -difference))
+    figures = {"utgaende_moms": output, "ingaende_moms": input_vat,
+               "moms_att_betala": difference}
+    step = CalcStep("moms_att_betala", "utgaende_moms", output, Operation.MINUS, input_vat,
+                    difference, "ingaende_moms")
+    return RecipeResult(MappingProxyType(figures), _voucher(on_date, "Momsomföring", *lines),
+                        steps=_steps((step,)))
+
+
+TAX_RESULT = RangeSpec(min=20_000_000, max=90_000_000, steg=100_000)
+NON_DEDUCTIBLE = RangeSpec(min=200_000, max=1_500_000, steg=10_000)
+NON_TAXABLE = RangeSpec(min=5_000, max=60_000, steg=100)
+
+
+def _adjustment_steps(result: Money, non_deductible: Money, non_taxable: Money,
+                      result_name: str, surplus_name: str) -> tuple[CalcStep, CalcStep, Money]:
+    """Result plus ej avdragsgilla kostnader, minus skattefria intäkter."""
+    added = CalcStep("resultat_med_tillagg", result_name, result, Operation.PLUS,
+                     non_deductible, result + non_deductible, "ej_avdragsgilla_kostnader")
+    surplus = added.result - non_taxable
+    taken = CalcStep(surplus_name, "resultat_med_tillagg", added.result, Operation.MINUS,
+                     non_taxable, surplus, "skattefria_intakter")
+    return added, taken, surplus
+
+
+@recipe("avsattning_periodiseringsfond", resultat_ore=TAX_RESULT,
+        ej_avdragsgilla_ore=NON_DEDUCTIBLE, skattefria_ore=NON_TAXABLE)
+def allocation_to_fund(ctx: RecipeContext, on_date: dt.date,
+                       p: Mapping[str, Any]) -> RecipeResult:
+    """Största avsättning till periodiseringsfond: the result before bokslutsdispositioner and
+    skatt with the skattemässiga justeringar gives the överskott before the avdrag, and the
+    avsättning is at most 25 procent of it (inkomstskattelag 30 kap. 5 §), in whole kronor.
+    Debet 8811, kredit 2126."""
+    result = _amount(p, "resultat_ore")
+    non_deductible, non_taxable = _amount(p, "ej_avdragsgilla_ore"), _amount(p, "skattefria_ore")
+    added, taken, before = _adjustment_steps(result, non_deductible, non_taxable,
+                                             "resultat_fore_bokslutsdispositioner",
+                                             "overskott_fore_avsattning")
+    share = ctx.params.value_for(ALLOCATION_KEY, on_date)
+    allocation = tax.max_allocation(before, share)
+    figures = {"resultat_fore_bokslutsdispositioner": result,
+               "ej_avdragsgilla_kostnader": non_deductible, "skattefria_intakter": non_taxable,
+               "overskott_fore_avsattning": before, "max_avsattning": allocation,
+               "avsattningssats": percent_text(share)}
+    share_step = CalcStep("max_avsattning", "overskott_fore_avsattning", before,
+                          Operation.PERCENT, share, allocation)
+    voucher = _voucher(on_date, "Avsättning till periodiseringsfond",
+                       (ALLOCATION, D, allocation), (ALLOCATION_FUND, K, allocation))
+    return RecipeResult(MappingProxyType(figures), voucher,
+                        steps=_steps((added, taken, share_step)))
+
+
+def _tax_result(ctx: RecipeContext, on_date: dt.date, result: Money,
+                adjustments: tax.TaxAdjustments) -> tuple[Money, Money, Money, Fraction]:
+    rate = ctx.params.value_for(CORPORATE_TAX_KEY, on_date)
+    surplus = tax.surplus(result, adjustments)
+    taxable = tax.taxable_income(surplus)
+    return surplus, taxable, tax.corporate_tax(taxable, rate), rate
+
+
+@recipe("beraknad_skatt", resultat_ore=TAX_RESULT, ej_avdragsgilla_ore=NON_DEDUCTIBLE,
+        skattefria_ore=NON_TAXABLE)
+def estimated_tax(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """Beräknad skatt på årets resultat: the result before skatt with the skattemässiga
+    justeringar is the överskott, rounded down to whole tiotal kronor it is the
+    beskattningsbar inkomst, and the skatt is 20,6 procent of it. Debet 8910, kredit 2512."""
+    result = _amount(p, "resultat_ore")
+    non_deductible, non_taxable = _amount(p, "ej_avdragsgilla_ore"), _amount(p, "skattefria_ore")
+    added, taken, _ = _adjustment_steps(result, non_deductible, non_taxable,
+                                        "resultat_fore_skatt", "overskott")
+    surplus, taxable, tax_amount, rate = _tax_result(
+        ctx, on_date, result, tax.TaxAdjustments(non_deductible, non_taxable))
+    figures = {"resultat_fore_skatt": result, "ej_avdragsgilla_kostnader": non_deductible,
+               "skattefria_intakter": non_taxable, "overskott": surplus,
+               "beskattningsbar_inkomst": taxable, "skatt": tax_amount,
+               "skattesats": percent_text(rate)}
+    rounding = CalcStep("beskattningsbar_inkomst", "overskott", surplus, Operation.ROUND_TENS,
+                        10, taxable)
+    tax_step = CalcStep("skatt", "beskattningsbar_inkomst", taxable, Operation.PERCENT, rate,
+                        tax_amount)
+    voucher = _voucher(on_date, "Beräknad skatt", (TAX_COST, D, tax_amount),
+                       (ESTIMATED_TAX, K, tax_amount))
+    return RecipeResult(MappingProxyType(figures), voucher,
+                        steps=_steps((added, taken, rounding, tax_step)))
+
+
+@recipe("skatt_med_schablonintakt", resultat_ore=TAX_RESULT,
+        fond_ore=RangeSpec(min=2_000_000, max=15_000_000, steg=100_000))
+def tax_with_standard_income(ctx: RecipeContext, on_date: dt.date,
+                             p: Mapping[str, Any]) -> RecipeResult:
+    """Skatt when the company holds periodiseringsfonder at the start of the year: the
+    schablonintäkt, the fonder times the statslåneränta of 30 November the year before (at
+    least 0,5 procent), is added to the result (inkomstskattelag 30 kap. 6 a §). It is not
+    booked, only declared (INK2S 4.6 a). Debet 8910, kredit 2512 with the skatt."""
+    result, funds = _amount(p, "resultat_ore"), _amount(p, "fond_ore")
+    government = ctx.params.value_for(GOVERNMENT_RATE_KEY, on_date)
+    floor = ctx.params.value_for(GOVERNMENT_RATE_FLOOR_KEY, on_date)
+    standard = tax.standard_income(funds, government, floor)
+    surplus, taxable, tax_amount, rate = _tax_result(
+        ctx, on_date, result, tax.TaxAdjustments(standard_income=standard))
+    figures = {"resultat_fore_skatt": result, "periodiseringsfonder": funds,
+               "schablonintakt": standard, "overskott": surplus,
+               "beskattningsbar_inkomst": taxable, "skatt": tax_amount,
+               "statslaneranta": percent_text(max(government, floor))}
+    standard_step = CalcStep("schablonintakt", "periodiseringsfonder", funds, Operation.PERCENT,
+                             max(government, floor), standard)
+    surplus_step = CalcStep("overskott", "resultat_fore_skatt", result, Operation.PLUS, standard,
+                            surplus, "schablonintakt")
+    rounding = CalcStep("beskattningsbar_inkomst", "overskott", surplus, Operation.ROUND_TENS,
+                        10, taxable)
+    tax_step = CalcStep("skatt", "beskattningsbar_inkomst", taxable, Operation.PERCENT, rate,
+                        tax_amount)
+    voucher = _voucher(on_date, "Beräknad skatt", (TAX_COST, D, tax_amount),
+                       (ESTIMATED_TAX, K, tax_amount))
+    return RecipeResult(MappingProxyType(figures), voucher,
+                        steps=_steps((standard_step,),
+                                     (standard_step, surplus_step, rounding, tax_step)))
+
+
+@recipe("arets_resultat", intakter_ore=RangeSpec(min=150_000_000, max=400_000_000, steg=100_000),
+        kostnader_ore=RangeSpec(min=100_000_000, max=420_000_000, steg=100_000))
+def year_result(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """Årets resultat booked at the bokslut (core.closing): a vinst debet 8999 and kredit
+    2099, a förlust the other way round."""
+    revenue, costs = _amount(p, "intakter_ore"), _amount(p, "kostnader_ore")
+    result = revenue - costs
+    if result.ore == 0:
+        raise RecipeError("The result must not be zero")
+    journal = _journal(ctx, (_voucher(on_date, "Intäkter", (CUSTOMERS, D, revenue),
+                                      (3001, K, revenue)),
+                             _voucher(on_date, "Kostnader", (PREMISES_RENT, D, costs),
+                                      (BANK, K, costs))))
+    figures = {"intakter": revenue, "kostnader": costs,
+               "arets_resultat": result if result.ore > 0 else -result,
+               "utfall": "vinst" if result.ore > 0 else "förlust"}
+    step = CalcStep("arets_resultat", "intakter", revenue, Operation.MINUS, costs, result,
+                    "kostnader")
+    return RecipeResult(MappingProxyType(figures),
+                        closing.result_voucher(ctx.chart, journal, on_date, SERIES),
+                        steps=_steps((step,)))
+
+
+@recipe("resultatdisposition", vinst_ore=RangeSpec(min=10_000_000, max=60_000_000, steg=100_000),
+        utdelning_ore=RangeSpec(min=1_000_000, max=9_000_000, steg=500_000))
+def profit_disposition(ctx: RecipeContext, on_date: dt.date,
+                       p: Mapping[str, Any]) -> RecipeResult:
+    """Bolagsstämmans beslut: last year's vinst moves from 2099, the utdelning becomes a skuld
+    on 2898 and the rest is balanserad on 2091 (core.closing)."""
+    profit, dividend = _amount(p, "vinst_ore"), _amount(p, "utdelning_ore")
+    if dividend > profit:
+        raise RecipeError("The utdelning cannot exceed the vinst here")
+    retained = profit - dividend
+    figures = {"arets_resultat": profit, "utdelning": dividend, "balanseras": retained}
+    step = CalcStep("balanseras", "arets_resultat", profit, Operation.MINUS, dividend, retained,
+                    "utdelning")
+    return RecipeResult(MappingProxyType(figures),
+                        closing.disposition_voucher(on_date, SERIES, profit, dividend),
+                        steps=_steps((step,)))
+
+
+@recipe("representation_maltid", personer=(2, 3, 4, 5, 6),
+        pris_per_person_ore=RangeSpec(min=32_000, max=60_000, steg=1_000))
+def entertainment_meal(ctx: RecipeContext, on_date: dt.date,
+                       p: Mapping[str, Any]) -> RecipeResult:
+    """Måltid with customers at a restaurant, more than 300 kronor per person: the meal is
+    not deductible in the inkomstdeklaration (inkomstskattelag 16 kap. 2 §), so the cost goes
+    to 6072; the moms at 12 procent is deductible on at most 300 kronor per person, and the
+    rest of the moms is part of the cost. Kredit 1930 with the total."""
+    persons = _choice(p, "personer", {n: n for n in (2, 3, 4, 5, 6)})
+    per_person = _amount(p, "pris_per_person_ore")
+    if per_person <= ENTERTAINMENT_VAT_CAP_PER_PERSON:
+        raise RecipeError("This recipe is for more than 300 kronor per person")
+    net = Money(per_person.ore * persons)
+    amounts = ctx.vat.add(net, VAT_12, on_date)
+    rate = ctx.vat.rate_for(VAT_12, on_date)
+    cap = Money(ENTERTAINMENT_VAT_CAP_PER_PERSON.ore * persons)
+    deductible = cap.percent(rate)
+    not_deductible = amounts.vat - deductible
+    figures: dict[str, Money | int | str] = {
+        "netto": net, "moms": amounts.vat, "brutto": amounts.gross, "momssats": int(rate),
+        "personer": persons, "underlag_moms": cap, "avdragsgill_moms": deductible,
+        "ej_avdragsgill_moms": not_deductible,
+    }
+    cap_step = CalcStep("underlag_moms", "tak_per_person", ENTERTAINMENT_VAT_CAP_PER_PERSON,
+                        Operation.TIMES, persons, cap)
+    deductible_step = CalcStep("avdragsgill_moms", "underlag_moms", cap, Operation.PERCENT, rate,
+                               deductible)
+    rest_step = CalcStep("ej_avdragsgill_moms", "moms", amounts.vat, Operation.MINUS, deductible,
+                         not_deductible, "avdragsgill_moms")
+    voucher = _voucher(on_date, "Representation, måltid",
+                       (NON_DEDUCTIBLE_ENTERTAINMENT, D, net + not_deductible),
+                       (INPUT_VAT, D, deductible), (BANK, K, amounts.gross))
+    return RecipeResult(MappingProxyType(figures), voucher,
+                        steps=_steps((cap_step, deductible_step),
+                                     (cap_step, deductible_step, rest_step),
+                                     (_vat_step(amounts, rate),)))

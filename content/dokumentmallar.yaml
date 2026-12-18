@@ -284,3 +284,96 @@ mallar:
     text: "En leverantörsfaktura är bokförd på {fel_konto}, men den gäller {beskrivning}. Beloppet utan moms ska flyttas till rätt konto. Momsen är rätt bokförd."
     rader:
       - {text: "Belopp utan moms som står på fel konto", belopp: belopp}
+  - id: lagerforandring
+    dokument: internt_underlag
+    titel: "Inventeringslista vid bokslutet"
+    motpart: "Internt underlag"
+    text: "Varulagret har inventerats den sista dagen i räkenskapsåret och värderats till anskaffningsvärde. Inga varor är skadade eller svårsålda."
+    rader:
+      - {text: "Lager enligt bokföringen, 1460", belopp: lager_bokfort}
+      - {text: "Lager enligt inventeringen", belopp: lager_inventerat}
+  - id: avyttring_inventarie
+    dokument: internt_underlag
+    titel: "Avyttring av inventarie"
+    motpart: "Internt underlag"
+    text: "Utställningsmöbler som skrivs av linjärt över fem år har sålts. {betalning} Uppgifterna kommer från anläggningsregistret och fakturan till köparen."
+    rader:
+      - {text: "Anskaffningsvärde", belopp: anskaffningsvarde}
+      - {text: "Ackumulerade avskrivningar", belopp: ackumulerade_avskrivningar}
+      - {text: "Försäljningspris exklusive moms", belopp: netto}
+      - {text: "Moms {momssats} %", belopp: moms}
+    summor:
+      - {text: "Att få från köparen", belopp: brutto}
+  - id: ranta_skattekonto
+    dokument: kontoutdrag
+    titel: "Skattekonto, kontohändelse"
+    motpart: "Skatteverket"
+    text: "Skatteverket har räknat ränta på skattekontot för perioden."
+    rader:
+      - {text: "{rantetyp}", belopp: belopp}
+  - id: momsomforing_belopp
+    dokument: internt_underlag
+    titel: "Momsrapport för perioden"
+    motpart: "Internt underlag"
+    text: "Flytta periodens moms till redovisningskontot för moms."
+    rader:
+      - {text: "Utgående moms 25 %", belopp: utgaende_moms}
+      - {text: "Ingående moms", belopp: ingaende_moms}
+    summor:
+      - {text: "Moms att betala", belopp: moms_att_betala}
+  - id: avsattning_periodiseringsfond
+    dokument: internt_underlag
+    titel: "Skatteberäkning inför bokslutet"
+    motpart: "Internt underlag"
+    text: "Bolaget vill sätta av så mycket som möjligt till periodiseringsfond, i hela kronor. Avsättningen får vara högst {avsattningssats} procent av överskottet före avdraget. Bolaget har inga periodiseringsfonder sedan tidigare."
+    rader:
+      - {text: "Resultat före bokslutsdispositioner och skatt", belopp: resultat_fore_bokslutsdispositioner}
+      - {text: "Bokförda kostnader som inte får dras av", belopp: ej_avdragsgilla_kostnader}
+      - {text: "Bokförda intäkter som inte ska tas upp", belopp: skattefria_intakter}
+  - id: beraknad_skatt
+    dokument: internt_underlag
+    titel: "Skatteberäkning"
+    motpart: "Internt underlag"
+    text: "Alla bokslutsposter utom skatten är bokförda. Skattesatsen är {skattesats} procent. Bolaget har inga periodiseringsfonder sedan tidigare."
+    rader:
+      - {text: "Resultat före skatt", belopp: resultat_fore_skatt}
+      - {text: "Bokförda kostnader som inte får dras av", belopp: ej_avdragsgilla_kostnader}
+      - {text: "Bokförda intäkter som inte ska tas upp", belopp: skattefria_intakter}
+    summor:
+      - {text: "Skatt på årets resultat", belopp: skatt}
+  - id: skatt_med_schablonintakt
+    dokument: internt_underlag
+    titel: "Skatteberäkning"
+    motpart: "Internt underlag"
+    text: "Bolaget har periodiseringsfonder från tidigare år. Statslåneräntan att använda för schablonintäkten är {statslaneranta} procent. Det finns inga andra skattemässiga justeringar."
+    rader:
+      - {text: "Resultat före skatt", belopp: resultat_fore_skatt}
+      - {text: "Periodiseringsfonder vid årets ingång", belopp: periodiseringsfonder}
+    summor:
+      - {text: "Skatt på årets resultat", belopp: skatt}
+  - id: arets_resultat
+    dokument: internt_underlag
+    titel: "Resultaträkning före bokslutsposten"
+    motpart: "Internt underlag"
+    text: "Alla andra bokslutsposter, också skatten, är bokförda. Det som återstår är att föra årets resultat till eget kapital."
+    rader:
+      - {text: "Summa intäkter", belopp: intakter}
+      - {text: "Summa kostnader", belopp: kostnader}
+  - id: resultatdisposition
+    dokument: internt_underlag
+    titel: "Protokoll från årsstämman, utdrag"
+    motpart: "Internt underlag"
+    text: "Årsstämman har fastställt resultaträkningen och balansräkningen. Stämman beslutade om utdelning enligt styrelsens förslag. Resten balanseras i ny räkning. Utdelningen betalas ut senare."
+    rader:
+      - {text: "Årets resultat enligt den fastställda balansräkningen", belopp: arets_resultat}
+      - {text: "Utdelning till aktieägarna", belopp: utdelning}
+  - id: representation_maltid
+    dokument: kvitto
+    titel: "Kvitto"
+    motpart: "Restaurang Kajkanten"
+    text: "Lunch för {personer} personer: kunder och anställda vid ett affärsmöte. Betalt med företagets betalkort, som dras direkt från företagskontot. Ingen alkohol serverades."
+    rader:
+      - {text: "Mat och alkoholfri dryck", belopp: netto}
+    summor:
+      - {text: "Moms {momssats} %", belopp: moms}
+      - {text: "Totalt", belopp: brutto}

@@ -111,6 +111,59 @@ CASES: list[tuple[str, dict[str, int | str], set[tuple[int, Side, int]]]] = [
     # 12 000 kr without moms.
     ("eu_forsaljning_tjanst", {"netto_ore": 1_200_000},
      {(1510, D, 1_200_000), (3308, K, 1_200_000)}),
+    # Bokslut. Counted stock 85 000 + 7 400 kr: the larger stock is debet 1460.
+    ("lagerforandring", {"bokfort_ore": 8_500_000, "skillnad_ore": 740_000, "riktning": "okning"},
+     {(1460, D, 740_000), (4960, K, 740_000)}),
+    # Counted stock 60 000 - 2 500 kr: the smaller stock is kredit 1460.
+    ("lagerforandring", {"bokfort_ore": 6_000_000, "skillnad_ore": 250_000,
+                         "riktning": "minskning"},
+     {(4960, D, 250_000), (1460, K, 250_000)}),
+    # Cost 20 000 kr, two of five years written off: 8 000 kr; book value 12 000 kr. Sold for
+    # 10 000 + 25 % moms 2 500 = 12 500 kr to the bank; loss 12 000 - 10 000 = 2 000 kr.
+    ("avyttring_inventarie", {"anskaffning_ore": 2_000_000, "avskrivna_ar": 2,
+                              "pris_ore": 1_000_000, "motkonto": "bank"},
+     {(1930, D, 1_250_000), (1229, D, 800_000), (1220, K, 2_000_000), (2611, K, 250_000),
+      (7973, D, 200_000)}),
+    # Cost 30 000 kr, four years written off: 24 000 kr; book value 6 000 kr. Sold for
+    # 9 000 + 2 250 moms = 11 250 kr on invoice; gain 9 000 - 6 000 = 3 000 kr.
+    ("avyttring_inventarie", {"anskaffning_ore": 3_000_000, "avskrivna_ar": 4,
+                              "pris_ore": 900_000, "motkonto": "kundfordran"},
+     {(1510, D, 1_125_000), (1229, D, 2_400_000), (1220, K, 3_000_000), (2611, K, 225_000),
+      (3973, K, 300_000)}),
+    # Kostnadsränta 112 kr and intäktsränta 186 kr on the skattekonto.
+    ("ranta_skattekonto", {"belopp_ore": 11_200, "typ": "kostnadsranta"},
+     {(8423, D, 11_200), (1630, K, 11_200)}),
+    ("ranta_skattekonto", {"belopp_ore": 18_600, "typ": "intaktsranta"},
+     {(1630, D, 18_600), (8314, K, 18_600)}),
+    # Utgående 61 250 kr, ingående 18 400 kr: 42 850 kr to pay on 2650.
+    ("momsomforing_belopp", {"utgaende_ore": 6_125_000, "ingaende_ore": 1_840_000},
+     {(2611, D, 6_125_000), (2641, K, 1_840_000), (2650, K, 4_285_000)}),
+    # 412 345 + 7 960 - 186 = 420 119 kr; 25 % = 105 029,75, whole kronor 105 029 kr.
+    ("avsattning_periodiseringsfond", {"resultat_ore": 41_234_500,
+                                       "ej_avdragsgilla_ore": 796_000, "skattefria_ore": 18_600},
+     {(8811, D, 10_502_900), (2126, K, 10_502_900)}),
+    # 300 000 + 7 960 - 186 = 307 774 kr; rounded down to tiotal 307 770 kr;
+    # 20,6 %: 61 554 + 1 846,62 = 63 400,62 kr.
+    ("beraknad_skatt", {"resultat_ore": 30_000_000, "ej_avdragsgilla_ore": 796_000,
+                        "skattefria_ore": 18_600},
+     {(8910, D, 6_340_062), (2512, K, 6_340_062)}),
+    # Schablonintäkt 100 000 x 2,55 % = 2 550 kr; 200 000 + 2 550 = 202 550 kr;
+    # 20,6 %: 40 510 + 1 215,30 = 41 725,30 kr.
+    ("skatt_med_schablonintakt", {"resultat_ore": 20_000_000, "fond_ore": 10_000_000},
+     {(8910, D, 4_172_530), (2512, K, 4_172_530)}),
+    # 2 960 000 - 2 700 000 = 260 000 kr vinst: debet 8999, kredit 2099.
+    ("arets_resultat", {"intakter_ore": 296_000_000, "kostnader_ore": 270_000_000},
+     {(8999, D, 26_000_000), (2099, K, 26_000_000)}),
+    # 1 500 000 - 1 600 000 = 100 000 kr förlust: debet 2099, kredit 8999.
+    ("arets_resultat", {"intakter_ore": 150_000_000, "kostnader_ore": 160_000_000},
+     {(2099, D, 10_000_000), (8999, K, 10_000_000)}),
+    # Vinst 118 400 kr, utdelning 40 000 kr: 118 400 - 40 000 = 78 400 kr to 2091.
+    ("resultatdisposition", {"vinst_ore": 11_840_000, "utdelning_ore": 4_000_000},
+     {(2099, D, 11_840_000), (2898, K, 4_000_000), (2091, K, 7_840_000)}),
+    # Lunch 4 x 450 = 1 800 kr + 12 % moms 216 = 2 016 kr. Moms deductible on 4 x 300 =
+    # 1 200 kr: 144 kr; the other 72 kr is cost. 6072: 1 800 + 72 = 1 872 kr.
+    ("representation_maltid", {"personer": 4, "pris_per_person_ore": 45_000},
+     {(6072, D, 187_200), (2641, D, 14_400), (1930, K, 201_600)}),
 ]
 
 
