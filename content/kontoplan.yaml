@@ -103,6 +103,13 @@ accounts:
     normal_side: kredit
     report_line: br.arets_resultat
     moms_role: null
+  - number: 2126
+    name: "Periodiseringsfond 2026"
+    class: 2
+    kind: obeskattad_reserv
+    normal_side: kredit
+    report_line: br.periodiseringsfonder
+    moms_role: null
   - number: 2350
     name: "Andra långfristiga skulder till kreditinstitut"
     class: 2
@@ -122,6 +129,20 @@ accounts:
     class: 2
     kind: skuld
     normal_side: kredit
+    report_line: br.skatteskulder
+    moms_role: null
+  - number: 2512
+    name: "Beräknad inkomstskatt"
+    class: 2
+    kind: skuld
+    normal_side: kredit
+    report_line: br.skatteskulder
+    moms_role: null
+  - number: 2518
+    name: "Betald F-skatt"
+    class: 2
+    kind: skuld
+    normal_side: debet
     report_line: br.skatteskulder
     moms_role: null
   - number: 2611
@@ -201,6 +222,13 @@ accounts:
     normal_side: kredit
     report_line: br.ovriga_kortfristiga_skulder
     moms_role: null
+  - number: 2898
+    name: "Outtagen vinstutdelning"
+    class: 2
+    kind: skuld
+    normal_side: kredit
+    report_line: br.ovriga_kortfristiga_skulder
+    moms_role: null
   - number: 2910
     name: "Upplupna löner"
     class: 2
@@ -271,6 +299,13 @@ accounts:
     normal_side: kredit
     report_line: rr.nettoomsattning
     moms_role: null
+  - number: 3973
+    name: "Vinst vid avyttring av maskiner och inventarier"
+    class: 3
+    kind: intakt
+    normal_side: kredit
+    report_line: rr.ovriga_rorelseintakter
+    moms_role: null
   - number: 4010
     name: "Inköp av handelsvaror i Sverige"
     class: 4
@@ -292,6 +327,13 @@ accounts:
     normal_side: debet
     report_line: rr.ravaror_fornodenheter
     moms_role: inkop_eu_tjanster
+  - number: 4960
+    name: "Förändring av lager av handelsvaror"
+    class: 4
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.handelsvaror
+    moms_role: null
   - number: 5010
     name: "Lokalhyra"
     class: 5
@@ -329,6 +371,13 @@ accounts:
     moms_role: null
   - number: 6071
     name: "Representation, avdragsgill"
+    class: 6
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.ovriga_externa_kostnader
+    moms_role: null
+  - number: 6072
+    name: "Representation, ej avdragsgill"
     class: 6
     kind: kostnad
     normal_side: debet
@@ -404,8 +453,22 @@ accounts:
     normal_side: debet
     report_line: rr.avskrivningar
     moms_role: null
+  - number: 7973
+    name: "Förlust vid avyttring av maskiner och inventarier"
+    class: 7
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.ovriga_rorelsekostnader
+    moms_role: null
   - number: 8310
     name: "Ränteintäkter från omsättningstillgångar"
+    class: 8
+    kind: intakt
+    normal_side: kredit
+    report_line: rr.ranteintakter
+    moms_role: null
+  - number: 8314
+    name: "Skattefria ränteintäkter"
     class: 8
     kind: intakt
     normal_side: kredit
@@ -418,10 +481,31 @@ accounts:
     normal_side: debet
     report_line: rr.rantekostnader
     moms_role: null
+  - number: 8423
+    name: "Räntekostnader för skatter och avgifter"
+    class: 8
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.rantekostnader
+    moms_role: null
+  - number: 8811
+    name: "Avsättning till periodiseringsfond"
+    class: 8
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.bokslutsdispositioner
+    moms_role: null
   - number: 8910
     name: "Skatt som belastar årets resultat"
     class: 8
     kind: kostnad
     normal_side: debet
     report_line: rr.skatt
+    moms_role: null
+  - number: 8999
+    name: "Årets resultat"
+    class: 8
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.arets_resultat
     moms_role: null

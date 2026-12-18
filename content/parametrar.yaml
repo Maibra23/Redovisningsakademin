@@ -9,3 +9,39 @@ parameters:
     valid_to: null
     source: https://www.skatteverket.se/foretag/arbetsgivare/arbetsgivaravgifterochskatteavdrag/arbetsgivaravgifter.4.233f91f71260075abe8800020817.html
     checked_on: 2026-11-11
+  - key: bolagsskatt
+    value: "20.6"
+    unit: procent
+    # Statlig inkomstskatt för juridiska personer, inkomstskattelag 65 kap. 10 §
+    # (lag 2018:1206), for beskattningsår that begin after 31 December 2020.
+    valid_from: 2021-01-01
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1999-1229.text (65 kap. 10 §, ändrad t.o.m. SFS 2026:2175); https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-18
+  - key: periodiseringsfond_juridisk_person
+    value: "25"
+    unit: procent
+    # Högsta avsättning, share of the överskott före avdraget, inkomstskattelag
+    # 30 kap. 5 §. Checked for the law as it reads in 2026; earlier years are not used.
+    valid_from: 2026-01-01
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1999-1229.text (30 kap. 5 §, ändrad t.o.m. SFS 2026:2175); https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-18
+  - key: statslaneranta_schablonintakt
+    value: "2.55"
+    unit: procent
+    # Statslåneräntan den 30 november 2025, used for the schablonintäkt on
+    # periodiseringsfonder for beskattningsår that end in 2026 (inkomstskattelag
+    # 30 kap. 6 a §). Looked up by the last day of the beskattningsår.
+    valid_from: 2026-01-01
+    valid_to: 2026-12-31
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html ; Skatteverket SKV 294 utgåva 25, punkt 4.6 a
+    checked_on: 2026-12-18
+  - key: statslaneranta_golv
+    value: "0.5"
+    unit: procent
+    # The lowest statslåneränta used for the schablonintäkt, inkomstskattelag 30 kap. 6 a §.
+    valid_from: 2026-01-01
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1999-1229.text (30 kap. 6 a §, ändrad t.o.m. SFS 2026:2175)
+    checked_on: 2026-12-18

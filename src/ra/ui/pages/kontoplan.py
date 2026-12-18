@@ -26,7 +26,8 @@ CLASS_NAMES = {
     8: "Finansiella poster och skatt",
 }
 KIND_NAMES = {"tillgang": "Tillgång", "eget_kapital": "Eget kapital", "skuld": "Skuld",
-              "intakt": "Intäkt", "kostnad": "Kostnad"}
+              "intakt": "Intäkt", "kostnad": "Kostnad",
+              "obeskattad_reserv": "Obeskattad reserv"}
 SIDE_NAMES = {"debet": "Debet", "kredit": "Kredit"}
 
 

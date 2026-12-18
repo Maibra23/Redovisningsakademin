@@ -1069,4 +1069,7 @@ EN: dict[str, str] = {
         "Redovisningsassistent (accounting assistant)",
     "Avancerad nivå":
         "Advanced level",
+    # Account kind for periodiseringsfonder
+    "Obeskattad reserv":
+        "Untaxed reserve (obeskattad reserv)",
 }

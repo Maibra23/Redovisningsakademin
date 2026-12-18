@@ -57,6 +57,7 @@ IDENTIFIER_KEYS = frozenset({
     "niva", "status", "kalla", "svar", "belopp", "modul", "parametrar", "kategori",
     "kind", "normal_side", "report_line", "moms_role", "code", "url", "source", "key",
     "unit", "ovningar", "dolda", "figur", "fran", "avser", "motpart", "handelse", "lektion",
+    "rader", "tecken", "falt",
 })
 
 # Keys whose values are learner facing text and may differ in an English file.
