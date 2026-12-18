@@ -18,3 +18,15 @@ moduler:
   - id: m6
     titel: "Month end and reports"
     beskrivning: "Bank reconciliation, accruals, the råbalans, finding errors and reading the reports."
+  - id: m7
+    titel: "Year-end closing (bokslut)"
+    beskrivning: "Reconciliations before the closing, valuing stock and equipment, year-end entries, the year's result and the next financial year."
+    status: utkast
+  - id: m8
+    titel: "Annual report under K2"
+    beskrivning: "The parts and form of the annual report, the directors' report, notes, appropriation of profits and signatures."
+    status: utkast
+  - id: m9
+    titel: "Corporate tax and the income tax return"
+    beskrivning: "Tax adjustments, the periodiseringsfond, corporate tax and Inkomstdeklaration 2."
+    status: utkast

@@ -377,3 +377,11 @@ mallar:
     summor:
       - {text: "Moms {momssats} %", belopp: moms}
       - {text: "Totalt", belopp: brutto}
+  - id: fritt_eget_kapital
+    dokument: internt_underlag
+    titel: "Underlag till förslaget om resultatdisposition"
+    motpart: "Internt underlag"
+    text: "Bolaget har inga fonder i fritt eget kapital utöver balanserat resultat och årets resultat. Styrelsen föreslår ingen utdelning, så hela vinsten balanseras i ny räkning."
+    rader:
+      - {text: "Balanserat resultat", belopp: balanserat_resultat}
+      - {text: "Årets resultat", belopp: arets_resultat}

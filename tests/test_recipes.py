@@ -164,6 +164,10 @@ CASES: list[tuple[str, dict[str, int | str], set[tuple[int, Side, int]]]] = [
     # 1 200 kr: 144 kr; the other 72 kr is cost. 6072: 1 800 + 72 = 1 872 kr.
     ("representation_maltid", {"personer": 4, "pris_per_person_ore": 45_000},
      {(6072, D, 187_200), (2641, D, 14_400), (1930, K, 201_600)}),
+    # Balanserat 304 850 + årets vinst 118 400 = 423 250 kr fritt eget kapital; no
+    # utdelning, so the whole vinst moves from 2099 to 2091.
+    ("fritt_eget_kapital", {"balanserat_ore": 30_485_000, "vinst_ore": 11_840_000},
+     {(2099, D, 11_840_000), (2091, K, 11_840_000)}),
 ]
 
 

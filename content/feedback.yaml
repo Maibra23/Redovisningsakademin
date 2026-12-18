@@ -157,3 +157,5 @@ berakningssteg:
   underlag_moms: "underlag för avdrag för moms"
   avdragsgill_moms: "avdragsgill moms"
   ej_avdragsgill_moms: "moms som inte får dras av"
+  balanserat_resultat: "balanserat resultat"
+  fritt_eget_kapital: "fritt eget kapital"

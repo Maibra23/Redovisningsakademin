@@ -1152,3 +1152,21 @@ def entertainment_meal(ctx: RecipeContext, on_date: dt.date,
                         steps=_steps((cap_step, deductible_step),
                                      (cap_step, deductible_step, rest_step),
                                      (_vat_step(amounts, rate),)))
+
+@recipe("fritt_eget_kapital",
+        balanserat_ore=RangeSpec(min=10_000_000, max=60_000_000, steg=50_000),
+        vinst_ore=RangeSpec(min=5_000_000, max=40_000_000, steg=10_000))
+def free_equity(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """Fritt eget kapital that the resultatdisposition covers (K2 punkt 5.8): balanserat
+    resultat plus årets resultat. With no utdelning the stämma balanserar the whole vinst:
+    debet 2099, kredit 2091."""
+    retained, profit = _amount(p, "balanserat_ore"), _amount(p, "vinst_ore")
+    free = retained + profit
+    figures = {"balanserat_resultat": retained, "arets_resultat": profit,
+               "fritt_eget_kapital": free}
+    step = CalcStep("fritt_eget_kapital", "balanserat_resultat", retained, Operation.PLUS,
+                    profit, free, "arets_resultat")
+    return RecipeResult(MappingProxyType(figures),
+                        closing.disposition_voucher(on_date, SERIES, profit),
+                        steps=_steps((step,)))
+

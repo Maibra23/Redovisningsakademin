@@ -155,3 +155,5 @@ berakningssteg:
   underlag_moms: "basis for the moms deduction"
   avdragsgill_moms: "deductible moms"
   ej_avdragsgill_moms: "moms that may not be deducted"
+  balanserat_resultat: "retained earnings (balanserat resultat)"
+  fritt_eget_kapital: "free equity (fritt eget kapital)"

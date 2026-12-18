@@ -18,3 +18,15 @@ moduler:
   - id: m6
     titel: "Månadsbokslut och rapporter"
     beskrivning: "Bankavstämning, periodiseringar, råbalans och felsökning och att läsa rapporterna."
+  - id: m7
+    titel: "Bokslut"
+    beskrivning: "Avstämningar inför bokslutet, värdering av lager och inventarier, bokslutsposter, årets resultat och nästa räkenskapsår."
+    status: utkast
+  - id: m8
+    titel: "Årsredovisning enligt K2"
+    beskrivning: "Årsredovisningens delar och form, förvaltningsberättelse, noter, resultatdisposition och underskrifter."
+    status: utkast
+  - id: m9
+    titel: "Bolagsskatt och inkomstdeklaration"
+    beskrivning: "Skattemässiga justeringar, periodiseringsfond, bolagsskatt och Inkomstdeklaration 2."
+    status: utkast

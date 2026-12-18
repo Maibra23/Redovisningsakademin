@@ -27,14 +27,16 @@ class Level:
 
 
 # XP thresholds are the app's own choice (methodology section 2.6 names the levels only).
-# The highest level has a general name: a professional title belongs to a role target
-# that covers bokslut, årsredovisning and skatt, which the course does not have yet.
+# Avancerad nivå has a general name. Redovisningsekonom needs the role target of the same
+# name, which covers bokslut, årsredovisning and skatt; XP alone never reaches it, and the
+# level is left out while that role target is hidden as a draft.
 LEVELS: tuple[Level, ...] = (
     Level("Praktikant", 0),
     Level("Bokföringsbiträde", 250),
     Level("Ekonomiassistent", 750, "ekonomiassistent"),
     Level("Redovisningsassistent", 1500, "redovisningsassistent"),
     Level("Avancerad nivå", 3000, "redovisningsassistent"),
+    Level("Redovisningsekonom", 5000, "redovisningsekonom"),
 )
 
 
@@ -50,10 +52,17 @@ def xp_for(difficulty: str, correct: bool, attempt_no: int, hints_used: int,
     return full // 2 if halved else full
 
 
+def levels(roles: Mapping[str, Set[str]]) -> tuple[Level, ...]:
+    """The levels a learner can see: those without a role and those whose role target is
+    in ``roles`` (a draft role target is not)."""
+    return tuple(lv for lv in LEVELS if lv.role is None or lv.role in roles)
+
+
 def level(xp: int, competent_skills: Set[str], roles: Mapping[str, Set[str]]) -> Level:
     """Highest level reached in order; a gated level also needs its role's skills."""
-    reached = LEVELS[0]
-    for candidate in LEVELS[1:]:
+    ladder = levels(roles)
+    reached = ladder[0]
+    for candidate in ladder[1:]:
         required = roles.get(candidate.role) if candidate.role else frozenset()
         gate_open = required is not None and required <= competent_skills
         if xp < candidate.min_xp or not gate_open:

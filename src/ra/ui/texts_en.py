@@ -1079,4 +1079,7 @@ EN: dict[str, str] = {
         "Rounding",
     "Nedåt till hela tiotal kronor":
         "Down to whole tens of kronor",
+    # Level name gated by the role target for bokslut, årsredovisning and skatt
+    "Redovisningsekonom":
+        "Redovisningsekonom (accountant)",
 }

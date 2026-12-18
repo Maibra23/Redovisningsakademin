@@ -69,10 +69,11 @@ def _roles(lang: str) -> dict[str, set[str]]:
 def _level(lang: str, xp: int, competent: set[str]) -> LevelView:
     roles = _roles(lang)
     current = gamification.level(xp, competent, roles)
-    index = gamification.LEVELS.index(current)
-    if index + 1 == len(gamification.LEVELS):
+    ladder = gamification.levels(roles)
+    index = ladder.index(current)
+    if index + 1 == len(ladder):
         return LevelView(current.name, xp, None, None, None)
-    following = gamification.LEVELS[index + 1]
+    following = ladder[index + 1]
     held_back = (following.role is not None and xp >= following.min_xp
                  and not roles.get(following.role, set()) <= competent)
     role_name = next((r.namn for r in practice.library(lang).roles if r.id == following.role),
@@ -207,7 +208,8 @@ def achievements(learner_id: uuid.UUID, lang: str) -> AchievementsView:
     with new_session() as session:
         xp = queries.total_xp(session, learner_id)
     level = _level(lang, xp, _competent(progress))
-    reached = next(i for i, candidate in enumerate(gamification.LEVELS)
+    ladder = gamification.levels(_roles(lang))
+    reached = next(i for i, candidate in enumerate(ladder)
                    if candidate.name == level.name)
     role_names = {role.id: role.namn for role in library.roles}
     return AchievementsView(
@@ -215,7 +217,7 @@ def achievements(learner_id: uuid.UUID, lang: str) -> AchievementsView:
               for b in library.badges),
         level,
         tuple(LevelRowView(lv.name, lv.min_xp, role_names.get(lv.role) if lv.role else None,
-                           i <= reached) for i, lv in enumerate(gamification.LEVELS)))
+                           i <= reached) for i, lv in enumerate(ladder)))
 
 
 def challenge(learner_id: uuid.UUID, lang: str) -> ChallengeView:

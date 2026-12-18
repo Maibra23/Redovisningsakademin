@@ -1,0 +1,326 @@
+# Regler för bokslut, årsredovisning och bolagsskatt. Checked on 2026-12-18 against
+# inkomstskattelag (1999:1229, ändrad t.o.m. SFS 2026:2175), årsredovisningslag
+# (1995:1554, ändrad t.o.m. SFS 2026:780) and aktiebolagslag (2005:551, ändrad t.o.m.
+# SFS 2026:783) in riksdagen.se open data, Bokföringsnämndens vägledning BFNAR 2016:10
+# (uppdaterad 2026-10-29) and Skatteverket's pages and SKV 294 utgåva 25; see
+# docs/METHODOLOGY.md section 5. Status utkast until a qualified reviewer has read them.
+regler:
+  - id: arl.4.9
+    namn: "Årsredovisningslag (1995:1554)"
+    lagrum: "4 kap. 4 och 9 §§"
+    normtyp: lag
+    titel: "Värdering av inventarier och varulager vid bokslutet"
+    forklaring: >-
+      Anläggningstillgångar med begränsad nyttjandeperiod ska skrivas av systematiskt
+      över den perioden. Omsättningstillgångar, till exempel varulager, tas upp till det
+      lägsta av anskaffningsvärdet och nettoförsäljningsvärdet på balansdagen. Det kallas
+      lägsta värdets princip.
+    exempel: >-
+      Lagret har ett anskaffningsvärde på 92 400 kronor, och varorna kan säljas för mer.
+      Lagret tas upp till 92 400 kronor. Hade en del varor bara kunnat säljas för mindre
+      än de kostade hade de fått ett lägre värde.
+    i_praktiken: >-
+      Inventera lagret på balansdagen och jämför med kontot för lagret. Kontrollera
+      anläggningsregistret så att alla inventarier finns kvar och är rätt avskrivna.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: arl.2.7
+    namn: "Årsredovisningslag (1995:1554)"
+    lagrum: "2 kap. 7 §"
+    normtyp: lag
+    titel: "Underskrifter och datum"
+    forklaring: >-
+      I ett aktiebolag ska årsredovisningen skrivas under av samtliga styrelseledamöter
+      och, om det finns en verkställande direktör, även av denne. Årsredovisningen ska
+      dateras och visa vilken dag den skrevs under.
+    exempel: >-
+      Bolaget har två styrelseledamöter och en verkställande direktör som också sitter i
+      styrelsen. Båda ledamöterna skriver under, och datumet står intill underskrifterna.
+    i_praktiken: >-
+      Kontrollera att alla som sitter i styrelsen och den verkställande direktören finns
+      med bland underskrifterna innan årsredovisningen läggs fram.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: arl.3.5
+    namn: "Årsredovisningslag (1995:1554)"
+    lagrum: "3 kap. 5 §"
+    normtyp: lag
+    titel: "Jämförelsetal"
+    forklaring: >-
+      För varje post i balansräkningen och resultaträkningen ska beloppet för det närmast
+      föregående räkenskapsåret anges. Läsaren ska kunna jämföra årets siffror med
+      fjolårets.
+    exempel: >-
+      Nettoomsättningen 2026 står bredvid nettoomsättningen 2025. Siffrorna för 2025
+      hämtas ur förra årets fastställda årsredovisning.
+    i_praktiken: >-
+      Stäm av att jämförelsetalen är samma belopp som i förra årets årsredovisning. Har
+      en post ett belopp bara förra året ska posten ändå finnas med.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: arl.5.noter
+    namn: "Årsredovisningslag (1995:1554)"
+    lagrum: "5 kap. 1, 4, 8 och 20 §§"
+    normtyp: lag
+    titel: "Noter i ett mindre företag"
+    forklaring: >-
+      Noterna förklarar och kompletterar siffrorna. Ett mindre företag ska bland annat
+      ange principerna för värdering, grunderna för avskrivning, för varje slag av
+      anläggningstillgång anskaffningsvärdet, tillkommande och avgående tillgångar och
+      årets avskrivningar, och medelantalet anställda under räkenskapsåret.
+    exempel: >-
+      Noten om inventarier visar ingående och utgående anskaffningsvärde, en avyttring
+      under året, de ackumulerade avskrivningarna och det redovisade värdet. En annan not
+      anger att medelantalet anställda var tre.
+    i_praktiken: >-
+      Noten om inventarier ska gå ihop med balansräkningen: det redovisade värdet i noten
+      är samma belopp som posten inventarier.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: arl.6.1
+    namn: "Årsredovisningslag (1995:1554)"
+    lagrum: "6 kap. 1 och 2 §§"
+    normtyp: lag
+    titel: "Förvaltningsberättelsen"
+    forklaring: >-
+      Förvaltningsberättelsen ska ge en rättvisande översikt över verksamhetens
+      utveckling, ställning och resultat och nämna händelser av väsentlig betydelse
+      under året. I ett aktiebolag ska den innehålla förslaget till dispositioner av
+      vinsten eller förlusten och en specifikation av förändringarna i eget kapital
+      jämfört med föregående års balansräkning.
+    exempel: >-
+      Förvaltningsberättelsen beskriver verksamheten, att bolaget sålde äldre
+      utställningsmöbler i december, hur eget kapital har förändrats och styrelsens
+      förslag att balansera vinsten i ny räkning.
+    i_praktiken: >-
+      Siffrorna i förvaltningsberättelsen ska stämma med resultaträkningen och
+      balansräkningen, till exempel årets resultat och summan av fritt eget kapital.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: arl.8.3
+    namn: "Årsredovisningslag (1995:1554)"
+    lagrum: "8 kap. 3 och 6 §§"
+    normtyp: lag
+    titel: "Årsredovisningen till Bolagsverket"
+    forklaring: >-
+      Ett aktiebolag ska skicka in årsredovisningen till Bolagsverket inom en månad efter
+      att bolagsstämman fastställde balansräkningen och resultaträkningen. Kopian ska ha
+      ett intyg om att räkningarna är fastställda och om stämmans beslut om vinsten
+      eller förlusten. Har handlingarna inte kommit in inom sju månader från
+      räkenskapsårets utgång betalar bolaget en förseningsavgift.
+    exempel: >-
+      Räkenskapsåret slutar den 31 december 2026. Stämman fastställer räkningarna den 20
+      maj 2027, och årsredovisningen ska då ha kommit in senast den 20 juni 2027.
+    i_praktiken: >-
+      Planera bokslutet så att årsredovisningen hinner skrivas under, fastställas på
+      stämman och skickas in i tid.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: abl.7.10
+    namn: "Aktiebolagslag (2005:551)"
+    lagrum: "7 kap. 10 och 11 §§"
+    normtyp: lag
+    titel: "Årsstämman"
+    forklaring: >-
+      Inom sex månader från räkenskapsårets utgång ska aktieägarna hålla årsstämma, där
+      styrelsen lägger fram årsredovisningen. Stämman beslutar om att fastställa
+      resultaträkningen och balansräkningen, om dispositioner av vinsten eller förlusten
+      och om ansvarsfrihet för styrelsen och den verkställande direktören.
+    exempel: >-
+      Räkenskapsåret slutar den 31 december 2026. Årsstämman ska hållas senast den 30 juni
+      2027 och beslutar där att balansera vinsten i ny räkning.
+    i_praktiken: >-
+      Stämmans beslut om vinsten bokförs efter stämman: årets resultat flyttas från 2099
+      till 2091, och en beslutad utdelning blir en skuld på 2898.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: bfnar.2016.10.k2
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2016:10) om årsredovisning i mindre företag"
+    lagrum: "Punkterna 3.2, 3.9, 5.5, 5.8, 18.2 och 18.3"
+    normtyp: allmänt råd
+    titel: "Årsredovisningens form och innehåll enligt K2"
+    forklaring: >-
+      Delarna presenteras i ordningen förvaltningsberättelse, resultaträkning,
+      balansräkning och noter. Beloppen anges i hela kronor eller tusental kronor.
+      Förvaltningsberättelsen har en flerårsöversikt med nettoomsättning, resultat efter
+      finansiella poster och soliditet för räkenskapsåret och de tre föregående åren.
+      Förslaget till resultatdisposition avser summan av fritt eget kapital. Noterna
+      börjar med redovisningsprinciperna, med uppgift om att företaget tillämpar
+      årsredovisningslagen och BFNAR 2016:10.
+    exempel: >-
+      Soliditeten är justerat eget kapital i procent av balansomslutningen. I justerat
+      eget kapital ingår obeskattade reserver med avdrag för skatten på dem, med
+      bolagsskatten 20,6 procent alltså 79,4 procent av en periodiseringsfond.
+    i_praktiken: >-
+      Följ uppställningsformerna i K2 och kontrollera att resultatdispositionen fördelar
+      exakt summan av balanserat resultat och årets resultat.
+    kalla: "https://www.bfn.se/wp-content/uploads/vl16-10-k2-kons-2026.pdf"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: il.1.7
+    namn: "Inkomstskattelag (1999:1229)"
+    lagrum: "1 kap. 7 § och 9 kap. 4 §"
+    normtyp: lag
+    titel: "Aktiebolagets beskattningsbara inkomst"
+    forklaring: >-
+      Ett aktiebolag beskattas för överskottet av näringsverksamheten. Det är det
+      bokförda resultatet justerat med de skattemässiga justeringarna. Svenska allmänna
+      skatter får inte dras av, så bolagets egen skatt på årets resultat läggs tillbaka.
+      Beloppet avrundas nedåt till helt tiotal kronor och är den beskattningsbara
+      inkomsten.
+    exempel: >-
+      Överskottet blir 307 774 kronor. Den beskattningsbara inkomsten är 307 770 kronor.
+    i_praktiken: >-
+      Börja med resultatet före skatt, lägg till kostnader som inte får dras av och dra
+      ifrån intäkter som inte ska beskattas. Avrunda sist.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: il.65.10
+    namn: "Inkomstskattelag (1999:1229)"
+    lagrum: "65 kap. 10 §"
+    normtyp: lag
+    titel: "Bolagsskatten"
+    forklaring: >-
+      För juridiska personer, till exempel aktiebolag, är den statliga inkomstskatten 20,6
+      procent av den beskattningsbara inkomsten. Satsen gäller för beskattningsår som
+      börjar efter den 31 december 2020.
+    exempel: >-
+      Den beskattningsbara inkomsten är 307 770 kronor. Skatten är 20,6 procent, alltså 63
+      400,62 kronor.
+    i_praktiken: >-
+      I bokslutet bokförs den beräknade skatten i debet på 8910 och i kredit på 2512
+      Beräknad inkomstskatt.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: il.30
+    namn: "Inkomstskattelag (1999:1229)"
+    lagrum: "30 kap. 5, 6 a och 7 §§"
+    normtyp: lag
+    titel: "Periodiseringsfond"
+    forklaring: >-
+      Ett aktiebolag får sätta av högst 25 procent av överskottet före avdraget till en
+      periodiseringsfond och skjuter då upp en del av skatten. Avsättningen ska återföras
+      senast det sjätte beskattningsåret efter avsättningsåret. Den som har
+      periodiseringsfonder vid årets ingång ska ta upp en schablonintäkt: fonderna gånger
+      statslåneräntan vid utgången av november året före det år då beskattningsåret går
+      ut, lägst 0,5 procent.
+    exempel: >-
+      Överskottet före avsättningen är 420 119 kronor. Bolaget får sätta av högst 105
+      029,75 kronor och bokför 105 029 kronor i debet på 8811 och i kredit på 2126.
+    i_praktiken: >-
+      Räkna fram överskottet före avsättningen, sätt av högst 25 procent och räkna sedan
+      skatten på det som återstår. Schablonintäkten bokförs inte utan tas bara med i
+      deklarationen.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: il.16.2
+    namn: "Inkomstskattelag (1999:1229)"
+    lagrum: "16 kap. 2 §"
+    normtyp: lag
+    titel: "Representation"
+    forklaring: >-
+      Utgifter för representation får dras av bara om de har omedelbart samband med
+      verksamheten, till exempel för att inleda eller upprätthålla affärsförbindelser.
+      Utgifter för förtäring får dras av bara om det gäller förfriskningar och annan
+      enklare förtäring som inte är en måltid och som är av mindre värde. En lunch eller
+      middag med kunder får alltså inte dras av vid beskattningen.
+    exempel: >-
+      En lunch med kunder för 1 800 kronor exklusive moms bokförs på 6072 Representation,
+      ej avdragsgill, och läggs till i deklarationen.
+    i_praktiken: >-
+      Bokför måltider vid representation på 6072 och enklare förtäring som får dras av på
+      6071, så att justeringen i deklarationen går att läsa ut ur bokföringen.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: skv.representation
+    namn: "Skatteverket"
+    lagrum: "Avdrag för moms vid representation"
+    normtyp: myndighetsinformation
+    titel: "Moms och avdragsgilla belopp vid representation"
+    forklaring: >-
+      Vid en måltid i samband med representation får företaget dra av moms på ett
+      underlag på högst 300 kronor exklusive moms per person och tillfälle. Gäller
+      kostnaden bara mat och alkoholfri dryck med 12 procent moms blir avdraget högst 36
+      kronor per person. I inkomstdeklarationen får måltider inte dras av alls, och
+      enklare förtäring högst 60 kronor per person.
+    exempel: >-
+      En lunch för fyra personer kostar 1 800 kronor plus 216 kronor i moms. Momsen får
+      dras av på 4 gånger 300 kronor, alltså 1 200 kronor: 144 kronor. Resten av momsen,
+      72 kronor, blir en del av kostnaden.
+    i_praktiken: >-
+      Skriv på kvittot vilka som deltog och varför. Antalet personer avgör hur mycket moms
+      som får dras av.
+    kalla: "https://www.skatteverket.se/foretag/moms/kopavarorochtjanster/avdragformomsvidrepresentation.4.15532c7b1442f256baec84b.html"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: il.skattekonto
+    namn: "Inkomstskattelag (1999:1229)"
+    lagrum: "8 kap. 7 § och 9 kap. 8 §"
+    normtyp: lag
+    titel: "Ränta på skattekontot"
+    forklaring: >-
+      Intäktsränta på skattekontot är skattefri, och kostnadsränta på skattekontot får
+      inte dras av. Båda bokförs, men de justeras i inkomstdeklarationen.
+    exempel: >-
+      Bolaget har fått 186 kronor i intäktsränta och betalat 160 kronor i kostnadsränta.
+      I deklarationen dras 186 kronor av och 160 kronor läggs till.
+    i_praktiken: >-
+      Bokför intäktsräntan på 8314 Skattefria ränteintäkter och kostnadsräntan på 8423
+      Räntekostnader för skatter och avgifter, så att de är lätta att hitta i bokslutet.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: skv.ink2
+    namn: "Skatteverket"
+    lagrum: "Inkomstdeklaration 2 (SKV 2002) och SKV 294"
+    normtyp: myndighetsinformation
+    titel: "Inkomstdeklaration 2 för aktiebolag"
+    forklaring: >-
+      Ett aktiebolag deklarerar på Inkomstdeklaration 2. Den består av huvudblanketten
+      INK2, räkenskapsschemat INK2R och de skattemässiga justeringarna INK2S. I INK2R
+      fylls resultaträkningen och balansräkningen i, i hela kronor. INK2S börjar med årets
+      resultat och slutar i överskottet eller underskottet, som flyttas till punkt 1.1
+      eller 1.2 på huvudblanketten. Ett bolag vars räkenskapsår slutar i september till
+      december 2026 ska deklarera senast den 2 augusti 2027.
+    exempel: >-
+      Årets resultat 236 599 kronor står i punkt 4.1 och skatten 63 401 kronor i 4.3 a.
+      Ej avdragsgilla kostnader 7 960 kronor läggs till i 4.3 c och skattefri ränta 186
+      kronor dras av i 4.5 c. Överskottet i 4.15 blir 307 774 kronor.
+    i_praktiken: >-
+      Fyll i räkenskapsschemat från den fastställda årsredovisningen och kontrollera att
+      överskottet i 4.15 är samma belopp som skatteberäkningen i bokslutet.
+    kalla: "https://www.skatteverket.se/foretag/inkomstdeklaration/deklareraatettaktiebolagellerenekonomiskforening.4.46ae6b26141980f1e2d1261.html"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: skv.preliminarskatt
+    namn: "Skatteverket"
+    lagrum: "Preliminärskatt för företag och föreningar"
+    normtyp: myndighetsinformation
+    titel: "Debiterad preliminärskatt och slutlig skatt"
+    forklaring: >-
+      Ett aktiebolag betalar sin preliminära skatt löpande under året. Den kallas
+      debiterad preliminärskatt och betalas med lika stort belopp varje månad, vanligtvis
+      senast den 12:e, till skattekontot. När deklarationen är inlämnad räknar
+      Skatteverket fram den slutliga skatten. Är den högre än den preliminära betalar
+      bolaget mellanskillnaden, kvarskatt. Är den lägre får bolaget tillbaka skillnaden.
+    exempel: >-
+      Bolaget har betalat 2 000 kronor i månaden, 24 000 kronor under året, och bokfört
+      dem på 2518 Betald F-skatt. Den beräknade skatten på 2512 är högre, och
+      skillnaden visar ungefär vad som återstår att betala.
+    i_praktiken: >-
+      I balansräkningen redovisas 2512 och 2518 tillsammans som skatteskuld eller
+      skattefordran.
+    kalla: "https://www.skatteverket.se/foretag/skatterochavdrag/skattekontobetalaochfatillbaka/preliminarskattforforetagochforeningar.4.233f91f71260075abe8800010616.html"
+    kontrollerad: 2026-12-18
+    status: utkast
