@@ -34,3 +34,7 @@ moduler:
     titel: "Sales and purchase ledgers"
     beskrivning: "Unpaid invoices per customer and supplier, partial payments, credit notes, reminders, bad debts and reconciliation against the general ledger."
     status: utkast
+  - id: m11
+    titel: "Payroll: holiday, sickness, benefits and pension"
+    beskrivning: "Holiday pay and the holiday pay liability, sick pay and the qualifying day deduction, employer's contributions by age, meal benefits and the special payroll tax on pensions."
+    status: utkast

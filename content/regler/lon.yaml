@@ -1,0 +1,140 @@
+# Regler för lön utöver månadslönen. Checked on 2026-12-19 against semesterlag (1977:480,
+# ändrad t.o.m. SFS 2014:424), lag (1991:1047) om sjuklön (ändrad t.o.m. SFS 2025:938),
+# lag (1991:687) om särskild löneskatt på pensionskostnader (ändrad t.o.m. SFS 2019:874)
+# and socialavgiftslag (2000:980, ändrad t.o.m. SFS 2026:493) in riksdagen.se open data,
+# Skatteverket's page Belopp och procent 2026 and BFNAR 2016:10 punkt 17.10; see
+# docs/METHODOLOGY.md section 5. Status utkast until a qualified reviewer has read them.
+regler:
+  - id: semesterlag.16
+    namn: "Semesterlag (1977:480)"
+    lagrum: "16 a och 16 b §§"
+    normtyp: lag
+    titel: "Semesterlön"
+    forklaring: >-
+      Semesterlönen räknas enligt sammalöneregeln eller procentregeln. Med
+      sammalöneregeln får den anställda sin vanliga månadslön under semestern och ett
+      semestertillägg på 0,43 procent av månadslönen för varje betald semesterdag. Med
+      procentregeln är semesterlönen tolv procent av lönen under intjänandeåret.
+    exempel: >-
+      En tjänsteman med 35 000 kronor i månadslön tar fem semesterdagar. Semestertillägget
+      är 35 000 × 0,43 % × 5 = 752,50 kronor.
+    i_praktiken: >-
+      Många kollektivavtal har egna regler för semesterlönen. Kontrollera vilket avtal som
+      gäller innan du räknar.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: k2.17.10
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2016:10) om årsredovisning i mindre företag"
+    lagrum: "Punkt 17.10"
+    normtyp: allmänt råd
+    titel: "Semesterlöneskuld"
+    forklaring: >-
+      Intjänade men inte uttagna semesterdagar redovisas som semesterlöneskuld bland
+      upplupna kostnader. De lagstadgade arbetsgivaravgifterna ska ingå i skulden.
+      Skulden räknas för varje anställd.
+    exempel: >-
+      En anställd har tjänat in semester på en lön av 400 000 kronor och inte tagit ut den
+      vid bokslutet. Med procentregeln är skulden 48 000 kronor, och arbetsgivaravgifterna
+      på den bokförs också som skuld.
+    i_praktiken: >-
+      Ta fram en lista över varje anställds sparade och intjänade semesterdagar från
+      lönesystemet och stäm av skulden mot 2920 vid bokslutet.
+    kalla: "https://www.bfn.se/wp-content/uploads/vl16-10-k2-kons-2026.pdf"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: sjuklon.6
+    namn: "Lag (1991:1047) om sjuklön"
+    lagrum: "6 och 7 §§"
+    normtyp: lag
+    titel: "Sjuklön och karensavdrag"
+    forklaring: >-
+      Under sjuklöneperioden, den första sjukdagen och de följande tretton
+      kalenderdagarna, betalar arbetsgivaren sjuklön. Sjuklönen är 80 procent av den lön
+      och de förmåner som den anställda går miste om. Från sjuklönen görs ett
+      karensavdrag på 20 procent av den sjuklön som hör till en genomsnittlig vecka.
+    exempel: >-
+      En anställd med 8 100 kronor i genomsnittlig veckolön är sjuk i tre dagar och
+      förlorar 4 860 kronor i lön. Sjuklönen är 3 888 kronor, karensavdraget 20 % × 80 % ×
+      8 100 = 1 296 kronor, och 2 592 kronor betalas ut.
+    i_praktiken: >-
+      Hur en sjukdag värderas för en månadsavlönad följer anställningsavtalet eller
+      kollektivavtalet. Lönesystemet räknar normalt fram avdragen.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-19911047-om-sjuklon_sfs-1991-1047/"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: saf.2
+    namn: "Socialavgiftslag (2000:980)"
+    lagrum: "2 kap. 10 och 27 §§"
+    normtyp: lag
+    titel: "Avgiftspliktig ersättning och avgifter efter ålder"
+    forklaring: >-
+      Löner, arvoden, förmåner och andra ersättningar för arbete är avgiftspliktiga, men
+      inte pension. På ersättning till den som vid årets ingång har fyllt 67 år betalas
+      bara ålderspensionsavgiften.
+    exempel: >-
+      En anställd får fri lunch. Förmånsvärdet är en del av ersättningen, och
+      arbetsgivaren betalar arbetsgivaravgifter på det.
+    i_praktiken: >-
+      Kontrollera födelseåret för varje anställd i lönesystemet, eftersom det avgör vilken
+      avgift som gäller.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/socialavgiftslag-2000980_sfs-2000-980/"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: skv.arbetsgivaravgifter.2026
+    namn: "Skatteverket"
+    lagrum: "Belopp och procent 2026, arbetsgivaravgift"
+    normtyp: myndighetsinformation
+    titel: "Arbetsgivaravgifter 2026 efter födelseår"
+    forklaring: >-
+      För den som är född 1959 till 2002 är arbetsgivaravgiften 31,42 procent. För den som
+      är född 1938 till 1958 betalas bara ålderspensionsavgiften, 10,21 procent, och för
+      den som är född 1937 eller tidigare betalas ingen avgift. Från 1 april 2026 till 30
+      september 2027 är avgiften tillfälligt sänkt för unga mellan 19 och 23 år, under
+      2026 de som är födda 2003 till 2007: 20,81 procent på ersättning upp till 25 000
+      kronor i månaden och 31,42 procent på det som överstiger.
+    exempel: >-
+      En anställd född 2005 får 30 000 kronor i juni 2026. Avgiften är 25 000 × 20,81 % +
+      5 000 × 31,42 % = 6 773,50 kronor.
+    i_praktiken: >-
+      Den sänkta avgiften gäller ersättning som betalas ut under perioden, så det är
+      utbetalningsdagen som avgör.
+    kalla: "https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: skv.kostforman.2026
+    namn: "Skatteverket"
+    lagrum: "Belopp och procent 2026, kostförmån"
+    normtyp: myndighetsinformation
+    titel: "Kostförmån 2026"
+    forklaring: >-
+      Fri kost som arbetsgivaren betalar är en skattepliktig förmån. Under 2026 är värdet
+      62 kronor per dag för frukost, 124 kronor per dag för lunch eller middag och 310
+      kronor per dag för helt fri kost, minst tre mål.
+    exempel: >-
+      En anställd äter fri lunch tio dagar i en månad. Förmånsvärdet är 10 × 124 = 1 240
+      kronor.
+    i_praktiken: >-
+      Förmånsvärdet ingår i underlaget för arbetsgivaravgifterna, eftersom förmåner är
+      avgiftspliktiga enligt socialavgiftslagen. Det betalas inte ut till den anställda.
+    kalla: "https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: slp.1
+    namn: "Lag (1991:687) om särskild löneskatt på pensionskostnader"
+    lagrum: "1 §"
+    normtyp: lag
+    titel: "Särskild löneskatt på pensionskostnader"
+    forklaring: >-
+      Den som har utfäst en tjänstepension betalar särskild löneskatt till staten med 24,26
+      procent på kostnaden för pensionsutfästelsen. Pension är inte avgiftspliktig för
+      arbetsgivaravgifter enligt socialavgiftslagen 2 kap. 10 §.
+    exempel: >-
+      Företaget betalar en pensionspremie på 2 000 kronor för en anställd. Den särskilda
+      löneskatten är 2 000 × 24,26 % = 485,20 kronor.
+    i_praktiken: >-
+      Bokför löneskatten som en beräknad skuld på 2514 samtidigt som premien, så att
+      kostnaden hamnar i rätt period.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1991687-om-sarskild-loneskatt-pa_sfs-1991-687/"
+    kontrollerad: 2026-12-19
+    status: utkast

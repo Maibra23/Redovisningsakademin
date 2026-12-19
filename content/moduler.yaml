@@ -34,3 +34,7 @@ moduler:
     titel: "Kund- och leverantörsreskontra"
     beskrivning: "Obetalda fakturor per kund och leverantör, delbetalningar, kreditfakturor, påminnelser, kundförluster och avstämning mot huvudboken."
     status: utkast
+  - id: m11
+    titel: "Lön: semester, sjukdom, förmåner och pension"
+    beskrivning: "Semesterlön och semesterlöneskuld, sjuklön och karensavdrag, arbetsgivaravgifter efter ålder, kostförmån och särskild löneskatt på pension."
+    status: utkast

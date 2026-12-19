@@ -1,0 +1,9 @@
+# Prov för modul M11: 8 uppgifter dragna efter seed ur modulens färdigheter, jämnt
+# fördelade. Utkast så länge modulens lektioner är utkast.
+id: prov.m11
+titel: "Prov: Lön, semester, sjukdom, förmåner och pension"
+modul: m11
+antal: 8
+godkant_procent: 80
+kompetenser: [J1, J2]
+status: utkast
