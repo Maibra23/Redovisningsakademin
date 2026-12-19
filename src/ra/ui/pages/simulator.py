@@ -600,9 +600,11 @@ def _reconciliation(learner_id: uuid.UUID, company: CompanyView, lang: str) -> N
 
 def _reports(learner_id: uuid.UUID) -> None:
     reports = simulator.reports(learner_id, get_lang())
+    # Reskontra is version 2.0, phase 2, shown with the drafts until it is reviewed.
+    drafts = practice.show_drafts()
     tabs = st.tabs([t("Verifikationslista"), t("Huvudbok"), t("Råbalans"),
                     t("Resultaträkning"), t("Balansräkning"), t("Momsrapport"),
-                    t("Mot facit")])
+                    t("Mot facit"), *([t("Reskontra")] if drafts else [])])
     with tabs[0]:
         sim_reports.voucher_list(reports.vouchers)
     with tabs[1]:
@@ -623,6 +625,11 @@ def _reports(learner_id: uuid.UUID) -> None:
     with tabs[6]:
         if reports.comparison is not None:
             sim_reports.comparison(reports.comparison)
+    if drafts:
+        with tabs[7]:
+            customers, suppliers = simulator.reskontra(learner_id, get_lang())
+            sim_reports.subledger(customers)
+            sim_reports.subledger(suppliers)
 
 
 def _view_name(view: str, overview: SimOverviewView) -> str:

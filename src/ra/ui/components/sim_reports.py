@@ -22,6 +22,7 @@ from ra.services.views import (
     ReportChangeView,
     ReportLineView,
     SimVoucherView,
+    SubledgerView,
     TrialBalanceView,
     VatReportView,
 )
@@ -249,3 +250,35 @@ def vat_report(view: VatReportView) -> None:
     rows += f'<tr class="ra-row-total">{_cell("49")}{_cell(net)}{_cell(view.net, True)}</tr>'
     _table(rows)
     st.caption(t("Momsrapporten gäller månadens verifikationer utom momsomföringen."))
+
+
+SUBLEDGER_STATES = {"betald": "Betald", "delvis_betald": "Delvis betald eller krediterad",
+                    "forfallen": "Förfallen", "ej_forfallen": "Inte förfallen"}
+
+
+def subledger(view: SubledgerView) -> None:
+    """A reskontra: every invoice with its due date and what remains, the open total, and
+    the avstämning against the huvudbok's account."""
+    title = t("Kundreskontra") if view.kind == "kund" else t("Leverantörsreskontra")
+    st.html(f'<h3 class="ra-report-title">{escape(title)}</h3>')
+    _about(t("Fakturorna enligt underlagen du har bokfört, med det som är betalt eller "
+             "krediterat och det som återstår den {0}.", view.as_of))
+    rows = _head("Faktura", "Motpart", "Förfallodag", "Status", "Belopp", "Reglerat", "Kvar",
+                 amounts=3)
+    for row in view.rows:
+        state = t(SUBLEDGER_STATES[row.state])
+        if row.state == "forfallen":
+            state = t("{0}, {1} dagar", state, row.days_overdue)
+        rows += ("<tr>" + _cell(row.reference) + _cell(row.party) + _cell(row.due_date)
+                 + _cell(state) + _cell(row.amount, True) + _cell(row.settled, True)
+                 + _cell(row.remaining, True) + "</tr>")
+    rows += ('<tr class="ra-row-total">' + _cell(t("Summa i reskontran"), colspan=6)
+             + _cell(view.open_total, True) + "</tr>")
+    _table(rows)
+    _check(view.agrees,
+           t("Reskontran stämmer med {0} {1}: {2}.", view.account, view.account_name,
+             view.ledger_balance),
+           t("Reskontran och {0} {1} skiljer sig med {2}. Huvudboken visar {3}. Leta efter "
+             "en bokning som inte följer underlaget.", view.account, view.account_name,
+             view.difference, view.ledger_balance))
+

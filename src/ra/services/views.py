@@ -971,3 +971,35 @@ class OpeningRowView:
     name: str
     debet: str
     kredit: str
+
+
+# --- Reskontra (version 2.0, phase 2) -----------------------------------------------------
+
+@dataclass(frozen=True)
+class SubledgerRowView:
+    """One invoice: its counterparty, dates, amount, what is settled and what remains."""
+
+    reference: str
+    party: str
+    invoice_date: str
+    due_date: str
+    amount: str
+    settled: str
+    remaining: str
+    state: str  # betald, delvis_betald, forfallen or ej_forfallen
+    days_overdue: int
+
+
+@dataclass(frozen=True)
+class SubledgerView:
+    """A kundreskontra or leverantörsreskontra and its avstämning against the huvudbok."""
+
+    kind: str
+    account: int
+    account_name: str
+    rows: tuple[SubledgerRowView, ...]
+    open_total: str
+    ledger_balance: str
+    difference: str
+    agrees: bool
+    as_of: str

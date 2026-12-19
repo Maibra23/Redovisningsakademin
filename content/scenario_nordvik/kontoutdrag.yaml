@@ -17,6 +17,7 @@ rader:
     planterad: true
     recept: inbetalning_kund
     parametrar: {belopp_ore: 1500000}
+    avser: "1045"
     forklaring: >-
       Tallbacka Fastighetsförvaltning har betalat kundfaktura 1045 från december.
       Inbetalningen finns bara på kontoutdraget, så den saknas i bokföringen.

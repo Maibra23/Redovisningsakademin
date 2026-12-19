@@ -227,6 +227,7 @@ class StatementRow(_Model):
     recept: str | None = None
     parametrar: dict[str, EventParam] = Field(default_factory=dict)
     forklaring: str | None = None
+    avser: str | None = None  # the invoice a planted payment settles, for the reskontra
 
     @model_validator(mode="after")
     def _event_or_planted(self) -> "StatementRow":

@@ -1264,4 +1264,41 @@ EN: dict[str, str] = {
         "The appropriation of profits distributes the total of free equity.",
     "De skattemässiga justeringarna i INK2S stämmer med bokföringen.":
         "The tax adjustments in INK2S agree with the books.",
+    # Simulator: kundreskontra and leverantörsreskontra
+    "Reskontra":
+        "Sales and purchase ledgers (reskontra)",
+    "Kundreskontra":
+        "Sales ledger (kundreskontra)",
+    "Leverantörsreskontra":
+        "Purchase ledger (leverantörsreskontra)",
+    "Fakturorna enligt underlagen du har bokfört, med det som är betalt eller krediterat och det "
+    "som återstår den {0}.":
+        "The invoices according to the documents you have booked, with what is paid or credited "
+        "and what remains on {0}.",
+    "Faktura":
+        "Invoice",
+    "Förfallodag":
+        "Due date",
+    "Reglerat":
+        "Settled",
+    "Kvar":
+        "Remaining",
+    "Summa i reskontran":
+        "Total in the ledger",
+    "{0}, {1} dagar":
+        "{0}, {1} days",
+    "Reskontran stämmer med {0} {1}: {2}.":
+        "The ledger agrees with {0} {1}: {2}.",
+    "Reskontran och {0} {1} skiljer sig med {2}. Huvudboken visar {3}. Leta efter en bokning som "
+    "inte följer underlaget.":
+        "The ledger and {0} {1} differ by {2}. The general ledger shows {3}. Look for a booking "
+        "that does not follow the document.",
+    "Betald":
+        "Paid",
+    "Delvis betald eller krediterad":
+        "Partly paid or credited",
+    "Förfallen":
+        "Overdue",
+    "Inte förfallen":
+        "Not yet due",
 }

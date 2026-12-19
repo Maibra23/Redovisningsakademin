@@ -27,6 +27,7 @@ from functools import lru_cache
 from sqlalchemy.orm import Session
 
 from ra.core import reports as core_reports
+from ra.core import subledger as core_subledger
 from ra.core import vat
 from ra.core.ledger import Journal, ledger, open_journal, post, trial_balance
 from ra.core.money import Money
@@ -65,6 +66,8 @@ from ra.services.views import (
     SimVoucherView,
     SkillAccuracyView,
     StatementLineView,
+    SubledgerRowView,
+    SubledgerView,
     TrialBalanceRowView,
     TrialBalanceView,
     VatReportView,
@@ -73,6 +76,7 @@ from ra.services.views import (
     voucher_view,
 )
 from ra.simulator import documents, evaluate
+from ra.simulator import subledger as sim_subledger
 from ra.simulator.scenario import SCENARIO_DIR, Event, Month, Scenario, load_months, realise
 from ra.storage import queries
 from ra.storage.db import new_session
@@ -873,3 +877,33 @@ def reports(learner_id: uuid.UUID, lang: str = "sv") -> SimReportsView:
         vat=_vat_view(sc, journal),
         balance_changes=_balance_changes(month, journal),
         comparison=_comparison(sc, month, stored, journal))
+
+
+def reskontra(learner_id: uuid.UUID, lang: str = "sv") -> tuple[SubledgerView, SubledgerView]:
+    """Kundreskontra and leverantörsreskontra for the month from the documents the learner
+    has booked, each with its avstämning against the learner's 1510 or 2440 at month end."""
+    sc, seed, stored = _run(learner_id)
+    month = _month(sc, seed)
+    journal = _journal(month, stored)
+    balances = ledger(journal)
+    booked = set(_groups(stored))
+    views = []
+    for kind in ("kund", "leverantor"):
+        book = sim_subledger.build(sc, month, booked, kind)
+        rows = core_subledger.statuses(book.items, book.movements, sc.month_end)
+        entry = balances.get(book.account)
+        balance = entry.closing if entry else Money.zero()
+        balance = balance if kind == "kund" else -balance
+        difference = core_subledger.difference(rows, balance)
+        views.append(SubledgerView(
+            kind, book.account, journal.chart[book.account].name,
+            tuple(SubledgerRowView(
+                row.item.reference, book.party_names.get(row.item.party, row.item.party),
+                format_date(row.item.invoice_date, lang), format_date(row.item.due_date, lang),
+                format_ore(row.item.amount.ore), format_ore(row.settled.ore),
+                format_ore(row.remaining.ore), row.state, row.days_overdue)
+                for row in rows),
+            format_ore(core_subledger.open_total(rows).ore), format_ore(balance.ore),
+            format_ore(difference.ore), difference.ore == 0, format_date(sc.month_end, lang)))
+    return views[0], views[1]
+
