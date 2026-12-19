@@ -158,11 +158,16 @@ def _lines(spec: tuple[tuple[str, str], ...], sums: dict[str, Money],
                  if all_lines or line.amount.ore or line.code not in BOKSLUT_LINES)
 
 
-def income_statement(chart: Chart, journal: Journal, all_lines: bool = False
-                     ) -> IncomeStatement:
-    """Resultaträkning from the period's movements (kredit minus debet per line)."""
+def income_statement(chart: Chart, journal: Journal, all_lines: bool = False,
+                     year_to_date: bool = False) -> IncomeStatement:
+    """Resultaträkning from the period's movements (kredit minus debet per line).
+
+    ``year_to_date`` reads the result accounts' utgående balanser instead, for a journal
+    that opens with the year so far on the result accounts, as a råbalans before the
+    bokslut does; the resultaträkning then covers the whole räkenskapsår."""
     _check_lines(chart)
-    movements = {n: a.kredit - a.debet for n, a in ledger(journal).items()
+    movements = {n: -a.closing if year_to_date else a.kredit - a.debet
+                 for n, a in ledger(journal).items()
                  if chart[n].report_line.startswith("rr.")
                  and chart[n].report_line != CLOSING_LINE}
     sums = _sum_by_line(chart, movements)

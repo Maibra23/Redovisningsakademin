@@ -20,6 +20,8 @@ from typing import Any
 
 import yaml
 
+from ra.core import reports
+from ra.core.ledger import open_journal
 from ra.core.money import Money
 from ra.core.voucher import validate
 from ra.learning import chains, recipes
@@ -27,6 +29,7 @@ from ra.learning.grading import ErrorCode
 from ra.learning.loader import ENGLISH_DIR, ContentLibrary, read_content, resolve
 from ra.learning.schemas import Exercise, Lesson
 from ra.simulator import documents as sim_documents
+from ra.simulator import year_end
 from ra.simulator.scenario import (
     SCENARIO_DIR,
     ScenarioError,
@@ -329,6 +332,33 @@ def check_simulator(root: Path, ctx: recipes.RecipeContext,
     return errors
 
 
+def check_year_end(root: Path, ctx: recipes.RecipeContext, library: ContentLibrary,
+                   months: tuple) -> list[str]:
+    """The bokslut scenario: its own checks, its skills and rules, and that last year's
+    balansräkning is the simulator's ingående balanser on the first day of the year."""
+    if not (root / year_end.YEAR_END_DIR / year_end.YEAR_END_FILE).exists():
+        return []
+    try:
+        scenario = year_end.load(root)
+    except year_end.YearEndError as error:
+        return [str(error)]
+    errors = year_end.check(scenario, ctx.chart, ctx)
+    for task in scenario.uppgifter:
+        if task.kompetens not in library.skills:
+            errors.append(f"bokslut {task.id}: unknown skill {task.kompetens}")
+        if task.regel not in library.rules:
+            errors.append(f"bokslut {task.id}: unknown rule {task.regel}")
+    if months:
+        first = open_journal(ctx.chart, months[0].opening_balances())
+        sheet = reports.balance_sheet(ctx.chart, first)
+        last = scenario.jamforelsetal.balansrakning
+        for line in sheet.assets:
+            if line.amount.ore // 100 != last.get(line.code, 0):
+                errors.append(f"bokslut: jämförelsetal {line.code} differs from the "
+                              "simulator's ingående balanser")
+    return errors
+
+
 def validate_content(root: Path) -> tuple[list[str], str]:
     """All problems found under ``root`` and a one line summary."""
     errors: list[str] = []
@@ -350,6 +380,11 @@ def validate_content(root: Path) -> tuple[list[str], str]:
         for exercise in lesson.ovningar + lesson.kontroll:
             errors += check_exercise(ctx, library, exercise)
     errors += check_simulator(root, ctx, library)
+    try:
+        months = load_months(root / SCENARIO_DIR, ctx)
+    except ScenarioError:
+        months = ()
+    errors += check_year_end(root, ctx, library, months)
     errors += check_spelling(root)
     summary = (f"{len(library.lessons)} lessons, {len(library.exercises)} exercises, "
                f"{len(library.rules)} rules, {len(recipes.recipe_names())} recipes")

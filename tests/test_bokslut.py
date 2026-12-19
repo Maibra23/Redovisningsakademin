@@ -125,3 +125,73 @@ def test_ink2_fields_from_the_books(chart: Chart) -> None:
         form, income.net_result, Money(618_000), tax.TaxAdjustments())}
     # 4.1 23 820 + 4.3 a 6 180 = 30 000, which moves to 1.1.
     assert adjustments == {"4.1": 23_820, "4.3a": 6_180, "4.15": 30_000, "1.1": 30_000}
+
+
+# --- The bokslut scenario for Nordvik 2026 (content/bokslut_nordvik) ----------------------
+
+@pytest.fixture(scope="module")
+def year_end():
+    from ra.learning import recipes
+    from ra.simulator import year_end as ye
+    ctx = recipes.load_context(CONTENT)
+    return ye, ctx, ye.load(CONTENT)
+
+
+def test_reference_bokslut_gives_the_hand_calculated_figures(year_end) -> None:
+    ye, ctx, scenario = year_end
+    assert ye.check(scenario, ctx.chart, ctx) == []
+    report = ye.annual_report(scenario, ctx.chart, ye.reference_journal(scenario, ctx))
+    # Rörelseresultat 4 191 373 - 1 467 600 - 559 400 - 1 728 173 - 24 000 - 2 000 = 410 200;
+    # + 186 - 160 = 410 226; - avsättning 104 500 = 305 726; - skatt 64 581 = 241 145.
+    assert (report.operating_result, report.result_after_financial, report.result_before_tax,
+            report.net_result) == (410_200, 410_226, 305_726, 241_145)
+    # Summa tillgångar 60 000 + 92 400 + 312 500 + 1 138 + 18 500 + 656 510 = 1 141 048.
+    assert report.total_assets == report.total_equity_and_liabilities == 1_141_048
+    # Soliditet (689 395 + 0,794 x 104 500) / 1 141 048 = 67,7 procent, 68 rounded.
+    assert report.multi_year[0].soliditet == 68
+    # Fritt eget kapital 304 547 + 118 703 + 241 145 = 664 395.
+    assert report.free_equity == 664_395
+    assert (report.equipment.cost_end, report.equipment.depreciation_end,
+            report.equipment.carrying) == (100_000, 40_000, 60_000)
+
+
+def test_ink2s_from_the_reference_books(year_end) -> None:
+    ye, ctx, scenario = year_end
+    journal = ye.reference_journal(scenario, ctx)
+    # 241 145 + 64 581 + 7 960 - 186 = 313 500, the överskott the skatt was computed on.
+    assert ye.ink2s_expected(scenario, ctx.chart, journal) == {
+        "4.1": 241_145, "4.3a": 64_581, "4.3c": 7_960, "4.5c": 186, "4.15": 313_500}
+
+
+def test_a_missing_bokslutspost_and_wrong_inputs_fail_the_checks(year_end) -> None:
+    ye, ctx, scenario = year_end
+    journal = ye.reference_journal(scenario, ctx)
+    every = {t.id for t in scenario.uppgifter}
+    model = ye.model_inputs(scenario, ctx.chart, journal)
+    assert all(c.passed for c in ye.report_checks(scenario, ctx.chart, journal, every, model))
+    wrong = ye.Inputs(average_employees=2, signers=frozenset({"Elin Sandberg"}),
+                      carried_forward=664_395, ink2s=model.ink2s)
+    failed = {c.id for c in ye.report_checks(scenario, ctx.chart, journal, every - {"b03"},
+                                             wrong) if not c.passed}
+    assert failed == {"bokslutsposter", "upplysningar", "underskrifter", "resultatdisposition"}
+
+
+def test_a_mistake_in_the_learners_books_flows_into_the_later_keys(year_end) -> None:
+    ye, ctx, scenario = year_end
+    from ra.core.ledger import post as post_voucher
+    journal = ye.open_year(scenario, ctx.chart)
+    tasks = {t.id: t for t in scenario.uppgifter}
+    for task_id in ("b01", "b02", "b04", "b05", "b06", "b07"):  # the lagerförändring is missed
+        voucher = ye.task_key(scenario, ctx, tasks[task_id], journal).voucher
+        journal = post_voucher(journal, voucher)
+    allocation = ye.task_key(scenario, ctx, tasks["b08"], journal).voucher
+    # Without the 7 400 kr: överskott 418 000 - 7 400 = 410 600; 25 % = 102 650.
+    assert {(ln.account, ln.amount.ore) for ln in allocation.lines} == {
+        (8811, 10_265_000), (2126, 10_265_000)}
+
+
+def test_next_year_opens_with_the_closing_balances(year_end) -> None:
+    ye, ctx, scenario = year_end
+    opening = ye.next_year_opening(ctx.chart, ye.reference_journal(scenario, ctx))
+    assert opening[2099] == Money(-24_114_500) and opening[2126] == Money(-10_450_000)
+    assert all(n < 3000 for n in opening) and sum(m.ore for m in opening.values()) == 0
