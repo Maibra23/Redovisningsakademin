@@ -45,3 +45,123 @@ parameters:
     valid_to: null
     source: https://data.riksdagen.se/dokument/sfs-1999-1229.text (30 kap. 6 a §, ändrad t.o.m. SFS 2026:2175)
     checked_on: 2026-12-18
+  - key: arbetsgivaravgift_ungdom
+    value: "20.81"
+    unit: procent
+    # Tillfälligt nedsatt avgift for 19 to 23 year olds, on ersättning up to the monthly ceiling, paid 1 April 2026 to 30 September 2027.
+    valid_from: 2026-04-01
+    valid_to: 2027-09-30
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: arbetsgivaravgift_ungdom_tak
+    value: "25000"
+    unit: kronor per kalendermånad
+    # Above the ceiling the full avgift applies.
+    valid_from: 2026-04-01
+    valid_to: 2027-09-30
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: ungdom_fodd_fran
+    value: "2003"
+    unit: födelseår
+    # Born 2003 to 2007 in 2026 (19 to 23 years old).
+    valid_from: 2026-04-01
+    valid_to: 2026-12-31
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: ungdom_fodd_till
+    value: "2007"
+    unit: födelseår
+    # Born 2003 to 2007 in 2026 (19 to 23 years old).
+    valid_from: 2026-04-01
+    valid_to: 2026-12-31
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: alderspensionsavgift
+    value: "10.21"
+    unit: procent
+    # Only the ålderspensionsavgift for those who have turned 67 at the start of the year, from 1 January 2026.
+    valid_from: 2026-01-01
+    valid_to: null
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: alderspensionsavgift_alder
+    value: "67"
+    unit: år
+    # Has turned this age at the start of the year.
+    valid_from: 2026-01-01
+    valid_to: null
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: semesterlon_procentregel
+    value: "12"
+    unit: procent
+    # Semesterlön enligt procentregeln, semesterlagen 16 b §.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1977-480.text (16 b §)
+    checked_on: 2026-12-19
+  - key: semestertillagg_manadslon
+    value: "0.43"
+    unit: procent per semesterdag
+    # Semestertillägg for månadsavlönade, semesterlagen 16 a §.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1977-480.text (16 a §)
+    checked_on: 2026-12-19
+  - key: sjuklon_procent
+    value: "80"
+    unit: procent
+    # Sjuklön, lagen om sjuklön 6 § första stycket.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1991-1047.text (6 §)
+    checked_on: 2026-12-19
+  - key: karensavdrag_procent
+    value: "20"
+    unit: procent
+    # Karensavdrag of the sjuklön for an average week, lagen om sjuklön 6 § andra stycket.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1991-1047.text (6 §)
+    checked_on: 2026-12-19
+  - key: sarskild_loneskatt_pension
+    value: "24.26"
+    unit: procent
+    # Särskild löneskatt on pensionskostnader, lagen (1991:687) 1 §.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1991-687.text (1 §)
+    checked_on: 2026-12-19
+  - key: kostforman_frukost
+    value: "62"
+    unit: kronor per dag
+    # Kostförmån 2026.
+    valid_from: 2026-01-01
+    valid_to: 2026-12-31
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: kostforman_lunch
+    value: "124"
+    unit: kronor per dag
+    # Kostförmån 2026, lunch eller middag.
+    valid_from: 2026-01-01
+    valid_to: 2026-12-31
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: kostforman_helt_fri
+    value: "310"
+    unit: kronor per dag
+    # Kostförmån 2026, helt fri kost (minst tre mål).
+    valid_from: 2026-01-01
+    valid_to: 2026-12-31
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: ingen_avgift_fodd_till
+    value: "1937"
+    unit: födelseår
+    # No arbetsgivaravgift at all for those born 1937 or earlier, 2026.
+    valid_from: 2026-01-01
+    valid_to: 2026-12-31
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19

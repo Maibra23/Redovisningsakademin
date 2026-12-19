@@ -425,3 +425,55 @@ mallar:
     text: "Kunden har ansökt om rekonstruktion och betalar inte. Det är troligt men inte säkert att fakturan med 25 procent moms går förlorad."
     rader:
       - {text: "Obetald kundfaktura inklusive moms", belopp: brutto}
+  - id: semesterloneskuld
+    dokument: internt_underlag
+    titel: "Semesterlöneskuld vid bokslutet"
+    motpart: "Internt underlag"
+    text: "Den anställda har tjänat in semester som inte är uttagen. Semesterlönen räknas med procentregeln, och de lagstadgade arbetsgivaravgifterna ingår i skulden. Arbetsgivaravgiften är {avgiftssats} procent."
+    rader:
+      - {text: "Semesterlönegrundande lön under intjänandeåret", belopp: intjanad_lon}
+  - id: semestertillagg_lon
+    dokument: lonespecifikation
+    titel: "Lönespecifikation"
+    motpart: "Nordvik Kontorsmiljö AB"
+    text: "Den anställda har haft {dagar} betalda semesterdagar. Semestertillägget enligt sammalöneregeln är {tillaggssats} procent av månadslönen per semesterdag."
+    rader:
+      - {text: "Månadslön", belopp: manadslon}
+      - {text: "Semestertillägg", belopp: semestertillagg}
+      - {text: "Skatteavdrag", belopp: skatteavdrag}
+    summor:
+      - {text: "Att betala ut", belopp: nettolon}
+  - id: sjuklon_manad
+    dokument: lonespecifikation
+    titel: "Lönespecifikation"
+    motpart: "Nordvik Kontorsmiljö AB"
+    text: "Den anställda var sjuk {sjukdagar} arbetsdagar i början av en sjukperiod. Lönen för dagarna dras av, sjuklön betalas och ett karensavdrag görs."
+    rader:
+      - {text: "Månadslön", belopp: manadslon}
+      - {text: "Löneavdrag för sjukdagarna", belopp: loneavdrag}
+      - {text: "Sjuklön 80 procent", belopp: sjuklon}
+      - {text: "Karensavdrag", belopp: karensavdrag}
+      - {text: "Skatteavdrag", belopp: skatteavdrag}
+    summor:
+      - {text: "Att betala ut", belopp: nettolon}
+  - id: arbetsgivaravgifter_alder
+    dokument: internt_underlag
+    titel: "Underlag för arbetsgivaravgifter"
+    motpart: "Internt underlag"
+    text: "Lönen betalas ut den dag som står på underlaget. Den anställda är född {fodelsear}."
+    rader:
+      - {text: "Bruttolön för månaden", belopp: bruttolon}
+  - id: kostforman_lunch
+    dokument: internt_underlag
+    titel: "Underlag för kostförmån"
+    motpart: "Internt underlag"
+    text: "Den anställda har ätit fri lunch på företagets bekostnad {dagar} dagar under månaden. Förmånsvärdet ingår i lönen och arbetsgivaravgifter betalas på det."
+    rader:
+      - {text: "Skatteverkets värde för lunch per dag", belopp: varde_per_dag}
+  - id: pensionspremie
+    dokument: internt_underlag
+    titel: "Pensionspremie"
+    motpart: "Internt underlag"
+    text: "Företaget har betalat en premie för den anställdas tjänstepension från företagskontot. Särskild löneskatt är {skattesats} procent på pensionskostnaden."
+    rader:
+      - {text: "Premie för pensionsförsäkring", belopp: premie}

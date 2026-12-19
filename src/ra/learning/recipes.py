@@ -25,7 +25,7 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
-from ra.core import closing, depreciation, payroll, reports, tax
+from ra.core import closing, depreciation, payroll, payroll_rules, reports, tax
 from ra.core.chart import Chart, load_chart
 from ra.core.ledger import Journal, open_journal, post
 from ra.core.money import Money, total
@@ -1282,4 +1282,168 @@ def doubtful_debt(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) ->
                        (RECEIVABLE_WRITE_DOWN, K, amounts.net))
     return RecipeResult(MappingProxyType(figures), voucher,
                         steps=_steps((moms_step,), (moms_step, net_step)))
+
+# --- Payroll beyond the monthly salary (core.payroll_rules) -------------------------------
+
+HOLIDAY_DEBT_COST = 7290  # Förändring av semesterlöneskuld
+HOLIDAY_DEBT_FEES = 7519  # Arbetsgivaravgifter för semester- och löneskulder
+ACCRUED_HOLIDAY_PAY = 2920  # Upplupna semesterlöner
+ACCRUED_FEES = 2940  # Upplupna lagstadgade sociala och andra avgifter
+HOLIDAY_PAY = 7285  # Semesterlöner till tjänstemän
+SICK_PAY = 7281  # Sjuklöner till tjänstemän
+BENEFIT_FEES = 7512  # Arbetsgivaravgifter för förmånsvärden
+PENSION_PREMIUM = 7412  # Premier för individuella pensionsförsäkringar
+PENSION_TAX = 7533  # Särskild löneskatt för pensionskostnader
+PENSION_TAX_DUE = 2514  # Beräknad särskild löneskatt på pensionskostnader
+EMPLOYER_FEES = 7510  # Arbetsgivaravgifter 31,42 %
+# Månadslön in steps of 65 kronor, so månadslön x 12 / 52 / 5 is whole öre (sjuklön).
+SICK_MONTHLY = RangeSpec(min=2_600_000, max=4_550_000, steg=6_500)
+BIRTH_YEARS = (2005, 1985, 1958)
+
+
+@recipe("semesterloneskuld", intjanad_lon_ore=RangeSpec(min=20_000_000, max=60_000_000,
+                                                        steg=100_000))
+def holiday_pay_debt(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """Semesterlöneskuld at the bokslut for semester earned but not taken, by the
+    procentregel, with the arbetsgivaravgifter on it (K2 punkt 17.10): debet 7290 and 7519,
+    kredit 2920 and 2940."""
+    earned = _amount(p, "intjanad_lon_ore")
+    debt = payroll_rules.holiday_pay_percent(earned, on_date, ctx.params)
+    rate = ctx.params.value_for(payroll.EMPLOYER_FEE_KEY, on_date)
+    fees = debt.percent(rate)
+    holiday_rate = ctx.params.value_for(payroll_rules.HOLIDAY_PERCENT, on_date)
+    figures = {"intjanad_lon": earned, "semesterloneskuld": debt, "avgifter_semester": fees,
+               "avgiftssats": percent_text(rate)}
+    debt_step = CalcStep("semesterloneskuld", "intjanad_lon", earned, Operation.PERCENT,
+                         holiday_rate, debt)
+    fee_step = CalcStep("avgifter_semester", "semesterloneskuld", debt, Operation.PERCENT, rate,
+                        fees)
+    voucher = _voucher(on_date, "Semesterlöneskuld", (HOLIDAY_DEBT_COST, D, debt),
+                       (HOLIDAY_DEBT_FEES, D, fees), (ACCRUED_HOLIDAY_PAY, K, debt),
+                       (ACCRUED_FEES, K, fees))
+    return RecipeResult(MappingProxyType(figures), voucher,
+                        steps=_steps((debt_step,), (debt_step, fee_step)))
+
+
+def _salary_lines(on_date: dt.date, text: str, cost_lines: list[tuple[int, Money]],
+                  percent: int) -> tuple[Voucher, Money, Money, Money]:
+    """A salary voucher: the cost lines in debet, skatteavdrag on their sum and the rest to
+    the bank."""
+    gross = total([amount for _, amount in cost_lines])
+    tax = tax_withheld(gross, percent)
+    lines = [(account, D, amount) for account, amount in cost_lines if amount.ore]
+    lines += [(TAX_WITHHELD, K, tax), (BANK, K, gross - tax)]
+    return _voucher(on_date, text, *lines), gross, tax, gross - tax
+
+
+@recipe("semestertillagg_lon", manadslon_ore=RangeSpec(min=2_500_000, max=4_500_000,
+                                                      steg=50_000),
+        dagar=(5, 10, 15, 20), skatt_procent=TAX_PERCENTS)
+def holiday_supplement_salary(ctx: RecipeContext, on_date: dt.date,
+                              p: Mapping[str, Any]) -> RecipeResult:
+    """Månadslön with semestertillägg enligt sammalöneregeln for the semesterdagar taken:
+    debet 7210 with the månadslön and 7285 with the tillägg, kredit 2710 and 1930."""
+    monthly = _amount(p, "manadslon_ore")
+    days = _choice(p, "dagar", {d: d for d in (5, 10, 15, 20)})
+    percent = _choice(p, "skatt_procent", {v: v for v in TAX_PERCENTS})
+    rate = ctx.params.value_for(payroll_rules.HOLIDAY_SUPPLEMENT, on_date)
+    supplement = payroll_rules.holiday_supplement(monthly, days, on_date, ctx.params)
+    per_day = payroll_rules.holiday_supplement(monthly, 1, on_date, ctx.params)
+    voucher, gross, tax, net = _salary_lines(on_date, "Lön med semestertillägg",
+                                             [(SALARIES_SALARIED, monthly),
+                                              (HOLIDAY_PAY, supplement)], percent)
+    figures = {"manadslon": monthly, "semestertillagg": supplement, "bruttolon": gross,
+               "skatteavdrag": tax, "nettolon": net, "dagar": days,
+               "tillaggssats": percent_text(rate)}
+    day_step = CalcStep("tillagg_per_dag", "manadslon", monthly, Operation.PERCENT, rate,
+                        per_day)
+    total_step = CalcStep("semestertillagg", "tillagg_per_dag", per_day, Operation.TIMES, days,
+                          supplement)
+    return RecipeResult(MappingProxyType(figures), voucher,
+                        steps=_steps((day_step, total_step)))
+
+
+@recipe("sjuklon_manad", manadslon_ore=SICK_MONTHLY, sjukdagar=(2, 3, 4, 5),
+        skatt_procent=TAX_PERCENTS)
+def sick_pay_salary(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """A month with a short sjukdom: the lön for the sick days is deducted, sjuklön of 80
+    procent is paid on it and a karensavdrag of 20 procent of a week's sjuklön is made
+    (lagen om sjuklön 6 §). Debet 7210 with the lön worked and 7281 with the sjuklön after
+    the karensavdrag, kredit 2710 and 1930."""
+    monthly = _amount(p, "manadslon_ore")
+    days = _choice(p, "sjukdagar", {d: d for d in (2, 3, 4, 5)})
+    percent = _choice(p, "skatt_procent", {v: v for v in TAX_PERCENTS})
+    week = payroll_rules.sick_pay(monthly, days, on_date, ctx.params)
+    rate = ctx.params.value_for(payroll_rules.SICK_PAY, on_date)
+    worked = monthly - week.lost
+    voucher, gross, tax, net = _salary_lines(on_date, "Lön med sjuklön",
+                                             [(SALARIES_SALARIED, worked),
+                                              (SICK_PAY, week.paid)], percent)
+    figures = {"manadslon": monthly, "loneavdrag": week.lost, "sjuklon": week.sick_pay,
+               "karensavdrag": week.qualifying_deduction, "utbetald_sjuklon": week.paid,
+               "bruttolon": gross, "skatteavdrag": tax, "nettolon": net, "sjukdagar": days}
+    sick_step = CalcStep("sjuklon", "loneavdrag", week.lost, Operation.PERCENT, rate,
+                         week.sick_pay)
+    paid_step = CalcStep("utbetald_sjuklon", "sjuklon", week.sick_pay, Operation.MINUS,
+                         week.qualifying_deduction, week.paid, "karensavdrag")
+    return RecipeResult(MappingProxyType(figures), voucher,
+                        steps=_steps((sick_step,), (sick_step, paid_step)))
+
+
+@recipe("arbetsgivaravgifter_alder", bruttolon_ore=RangeSpec(min=2_000_000, max=4_500_000,
+                                                            steg=50_000),
+        fodelsear=BIRTH_YEARS)
+def employer_fees_by_age(ctx: RecipeContext, on_date: dt.date,
+                         p: Mapping[str, Any]) -> RecipeResult:
+    """Arbetsgivaravgifter for one employee, by the age rules (core.payroll_rules): debet
+    7510, kredit 2731."""
+    gross = _amount(p, "bruttolon_ore")
+    born = _choice(p, "fodelsear", {y: y for y in BIRTH_YEARS})
+    fee = payroll_rules.employer_fee(gross, born, on_date, ctx.params)
+    group = payroll_rules.fee_group(born, on_date, ctx.params)
+    names = {"ungdom": "tillfälligt nedsatt avgift för unga", "alderspension":
+             "bara ålderspensionsavgift", "full": "full arbetsgivaravgift",
+             "ingen": "ingen arbetsgivaravgift"}
+    figures = {"bruttolon": gross, "fodelsear": born, "arbetsgivaravgifter": fee,
+               "avgiftsgrupp": names[group]}
+    voucher = _voucher(on_date, "Arbetsgivaravgifter", (EMPLOYER_FEES, D, fee),
+                       (EMPLOYER_FEES_DUE, K, fee))
+    return RecipeResult(MappingProxyType(figures), voucher)
+
+
+@recipe("kostforman_lunch", dagar=(5, 8, 10, 12, 15, 20))
+def meal_benefit_fees(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """Fri lunch as kostförmån: the förmånsvärde is Skatteverket's value per day times the
+    days, and arbetsgivaravgifter are paid on it: debet 7512, kredit 2731."""
+    days = _choice(p, "dagar", {d: d for d in (5, 8, 10, 12, 15, 20)})
+    value = payroll_rules.meal_benefit(days, "lunch", on_date, ctx.params)
+    per_day = payroll_rules.meal_benefit(1, "lunch", on_date, ctx.params)
+    rate = ctx.params.value_for(payroll.EMPLOYER_FEE_KEY, on_date)
+    fees = value.percent(rate)
+    figures = {"formansvarde": value, "arbetsgivaravgifter": fees, "dagar": days,
+               "varde_per_dag": per_day}
+    value_step = CalcStep("formansvarde", "varde_per_dag", per_day, Operation.TIMES, days,
+                          value)
+    fee_step = CalcStep("arbetsgivaravgifter", "formansvarde", value, Operation.PERCENT, rate,
+                        fees)
+    voucher = _voucher(on_date, "Arbetsgivaravgifter på kostförmån", (BENEFIT_FEES, D, fees),
+                       (EMPLOYER_FEES_DUE, K, fees))
+    return RecipeResult(MappingProxyType(figures), voucher,
+                        steps=_steps((value_step,), (value_step, fee_step)))
+
+
+@recipe("pensionspremie", premie_ore=RangeSpec(min=100_000, max=500_000, steg=10_000))
+def pension_premium(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """A pension premium paid for an employee, with särskild löneskatt on it: debet 7412 and
+    7533, kredit 1930 with the premium and 2514 with the löneskatt."""
+    premium = _amount(p, "premie_ore")
+    tax_amount = payroll_rules.pension_tax(premium, on_date, ctx.params)
+    rate = ctx.params.value_for(payroll_rules.PENSION_TAX, on_date)
+    figures = {"premie": premium, "sarskild_loneskatt": tax_amount,
+               "skattesats": percent_text(rate)}
+    step = CalcStep("sarskild_loneskatt", "premie", premium, Operation.PERCENT, rate, tax_amount)
+    voucher = _voucher(on_date, "Pensionspremie", (PENSION_PREMIUM, D, premium),
+                       (PENSION_TAX, D, tax_amount), (BANK, K, premium),
+                       (PENSION_TAX_DUE, K, tax_amount))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
 

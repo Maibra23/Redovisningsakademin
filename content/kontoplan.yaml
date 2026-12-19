@@ -145,6 +145,13 @@ accounts:
     normal_side: kredit
     report_line: br.skatteskulder
     moms_role: null
+  - number: 2514
+    name: "Beräknad särskild löneskatt på pensionskostnader"
+    class: 2
+    kind: skuld
+    normal_side: kredit
+    report_line: br.skatteskulder
+    moms_role: null
   - number: 2518
     name: "Betald F-skatt"
     class: 2
@@ -238,6 +245,13 @@ accounts:
     moms_role: null
   - number: 2910
     name: "Upplupna löner"
+    class: 2
+    kind: skuld
+    normal_side: kredit
+    report_line: br.upplupna_forutbetalda
+    moms_role: null
+  - number: 2920
+    name: "Upplupna semesterlöner"
     class: 2
     kind: skuld
     normal_side: kredit
@@ -460,8 +474,57 @@ accounts:
     normal_side: debet
     report_line: rr.personalkostnader
     moms_role: null
+  - number: 7281
+    name: "Sjuklöner till tjänstemän"
+    class: 7
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.personalkostnader
+    moms_role: null
+  - number: 7285
+    name: "Semesterlöner till tjänstemän"
+    class: 7
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.personalkostnader
+    moms_role: null
+  - number: 7290
+    name: "Förändring av semesterlöneskuld"
+    class: 7
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.personalkostnader
+    moms_role: null
+  - number: 7412
+    name: "Premier för individuella pensionsförsäkringar"
+    class: 7
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.personalkostnader
+    moms_role: null
   - number: 7510
     name: "Arbetsgivaravgifter 31,42 %"
+    class: 7
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.personalkostnader
+    moms_role: null
+  - number: 7512
+    name: "Arbetsgivaravgifter för förmånsvärden"
+    class: 7
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.personalkostnader
+    moms_role: null
+  - number: 7519
+    name: "Arbetsgivaravgifter för semester- och löneskulder"
+    class: 7
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.personalkostnader
+    moms_role: null
+  - number: 7533
+    name: "Särskild löneskatt för pensionskostnader"
     class: 7
     kind: kostnad
     normal_side: debet

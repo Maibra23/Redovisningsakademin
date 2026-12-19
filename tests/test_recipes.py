@@ -182,6 +182,27 @@ CASES: list[tuple[str, dict[str, int | str], set[tuple[int, Side, int]]]] = [
      {(6351, D, 800_000), (2611, D, 200_000), (1510, K, 1_000_000)}),
     # Doubtful 10 000 kr incl. moms: written down by 8 000 kr, the moms not yet reduced.
     ("befarad_kundforlust", {"netto_ore": 800_000}, {(6352, D, 800_000), (1519, K, 800_000)}),
+    # Semesterlöneskuld on 400 000 kr earned: 12 % = 48 000 kr, avgifter 31,42 % of it
+    # = 15 081,60 kr.
+    ("semesterloneskuld", {"intjanad_lon_ore": 40_000_000},
+     {(7290, D, 4_800_000), (7519, D, 1_508_160), (2920, K, 4_800_000), (2940, K, 1_508_160)}),
+    # Månadslön 35 000 kr with five semesterdagar: tillägg 0,43 % x 5 = 752,50 kr; brutto
+    # 35 752,50, skatt 30 % = 10 725,75 rounded down to 10 725, netto 25 027,50.
+    ("semestertillagg_lon", {"manadslon_ore": 3_500_000, "dagar": 5, "skatt_procent": 30},
+     {(7210, D, 3_500_000), (7285, D, 75_250), (2710, K, 1_072_500), (1930, K, 2_502_750)}),
+    # Månadslön 35 100 kr, three sick days: week 35 100 x 12 / 52 = 8 100; lost 8 100 / 5 x 3
+    # = 4 860; sjuklön 80 % = 3 888; karensavdrag 20 % x 80 % x 8 100 = 1 296; paid 2 592.
+    # Lön worked 30 240, brutto 32 832, skatt 30 % = 9 849,60 rounded down to 9 849.
+    ("sjuklon_manad", {"manadslon_ore": 3_510_000, "sjukdagar": 3, "skatt_procent": 30},
+     {(7210, D, 3_024_000), (7281, D, 259_200), (2710, K, 984_900), (1930, K, 2_298_300)}),
+    # Born 2005, paid in June 2026: 25 000 x 20,81 % + 5 000 x 31,42 % = 6 773,50 kr.
+    ("arbetsgivaravgifter_alder", {"bruttolon_ore": 3_000_000, "fodelsear": 2005},
+     {(7510, D, 677_350), (2731, K, 677_350)}),
+    # Fri lunch ten days: 10 x 124 = 1 240 kr, avgifter 31,42 % = 389,608, so 389,61 kr.
+    ("kostforman_lunch", {"dagar": 10}, {(7512, D, 38_961), (2731, K, 38_961)}),
+    # Premie 2 000 kr, särskild löneskatt 24,26 % = 485,20 kr.
+    ("pensionspremie", {"premie_ore": 200_000},
+     {(7412, D, 200_000), (7533, D, 48_520), (1930, K, 200_000), (2514, K, 48_520)}),
 ]
 
 
