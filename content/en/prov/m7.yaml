@@ -1,0 +1,8 @@
+# English version of content/prov/m7.yaml: title translated, the rest unchanged.
+id: prov.m7
+titel: "Exam: Year-end closing"
+modul: m7
+antal: 8
+godkant_procent: 80
+kompetenser: [F1, F2, F3]
+status: utkast

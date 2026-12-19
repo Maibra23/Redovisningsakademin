@@ -868,8 +868,10 @@ def stock_change(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> 
                "lagerforandring": difference}
     lines = ((INVENTORY, D, difference), (INVENTORY_CHANGE, K, difference)) if larger \
         else ((INVENTORY_CHANGE, D, difference), (INVENTORY, K, difference))
-    step = CalcStep("lagerforandring", "lager_inventerat", counted, Operation.MINUS, booked,
-                    difference if larger else -difference, "lager_bokfort")
+    step = (CalcStep("lagerforandring", "lager_inventerat", counted, Operation.MINUS, booked,
+                     difference, "lager_bokfort") if larger
+            else CalcStep("lagerforandring", "lager_bokfort", booked, Operation.MINUS, counted,
+                          difference, "lager_inventerat"))
     return RecipeResult(MappingProxyType(figures), _voucher(on_date, "Lagerförändring", *lines),
                         steps=_steps((step,)))
 
@@ -918,11 +920,14 @@ def equipment_sale(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -
         lines.append((SALE_LOSS, D, -outcome))
     value_step = CalcStep("bokfort_varde", "anskaffningsvarde", cost, Operation.MINUS,
                           written_off, book_value, "ackumulerade_avskrivningar")
-    outcome_step = CalcStep("resultat_avyttring", "netto", price, Operation.MINUS, book_value,
-                            outcome, "bokfort_varde")
+    outcome_step = (CalcStep("resultat_avyttring", "netto", price, Operation.MINUS, book_value,
+                             outcome, "bokfort_varde") if outcome.ore >= 0
+                    else CalcStep("resultat_avyttring", "bokfort_varde", book_value,
+                                  Operation.MINUS, price, -outcome, "netto"))
     return RecipeResult(MappingProxyType(figures),
                         _voucher(on_date, "Avyttring av inventarie", *lines),
-                        steps=_steps((value_step, outcome_step), (_vat_step(amounts, rate),)))
+                        steps=_steps((value_step,), (value_step, outcome_step),
+                                     (_vat_step(amounts, rate),)))
 
 
 TAX_ACCOUNT_INTEREST = ("kostnadsranta", "intaktsranta")
@@ -1039,7 +1044,7 @@ def estimated_tax(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) ->
     voucher = _voucher(on_date, "Beräknad skatt", (TAX_COST, D, tax_amount),
                        (ESTIMATED_TAX, K, tax_amount))
     return RecipeResult(MappingProxyType(figures), voucher,
-                        steps=_steps((added, taken, rounding, tax_step)))
+                        steps=_steps((added, taken), (added, taken, rounding, tax_step)))
 
 
 @recipe("skatt_med_schablonintakt", resultat_ore=TAX_RESULT,

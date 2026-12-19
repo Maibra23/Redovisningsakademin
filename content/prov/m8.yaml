@@ -1,0 +1,9 @@
+# Prov för modul M8: 8 uppgifter dragna efter seed ur modulens färdigheter, jämnt
+# fördelade. Utkast så länge modulens lektioner är utkast.
+id: prov.m8
+titel: "Prov: Årsredovisning enligt K2"
+modul: m8
+antal: 8
+godkant_procent: 80
+kompetenser: [G1, G2]
+status: utkast

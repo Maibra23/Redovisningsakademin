@@ -1,0 +1,131 @@
+id: m7.l3
+modul: m7
+titel: "The year's result and the next financial year"
+status: utkast
+kompetenser: [F3]
+vad: >-
+  When all year-end entries and the tax are booked, the year's result is moved from the
+  result accounts to equity. The entry goes through 8999 Årets resultat to 2099 Årets
+  resultat. After that the closing balances of the balance sheet accounts become the
+  next year's opening balances (ingående balanser).
+varfor: >-
+  The income statement shows the year's revenue and costs, but the profit or loss belongs
+  to the owners and must stand in equity. The next year must start with the same assets,
+  equity and liabilities as this year ended with, and with result accounts at zero.
+hur: >-
+  A profit is booked in debet on 8999 and in kredit on 2099, a loss the other way round.
+  The new financial year opens with the closing balances of the accounts in account
+  classes 1 and 2. After the annual general meeting you book the meeting's decision: the
+  year's result moves from 2099 to 2091 Balanserad vinst eller förlust, and a dividend
+  decided on becomes a liability on 2898 Outtagen vinstutdelning until it is paid.
+nar: >-
+  The entry for the year's result is the last verifikation of the financial year. The
+  meeting's decision is booked in the new year, after the annual general meeting, which
+  must be held within six months of the end of the financial year.
+regler: [abl.7.10, arl.6.1, bfnar.2016.10.k2]
+forenkling: >-
+  In the exercises the dividend is never larger than the year's profit. The test of
+  whether a dividend is justifiable is not included.
+sammanfattning:
+  - "The year's result is moved to equity: for a profit debet 8999 and kredit 2099, for a loss the other way round."
+  - "Next year's opening balances are the closing balances of the accounts in account classes 1 and 2."
+  - "After the annual general meeting the result moves from 2099 to 2091, and a dividend becomes a liability on 2898."
+exempel:
+  text: >-
+    All year-end entries and the tax are booked. Revenue is larger than costs, so the year
+    shows a profit, and the profit is moved to equity.
+  recept: arets_resultat
+  datum: 2026-12-31
+  parametrar: {intakter_ore: 296000000, kostnader_ore: 270000000}
+  motivering:
+    8999: "The result accounts must sum to zero together. The profit is taken out of the income statement with a debet entry."
+    2099: "The profit belongs to the owners and increases equity. Equity increases in kredit."
+ovningar:
+  - id: m7.l3.e1
+    typ: kontering
+    kompetens: F3
+    niva: grund
+    uppgift: "Book the year's result."
+    recept: arets_resultat
+    parametrar:
+      kostnader_ore: {min: 100000000, max: 140000000, steg: 100000}
+    regel: arl.6.1
+    tips: "The year shows a profit. The profit must increase equity."
+  - id: m7.l3.e2
+    typ: kontering
+    kompetens: F3
+    niva: medel
+    uppgift: "Book the year's result."
+    recept: arets_resultat
+    parametrar:
+      intakter_ore: {min: 150000000, max: 200000000, steg: 100000}
+      kostnader_ore: {min: 210000000, max: 300000000, steg: 100000}
+    regel: arl.6.1
+    tips: "Costs are larger than revenue. A loss reduces equity."
+  - id: m7.l3.e3
+    typ: berakning
+    kompetens: F3
+    niva: grund
+    uppgift: "Calculate the year's result."
+    recept: arets_resultat
+    parametrar:
+      kostnader_ore: {min: 100000000, max: 140000000, steg: 100000}
+    svar: arets_resultat
+    regel: arl.6.1
+    tips: "The year's result is revenue less costs."
+  - id: m7.l3.e4
+    typ: kontering
+    kompetens: F3
+    niva: medel
+    uppgift: "Book the annual general meeting's decision on last year's profit."
+    recept: resultatdisposition
+    regel: abl.7.10
+    tips: "The profit moves from 2099. The dividend becomes a liability to the owners, and the rest is carried forward on 2091."
+  - id: m7.l3.e5
+    typ: berakning
+    kompetens: F3
+    niva: medel
+    uppgift: "Calculate how much of the profit is carried forward."
+    recept: resultatdisposition
+    svar: balanseras
+    regel: abl.7.10
+    tips: "What is not paid out as a dividend is carried forward."
+  - id: m7.l3.e6
+    typ: resonemang
+    kompetens: F3
+    niva: grund
+    fraga: "Which accounts have opening balances when a new financial year starts?"
+    alternativ:
+      - "Assets, equity and liabilities, that is the accounts in account classes 1 and 2"
+      - "All accounts, also the revenue and cost accounts"
+      - "Only cash and bank"
+    ratt: 0
+    forklaringar:
+      1: "Revenue and costs belong to one financial year. After the entry for the year's result the result accounts are at zero, and the new year starts over."
+      2: "All assets, equity and liabilities carry over, not just the money. Customer receivables and liabilities are still there after the year end."
+    regel: arl.6.1
+    tips: "Think of what the balance sheet shows: the position at a point in time."
+kontroll:
+  - id: m7.l3.k1
+    typ: kontering
+    kompetens: F3
+    niva: medel
+    uppgift: "Book the annual general meeting's decision on last year's profit."
+    recept: resultatdisposition
+    regel: abl.7.10
+    tips: "Three accounts: 2099, 2898 and 2091."
+  - id: m7.l3.k2
+    typ: resonemang
+    kompetens: F3
+    niva: grund
+    fraga: "When is the annual general meeting's decision on the profit booked?"
+    alternativ:
+      - "After the annual general meeting, in the new financial year"
+      - "At the year-end closing, before the annual report is signed"
+      - "Never, the profit stays on 2099"
+    ratt: 0
+    forklaringar:
+      1: "At the year-end closing there is only the board's proposal. The meeting decides, and the decision can be booked only once it is taken."
+      2: "The profit moves from 2099 once the meeting has decided. Otherwise 2099 would mix several years' results."
+    regel: abl.7.10
+    tips: "The proposal is in the directors' report. The decision is taken at the meeting."

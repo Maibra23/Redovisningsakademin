@@ -1,0 +1,148 @@
+id: m9.l3
+modul: m9
+titel: "Inkomstdeklaration 2"
+status: utkast
+kompetenser: [H3]
+vad: >-
+  Ett aktiebolag deklarerar på Inkomstdeklaration 2 (corporate income tax return). Den
+  består av huvudblanketten INK2, räkenskapsschemat INK2R med resultaträkningen och
+  balansräkningen, och de skattemässiga justeringarna INK2S, som slutar i överskottet
+  eller underskottet.
+varfor: >-
+  Skatteverket fastställer den slutliga skatten utifrån deklarationen. Uppgifterna ska
+  stämma med årsredovisningen och med skatteberäkningen i bokslutet, annars blir skatten
+  fel.
+hur: >-
+  Fyll i INK2R från resultaträkningen och balansräkningen, i hela kronor. I INK2S börjar
+  du med årets resultat i punkt 4.1, lägger tillbaka skatten i 4.3 a och andra ej
+  avdragsgilla kostnader i 4.3 c, drar av skattefria intäkter i 4.5 c och lägger till
+  schablonintäkten på periodiseringsfonder i 4.6 a. Överskottet i 4.15 flyttas till punkt
+  1.1 på huvudblanketten.
+nar: >-
+  Ett bolag vars räkenskapsår slutar i september till december 2026 ska deklarera senast
+  den 2 augusti 2027. Därefter räknar Skatteverket fram den slutliga skatten och jämför
+  den med den debiterade preliminärskatten.
+regler: [skv.ink2, il.1.7, il.30, skv.preliminarskatt]
+forenkling: >-
+  Bara de punkter som ett litet aktiebolag utan koncern, fastigheter och delägarrätter
+  använder ingår. Underskott från tidigare år ingår inte.
+sammanfattning:
+  - "Inkomstdeklaration 2 består av INK2, räkenskapsschemat INK2R och de skattemässiga justeringarna INK2S."
+  - "INK2S börjar med årets resultat, lägger tillbaka skatten och andra ej avdragsgilla kostnader och slutar i överskottet i 4.15."
+  - "Alla belopp anges i hela kronor, och överskottet flyttas till punkt 1.1."
+exempel:
+  text: >-
+    Bolaget har periodiseringsfonder från tidigare år. Schablonintäkten bokförs inte men
+    tas med i deklarationen och i skatteberäkningen i bokslutet.
+  recept: skatt_med_schablonintakt
+  datum: 2026-12-31
+  parametrar: {resultat_ore: 20000000, fond_ore: 10000000}
+  motivering:
+    8910: "Skatten på årets resultat, med schablonintäkten inräknad, är en kostnad för året. Kostnader ökar i debet."
+    2512: "Den beräknade skatten är en skuld till staten tills den slutliga skatten är betald. Skulder ökar i kredit."
+ovningar:
+  - id: m9.l3.e1
+    typ: klassificering
+    kompetens: H3
+    niva: grund
+    uppgift: "Ange var uppgiften fylls i."
+    kategorier: ["INK2R, räkenskapsschemat", "INK2S, skattemässiga justeringar", "INK2, huvudblanketten"]
+    poster:
+      - {text: "Nettoomsättning", kategori: "INK2R, räkenskapsschemat"}
+      - {text: "Periodiseringsfonder i balansräkningen", kategori: "INK2R, räkenskapsschemat"}
+      - {text: "Skatten på årets resultat som läggs tillbaka", kategori: "INK2S, skattemässiga justeringar"}
+      - {text: "Schablonintäkt på periodiseringsfonder", kategori: "INK2S, skattemässiga justeringar"}
+      - {text: "Överskott av näringsverksamhet, punkt 1.1", kategori: "INK2, huvudblanketten"}
+    regel: skv.ink2
+    tips: "INK2R är bokföringens siffror, INK2S justeringarna och huvudblanketten det som skatten räknas på."
+  - id: m9.l3.e2
+    typ: berakning
+    kompetens: H3
+    niva: medel
+    uppgift: "Beräkna överskottet som ska stå i punkt 4.15."
+    recept: beraknad_skatt
+    svar: overskott
+    regel: skv.ink2
+    tips: "Resultatet före skatt plus ej avdragsgilla kostnader minus skattefria intäkter. Det är samma belopp som årets resultat plus skatten och justeringarna."
+  - id: m9.l3.e3
+    typ: resonemang
+    kompetens: H3
+    niva: grund
+    fraga: "Ett aktiebolags räkenskapsår slutar den 31 december 2026. När ska Inkomstdeklaration 2 senast lämnas?"
+    alternativ:
+      - "Den 2 augusti 2027"
+      - "Den 2 maj 2027"
+      - "Den 31 december 2027"
+    ratt: 0
+    forklaringar:
+      1: "Maj gäller inte för ett räkenskapsår som slutar i december. Skatteverket anger den 2 augusti 2027."
+      2: "Det är för sent. Skatteverket anger den 2 augusti 2027 för räkenskapsår som slutar i september till december 2026."
+    regel: skv.ink2
+    tips: "Sista dagen beror på när räkenskapsåret slutar."
+  - id: m9.l3.e4
+    typ: resonemang
+    kompetens: H3
+    niva: medel
+    fraga: "I vilken punkt i INK2S dras intäktsräntan på skattekontot av?"
+    alternativ:
+      - "4.5 c, andra bokförda intäkter som inte ska tas upp"
+      - "4.3 c, andra bokförda kostnader som inte ska dras av"
+      - "4.6 a, schablonintäkt på periodiseringsfonder"
+    ratt: 0
+    forklaringar:
+      1: "4.3 c är för kostnader som läggs tillbaka, till exempel kostnadsränta på skattekontot. Intäktsräntan är en skattefri intäkt."
+      2: "4.6 a är för schablonintäkten på periodiseringsfonder, som läggs till. Intäktsräntan ska dras av."
+    regel: skv.ink2
+    tips: "Intäktsräntan är bokförd men ska inte beskattas."
+  - id: m9.l3.e5
+    typ: berakning
+    kompetens: H3
+    niva: avancerad
+    uppgift: "Beräkna skatten på årets resultat."
+    recept: skatt_med_schablonintakt
+    svar: skatt
+    regel: il.30
+    tips: "Räkna först schablonintäkten och lägg den till resultatet. Avrunda nedåt till helt tiotal kronor och räkna 20,6 procent."
+  - id: m9.l3.e6
+    typ: resonemang
+    kompetens: H3
+    niva: grund
+    fraga: "Hur anges beloppen i räkenskapsschemat INK2R?"
+    alternativ:
+      - "I hela kronor"
+      - "I kronor och ören"
+      - "I tusental kronor"
+    ratt: 0
+    forklaringar:
+      1: "Ören används inte i räkenskapsschemat. Skatteverket anger att beloppen ska vara i hela kronor."
+      2: "Tusental kronor får användas i årsredovisningen, men i räkenskapsschemat ska beloppen vara i hela kronor."
+    regel: skv.ink2
+    tips: "Skatteverket bortser från små avrundningsfel."
+kontroll:
+  - id: m9.l3.k1
+    typ: klassificering
+    kompetens: H3
+    niva: grund
+    uppgift: "Ange var uppgiften fylls i."
+    kategorier: ["INK2R, räkenskapsschemat", "INK2S, skattemässiga justeringar", "INK2, huvudblanketten"]
+    poster:
+      - {text: "Kundfordringar", kategori: "INK2R, räkenskapsschemat"}
+      - {text: "Ej avdragsgill representation", kategori: "INK2S, skattemässiga justeringar"}
+      - {text: "Överskott av näringsverksamhet, punkt 1.1", kategori: "INK2, huvudblanketten"}
+    regel: skv.ink2
+    tips: "Var hamnar bokföringens poster, justeringarna och slutsumman?"
+  - id: m9.l3.k2
+    typ: resonemang
+    kompetens: H3
+    niva: medel
+    fraga: "Vad ska överskottet i punkt 4.15 stämma med?"
+    alternativ:
+      - "Överskottet i skatteberäkningen i bokslutet, före avrundningen till tiotal kronor"
+      - "Årets resultat i resultaträkningen"
+      - "Saldot på skattekontot"
+    ratt: 0
+    forklaringar:
+      1: "Årets resultat är startpunkten i 4.1. Överskottet är resultatet efter de skattemässiga justeringarna."
+      2: "Skattekontot visar betalningar och dragningar. Överskottet kommer från skatteberäkningen."
+    regel: skv.ink2
+    tips: "Deklarationen och bokslutet ska räkna fram samma överskott."

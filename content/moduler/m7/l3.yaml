@@ -1,0 +1,132 @@
+id: m7.l3
+modul: m7
+titel: "Årets resultat och nästa räkenskapsår"
+status: utkast
+kompetenser: [F3]
+vad: >-
+  När alla bokslutsposter och skatten är bokförda förs årets resultat från
+  resultatkontona till eget kapital. Bokslutsposten går via 8999 Årets resultat till 2099
+  Årets resultat. Därefter blir balanskontonas utgående balanser nästa års ingående
+  balanser (opening balances).
+varfor: >-
+  Resultaträkningen visar årets intäkter och kostnader, men vinsten eller förlusten
+  tillhör ägarna och ska stå i eget kapital. Nästa år ska börja med samma tillgångar,
+  eget kapital och skulder som det här året slutade med, och med resultatkonton som står
+  på noll.
+hur: >-
+  En vinst bokförs i debet på 8999 och i kredit på 2099, en förlust tvärtom. Det nya
+  räkenskapsåret öppnas med de utgående balanserna på kontona i kontoklass 1 och 2. Efter
+  årsstämman bokför du stämmans beslut: årets resultat flyttas från 2099 till 2091
+  Balanserad vinst eller förlust, och en beslutad utdelning blir en skuld på 2898
+  Outtagen vinstutdelning tills den betalas ut.
+nar: >-
+  Bokslutsposten för årets resultat är den sista verifikationen för räkenskapsåret.
+  Stämmans beslut bokförs i det nya året, efter årsstämman som ska hållas inom sex
+  månader från räkenskapsårets utgång.
+regler: [abl.7.10, arl.6.1, bfnar.2016.10.k2]
+forenkling: >-
+  Utdelningen får inte vara större än årets vinst i övningarna. Prövningen av om en
+  utdelning är försvarlig ingår inte.
+sammanfattning:
+  - "Årets resultat förs till eget kapital: vid vinst debet 8999 och kredit 2099, vid förlust tvärtom."
+  - "Nästa års ingående balanser är de utgående balanserna på kontona i kontoklass 1 och 2."
+  - "Efter årsstämman flyttas resultatet från 2099 till 2091, och en utdelning blir en skuld på 2898."
+exempel:
+  text: >-
+    Alla bokslutsposter och skatten är bokförda. Intäkterna är större än kostnaderna, så
+    året har gått med vinst, och vinsten förs till eget kapital.
+  recept: arets_resultat
+  datum: 2026-12-31
+  parametrar: {intakter_ore: 296000000, kostnader_ore: 270000000}
+  motivering:
+    8999: "Resultatkontona ska tillsammans bli noll. Vinsten tas ut ur resultaträkningen med en debetpost."
+    2099: "Vinsten tillhör ägarna och ökar eget kapital. Eget kapital ökar i kredit."
+ovningar:
+  - id: m7.l3.e1
+    typ: kontering
+    kompetens: F3
+    niva: grund
+    uppgift: "Bokför årets resultat."
+    recept: arets_resultat
+    parametrar:
+      kostnader_ore: {min: 100000000, max: 140000000, steg: 100000}
+    regel: arl.6.1
+    tips: "Året har gått med vinst. Vinsten ska öka eget kapital."
+  - id: m7.l3.e2
+    typ: kontering
+    kompetens: F3
+    niva: medel
+    uppgift: "Bokför årets resultat."
+    recept: arets_resultat
+    parametrar:
+      intakter_ore: {min: 150000000, max: 200000000, steg: 100000}
+      kostnader_ore: {min: 210000000, max: 300000000, steg: 100000}
+    regel: arl.6.1
+    tips: "Kostnaderna är större än intäkterna. En förlust minskar eget kapital."
+  - id: m7.l3.e3
+    typ: berakning
+    kompetens: F3
+    niva: grund
+    uppgift: "Beräkna årets resultat."
+    recept: arets_resultat
+    parametrar:
+      kostnader_ore: {min: 100000000, max: 140000000, steg: 100000}
+    svar: arets_resultat
+    regel: arl.6.1
+    tips: "Årets resultat är intäkterna minus kostnaderna."
+  - id: m7.l3.e4
+    typ: kontering
+    kompetens: F3
+    niva: medel
+    uppgift: "Bokför årsstämmans beslut om förra årets vinst."
+    recept: resultatdisposition
+    regel: abl.7.10
+    tips: "Vinsten flyttas från 2099. Utdelningen blir en skuld till ägarna, och resten balanseras på 2091."
+  - id: m7.l3.e5
+    typ: berakning
+    kompetens: F3
+    niva: medel
+    uppgift: "Beräkna hur mycket av vinsten som balanseras i ny räkning."
+    recept: resultatdisposition
+    svar: balanseras
+    regel: abl.7.10
+    tips: "Det som inte delas ut balanseras i ny räkning."
+  - id: m7.l3.e6
+    typ: resonemang
+    kompetens: F3
+    niva: grund
+    fraga: "Vilka konton har ingående balanser när ett nytt räkenskapsår börjar?"
+    alternativ:
+      - "Tillgångar, eget kapital och skulder, alltså kontona i kontoklass 1 och 2"
+      - "Alla konton, också intäkts- och kostnadskontona"
+      - "Bara kassa och bank"
+    ratt: 0
+    forklaringar:
+      1: "Intäkter och kostnader hör till ett räkenskapsår. Efter bokslutsposten för årets resultat står resultatkontona på noll, och det nya året börjar om."
+      2: "Alla tillgångar, eget kapital och skulder följer med, inte bara pengarna. Kundfordringar och skulder finns kvar också efter årsskiftet."
+    regel: arl.6.1
+    tips: "Tänk på vad balansräkningen visar: ställningen vid en tidpunkt."
+kontroll:
+  - id: m7.l3.k1
+    typ: kontering
+    kompetens: F3
+    niva: medel
+    uppgift: "Bokför årsstämmans beslut om förra årets vinst."
+    recept: resultatdisposition
+    regel: abl.7.10
+    tips: "Tre konton: 2099, 2898 och 2091."
+  - id: m7.l3.k2
+    typ: resonemang
+    kompetens: F3
+    niva: grund
+    fraga: "När bokförs årsstämmans beslut om vinsten?"
+    alternativ:
+      - "Efter årsstämman, i det nya räkenskapsåret"
+      - "I bokslutet, innan årsredovisningen skrivs under"
+      - "Aldrig, vinsten står kvar på 2099"
+    ratt: 0
+    forklaringar:
+      1: "I bokslutet finns bara styrelsens förslag. Det är stämman som beslutar, och beslutet kan bokföras först när det är fattat."
+      2: "Vinsten flyttas från 2099 när stämman har beslutat. Annars skulle 2099 blanda ihop flera års resultat."
+    regel: abl.7.10
+    tips: "Förslaget står i förvaltningsberättelsen. Beslutet fattas på stämman."

@@ -1,0 +1,125 @@
+id: m9.l1
+modul: m9
+titel: "Från bokfört resultat till skattemässigt resultat"
+status: utkast
+kompetenser: [H1]
+vad: >-
+  Aktiebolaget beskattas inte direkt för det bokförda resultatet. Vissa bokförda
+  kostnader får inte dras av, och vissa bokförda intäkter ska inte beskattas. Skillnaderna
+  hanteras med skattemässiga justeringar (tax adjustments) i inkomstdeklarationen, och
+  resultatet blir överskottet av näringsverksamheten.
+varfor: >-
+  Bokföringen ska visa vad som har hänt, också kostnader som skattelagen inte godtar.
+  Skatten räknas sedan på ett resultat där de kostnaderna har lagts tillbaka och de
+  skattefria intäkterna har dragits bort.
+hur: >-
+  Bokför kostnader som inte får dras av på egna konton, till exempel måltider vid
+  representation på 6072 och kostnadsränta på skattekontot på 8423, och skattefri
+  intäktsränta på skattekontot på 8314. I deklarationen läggs de ej avdragsgilla
+  kostnaderna till och de skattefria intäkterna dras av. Vid en måltid med kunder får
+  momsen dras av på högst 300 kronor exklusive moms per person, och resten av momsen blir
+  en del av kostnaden.
+nar: >-
+  Justeringarna görs i bokslutet, när skatten ska beräknas, och i inkomstdeklarationen.
+  Kostnader för enklare förtäring vid representation, högst 60 kronor per person, får dras
+  av och behöver ingen justering när de bokförs på 6071.
+regler: [il.1.7, il.16.2, skv.representation, il.skattekonto]
+forenkling: >-
+  Måltiderna gäller bara mat och alkoholfri dryck med 12 procent moms, och kostnaden per
+  person är högre än 300 kronor. Schablonen för moms vid alkohol ingår inte.
+sammanfattning:
+  - "Det skattemässiga resultatet är det bokförda resultatet plus ej avdragsgilla kostnader och minus skattefria intäkter."
+  - "Måltider vid representation får inte dras av vid beskattningen och bokförs på 6072."
+  - "Intäktsränta på skattekontot är skattefri och kostnadsränta på skattekontot får inte dras av."
+exempel:
+  text: >-
+    Företaget bjuder kunder och anställda på lunch vid ett affärsmöte. Måltiden får inte
+    dras av vid beskattningen, och momsen får bara dras av på 300 kronor per person.
+  recept: representation_maltid
+  datum: 2026-10-14
+  parametrar: {personer: 4, pris_per_person_ore: 45000}
+  motivering:
+    6072: "Måltiden är representation som inte får dras av. Kostnaden, med den moms som inte får dras av, ökar i debet."
+    2641: "Momsen får bara dras av upp till ett tak per person. Den avdragsgilla delen minskar momsskulden och bokförs i debet."
+    1930: "Lunchen betalades med kortet från företagskontot. Tillgången minskar i kredit."
+ovningar:
+  - id: m9.l1.e1
+    typ: kontering
+    kompetens: H1
+    niva: medel
+    uppgift: "Bokför kvittot från lunchen med kunderna."
+    recept: representation_maltid
+    regel: skv.representation
+    tips: "Räkna momsen som får dras av på 300 kronor per person. Resten av momsen hör till kostnaden på 6072."
+  - id: m9.l1.e2
+    typ: berakning
+    kompetens: H1
+    niva: medel
+    uppgift: "Beräkna hur mycket moms som får dras av."
+    recept: representation_maltid
+    svar: avdragsgill_moms
+    regel: skv.representation
+    tips: "Underlaget är högst 300 kronor per person. Momsen på maten är 12 procent."
+  - id: m9.l1.e3
+    typ: klassificering
+    kompetens: H1
+    niva: medel
+    uppgift: "Ange hur posten behandlas i inkomstdeklarationen."
+    kategorier: ["Läggs till som ej avdragsgill kostnad", "Dras av som skattefri intäkt", "Ingen justering"]
+    poster:
+      - {text: "Lunch med kunder", kategori: "Läggs till som ej avdragsgill kostnad", konto: 6072}
+      - {text: "Kostnadsränta på skattekontot", kategori: "Läggs till som ej avdragsgill kostnad", konto: 8423}
+      - {text: "Förseningsavgift från Skatteverket", kategori: "Läggs till som ej avdragsgill kostnad"}
+      - {text: "Intäktsränta på skattekontot", kategori: "Dras av som skattefri intäkt", konto: 8314}
+      - {text: "Kontorsmateriel", kategori: "Ingen justering", konto: 6110}
+      - {text: "Bankavgifter", kategori: "Ingen justering", konto: 6570}
+    regel: il.1.7
+    tips: "De flesta kostnader i verksamheten får dras av. Leta efter representation, avgifter till Skatteverket och räntor på skattekontot."
+  - id: m9.l1.e4
+    typ: kontering
+    kompetens: H1
+    niva: grund
+    uppgift: "Utdraget från skattekontot visar intäktsränta. Bokför räntan."
+    recept: ranta_skattekonto
+    parametrar:
+      typ: [intaktsranta]
+    regel: il.skattekonto
+    tips: "Intäktsräntan ökar skattekontot och har ett eget konto för skattefria ränteintäkter."
+  - id: m9.l1.e5
+    typ: resonemang
+    kompetens: H1
+    niva: medel
+    fraga: "Varför läggs bolagets egen skatt på årets resultat tillbaka i inkomstdeklarationen?"
+    alternativ:
+      - "Svenska allmänna skatter får inte dras av, så skatten får inte minska överskottet"
+      - "Skatten är en intäkt för bolaget"
+      - "Skatten är redan betald genom preliminärskatten"
+    ratt: 0
+    forklaringar:
+      1: "Skatten är en kostnad i resultaträkningen, inte en intäkt. Den läggs tillbaka eftersom den inte får dras av."
+      2: "Hur mycket som är betalt i förväg spelar ingen roll för överskottet. Skatten läggs tillbaka därför att skatter inte får dras av."
+    regel: il.1.7
+    tips: "Skatten räknas på överskottet. Kan den då minska överskottet?"
+kontroll:
+  - id: m9.l1.k1
+    typ: berakning
+    kompetens: H1
+    niva: medel
+    uppgift: "Beräkna hur mycket moms som får dras av."
+    recept: representation_maltid
+    svar: avdragsgill_moms
+    regel: skv.representation
+    tips: "Antalet personer gånger 300 kronor, gånger momssatsen."
+  - id: m9.l1.k2
+    typ: klassificering
+    kompetens: H1
+    niva: medel
+    uppgift: "Ange hur posten behandlas i inkomstdeklarationen."
+    kategorier: ["Läggs till som ej avdragsgill kostnad", "Dras av som skattefri intäkt", "Ingen justering"]
+    poster:
+      - {text: "Kaffe och bulle för 40 kronor per person vid ett kundmöte, bokfört på 6071", kategori: "Ingen justering", konto: 6071}
+      - {text: "Middag med kunder", kategori: "Läggs till som ej avdragsgill kostnad", konto: 6072}
+      - {text: "Skattetillägg", kategori: "Läggs till som ej avdragsgill kostnad"}
+      - {text: "Intäktsränta på skattekontot", kategori: "Dras av som skattefri intäkt", konto: 8314}
+    regel: il.1.7
+    tips: "Enklare förtäring under 60 kronor per person får dras av. En måltid får inte det."

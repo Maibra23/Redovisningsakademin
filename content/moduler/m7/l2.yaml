@@ -1,0 +1,116 @@
+id: m7.l2
+modul: m7
+titel: "Avyttring av inventarier"
+status: utkast
+kompetenser: [F2]
+vad: >-
+  När en inventarie säljs (avyttras, disposal) ska den lämna balansräkningen. Både
+  anskaffningsvärdet på 1220 och de avskrivningar som har gjorts på 1229 tas bort.
+  Skillnaden mellan försäljningspriset utan moms och det bokförda värdet (book value) är
+  en vinst eller en förlust.
+varfor: >-
+  Balansräkningen ska bara visa tillgångar som företaget har kvar, och noten om
+  inventarier ska visa vad som har avyttrats under året. Vinsten eller förlusten hör till
+  resultatet för det år då försäljningen sker.
+hur: >-
+  Räkna fram det bokförda värdet: anskaffningsvärdet minus de ackumulerade
+  avskrivningarna. Bokför fordran på köparen eller betalningen i debet, de ackumulerade
+  avskrivningarna i debet på 1229, anskaffningsvärdet i kredit på 1220 och momsen i
+  kredit på 2611. En vinst bokförs i kredit på 3973 och en förlust i debet på 7973.
+nar: >-
+  Avyttringen bokförs när försäljningen sker. Har avskrivningar bokförts varje månad tar
+  du med avskrivningarna fram till försäljningen innan du bokför avyttringen.
+regler: [arl.4.9, arl.5.noter, ml.9.2]
+forenkling: >-
+  Inventarierna skrivs av linjärt över fem år, och försäljningen sker vid ett årsskifte i
+  avskrivningsplanen, så att de ackumulerade avskrivningarna är hela år.
+sammanfattning:
+  - "Vid en avyttring tas både anskaffningsvärdet på 1220 och avskrivningarna på 1229 bort."
+  - "Det bokförda värdet är anskaffningsvärdet minus de ackumulerade avskrivningarna."
+  - "Pris utan moms över det bokförda värdet ger en vinst på 3973, under det en förlust på 7973."
+exempel:
+  text: >-
+    Företaget säljer äldre utställningsmöbler i december. Köparen betalar till
+    företagskontot. Priset är lägre än det bokförda värdet, så försäljningen ger en
+    förlust.
+  recept: avyttring_inventarie
+  datum: 2026-12-30
+  parametrar: {anskaffning_ore: 2000000, avskrivna_ar: 2, pris_ore: 1000000, motkonto: bank}
+  motivering:
+    1930: "Köparen har betalat priset med moms till företagskontot. Tillgången ökar i debet."
+    1229: "Avskrivningarna på de sålda möblerna tas bort. Kontot har sitt saldo i kredit och minskar därför i debet."
+    1220: "Möblerna finns inte kvar. Anskaffningsvärdet tas bort, och en tillgång minskar i kredit."
+    2611: "Försäljningen har moms som är en skuld till staten. Skulder ökar i kredit."
+    7973: "Priset är lägre än det bokförda värdet. Skillnaden är en förlust, en kostnad i debet."
+ovningar:
+  - id: m7.l2.e1
+    typ: kontering
+    kompetens: F2
+    niva: medel
+    uppgift: "Bokför avyttringen av utställningsmöblerna."
+    recept: avyttring_inventarie
+    parametrar:
+      motkonto: [bank]
+    regel: arl.4.9
+    tips: "Ta bort både anskaffningsvärdet och avskrivningarna. Jämför sedan priset utan moms med det bokförda värdet."
+  - id: m7.l2.e2
+    typ: berakning
+    kompetens: F2
+    niva: grund
+    uppgift: "Beräkna möblernas bokförda värde när de säljs."
+    recept: avyttring_inventarie
+    svar: bokfort_varde
+    regel: arl.4.9
+    tips: "Det bokförda värdet är anskaffningsvärdet minus de ackumulerade avskrivningarna."
+  - id: m7.l2.e3
+    typ: berakning
+    kompetens: F2
+    niva: medel
+    uppgift: "Beräkna vinsten eller förlusten vid avyttringen, som ett positivt belopp."
+    recept: avyttring_inventarie
+    svar: resultat_avyttring
+    regel: arl.4.9
+    tips: "Räkna först fram det bokförda värdet. Jämför det med priset utan moms."
+  - id: m7.l2.e4
+    typ: kontering
+    kompetens: F2
+    niva: avancerad
+    uppgift: "Möblerna säljs mot faktura. Bokför avyttringen."
+    recept: avyttring_inventarie
+    parametrar:
+      motkonto: [kundfordran]
+    regel: arl.4.9
+    tips: "Köparen har inte betalat än, så fakturans belopp med moms är en kundfordran."
+  - id: m7.l2.e5
+    typ: resonemang
+    kompetens: F2
+    niva: grund
+    fraga: "En inventarie säljs för mer än sitt bokförda värde. Var bokförs vinsten?"
+    alternativ:
+      - "3973 Vinst vid avyttring av maskiner och inventarier"
+      - "3001 Försäljning inom Sverige, 25 % moms"
+      - "1220 Inventarier, verktyg och installationer"
+    ratt: 0
+    forklaringar:
+      1: "3001 är för företagets vanliga försäljning. En såld inventarie hör inte till nettoomsättningen utan till övriga rörelseintäkter."
+      2: "1220 är tillgången, som tas bort vid försäljningen. Vinsten är en intäkt och bokförs på ett intäktskonto."
+    regel: arl.4.9
+    tips: "En vinst på en såld inventarie är en övrig rörelseintäkt."
+kontroll:
+  - id: m7.l2.k1
+    typ: kontering
+    kompetens: F2
+    niva: medel
+    uppgift: "Bokför avyttringen av utställningsmöblerna."
+    recept: avyttring_inventarie
+    regel: arl.4.9
+    tips: "Fyra rader är alltid med: betalningen eller fordran, 1229, 1220 och momsen. Den femte raden är vinsten eller förlusten."
+  - id: m7.l2.k2
+    typ: berakning
+    kompetens: F2
+    niva: grund
+    uppgift: "Beräkna möblernas bokförda värde när de säljs."
+    recept: avyttring_inventarie
+    svar: bokfort_varde
+    regel: arl.4.9
+    tips: "Anskaffningsvärdet minus de ackumulerade avskrivningarna."

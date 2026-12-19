@@ -1,0 +1,146 @@
+id: m8.l2
+modul: m8
+titel: "Directors' report, notes and appropriation of profits"
+status: utkast
+kompetenser: [G2]
+vad: >-
+  The directors' report (förvaltningsberättelse) gives an overview of the business and
+  the year, with a multi-year overview, a specification of the changes in equity and the
+  board's proposal for the appropriation of profits (resultatdisposition). The notes
+  explain the valuation principles and individual items, for example the equipment and
+  the average number of employees.
+varfor: >-
+  The figures in the income statement and balance sheet are not enough to understand the
+  company. The directors' report and the notes tell how the figures were worked out, what
+  has happened and what the board proposes the meeting does with the profit.
+hur: >-
+  The multi-year overview shows net sales, result after financial items and the equity
+  ratio for the year and the three previous years. The proposal for the appropriation of
+  profits distributes the total of free equity, that is retained earnings and the year's
+  result, between a dividend and what is carried forward. The note on equipment shows the
+  opening and closing acquisition cost, disposals, depreciation and the carrying amount.
+nar: >-
+  The directors' report and the notes are written when the income statement and balance
+  sheet are ready, so that the amounts agree with them. The equity ratio may be rounded
+  to a whole percentage.
+regler: [arl.6.1, arl.5.noter, bfnar.2016.10.k2, abl.7.10]
+forenkling: >-
+  The company has only retained earnings and the year's result in free equity, no funds.
+  No disclosures of pledged assets or contingent liabilities are needed, because the
+  company has none.
+sammanfattning:
+  - "The directors' report contains the multi-year overview, the changes in equity and the proposal for the appropriation of profits."
+  - "The appropriation of profits distributes the total of free equity: retained earnings and the year's result."
+  - "The notes state the accounting principles and explain items such as the equipment, and the average number of employees must always be given."
+exempel:
+  text: >-
+    The board proposes that the whole profit is carried forward. After the annual general
+    meeting the decision is booked: the year's result moves from 2099 to 2091.
+  recept: fritt_eget_kapital
+  datum: 2027-05-20
+  parametrar: {balanserat_ore: 30485000, vinst_ore: 11840000}
+  motivering:
+    2099: "Last year's result must no longer stand as the year's result. Equity on that account decreases, in debet."
+    2091: "The profit is carried forward and added to earlier years' results. Equity increases in kredit."
+ovningar:
+  - id: m8.l2.e1
+    typ: berakning
+    kompetens: G2
+    niva: grund
+    uppgift: "Calculate the total of free equity, which the appropriation of profits must distribute."
+    recept: fritt_eget_kapital
+    svar: fritt_eget_kapital
+    regel: bfnar.2016.10.k2
+    tips: "Free equity here is retained earnings plus the year's result."
+  - id: m8.l2.e2
+    typ: kontering
+    kompetens: G2
+    niva: medel
+    uppgift: "Book the annual general meeting's decision on the profit according to the minutes."
+    recept: resultatdisposition
+    regel: abl.7.10
+    tips: "The dividend becomes a liability until it is paid. The rest is carried forward."
+  - id: m8.l2.e3
+    typ: resonemang
+    kompetens: G2
+    niva: grund
+    fraga: "Which key figures must the multi-year overview contain at least under K2?"
+    alternativ:
+      - "Net sales, result after financial items and equity ratio"
+      - "Quick ratio, gross margin and number of customers"
+      - "The year's result, tax and dividend"
+    ratt: 0
+    forklaringar:
+      1: "The company may add more key figures, but K2 requires net sales, result after financial items and equity ratio."
+      2: "The year's result and the dividend are elsewhere in the annual report. The multi-year overview must show net sales, result after financial items and equity ratio."
+    regel: bfnar.2016.10.k2
+    tips: "Three key figures, for the year and the three previous years."
+  - id: m8.l2.e4
+    typ: resonemang
+    kompetens: G2
+    niva: grund
+    fraga: "Which disclosure must always be given in the notes?"
+    alternativ:
+      - "The average number of employees during the financial year"
+      - "The names of the company's largest customers"
+      - "The budget for next year"
+    ratt: 0
+    forklaringar:
+      1: "Customers need not be named. The law does require a disclosure of the average number of employees."
+      2: "The annual report shows the outcome, not the budget. The average number of employees must always be given."
+    regel: arl.5.noter
+    tips: "The disclosure concerns the staff."
+  - id: m8.l2.e5
+    typ: klassificering
+    kompetens: G2
+    niva: medel
+    uppgift: "State whether the information belongs in the note on equipment."
+    kategorier: ["Belongs in the note", "Does not belong in the note"]
+    poster:
+      - {text: "Opening and closing acquisition cost", kategori: "Belongs in the note"}
+      - {text: "Equipment sold during the year", kategori: "Belongs in the note"}
+      - {text: "The year's depreciation", kategori: "Belongs in the note"}
+      - {text: "What the equipment could be sold for today", kategori: "Does not belong in the note"}
+      - {text: "The name of the furniture supplier", kategori: "Does not belong in the note"}
+    regel: arl.5.noter
+    tips: "The note shows how the acquisition cost and the depreciation have changed during the year."
+  - id: m8.l2.e6
+    typ: resonemang
+    kompetens: G2
+    niva: avancerad
+    fraga: "Equity is 450 000 kronor, periodiseringsfonder 100 000 kronor and total assets 1 000 000 kronor. Corporate tax is 20,6 percent. What is the equity ratio?"
+    alternativ:
+      - "About 53 percent"
+      - "45 percent"
+      - "55 percent"
+    ratt: 0
+    forklaringar:
+      1: "45 percent is equity only. Adjusted equity also includes the part of the periodiseringsfonder that is not tax, 79,4 percent of them."
+      2: "55 percent counts the whole periodiseringsfond. The tax on it, 20,6 percent, must be taken off: 450 000 plus 79 400 is 529 400 kronor."
+    regel: bfnar.2016.10.k2
+    tips: "Adjusted equity is equity plus untaxed reserves less the tax on them."
+kontroll:
+  - id: m8.l2.k1
+    typ: berakning
+    kompetens: G2
+    niva: grund
+    uppgift: "Calculate the total of free equity, which the appropriation of profits must distribute."
+    recept: fritt_eget_kapital
+    svar: fritt_eget_kapital
+    regel: bfnar.2016.10.k2
+    tips: "Retained earnings plus the year's result."
+  - id: m8.l2.k2
+    typ: resonemang
+    kompetens: G2
+    niva: grund
+    fraga: "What must the proposal for the appropriation of profits cover?"
+    alternativ:
+      - "The total of free equity"
+      - "Only the year's result"
+      - "All of equity, including the share capital"
+    ratt: 0
+    forklaringar:
+      1: "Retained earnings from earlier years are also at the meeting's disposal. The proposal must cover the total of free equity."
+      2: "The share capital is restricted equity and cannot be paid out. The proposal covers only free equity."
+    regel: bfnar.2016.10.k2
+    tips: "Tell restricted equity from free equity."

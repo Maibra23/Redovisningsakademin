@@ -1,0 +1,148 @@
+id: m9.l3
+modul: m9
+titel: "Income tax return 2 (Inkomstdeklaration 2)"
+status: utkast
+kompetenser: [H3]
+vad: >-
+  An aktiebolag files Inkomstdeklaration 2 (corporate income tax return). It consists of
+  the main form INK2, the accounts schedule INK2R with the income statement and balance
+  sheet, and the tax adjustments INK2S, which end in the surplus or deficit.
+varfor: >-
+  Skatteverket sets the final tax from the tax return. The information must agree with
+  the annual report and with the tax calculation at the year-end closing, otherwise the
+  tax will be wrong.
+hur: >-
+  Fill in INK2R from the income statement and balance sheet, in whole kronor. In INK2S you
+  start with the year's result in item 4.1, add back the tax in 4.3 a and other
+  non-deductible costs in 4.3 c, subtract tax-exempt income in 4.5 c and add the standard
+  income on periodiseringsfonder in 4.6 a. The surplus in 4.15 moves to item 1.1 of the
+  main form.
+nar: >-
+  A company whose financial year ends in September to December 2026 must file by 2 August
+  2027. Skatteverket then works out the final tax and compares it with the preliminary tax
+  charged.
+regler: [skv.ink2, il.1.7, il.30, skv.preliminarskatt]
+forenkling: >-
+  Only the items a small aktiebolag without a group, property or shareholdings uses are
+  included. Losses from earlier years are not included.
+sammanfattning:
+  - "Inkomstdeklaration 2 consists of INK2, the accounts schedule INK2R and the tax adjustments INK2S."
+  - "INK2S starts with the year's result, adds back the tax and other non-deductible costs and ends in the surplus in 4.15."
+  - "All amounts are given in whole kronor, and the surplus moves to item 1.1."
+exempel:
+  text: >-
+    The company has periodiseringsfonder from earlier years. The standard income is not
+    booked but is included in the tax return and in the tax calculation at the year-end
+    closing.
+  recept: skatt_med_schablonintakt
+  datum: 2026-12-31
+  parametrar: {resultat_ore: 20000000, fond_ore: 10000000}
+  motivering:
+    8910: "The tax on the year's result, with the standard income included, is a cost for the year. Costs increase in debet."
+    2512: "The estimated tax is a liability to the state until the final tax is paid. Liabilities increase in kredit."
+ovningar:
+  - id: m9.l3.e1
+    typ: klassificering
+    kompetens: H3
+    niva: grund
+    uppgift: "State where the information is filled in."
+    kategorier: ["INK2R, the accounts schedule", "INK2S, the tax adjustments", "INK2, the main form"]
+    poster:
+      - {text: "Net sales", kategori: "INK2R, the accounts schedule"}
+      - {text: "Periodiseringsfonder in the balance sheet", kategori: "INK2R, the accounts schedule"}
+      - {text: "The tax on the year's result that is added back", kategori: "INK2S, the tax adjustments"}
+      - {text: "Standard income on periodiseringsfonder", kategori: "INK2S, the tax adjustments"}
+      - {text: "Surplus of the business, item 1.1", kategori: "INK2, the main form"}
+    regel: skv.ink2
+    tips: "INK2R is the figures from the books, INK2S the adjustments and the main form what the tax is calculated on."
+  - id: m9.l3.e2
+    typ: berakning
+    kompetens: H3
+    niva: medel
+    uppgift: "Calculate the surplus to enter in item 4.15."
+    recept: beraknad_skatt
+    svar: overskott
+    regel: skv.ink2
+    tips: "The result before tax plus non-deductible costs minus tax-exempt income. It is the same amount as the year's result plus the tax and the adjustments."
+  - id: m9.l3.e3
+    typ: resonemang
+    kompetens: H3
+    niva: grund
+    fraga: "An aktiebolag's financial year ends on 31 December 2026. By when must Inkomstdeklaration 2 be filed?"
+    alternativ:
+      - "2 August 2027"
+      - "2 May 2027"
+      - "31 December 2027"
+    ratt: 0
+    forklaringar:
+      1: "May does not apply to a financial year that ends in December. Skatteverket gives 2 August 2027."
+      2: "That is too late. Skatteverket gives 2 August 2027 for financial years ending in September to December 2026."
+    regel: skv.ink2
+    tips: "The last day depends on when the financial year ends."
+  - id: m9.l3.e4
+    typ: resonemang
+    kompetens: H3
+    niva: medel
+    fraga: "In which item of INK2S is the interest income on the tax account subtracted?"
+    alternativ:
+      - "4.5 c, other booked income that is not taxed"
+      - "4.3 c, other booked costs that may not be deducted"
+      - "4.6 a, standard income on periodiseringsfonder"
+    ratt: 0
+    forklaringar:
+      1: "4.3 c is for costs that are added back, for example interest charged on the tax account. The interest income is tax-exempt income."
+      2: "4.6 a is for the standard income on periodiseringsfonder, which is added. The interest income must be subtracted."
+    regel: skv.ink2
+    tips: "The interest income is booked but must not be taxed."
+  - id: m9.l3.e5
+    typ: berakning
+    kompetens: H3
+    niva: avancerad
+    uppgift: "Calculate the tax on the year's result."
+    recept: skatt_med_schablonintakt
+    svar: skatt
+    regel: il.30
+    tips: "First work out the standard income and add it to the result. Round down to whole tens of kronor and take 20,6 percent."
+  - id: m9.l3.e6
+    typ: resonemang
+    kompetens: H3
+    niva: grund
+    fraga: "How are amounts given in the accounts schedule INK2R?"
+    alternativ:
+      - "In whole kronor"
+      - "In kronor and öre"
+      - "In thousands of kronor"
+    ratt: 0
+    forklaringar:
+      1: "Öre are not used in the accounts schedule. Skatteverket states that amounts must be in whole kronor."
+      2: "Thousands of kronor may be used in the annual report, but in the accounts schedule amounts must be in whole kronor."
+    regel: skv.ink2
+    tips: "Skatteverket disregards small rounding differences."
+kontroll:
+  - id: m9.l3.k1
+    typ: klassificering
+    kompetens: H3
+    niva: grund
+    uppgift: "State where the information is filled in."
+    kategorier: ["INK2R, the accounts schedule", "INK2S, the tax adjustments", "INK2, the main form"]
+    poster:
+      - {text: "Customer receivables", kategori: "INK2R, the accounts schedule"}
+      - {text: "Non-deductible entertainment", kategori: "INK2S, the tax adjustments"}
+      - {text: "Surplus of the business, item 1.1", kategori: "INK2, the main form"}
+    regel: skv.ink2
+    tips: "Where do the items from the books, the adjustments and the final total go?"
+  - id: m9.l3.k2
+    typ: resonemang
+    kompetens: H3
+    niva: medel
+    fraga: "What must the surplus in item 4.15 agree with?"
+    alternativ:
+      - "The surplus in the tax calculation at the year-end closing, before rounding to tens of kronor"
+      - "The year's result in the income statement"
+      - "The balance on the tax account"
+    ratt: 0
+    forklaringar:
+      1: "The year's result is the starting point in 4.1. The surplus is the result after the tax adjustments."
+      2: "The tax account shows payments and charges. The surplus comes from the tax calculation."
+    regel: skv.ink2
+    tips: "The tax return and the year-end closing must work out the same surplus."

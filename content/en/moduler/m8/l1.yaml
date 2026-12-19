@@ -1,0 +1,158 @@
+id: m8.l1
+modul: m8
+titel: "Parts and form of the annual report"
+status: utkast
+kompetenser: [G1]
+vad: >-
+  An aktiebolag ends every financial year with an annual report (årsredovisning). It
+  consists of the directors' report, the income statement, the balance sheet and the
+  notes. A smaller aktiebolag that follows K2 sets it out under Bokföringsnämnden's
+  general advice BFNAR 2016:10.
+varfor: >-
+  The annual report is what owners, banks, suppliers and Skatteverket read. Common rules
+  for its parts and their form let the reader trust the figures and compare them with
+  last year and with other companies.
+hur: >-
+  The income statement and balance sheet are worked out from the books after the year-end
+  closing. The parts are presented in the order directors' report, income statement,
+  balance sheet and notes, amounts are given in whole kronor or thousands of kronor and
+  every item has the previous year's amount beside it. All board members and the
+  managing director sign and date the annual report.
+nar: >-
+  The annual report is presented at the annual general meeting within six months of the
+  end of the financial year. Once the meeting has adopted the income statement and
+  balance sheet, it is sent to Bolagsverket within one month, and no later than seven
+  months after the end of the financial year to avoid a late filing fee.
+regler: [arl.2.1, arl.3.1, arl.3.5, arl.2.7, bfnar.2016.10.k2, abl.7.10, arl.8.3]
+forenkling: >-
+  The company has no auditor and no cash flow statement, and the annual report is in whole
+  kronor. The audit report and electronic filing are not included.
+sammanfattning:
+  - "The annual report consists of the directors' report, income statement, balance sheet and notes, in that order under K2."
+  - "Amounts are given in whole kronor or thousands of kronor, and every item has the previous year's amount beside it."
+  - "All board members and the managing director sign, and the meeting must be held within six months."
+exempel:
+  text: >-
+    The year's result is moved to equity at the year-end closing. The same amount then
+    stands as the year's result in both the income statement and the balance sheet. That
+    is one of the links that hold the parts of the annual report together.
+  recept: arets_resultat
+  datum: 2026-12-31
+  parametrar: {intakter_ore: 210000000, kostnader_ore: 190000000}
+  motivering:
+    8999: "The result accounts must sum to zero when the profit is taken out of the income statement. That is done with a debet entry."
+    2099: "The profit stands in equity in the balance sheet. Equity increases in kredit."
+ovningar:
+  - id: m8.l1.e1
+    typ: klassificering
+    kompetens: G1
+    niva: grund
+    uppgift: "State in which part of the annual report the information is found."
+    kategorier: ["Directors' report", "Income statement", "Balance sheet", "Notes"]
+    poster:
+      - {text: "Multi-year overview (flerårsöversikt)", kategori: "Directors' report"}
+      - {text: "Proposal for the appropriation of profits", kategori: "Directors' report"}
+      - {text: "Year-end appropriations (bokslutsdispositioner)", kategori: "Income statement"}
+      - {text: "Periodiseringsfonder", kategori: "Balance sheet"}
+      - {text: "Average number of employees", kategori: "Notes"}
+      - {text: "Accounting principles", kategori: "Notes"}
+    regel: bfnar.2016.10.k2
+    tips: "The income statement shows the year's revenue and costs, the balance sheet the position on the balance sheet date."
+  - id: m8.l1.e2
+    typ: resonemang
+    kompetens: G1
+    niva: grund
+    fraga: "In what order are the parts of the annual report presented under K2?"
+    alternativ:
+      - "Directors' report, income statement, balance sheet, notes"
+      - "Balance sheet, income statement, notes, directors' report"
+      - "Income statement, balance sheet, directors' report, notes"
+    ratt: 0
+    forklaringar:
+      1: "The order is set in K2. The directors' report comes first and the notes last."
+      2: "The directors' report comes first, before the income statement, so that the reader gets the overview before the figures."
+    regel: bfnar.2016.10.k2
+    tips: "The overview first, then the figures and the explanations last."
+  - id: m8.l1.e3
+    typ: resonemang
+    kompetens: G1
+    niva: medel
+    fraga: "The company has two board members and a managing director who does not sit on the board. Who must sign the annual report?"
+    alternativ:
+      - "Both board members and the managing director"
+      - "Only the managing director"
+      - "Only the chair of the board"
+    ratt: 0
+    forklaringar:
+      1: "The managing director must sign, but that is not enough. All board members must sign too."
+      2: "All board members must sign, not just the chair, and the managing director too."
+    regel: arl.2.7
+    tips: "The law says every board member and, if there is one, the managing director."
+  - id: m8.l1.e4
+    typ: berakning
+    kompetens: G1
+    niva: medel
+    uppgift: "Work out the year's result from the balance sheet."
+    recept: balansrakning_manad
+    svar: arets_resultat
+    regel: arl.3.1
+    tips: "Total assets equal total equity and liabilities. Take the liabilities and the share capital away from total assets."
+  - id: m8.l1.e5
+    typ: resonemang
+    kompetens: G1
+    niva: grund
+    fraga: "The financial year ends on 31 December 2026. By when must the annual general meeting be held?"
+    alternativ:
+      - "30 June 2027"
+      - "31 March 2027"
+      - "31 December 2027"
+    ratt: 0
+    forklaringar:
+      1: "Three months is shorter than the law requires. The meeting must be held within six months of the end of the financial year."
+      2: "A whole year is too late. The meeting must be held within six months of the end of the financial year."
+    regel: abl.7.10
+    tips: "Count six months from the last day of the financial year."
+  - id: m8.l1.e6
+    typ: resonemang
+    kompetens: G1
+    niva: grund
+    fraga: "How are amounts given in an annual report under K2?"
+    alternativ:
+      - "In whole kronor or thousands of kronor"
+      - "In kronor and öre"
+      - "In thousands of kronor in the balance sheet and in kronor and öre in the notes"
+    ratt: 0
+    forklaringar:
+      1: "Öre are not shown in the annual report. K2 requires whole kronor or thousands of kronor."
+      2: "The same unit applies to the whole annual report, and it must be stated. Öre are not used."
+    regel: bfnar.2016.10.k2
+    tips: "Öre belong in the books but not in the annual report."
+kontroll:
+  - id: m8.l1.k1
+    typ: klassificering
+    kompetens: G1
+    niva: grund
+    uppgift: "State in which part of the annual report the information is found."
+    kategorier: ["Directors' report", "Income statement", "Balance sheet", "Notes"]
+    poster:
+      - {text: "Net sales", kategori: "Income statement"}
+      - {text: "Customer receivables", kategori: "Balance sheet"}
+      - {text: "Events of material importance during the financial year", kategori: "Directors' report"}
+      - {text: "The equipment's acquisition cost at the start and end of the year", kategori: "Notes"}
+    regel: bfnar.2016.10.k2
+    tips: "The notes explain individual items in more detail."
+  - id: m8.l1.k2
+    typ: resonemang
+    kompetens: G1
+    niva: grund
+    fraga: "What must stand beside every item in the income statement and the balance sheet?"
+    alternativ:
+      - "The amount for the previous financial year"
+      - "The budget for next year"
+      - "The account number in the BAS chart of accounts"
+    ratt: 0
+    forklaringar:
+      1: "The annual report shows the outcome, not plans. The comparison is with last year."
+      2: "Account numbers belong to the books. The reader of the annual report needs last year's amounts to be able to compare."
+    regel: arl.3.5
+    tips: "The reader wants to compare with last year."
