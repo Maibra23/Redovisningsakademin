@@ -1,0 +1,127 @@
+id: m10.l1
+modul: m10
+titel: "Sales ledger, reminders and bad debts"
+status: utkast
+kompetenser: [I1]
+vad: >-
+  The sales ledger (kundreskontra) shows every unpaid customer invoice with the customer,
+  the due date and the amount. When a customer pays, or receives a credit note, the
+  invoice amount in the ledger falls. An invoice that will not be paid is a bad debt
+  (kundförlust): doubtful when it will probably be lost, confirmed when it certainly is.
+varfor: >-
+  Customer receivables are money the company expects to receive. The ledger shows who owes
+  what and which invoices are overdue, and the reconciliation against 1510 shows that the
+  books agree with the invoices. At the year-end closing the receivables may not be taken
+  up at more than what is expected to come in.
+hur: >-
+  A partial payment is booked with the amount received in debet on 1930 and in kredit on
+  1510, and the rest stays unpaid in the ledger. A doubtful debt is booked at the year-end
+  closing with the amount without moms in debet on 6352 and in kredit on 1519. A confirmed
+  bad debt removes the whole receivable from 1510, reduces the output moms on 2611 and
+  books the rest on 6351. Reminders are sent when the invoice is overdue.
+nar: >-
+  Reconcile the sales ledger against 1510 every month and at the year-end closing. The
+  moms may be reduced only once the loss is confirmed, for example after word from a
+  bankruptcy administrator. During 2026 late payment interest under the Interest Act is 10
+  percent a year unless something else has been agreed.
+regler: [k2.13.4, ml.kundforlust, rantelag.6, inkasso.4]
+forenkling: >-
+  The invoices carry 25 percent moms. Late payment interest and reminder fees are not
+  booked in the exercises, and recovered bad debts are not included.
+sammanfattning:
+  - "The sales ledger shows every unpaid invoice and must agree with 1510 Kundfordringar."
+  - "A doubtful debt is booked without moms on 6352 and 1519, because the moms may not be reduced until the loss is confirmed."
+  - "A confirmed bad debt removes the whole receivable, reduces the output moms and books the rest on 6351."
+exempel:
+  text: >-
+    A customer has gone bankrupt and the bankruptcy administrator says the invoice will not
+    be paid. The loss is confirmed, so the moms is reduced and the rest becomes a cost.
+  recept: konstaterad_kundforlust
+  datum: 2026-11-16
+  parametrar: {netto_ore: 800000}
+  motivering:
+    6351: "What the company loses is the invoice amount without moms. It is a cost, and costs increase in debet."
+    2611: "The moms on the loss may be reduced. The liability to the state falls, and a liability decreases in debet."
+    1510: "The claim on the customer no longer exists. The asset decreases in kredit by the whole invoice amount."
+ovningar:
+  - id: m10.l1.e1
+    typ: kontering
+    kompetens: I1
+    niva: grund
+    uppgift: "Book the customer's partial payment."
+    recept: delbetalning_kund
+    regel: k2.13.4
+    tips: "Book only what has come in. The rest is still a customer receivable."
+  - id: m10.l1.e2
+    typ: berakning
+    kompetens: I1
+    niva: grund
+    uppgift: "Calculate how much of the invoice is still unpaid."
+    recept: delbetalning_kund
+    svar: kvar
+    regel: k2.13.4
+    tips: "The invoice amount minus what the customer has paid."
+  - id: m10.l1.e3
+    typ: kontering
+    kompetens: I1
+    niva: medel
+    uppgift: "Book the confirmed bad debt."
+    recept: konstaterad_kundforlust
+    regel: ml.kundforlust
+    tips: "The whole receivable must go. The moms may be reduced and the rest is a cost."
+  - id: m10.l1.e4
+    typ: berakning
+    kompetens: I1
+    niva: medel
+    uppgift: "Calculate how much the output moms is reduced by."
+    recept: konstaterad_kundforlust
+    svar: moms
+    regel: ml.kundforlust
+    tips: "The moms is part of the invoice amount. With 25 percent moms it is 25/125 of the amount."
+  - id: m10.l1.e5
+    typ: kontering
+    kompetens: I1
+    niva: avancerad
+    uppgift: "Book the doubtful debt at the year-end closing."
+    recept: befarad_kundforlust
+    regel: k2.13.4
+    tips: "The loss is not confirmed, so the moms does not change. Write the receivable down by the amount without moms."
+  - id: m10.l1.e6
+    typ: resonemang
+    kompetens: I1
+    niva: medel
+    fraga: "A customer pays an invoice late during 2026. Nothing has been agreed about interest. Which late payment interest applies?"
+    alternativ:
+      - "10 percent a year, the reference rate 2,00 percent plus eight percentage points"
+      - "8 percent a year, always"
+      - "No interest, because nothing has been agreed"
+    ratt: 0
+    forklaringar:
+      1: "Eight percentage points is only the addition. The rate is the reference rate plus eight points, and the reference rate is 2,00 percent during 2026."
+      2: "The Interest Act applies precisely when nothing else has been agreed. Then the rate is the reference rate plus eight percentage points."
+    regel: rantelag.6
+    tips: "The Interest Act applies unless something else has been agreed."
+kontroll:
+  - id: m10.l1.k1
+    typ: kontering
+    kompetens: I1
+    niva: medel
+    uppgift: "Book the confirmed bad debt."
+    recept: konstaterad_kundforlust
+    regel: ml.kundforlust
+    tips: "Three rows: the loss, the moms and the customer receivable."
+  - id: m10.l1.k2
+    typ: resonemang
+    kompetens: I1
+    niva: grund
+    fraga: "When may a reminder fee be charged to a customer, and how much?"
+    alternativ:
+      - "If it was agreed no later than when the debt arose, at most 60 kronor"
+      - "Always, with an amount the company decides"
+      - "Never between businesses"
+    ratt: 0
+    forklaringar:
+      1: "The fee must be agreed in advance, and the law caps it at 60 kronor."
+      2: "A reminder fee may also be charged between businesses, but only if it was agreed when the debt arose."
+    regel: inkasso.4
+    tips: "The Act on compensation for collection costs sets both the condition and the cap."

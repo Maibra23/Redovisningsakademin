@@ -40,6 +40,13 @@ accounts:
     normal_side: debet
     report_line: br.kundfordringar
     moms_role: null
+  - number: 1519
+    name: "Nedskrivning av kundfordringar"
+    class: 1
+    kind: tillgang
+    normal_side: kredit
+    report_line: br.kundfordringar
+    moms_role: null
   - number: 1630
     name: "Avräkning för skatter och avgifter (skattekonto)"
     class: 1
@@ -399,6 +406,20 @@ accounts:
     moms_role: null
   - number: 6230
     name: "Datakommunikation"
+    class: 6
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.ovriga_externa_kostnader
+    moms_role: null
+  - number: 6351
+    name: "Konstaterade förluster på kundfordringar"
+    class: 6
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.ovriga_externa_kostnader
+    moms_role: null
+  - number: 6352
+    name: "Befarade förluster på kundfordringar"
     class: 6
     kind: kostnad
     normal_side: debet

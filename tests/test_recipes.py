@@ -168,6 +168,20 @@ CASES: list[tuple[str, dict[str, int | str], set[tuple[int, Side, int]]]] = [
     # utdelning, so the whole vinst moves from 2099 to 2091.
     ("fritt_eget_kapital", {"balanserat_ore": 30_485_000, "vinst_ore": 11_840_000},
      {(2099, D, 11_840_000), (2091, K, 11_840_000)}),
+    # Reskontra. 40 % of 25 000 kr = 10 000 kr paid; 15 000 kr stays open.
+    ("delbetalning_kund", {"faktura_ore": 2_500_000, "andel": 40},
+     {(1930, D, 1_000_000), (1510, K, 1_000_000)}),
+    # 25 % of 12 345 kr = 3 086,25, whole kronor down 3 086 kr paid.
+    ("delbetalning_leverantor", {"faktura_ore": 1_234_500, "andel": 25},
+     {(2440, D, 308_600), (1930, K, 308_600)}),
+    # Credit 4 000 kr + 25 % moms 1 000 = 5 000 kr off 2440.
+    ("kreditfaktura_leverantor", {"netto_ore": 400_000, "avser": "handelsvaror"},
+     {(2440, D, 500_000), (4010, K, 400_000), (2641, K, 100_000)}),
+    # Lost invoice 8 000 + 2 000 moms = 10 000 kr: the moms comes back, 8 000 kr is the loss.
+    ("konstaterad_kundforlust", {"netto_ore": 800_000},
+     {(6351, D, 800_000), (2611, D, 200_000), (1510, K, 1_000_000)}),
+    # Doubtful 10 000 kr incl. moms: written down by 8 000 kr, the moms not yet reduced.
+    ("befarad_kundforlust", {"netto_ore": 800_000}, {(6352, D, 800_000), (1519, K, 800_000)}),
 ]
 
 

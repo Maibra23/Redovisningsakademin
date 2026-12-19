@@ -30,3 +30,7 @@ moduler:
     titel: "Corporate tax and the income tax return"
     beskrivning: "Tax adjustments, the periodiseringsfond, corporate tax and Inkomstdeklaration 2."
     status: utkast
+  - id: m10
+    titel: "Sales and purchase ledgers"
+    beskrivning: "Unpaid invoices per customer and supplier, partial payments, credit notes, reminders, bad debts and reconciliation against the general ledger."
+    status: utkast

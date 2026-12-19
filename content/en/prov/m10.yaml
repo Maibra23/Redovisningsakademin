@@ -1,0 +1,8 @@
+# English version of content/prov/m10.yaml: title translated, the rest unchanged.
+id: prov.m10
+titel: "Exam: Sales and purchase ledgers"
+modul: m10
+antal: 8
+godkant_procent: 80
+kompetenser: [I1, I2]
+status: utkast

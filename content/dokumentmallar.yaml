@@ -385,3 +385,43 @@ mallar:
     rader:
       - {text: "Balanserat resultat", belopp: balanserat_resultat}
       - {text: "Årets resultat", belopp: arets_resultat}
+  - id: delbetalning_kund
+    dokument: kontoutdrag
+    titel: "Kontoutdrag, inbetalning"
+    motpart: "Banken"
+    text: "Kunden har betalat en del av fakturan. Resten är fortfarande obetald och står kvar i kundreskontran."
+    rader:
+      - {text: "Fakturans belopp enligt kundreskontran", belopp: faktura}
+      - {text: "Inbetalt till företagskontot", belopp: betalt}
+  - id: delbetalning_leverantor
+    dokument: kontoutdrag
+    titel: "Kontoutdrag, utbetalning"
+    motpart: "Banken"
+    text: "Företaget har betalat en del av leverantörsfakturan enligt en överenskommelse. Resten betalas senare."
+    rader:
+      - {text: "Fakturans belopp enligt leverantörsreskontran", belopp: faktura}
+      - {text: "Betalt från företagskontot", belopp: betalt}
+  - id: kreditfaktura_leverantor
+    dokument: kreditfaktura
+    titel: "Kreditfaktura"
+    motpart: "Sörby Möbelgrossist AB"
+    text: "Leverantören krediterar en del av en tidigare faktura som företaget har bokfört men inte betalat."
+    rader:
+      - {text: "{beskrivning}", belopp: netto}
+    summor:
+      - {text: "Moms {momssats} %", belopp: moms}
+      - {text: "Att kreditera", belopp: brutto}
+  - id: konstaterad_kundforlust
+    dokument: internt_underlag
+    titel: "Konstaterad kundförlust"
+    motpart: "Internt underlag"
+    text: "Konkursförvaltaren har meddelat att det inte blir någon utdelning till oprioriterade borgenärer. Fakturan med 25 procent moms kommer inte att betalas och förlusten är konstaterad."
+    rader:
+      - {text: "Obetald kundfaktura inklusive moms", belopp: brutto}
+  - id: befarad_kundforlust
+    dokument: internt_underlag
+    titel: "Osäker kundfordran vid bokslutet"
+    motpart: "Internt underlag"
+    text: "Kunden har ansökt om rekonstruktion och betalar inte. Det är troligt men inte säkert att fakturan med 25 procent moms går förlorad."
+    rader:
+      - {text: "Obetald kundfaktura inklusive moms", belopp: brutto}

@@ -157,3 +157,6 @@ berakningssteg:
   ej_avdragsgill_moms: "moms that may not be deducted"
   balanserat_resultat: "retained earnings (balanserat resultat)"
   fritt_eget_kapital: "free equity (fritt eget kapital)"
+  faktura: "the invoice amount"
+  betalt: "amount paid"
+  kvar: "left to pay"

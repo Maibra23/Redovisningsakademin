@@ -1175,3 +1175,111 @@ def free_equity(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> R
                         closing.disposition_voucher(on_date, SERIES, profit),
                         steps=_steps((step,)))
 
+# --- Reskontra: partial payments, supplier credit notes and kundförluster -----------------
+
+CONFIRMED_LOSS = 6351  # Konstaterade förluster på kundfordringar
+DOUBTFUL_LOSS = 6352  # Befarade förluster på kundfordringar
+RECEIVABLE_WRITE_DOWN = 1519  # Nedskrivning av kundfordringar
+INVOICE_TOTAL = RangeSpec(min=1_000_000, max=8_000_000, steg=10_000)
+PAID_SHARE = (25, 40, 50, 60, 75)
+
+
+def _partial(p: Mapping[str, Any]) -> tuple[Money, Money]:
+    """Invoice total and the part paid, a whole number of kronor below the total."""
+    invoice = _amount(p, "faktura_ore")
+    share = _choice(p, "andel", {s: s for s in PAID_SHARE})
+    paid = Money(invoice.ore * share // 100 // 100 * 100)
+    return invoice, paid
+
+
+@recipe("delbetalning_kund", faktura_ore=INVOICE_TOTAL, andel=PAID_SHARE)
+def customer_part_payment(ctx: RecipeContext, on_date: dt.date,
+                          p: Mapping[str, Any]) -> RecipeResult:
+    """Delbetalning från kund: debet 1930, kredit 1510 with what was paid; the rest stays
+    open in the kundreskontra."""
+    invoice, paid = _partial(p)
+    figures = {"faktura": invoice, "betalt": paid, "kvar": invoice - paid}
+    step = CalcStep("kvar", "faktura", invoice, Operation.MINUS, paid, invoice - paid, "betalt")
+    voucher = _voucher(on_date, "Delbetalning från kund", (BANK, D, paid), (CUSTOMERS, K, paid))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+@recipe("delbetalning_leverantor", faktura_ore=INVOICE_TOTAL, andel=PAID_SHARE)
+def supplier_part_payment(ctx: RecipeContext, on_date: dt.date,
+                          p: Mapping[str, Any]) -> RecipeResult:
+    """Delbetalning till leverantör: debet 2440, kredit 1930 with what was paid."""
+    invoice, paid = _partial(p)
+    figures = {"faktura": invoice, "betalt": paid, "kvar": invoice - paid}
+    step = CalcStep("kvar", "faktura", invoice, Operation.MINUS, paid, invoice - paid, "betalt")
+    voucher = _voucher(on_date, "Delbetalning till leverantör", (SUPPLIERS, D, paid),
+                       (BANK, K, paid))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+SUPPLIER_CREDITS: Mapping[str, tuple[int, str]] = MappingProxyType({
+    "handelsvaror": (GOODS_PURCHASES, "Returnerade handelsvaror"),
+    "kontorsmateriel": (OFFICE_SUPPLIES, "Felaktigt levererat kontorsmateriel"),
+})
+
+
+@recipe("kreditfaktura_leverantor", netto_ore=RangeSpec(min=100_000, max=1_500_000, steg=5_000),
+        avser=tuple(SUPPLIER_CREDITS))
+def supplier_credit_note(ctx: RecipeContext, on_date: dt.date,
+                         p: Mapping[str, Any]) -> RecipeResult:
+    """Kreditfaktura från leverantör: the purchase reversed, debet 2440 with the total, kredit
+    the cost account with the netto and 2641 with the moms."""
+    account, description = _choice(p, "avser", SUPPLIER_CREDITS)
+    amounts = ctx.vat.add(_amount(p, "netto_ore"), VAT_25, on_date)
+    rate = ctx.vat.rate_for(VAT_25, on_date)
+    figures: dict[str, Money | int | str] = {
+        "netto": amounts.net, "moms": amounts.vat, "brutto": amounts.gross,
+        "momssats": int(rate), "beskrivning": description}
+    voucher = _voucher(on_date, "Kreditfaktura från leverantör", (SUPPLIERS, D, amounts.gross),
+                       (account, K, amounts.net), (INPUT_VAT, K, amounts.vat))
+    alternatives = _alternatives({OFFICE_SUPPLIES: {5460}}) if account == OFFICE_SUPPLIES \
+        else MappingProxyType({})
+    return RecipeResult(MappingProxyType(figures), voucher, alternatives,
+                        _steps((_vat_step(amounts, rate),)))
+
+
+@recipe("konstaterad_kundforlust", netto_ore=RangeSpec(min=200_000, max=3_000_000, steg=10_000))
+def confirmed_bad_debt(ctx: RecipeContext, on_date: dt.date,
+                       p: Mapping[str, Any]) -> RecipeResult:
+    """Konstaterad kundförlust on an invoice at 25 procent moms: the receivable leaves 1510,
+    the utgående moms is reduced (mervärdesskattelagen 7 kap. 43 § and 8 kap. 16 §) and the
+    rest is the loss on 6351."""
+    amounts = ctx.vat.add(_amount(p, "netto_ore"), VAT_25, on_date)
+    rate = ctx.vat.rate_for(VAT_25, on_date)
+    figures: dict[str, Money | int | str] = {
+        "netto": amounts.net, "moms": amounts.vat, "brutto": amounts.gross,
+        "momssats": int(rate)}
+    moms_step = CalcStep("moms", "brutto", amounts.gross, Operation.VAT_IN_GROSS, rate,
+                         amounts.vat)
+    net_step = CalcStep("netto", "brutto", amounts.gross, Operation.MINUS, amounts.vat,
+                        amounts.net, "moms")
+    voucher = _voucher(on_date, "Konstaterad kundförlust", (CONFIRMED_LOSS, D, amounts.net),
+                       (OUTPUT_VAT_25, D, amounts.vat), (CUSTOMERS, K, amounts.gross))
+    return RecipeResult(MappingProxyType(figures), voucher,
+                        steps=_steps((moms_step,), (moms_step, net_step)))
+
+
+@recipe("befarad_kundforlust", netto_ore=RangeSpec(min=200_000, max=3_000_000, steg=10_000))
+def doubtful_debt(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """Befarad kundförlust at the bokslut: the receivable is written down on 1519 with the
+    amount without moms, against 6352. The moms is not reduced until the loss is konstaterad,
+    and then it comes back from Skatteverket, so what the company stands to lose is the
+    netto (K2 punkt 13.4, mervärdesskattelagen 8 kap. 16 §)."""
+    amounts = ctx.vat.add(_amount(p, "netto_ore"), VAT_25, on_date)
+    rate = ctx.vat.rate_for(VAT_25, on_date)
+    figures: dict[str, Money | int | str] = {
+        "netto": amounts.net, "moms": amounts.vat, "brutto": amounts.gross,
+        "momssats": int(rate)}
+    moms_step = CalcStep("moms", "brutto", amounts.gross, Operation.VAT_IN_GROSS, rate,
+                         amounts.vat)
+    net_step = CalcStep("netto", "brutto", amounts.gross, Operation.MINUS, amounts.vat,
+                        amounts.net, "moms")
+    voucher = _voucher(on_date, "Befarad kundförlust", (DOUBTFUL_LOSS, D, amounts.net),
+                       (RECEIVABLE_WRITE_DOWN, K, amounts.net))
+    return RecipeResult(MappingProxyType(figures), voucher,
+                        steps=_steps((moms_step,), (moms_step, net_step)))
+

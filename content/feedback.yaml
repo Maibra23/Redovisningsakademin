@@ -159,3 +159,6 @@ berakningssteg:
   ej_avdragsgill_moms: "moms som inte får dras av"
   balanserat_resultat: "balanserat resultat"
   fritt_eget_kapital: "fritt eget kapital"
+  faktura: "fakturans belopp"
+  betalt: "betalt belopp"
+  kvar: "kvar att betala"

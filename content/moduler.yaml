@@ -30,3 +30,7 @@ moduler:
     titel: "Bolagsskatt och inkomstdeklaration"
     beskrivning: "Skattemässiga justeringar, periodiseringsfond, bolagsskatt och Inkomstdeklaration 2."
     status: utkast
+  - id: m10
+    titel: "Kund- och leverantörsreskontra"
+    beskrivning: "Obetalda fakturor per kund och leverantör, delbetalningar, kreditfakturor, påminnelser, kundförluster och avstämning mot huvudboken."
+    status: utkast

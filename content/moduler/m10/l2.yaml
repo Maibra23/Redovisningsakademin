@@ -1,0 +1,124 @@
+id: m10.l2
+modul: m10
+titel: "Leverantörsreskontra och avstämning"
+status: utkast
+kompetenser: [I2]
+vad: >-
+  Leverantörsreskontran (purchase ledger) visar varje obetald leverantörsfaktura med
+  leverantör, fakturadatum, förfallodag och belopp. En betalning eller en kreditfaktura
+  från leverantören minskar fakturans belopp. Summan av reskontran ska vara lika med
+  saldot på 2440 Leverantörsskulder.
+varfor: >-
+  Reskontran visar vad företaget är skyldigt och när det ska betalas, så att fakturor
+  betalas i tid och inte två gånger. En skillnad mot 2440 betyder att en bokning inte
+  följer underlaget, till exempel en betalning på fel konto eller med fel belopp.
+hur: >-
+  En delbetalning bokförs med det betalda beloppet i debet på 2440 och i kredit på 1930.
+  En kreditfaktura från leverantören vänder inköpet: totalbeloppet i debet på 2440,
+  beloppet utan moms i kredit på kostnadskontot och momsen i kredit på 2641. Vid
+  avstämningen jämför du reskontrans summa med saldot på 2440 och letar upp varje
+  skillnad.
+nar: >-
+  Stäm av leverantörsreskontran mot 2440 varje månad och vid bokslutet. Mellan företag har
+  en borgenär som har rätt till dröjsmålsränta också rätt till 450 kronor i
+  förseningsersättning, så sena betalningar kostar.
+regler: [bfl.5.1, ml.13.6, rantelag.6, inkasso.4]
+forenkling: >-
+  Fakturorna har 25 procent moms och betalas i svenska kronor. Kreditfakturan gäller en
+  faktura som ännu inte är betald.
+sammanfattning:
+  - "Leverantörsreskontran visar varje obetald leverantörsfaktura och ska stämma med 2440."
+  - "En kreditfaktura från en leverantör vänder inköpet, också den ingående momsen."
+  - "En skillnad mellan reskontran och huvudboken visar en bokning som inte följer underlaget."
+exempel:
+  text: >-
+    Leverantören krediterar varor som företaget har returnerat. Fakturan är bokförd men
+    inte betald, så skulden minskar med kreditfakturans belopp.
+  recept: kreditfaktura_leverantor
+  datum: 2026-09-14
+  parametrar: {netto_ore: 400000, avser: handelsvaror}
+  motivering:
+    2440: "Företaget är skyldigt leverantören mindre. Skulden minskar i debet med hela kreditfakturans belopp."
+    4010: "Inköpet av handelsvaror blir mindre. Kostnaden minskar i kredit."
+    2641: "Den ingående momsen som drogs av på inköpet ska tillbaka. Den minskar i kredit."
+ovningar:
+  - id: m10.l2.e1
+    typ: kontering
+    kompetens: I2
+    niva: grund
+    uppgift: "Bokför delbetalningen till leverantören."
+    recept: delbetalning_leverantor
+    regel: bfl.5.1
+    tips: "Skulden minskar bara med det som har betalats."
+  - id: m10.l2.e2
+    typ: berakning
+    kompetens: I2
+    niva: grund
+    uppgift: "Beräkna hur mycket som står kvar att betala på fakturan."
+    recept: delbetalning_leverantor
+    svar: kvar
+    regel: bfl.5.1
+    tips: "Fakturans belopp minus det som har betalats."
+  - id: m10.l2.e3
+    typ: kontering
+    kompetens: I2
+    niva: medel
+    uppgift: "Bokför kreditfakturan från leverantören."
+    recept: kreditfaktura_leverantor
+    regel: ml.13.6
+    tips: "Gör tvärtom mot när fakturan bokfördes: skulden minskar, kostnaden och den ingående momsen minskar."
+  - id: m10.l2.e4
+    typ: berakning
+    kompetens: I2
+    niva: medel
+    uppgift: "Beräkna hur mycket den ingående momsen minskar med kreditfakturan."
+    recept: kreditfaktura_leverantor
+    svar: moms
+    regel: ml.13.6
+    tips: "Momsen är 25 procent av beloppet utan moms."
+  - id: m10.l2.e5
+    typ: resonemang
+    kompetens: I2
+    niva: medel
+    fraga: "Leverantörsreskontran visar 45 625 kronor och 2440 visar 3 125 kronor mer. Vad är den troliga orsaken?"
+    alternativ:
+      - "En bokning på 2440 följer inte underlaget, till exempel en betalning som har bokförts på fel konto"
+      - "Reskontran räknar fel och ska rättas efter huvudboken"
+      - "Skillnaden är moms, som aldrig finns i reskontran"
+    ratt: 0
+    forklaringar:
+      1: "Reskontran bygger på underlagen. När huvudboken skiljer sig är det bokföringen som ska kontrolleras mot underlagen."
+      2: "Reskontran visar fakturornas hela belopp med moms, så momsen ger ingen skillnad mot 2440."
+    regel: bfl.5.1
+    tips: "Jämför verifikationerna på 2440 med fakturorna och betalningarna i reskontran."
+  - id: m10.l2.e6
+    typ: klassificering
+    kompetens: I2
+    niva: medel
+    uppgift: "Ange hur händelsen påverkar leverantörsreskontran."
+    kategorier: ["Ökar det som är obetalt", "Minskar det som är obetalt", "Påverkar inte reskontran"]
+    poster:
+      - {text: "En ny leverantörsfaktura bokförs", kategori: "Ökar det som är obetalt"}
+      - {text: "En delbetalning till leverantören", kategori: "Minskar det som är obetalt"}
+      - {text: "En kreditfaktura från leverantören", kategori: "Minskar det som är obetalt"}
+      - {text: "Ett kortköp som betalas direkt från företagskontot", kategori: "Påverkar inte reskontran"}
+    regel: bfl.5.1
+    tips: "Bara det som blir en leverantörsskuld hamnar i reskontran."
+kontroll:
+  - id: m10.l2.k1
+    typ: kontering
+    kompetens: I2
+    niva: medel
+    uppgift: "Bokför kreditfakturan från leverantören."
+    recept: kreditfaktura_leverantor
+    regel: ml.13.6
+    tips: "Tre rader: skulden, kostnaden och den ingående momsen."
+  - id: m10.l2.k2
+    typ: berakning
+    kompetens: I2
+    niva: grund
+    uppgift: "Beräkna hur mycket som står kvar att betala på fakturan."
+    recept: delbetalning_leverantor
+    svar: kvar
+    regel: bfl.5.1
+    tips: "Fakturans belopp minus delbetalningen."
