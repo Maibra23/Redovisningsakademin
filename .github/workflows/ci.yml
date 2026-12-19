@@ -27,3 +27,9 @@ jobs:
 
       - name: Content
         run: python scripts/validate_content.py
+
+      - name: Simulator month
+        run: python scripts/simulate_month.py --manad 2026-02
+
+      - name: Bokslut
+        run: python scripts/simulate_year_end.py

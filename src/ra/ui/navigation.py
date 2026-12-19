@@ -13,9 +13,11 @@ from html import escape
 
 import streamlit as st
 
+from ra.services import bokslut as bokslut_service
 from ra.services import report
 from ra.ui.i18n import t
 from ra.ui.pages import (
+    bokslut,
     installningar,
     kompetensprofil,
     konteringsguide,
@@ -63,8 +65,18 @@ RENDERS: dict[str, Render] = {
     "simulator": simulator.render, "regelbibliotek": regelbibliotek.render,
     "kontoplan": kontoplan.render, "ordlista": ordlista.render,
     "kompetensprofil": kompetensprofil.render, "prestationer": prestationer.render,
-    "installningar": installningar.render,
+    "installningar": installningar.render, "bokslut": bokslut.render,
 }
+# Shown after the simulator only while the bokslut workspace is available (status utkast
+# until it is reviewed, so only when drafts are shown).
+YEAR_END_ENTRY = (PRACTICE, "bokslut", "Bokslut och årsredovisning")
+
+
+def _menu() -> tuple[tuple[str, str, str], ...]:
+    if not bokslut_service.available():
+        return MENU
+    at = next(i for i, (_, path, _) in enumerate(MENU) if path == "simulator") + 1
+    return (*MENU[:at], YEAR_END_ENTRY, *MENU[at:])
 
 
 def build_pages() -> dict[str, tuple[str, st.Page, Render]]:
@@ -76,7 +88,7 @@ def build_pages() -> dict[str, tuple[str, st.Page, Render]]:
                                                           pages["regelbibliotek"][1]),
         "placeringstest": lambda: placeringstest.render(pages["lektioner"][1]),
     }
-    for group, path, title in MENU:
+    for group, path, title in _menu():
         render = linked.get(path) or RENDERS[path]
         pages[path] = (group, st.Page(render, title=t(title), url_path=path), render)
     home = partial(oversikt.render, {path: entry[1] for path, entry in pages.items()})

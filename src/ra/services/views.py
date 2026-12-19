@@ -849,3 +849,125 @@ def feedback_view(chart: Chart, feedback: Feedback,
         calc_steps=calc_steps,
         account_mix=account_mix,
     )
+
+
+# --- Bokslut, årsredovisning and Inkomstdeklaration 2 ------------------------------------
+
+@dataclass(frozen=True)
+class BokslutTaskView:
+    """One bokslutspost: its status (last, ny, ratt or fel), the underlag once it is open
+    and the verifikationer booked for it."""
+
+    task_id: str
+    title: str
+    date: str
+    status: str
+    skill_name: str
+    tip: str
+    document: DocumentView | None
+    booked: tuple[VoucherView, ...]
+
+
+@dataclass(frozen=True)
+class OutsideRowView:
+    """A balance account against its underlag outside the books."""
+
+    account: int
+    name: str
+    text: str
+    document_amount: str
+    book_amount: str
+    difference: str
+    agrees: bool
+
+
+@dataclass(frozen=True)
+class BokslutOverviewView:
+    company: str
+    period: str
+    tasks: tuple[BokslutTaskView, ...]
+    done: int
+    total: int
+    next_task_id: str | None
+    outside: tuple[OutsideRowView, ...]
+    trial_balance: TrialBalanceView
+
+
+@dataclass(frozen=True)
+class AnnualReportLineView:
+    code: str
+    label: str
+    this_year: str
+    last_year: str
+
+
+@dataclass(frozen=True)
+class CheckView:
+    check_id: str
+    passed: bool
+
+
+@dataclass(frozen=True)
+class AnnualReportView:
+    """The årsredovisning in hela kronor, from the learner's books and inputs."""
+
+    company: str
+    orgnr: str
+    period: str
+    year: int
+    activity: str
+    events: str
+    multi_year: tuple[tuple[str, str, str, str], ...]
+    equity_changes: tuple[tuple[str, str, str, str], ...]
+    free_equity: str
+    retained: str
+    net_result: str
+    dividend: str
+    carried_forward: str
+    carried_value: int | None
+    income: tuple[AnnualReportLineView, ...]
+    operating_result: str
+    result_after_financial: str
+    result_before_tax: str
+    assets: tuple[AnnualReportLineView, ...]
+    equity_and_liabilities: tuple[AnnualReportLineView, ...]
+    total_assets: str
+    total_equity_and_liabilities: str
+    last_total: str
+    principles: str
+    average_employees: int | None
+    equipment: tuple[tuple[str, str], ...]
+    board: tuple[tuple[str, str], ...]
+    signers: tuple[str, ...]
+    signature_date: str
+    checks: tuple[CheckView, ...]
+
+
+@dataclass(frozen=True)
+class Ink2FieldView:
+    """One field of Inkomstdeklaration 2: from the books (amount), or as the learner filled
+    it in (entered) with whether it agrees with the books (ok)."""
+
+    number: str
+    code: int
+    text: str
+    amount: str | None
+    entered: int | None
+    ok: bool | None
+
+
+@dataclass(frozen=True)
+class Ink2View:
+    version: str
+    statement: tuple[Ink2FieldView, ...]
+    adjustments: tuple[Ink2FieldView, ...]
+    checked: bool
+    all_right: bool
+
+
+@dataclass(frozen=True)
+class OpeningRowView:
+    number: int
+    name: str
+    debet: str
+    kredit: str

@@ -1082,4 +1082,186 @@ EN: dict[str, str] = {
     # Level name gated by the role target for bokslut, årsredovisning and skatt
     "Redovisningsekonom":
         "Redovisningsekonom (accountant)",
+    # Bokslut workspace: årsredovisning and INK2
+    "Aktiekapital":
+        "Share capital (aktiekapital)",
+    "Avstämning":
+        "Reconciliation",
+    "Balanseras i ny räkning":
+        "Carried forward",
+    "Balanseras i ny räkning, i hela kronor":
+        "Carried forward, in whole kronor",
+    "Balanserat resultat":
+        "Retained earnings (balanserat resultat)",
+    "Balanskontonas utgående balanser blir ingående balanser för 2027. Resultatkontona börjar om "
+    "från noll. Årets resultat står på 2099 tills årsstämman har beslutat om det.":
+        "The closing balances of the balance sheet accounts become the opening balances for 2027."
+        " The result accounts start again from zero. The year's result stays on 2099 until the "
+        "annual general meeting has decided on it.",
+    "Belopp i hela kronor":
+        "Amounts in whole kronor",
+    "Bokför det som behövs för att verifikationerna tillsammans ska bli rätt. Den första "
+    "verifikationen står kvar.":
+        "Book what is needed for the verifikationer together to be right. The first verifikation "
+        "stays.",
+    "Bokför posterna före den här först. Beloppen räknas fram ur din bokföring.":
+        "Book the entries before this one first. The amounts are worked out from your books.",
+    "Bokför rättelse":
+        "Book the correction",
+    "Bokslut och årsredovisning":
+        "Year-end closing and annual report",
+    "Bokslutspost":
+        "Year-end entry",
+    "Bokslutsposter":
+        "Year-end entries",
+    "Börja om bokslutet":
+        "Start the year-end closing again",
+    "Börja om bokslutet?":
+        "Start the year-end closing again?",
+    "Din verifikation":
+        "Your verifikation",
+    "Dina verifikationer och uppgifter i bokslutet lämnas och du börjar om från råbalansen.":
+        "Your verifikationer and entries in the year-end closing are left behind and you start "
+        "again from the trial balance.",
+    "Ditt belopp":
+        "Your amount",
+    "Enligt bokföringen":
+        "According to the books",
+    "Enligt underlaget":
+        "According to the document",
+    "Flerårsöversikt":
+        "Multi-year overview (flerårsöversikt)",
+    "Fyll i det som årsredovisningen behöver utöver bokföringen.":
+        "Fill in what the annual report needs beyond the books.",
+    "Fyll i själv":
+        "Fill in yourself",
+    "Fältnummer och fälttexter från Skatteverkets {0}. Beloppen i hela kronor.":
+        "Field numbers and field texts from Skatteverket's {0}. Amounts in whole kronor.",
+    "Förslag till resultatdisposition":
+        "Proposed appropriation of profits",
+    "Förvaltningsberättelse":
+        "Directors' report (förvaltningsberättelse)",
+    "Förändringar i eget kapital":
+        "Changes in equity",
+    "Gör bokslutet för Nordvik Kontorsmiljö AB 2026, från råbalansen till årsredovisningen och "
+    "deklarationen.":
+        "Do the year-end closing for Nordvik Kontorsmiljö AB 2026, from the trial balance to the "
+        "annual report and the tax return.",
+    "INK2R Räkenskapsschema":
+        "INK2R Accounts schedule",
+    "INK2S Skattemässiga justeringar":
+        "INK2S Tax adjustments",
+    "Ifyllt från din bokföring":
+        "Filled in from your books",
+    "Inga valda ännu":
+        "None chosen yet",
+    "Inte ifyllt":
+        "Not filled in",
+    "Kontroller":
+        "Checks",
+    "Kontrollera deklarationen":
+        "Check the tax return",
+    "Kronor":
+        "Kronor",
+    "Medelantalet anställda":
+        "Average number of employees",
+    "Nettoomsättning":
+        "Net sales (nettoomsättning)",
+    "Not 1 Redovisningsprinciper":
+        "Note 1 Accounting principles",
+    "Not 2 Medelantalet anställda":
+        "Note 2 Average number of employees",
+    "Not 3 Inventarier, verktyg och installationer":
+        "Note 3 Equipment (inventarier)",
+    "Noter":
+        "Notes",
+    "Nästa år":
+        "Next year",
+    "Nästa års ingående balanser visas när årets resultat är bokfört.":
+        "Next year's opening balances are shown when the year's result is booked.",
+    "Org.nr":
+        "Org. no.",
+    "Resultat före skatt":
+        "Result before tax",
+    "Räkenskapsåret":
+        "Financial year",
+    "Råbalans som den är bokförd nu":
+        "Trial balance as booked now",
+    "Skatt och INK2":
+        "Tax and INK2",
+    "Soliditet":
+        "Equity ratio (soliditet)",
+    "Spara uppgifterna":
+        "Save the information",
+    "Styrelsen föreslår en utdelning på {0} kronor.":
+        "The board proposes a dividend of {0} kronor.",
+    "Stäm av balanskontona mot underlagen utanför bokföringen. En skillnad visar en bokslutspost "
+    "som saknas.":
+        "Reconcile the balance sheet accounts against the documents outside the books. A "
+        "difference shows a year-end entry that is missing.",
+    "Stämmer":
+        "Agrees",
+    "Stämmer inte":
+        "Does not agree",
+    "Summa fritt eget kapital":
+        "Total free equity",
+    "Sundsvall":
+        "Sundsvall",
+    "Underskrifter":
+        "Signatures",
+    "Utdelning till aktieägarna":
+        "Dividend to the shareholders",
+    "Utkast: bokslutet och dess regler är inte granskade av en kvalificerad redovisningskonsult.":
+        "Draft: the year-end closing and its rules have not been reviewed by a qualified "
+        "accounting consultant.",
+    "Verifikationen balanserar inte: summa debet {0} och summa kredit {1} skiljer sig med {2}. "
+    "Ingenting har bokförts.":
+        "The verifikation does not balance: total debet {0} and total kredit {1} differ by {2}. "
+        "Nothing has been booked.",
+    "Vilka ska skriva under årsredovisningen?":
+        "Who must sign the annual report?",
+    "Välj bokslutspost":
+        "Choose a year-end entry",
+    "Väsentliga händelser under räkenskapsåret":
+        "Events of material importance during the financial year",
+    "{0} av {1} rätt bokförda":
+        "{0} of {1} booked correctly",
+    "{0} av {1} stämmer":
+        "{0} of {1} agree",
+    "Årets resultat":
+        "The year's result (årets resultat)",
+    "Årsredovisning":
+        "Annual report",
+    "Årsredovisning för":
+        "Annual report for",
+    "Överskottet i 4.15 flyttas till punkt 1.1 på huvudblanketten.":
+        "The surplus in 4.15 moves to item 1.1 of the main form.",
+    "Låst":
+        "Locked",
+    "Att bokföra":
+        "To book",
+    "Rätt":
+        "Right",
+    "Behöver rättas":
+        "Needs a correction",
+    "Alla bokslutsposter är bokförda.":
+        "Every year-end entry is booked.",
+    "Balansräkningen balanserar: summa tillgångar är lika med summa eget kapital och skulder.":
+        "The balance sheet balances: total assets equal total equity and liabilities.",
+    "Resultatkontona är avslutade mot 2099 Årets resultat.":
+        "The result accounts are closed against 2099 Årets resultat.",
+    "Årets resultat är samma belopp i resultaträkningen och balansräkningen.":
+        "The year's result is the same amount in the income statement and the balance sheet.",
+    "Jämförelsetalen är förra årets fastställda belopp och balanserar.":
+        "The comparative figures are last year's adopted amounts and they balance.",
+    "Noten om inventarier stämmer med balansräkningen.":
+        "The note on equipment agrees with the balance sheet.",
+    "Medelantalet anställda är rätt angivet i noterna.":
+        "The average number of employees is given correctly in the notes.",
+    "Alla styrelseledamöter och den verkställande direktören skriver under.":
+        "Every board member and the managing director sign.",
+    "Resultatdispositionen fördelar summan av fritt eget kapital.":
+        "The appropriation of profits distributes the total of free equity.",
+    "De skattemässiga justeringarna i INK2S stämmer med bokföringen.":
+        "The tax adjustments in INK2S agree with the books.",
 }
