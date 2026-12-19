@@ -2,6 +2,26 @@
 
 Notable changes, newest first, grouped by day and task.
 
+## Unreleased (version 2.0, phase 1, status utkast)
+
+Everything in this section has status utkast and is shown only with `RA_SHOW_DRAFTS=1` until a qualified accountant has reviewed it. A published app is unchanged except where "Published" says so.
+
+### Bokslut, årsredovisning enligt K2 and bolagsskatt (18 and 19 December 2026)
+
+Added
+* Engine: `core/closing.py` (årets resultat from 8999 to 2099, next year's ingående balanser, the stämma's disposition with utdelning on 2898), `core/tax.py` (överskott, beskattningsbar inkomst rounded down to tiotal kronor, bolagsskatt, largest avsättning till periodiseringsfond, schablonintäkt) and `core/ink2.py` (INK2R and INK2S from the books, fields from `content/ink2.yaml`). The report engine has the lines a bokslut needs, hidden while zero, a `year_to_date` resultaträkning and leaves 8999 out of the resultaträkning. Engine changes approved by the owner in the plan of 18 December 2026; existing reports and both simulator months give the same results as before.
+* Dated parameters: bolagsskatt 20,6 procent, periodiseringsfond 25 procent, statslåneräntan 2,55 procent for beskattningsår ending in 2026 and its floor 0,5 procent, each with its source.
+* Eleven recipes for the bokslut and the skatt, each with a test of hand calculated figures, and two calculation operations (an amount times a number, rounding down to tiotal kronor).
+* Sixteen rule entries from inkomstskattelagen, årsredovisningslagen, aktiebolagslagen, K2 and Skatteverket, each checked against the primary source (`docs/METHODOLOGY.md` section 5).
+* Modules M7 Bokslut, M8 Årsredovisning enligt K2 and M9 Bolagsskatt och inkomstdeklaration: eight lessons in Swedish and English, 61 exercises (each lesson with at least three, one of them a beräkning), three module exams, skills F1 to H3 and the role target Redovisningsekonom (K2), which needs all 27 skills at Kompetent. Modules, skills and role targets can now have status utkast.
+* The bokslut workspace (Praktik, Bokslut och årsredovisning): avstämning against the underlag outside the books, ten bokslutsposter with rättelser and keys from the learner's own books, the årsredovisning with förvaltningsberättelse, resultaträkning, balansräkning, noter and underskrifter from the learner's books with ten checks, INK2R and INK2S, and next year's ingående balanser. Hand calculated in `docs/METHODOLOGY.md` section 4.5.
+* `scripts/simulate_year_end.py`, run in CI together with `simulate_month.py --manad 2026-02`; `tests/test_bokslut.py`; the smoke test covers the new page; the content validator checks the bokslut scenario and that its jämförelsetal are the simulator's ingående balanser.
+* The nivå Redovisningsekonom, after Avancerad nivå, reached only with the role target of the same name and hidden while that role target is a draft.
+* A roadmap for phases 2 and 3 with status, dependencies and acceptance criteria (`docs/METHODOLOGY.md` section 2.10).
+
+Published
+* Twelve BAS accounts for the bokslut (2126, 2512, 2518, 2898, 3973, 4960, 6072, 7973, 8314, 8423, 8811, 8999), checked against BAS 2026 v 1.1, with their texts, appear on the Kontoplan page, which is not hidden with the drafts. The kind Obeskattad reserv is new on that page.
+
 ## Unreleased (version 1.1)
 
 ### Levels and the notice on qualifications (18 December 2026)
