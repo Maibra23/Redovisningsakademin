@@ -3,6 +3,7 @@ by age, semesterlön, sjuklön, särskild löneskatt and kostförmån. Every exp
 calculated by hand in the comments."""
 
 import datetime as dt
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
@@ -33,9 +34,25 @@ def test_employer_fee_by_age(params: ParameterTable) -> None:
     assert rules.employer_fee(gross, 1958, JUNE, params) == Money(306_300)
     # Born 1959 turns 67 during 2026: full avgift.
     assert rules.employer_fee(gross, 1959, JUNE, params) == Money(942_600)
+    # Lag (2026:100): turned 18 but not 23 at the start of the year. In 2027 that is born
+    # 2004 to 2008: born 2008 gets the reduced avgift, born 2003 (turned 23 in 2026) the full.
+    january_2027 = dt.date(2027, 1, 25)
+    assert rules.employer_fee(gross, 2008, january_2027, params) == Money(677_350)
+    assert rules.employer_fee(gross, 2003, january_2027, params) == Money(942_600)
+    # After 30 September 2027 the law has ended: full avgift.
+    assert rules.employer_fee(gross, 2008, dt.date(2027, 10, 25), params) == Money(942_600)
     # Born 1937 or earlier: no avgift in 2026.
     assert rules.employer_fee(gross, 1937, JUNE, params) == Money(0)
     assert rules.employer_fee(gross, 1938, JUNE, params) == Money(306_300)
+
+
+def test_youth_rate_follows_the_law(params: ParameterTable) -> None:
+    # Lag (2026:100) 2 §: the whole ålderspensionsavgift and half of the other avgifter,
+    # cut to two decimals: 10,21 + (31,42 - 10,21) / 2 = 20,815, so 20,81.
+    full = params.value_for(rules.FULL_FEE, JUNE)
+    pension = params.value_for(rules.PENSION_FEE, JUNE)
+    exact = pension + (full - pension) / 2
+    assert int(exact * 100) / Fraction(100) == params.value_for(rules.YOUTH_FEE, JUNE)
 
 
 def test_semesterlon(params: ParameterTable) -> None:

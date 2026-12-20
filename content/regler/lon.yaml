@@ -83,16 +83,17 @@ regler:
     status: utkast
   - id: skv.arbetsgivaravgifter.2026
     namn: "Skatteverket"
-    lagrum: "Belopp och procent 2026, arbetsgivaravgift"
+    lagrum: "Belopp och procent 2026, arbetsgivaravgift; lag (2026:100) 2 §"
     normtyp: myndighetsinformation
     titel: "Arbetsgivaravgifter 2026 efter födelseår"
     forklaring: >-
       För den som är född 1959 till 2002 är arbetsgivaravgiften 31,42 procent. För den som
       är född 1938 till 1958 betalas bara ålderspensionsavgiften, 10,21 procent, och för
       den som är född 1937 eller tidigare betalas ingen avgift. Från 1 april 2026 till 30
-      september 2027 är avgiften tillfälligt sänkt för unga mellan 19 och 23 år, under
-      2026 de som är födda 2003 till 2007: 20,81 procent på ersättning upp till 25 000
-      kronor i månaden och 31,42 procent på det som överstiger.
+      september 2027 är avgiften tillfälligt sänkt enligt lag (2026:100) för den som vid
+      årets ingång har fyllt 18 men inte 23 år, under 2026 de som är födda 2003 till 2007
+      och under 2027 de som är födda 2004 till 2008: 20,81 procent på ersättning upp till
+      25 000 kronor i månaden och 31,42 procent på det som överstiger.
     exempel: >-
       En anställd född 2005 får 30 000 kronor i juni 2026. Avgiften är 25 000 × 20,81 % +
       5 000 × 31,42 % = 6 773,50 kronor.
@@ -100,7 +101,7 @@ regler:
       Den sänkta avgiften gäller ersättning som betalas ut under perioden, så det är
       utbetalningsdagen som avgör.
     kalla: "https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html"
-    kontrollerad: 2026-12-19
+    kontrollerad: 2026-12-20
     status: utkast
   - id: skv.kostforman.2026
     namn: "Skatteverket"

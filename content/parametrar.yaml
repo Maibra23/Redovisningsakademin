@@ -48,35 +48,35 @@ parameters:
   - key: arbetsgivaravgift_ungdom
     value: "20.81"
     unit: procent
-    # Tillfälligt nedsatt avgift for 19 to 23 year olds, on ersättning up to the monthly ceiling, paid 1 April 2026 to 30 September 2027.
+    # Lag (2026:100) 2 §: the whole ålderspensionsavgift (10,21) and half of the other avgifter (21,21 / 2), cut to two decimals: 20,81. On ersättning paid 1 April 2026 to 30 September 2027.
     valid_from: 2026-04-01
     valid_to: 2027-09-30
-    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
-    checked_on: 2026-12-19
+    source: https://data.riksdagen.se/dokument/sfs-2026-100.text (2 § and övergångsbestämmelser); https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-20
   - key: arbetsgivaravgift_ungdom_tak
     value: "25000"
     unit: kronor per kalendermånad
-    # Above the ceiling the full avgift applies.
+    # Lag (2026:100) 2 § andra stycket: the reduction applies up to 25 000 kronor per kalendermånad; above it the full avgift.
     valid_from: 2026-04-01
     valid_to: 2027-09-30
-    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
-    checked_on: 2026-12-19
-  - key: ungdom_fodd_fran
-    value: "2003"
-    unit: födelseår
-    # Born 2003 to 2007 in 2026 (19 to 23 years old).
+    source: https://data.riksdagen.se/dokument/sfs-2026-100.text (2 §)
+    checked_on: 2026-12-20
+  - key: ungdom_alder_fran
+    value: "18"
+    unit: år
+    # Lag (2026:100) 2 §: those who at the start of the year have turned 18 but not 23; born 2003 to 2007 in 2026 (as Skatteverket's page says) and 2004 to 2008 in 2027.
     valid_from: 2026-04-01
-    valid_to: 2026-12-31
-    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
-    checked_on: 2026-12-19
-  - key: ungdom_fodd_till
-    value: "2007"
-    unit: födelseår
-    # Born 2003 to 2007 in 2026 (19 to 23 years old).
+    valid_to: 2027-09-30
+    source: https://data.riksdagen.se/dokument/sfs-2026-100.text (2 §)
+    checked_on: 2026-12-20
+  - key: ungdom_alder_till
+    value: "23"
+    unit: år
+    # Lag (2026:100) 2 §: not those who at the start of the year have turned 23.
     valid_from: 2026-04-01
-    valid_to: 2026-12-31
-    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
-    checked_on: 2026-12-19
+    valid_to: 2027-09-30
+    source: https://data.riksdagen.se/dokument/sfs-2026-100.text (2 §)
+    checked_on: 2026-12-20
   - key: alderspensionsavgift
     value: "10.21"
     unit: procent

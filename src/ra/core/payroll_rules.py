@@ -23,7 +23,8 @@ from ra.core.parameters import ParameterTable
 FULL_FEE = "arbetsgivaravgift_full"
 YOUTH_FEE = "arbetsgivaravgift_ungdom"
 YOUTH_CEILING = "arbetsgivaravgift_ungdom_tak"
-YOUTH_BORN_FROM, YOUTH_BORN_TO = "ungdom_fodd_fran", "ungdom_fodd_till"
+# Lag (2026:100): turned the first age but not the second at the start of the year.
+YOUTH_AGE_FROM, YOUTH_AGE_TO = "ungdom_alder_fran", "ungdom_alder_till"
 NO_FEE_BORN_TO = "ingen_avgift_fodd_till"
 PENSION_FEE = "alderspensionsavgift"
 PENSION_AGE = "alderspensionsavgift_alder"
@@ -55,18 +56,25 @@ def _active(params: ParameterTable, key: str, on_date: dt.date) -> Fraction | No
         return None
 
 
+def _turned_by_new_year(birth_year: int, age: Fraction, year: int) -> bool:
+    """Has turned ``age`` at the start of ``year``: the birthday fell in an earlier year."""
+    return birth_year + age < year
+
+
 def fee_group(birth_year: int, paid_on: dt.date, params: ParameterTable) -> str:
     """Which arbetsgivaravgift applies: ingen, ungdom, alderspension or full."""
+    year = paid_on.year
     no_fee_to = _active(params, NO_FEE_BORN_TO, paid_on)
     if no_fee_to is not None and birth_year <= no_fee_to:
         return "ingen"
-    born_from = _active(params, YOUTH_BORN_FROM, paid_on)
-    born_to = _active(params, YOUTH_BORN_TO, paid_on)
-    if born_from is not None and born_to is not None and born_from <= birth_year <= born_to:
+    youth_from = _active(params, YOUTH_AGE_FROM, paid_on)
+    youth_to = _active(params, YOUTH_AGE_TO, paid_on)
+    if (youth_from is not None and youth_to is not None
+            and _turned_by_new_year(birth_year, youth_from, year)
+            and not _turned_by_new_year(birth_year, youth_to, year)):
         return "ungdom"
     age = _active(params, PENSION_AGE, paid_on)
-    # Has turned the age at the start of the year: the birthday fell in an earlier year.
-    if age is not None and birth_year + age < paid_on.year:
+    if age is not None and _turned_by_new_year(birth_year, age, year):
         return "alderspension"
     return "full"
 
