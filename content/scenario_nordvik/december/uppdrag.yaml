@@ -6,7 +6,17 @@ uppdrag:
     grupp: "Löpande bokföring"
     titel: "Bokför decembers affärshändelser"
     beskrivning: "Bokför fakturor, kvitton och betalningar i den ordning dokumenten kommer in i inkorgen."
-    handelser: [d01, d02, d03, d04, d05, d06, d07, d08]
+    handelser: [d01, d02, d03, d04, d05, d08, d09, d12]
+  - id: du3
+    grupp: "Skattekontot"
+    titel: "Betala skatt och avgifter för november"
+    beskrivning: "Betala novembers skatteavdrag och arbetsgivaravgifter till skattekontot och bokför när Skatteverket drar beloppet."
+    handelser: [d06, d07]
+  - id: du4
+    grupp: "Månadens avslut"
+    titel: "Bokför lönerna med arbetsgivaravgifter"
+    beskrivning: "Bokför decemberlönerna för de tre anställda och arbetsgivaravgifterna på lönerna."
+    handelser: [d10, d11]
   - id: du2
     grupp: "Bankavstämning"
     titel: "Stäm av banken"

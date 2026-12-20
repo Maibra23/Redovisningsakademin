@@ -314,12 +314,21 @@ class Carry(_Model):
     fran_raabalans: YearEndStart | None = None
 
 
+class SalaryChange(_Model):
+    """An employee's new monthly bruttolön from a later month on."""
+
+    id: str = Field(min_length=1)
+    bruttolon_ore: int = Field(gt=0)
+
+
 class MonthFile(_Model):
-    """A later month: its first day, its status and what it takes from the month before."""
+    """A later month: its first day, its status, what it takes from the month before and
+    any salary changes since."""
 
     manad: dt.date
     status: Literal["utkast", "publicerad"]
     ingaende: Carry = Carry()
+    loner: tuple[SalaryChange, ...] = ()
 
     @model_validator(mode="after")
     def _first_of_month(self) -> "MonthFile":
@@ -528,9 +537,15 @@ def _load_later(folder: Path, previous: Scenario, ctx: RecipeContext) -> Scenari
         raise ScenarioError(errors)
     balances = (_year_end_balances(folder.parent.parent) if month.ingaende.fran_raabalans
                 else None)
+    raised = {c.id: c.bruttolon_ore for c in month.loner}
+    unknown = sorted(set(raised) - {e.id for e in previous.employees})
+    if unknown:
+        raise ScenarioError([f"{folder}: loner names unknown employees {unknown}"])
+    employees = tuple(e.model_copy(update={"bruttolon_ore": raised[e.id]}) if e.id in raised
+                      else e for e in previous.employees)
     scenario = Scenario(
         previous.company.model_copy(update={"manad": month.manad}), previous.parties,
-        previous.employees, None, calendar.handelser, statement,
+        employees, None, calendar.handelser, statement,
         MappingProxyType({**previous.templates, **{t.id: t for t in own_templates}}),
         missions.uppdrag, previous=previous, carry=month.ingaende, status=month.status,
         year_end_balances=balances)

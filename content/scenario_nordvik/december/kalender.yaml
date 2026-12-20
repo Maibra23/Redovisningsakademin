@@ -72,6 +72,28 @@ handelser:
 
   - id: d06
     datum: 2026-12-14
+    titel: "Betalning till skattekontot för novemberlönerna"
+    dokument: kontoutdrag
+    recept: insattning_skattekonto
+    parametrar: {belopp_ore: 6842200}
+    kompetens: L2
+    regel: skv.arbetsgivardeklaration
+    tips: "Pengarna går från företagskontot till skattekontot. Skulderna för skatteavdrag och arbetsgivaravgifter finns kvar tills Skatteverket drar beloppet."
+    text: "Banken har betalat avdragen skatt och arbetsgivaravgifter för november till skattekontot. Arbetsgivardeklarationen för november ska vara inlämnad och beloppet betalt senast den 14 december: den 12 december är en lördag, så sista dagen flyttas till närmaste vardag."
+
+  - id: d07
+    datum: 2026-12-14
+    titel: "Skatteverket drar skatt och avgifter för november"
+    dokument: internt_underlag
+    recept: dragning_arbetsgivardeklaration
+    parametrar: {skatteavdrag_ore: 3386000, arbetsgivaravgifter_ore: 3456200}
+    kompetens: L2
+    regel: skv.skattekonto
+    tips: "Skatteverket drar det som arbetsgivardeklarationen visar. Skulderna för skatteavdrag och arbetsgivaravgifter försvinner och skattekontot minskar lika mycket."
+    text: "Utdrag från skattekontot. Skatteverket har dragit avdragen skatt och arbetsgivaravgifter för november enligt arbetsgivardeklarationen."
+
+  - id: d08
+    datum: 2026-12-14
     titel: "Betalning av leverantörsfaktura från november"
     dokument: kontoutdrag
     motpart: l1
@@ -83,7 +105,7 @@ handelser:
     tips: "Fakturan bokfördes i november. Nu minskar skulden till leverantören och pengarna lämnar företagskontot."
     text: "Banken har betalat faktura {avser} till {motpart}. Fakturan bokfördes i november."
 
-  - id: d07
+  - id: d09
     datum: 2026-12-16
     titel: "Kundfaktura för ergonomiutbildning"
     dokument: kundfaktura
@@ -97,7 +119,27 @@ handelser:
     tips: "En utbildning i ergonomi är en tjänst med 25 procent moms. Bokför den som en vanlig kundfaktura."
     text: "Faktura {fakturanummer} från {bolag}, organisationsnummer {bolag_orgnr}, momsregistreringsnummer {bolag_momsnr}. Kund: {motpart}. Förfallodag {forfallodag}, {villkor} dagar netto."
 
-  - id: d08
+  - id: d10
+    datum: 2026-12-23
+    titel: "Lönespecifikationer för december"
+    dokument: lonespecifikation
+    recept: lon_manad
+    kompetens: L1
+    regel: skv.arbetsgivardeklaration
+    tips: "Bruttolönen är kostnaden. Skatteavdraget är en skuld till Skatteverket och nettolönen lämnar företagskontot."
+    text: "Lönen för december betalas ut den 23 december, före julhelgen. Nettolönen dras från företagskontot."
+
+  - id: d11
+    datum: 2026-12-23
+    titel: "Arbetsgivaravgifter för december"
+    dokument: internt_underlag
+    recept: arbetsgivaravgifter_manad
+    kompetens: L2
+    regel: skv.arbetsgivardeklaration
+    tips: "Arbetsgivaravgifterna är en kostnad för företaget och en skuld tills de betalas till skattekontot i januari."
+    text: "Arbetsgivaravgifterna är {avgiftssats} procent av månadens sammanlagda bruttolön. De betalas till skattekontot i januari."
+
+  - id: d12
     datum: 2026-12-30
     titel: "Månadsavgift från banken"
     dokument: kontoutdrag

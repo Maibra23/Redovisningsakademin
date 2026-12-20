@@ -5,7 +5,8 @@ bank: "Banken"
 rader:
   - {handelse: d03, text: "Bankgiro inbetalning Fjällmo Arkitektkontor AB"}
   - {handelse: d04, dagar_senare: 1, text: "Kortköp Ljusbergs Kontorshandel"}
-  - {handelse: d06, text: "Bankgiro Sörby Möbelgrossist AB"}
+  - {handelse: d06, text: "Bankgiro Skatteverket"}
+  - {handelse: d08, text: "Bankgiro Sörby Möbelgrossist AB"}
   - datum: 2026-12-18
     text: "Avgift bankgirotjänst"
     planterad: true
@@ -23,4 +24,5 @@ rader:
     forklaring: >-
       Fjällmo Arkitektkontor har betalat resten av faktura 1188 från november.
       Inbetalningen finns bara på kontoutdraget, så den saknas i bokföringen.
-  - {handelse: d08, text: "Månadsavgift företagspaket"}
+  - {handelse: d10, text: "Löneutbetalning december"}
+  - {handelse: d12, text: "Månadsavgift företagspaket"}
