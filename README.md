@@ -30,8 +30,17 @@ Den första delen av version 2.0 är byggd men har status utkast. Den visas bara
 
 * **Tre nya moduler och åtta lektioner:** M7 Bokslut, M8 Årsredovisning enligt K2 och M9 Bolagsskatt och inkomstdeklaration, med 61 övningar, tre prov och åtta nya färdigheter.
 * **Bokslut och årsredovisning:** en egen arbetsyta där du gör bokslutet för Nordvik 2026. Du stämmer av råbalansen mot underlagen, bokför tio bokslutsposter med rättelser som i simulatorn, ser årsredovisningen enligt K2 räknas fram ur din bokföring med tio kontroller, fyller i Inkomstdeklaration 2 och ser nästa års ingående balanser.
-* **Rollmålet Redovisningsekonom (K2):** kräver alla 27 färdigheter på nivån Kompetent och nås aldrig med XP enbart.
+* **Rollmålet Redovisningsekonom (K2):** kräver alla färdigheter i kursen på nivån Kompetent, 31 med fas 2, och nås aldrig med XP enbart.
 * **Källor:** bolagsskatt, periodiseringsfond, representation och avrundning från inkomstskattelagen, årsredovisningens delar från årsredovisningslagen och aktiebolagslagen, K2 från Bokföringsnämndens vägledning och fälten i Inkomstdeklaration 2 från Skatteverkets fältlistor, alla kontrollerade den 18 december 2026.
+
+### Version 2.0, fas 2: reskontror, lön och bokslut från egen bokföring (utkast)
+
+Fas 2 är byggd på grenen `expanding-phase` och har också status utkast. Den visas bara med `RA_SHOW_DRAFTS=1` och är inte granskad av en kvalificerad redovisningskonsult.
+
+* **M10 Kund- och leverantörsreskontra:** delbetalningar, kreditfakturor, befarade och konstaterade kundförluster, påminnelser och dröjsmålsränta. I simulatorn finns fliken Reskontra med varje obetald faktura, förfallodag och avstämning mot 1510 och 2440.
+* **M11 Lön: semester, sjukdom, förmåner och pension:** semestertillägg och semesterlöneskuld, sjuklön med karensavdrag, arbetsgivaravgifter efter födelseår, kostförmån och särskild löneskatt på pension. Skatteavdraget är fortfarande en given procent.
+* **Bokslut från din egen bokföring:** när alla dokument och bankavstämningar i simulatorn är bokförda kan bokslutet börja från din egen januari och februari, med mars till december som ett givet underlag. Ett fel som står kvar i simulatorn följer med in i bokslutet.
+* **Källor:** mervärdesskattelagen, räntelagen, lagen om ersättning för inkassokostnader, semesterlagen, lagen om sjuklön, socialavgiftslagen och lagen om särskild löneskatt från riksdagen.se, Riksbankens referensränta, K2 och Skatteverkets belopp för 2026, alla kontrollerade den 19 december 2026.
 
 ## Arkitektur
 
@@ -116,9 +125,10 @@ ruff check .
 python scripts/validate_content.py
 python scripts/simulate_month.py --manad 2026-02
 python scripts/simulate_year_end.py
+python scripts/simulate_own_books.py
 ```
 
-Utan `DATABASE_URL` sparar appen i en lokal SQLite-fil. Utan `HF_TOKEN` körs appen utan AI. Med `REPORT_EMAIL` visas också "Rapportera fel via e-post", en e-postlänk med sidan och övningen ifylld för den som saknar GitHub-konto. Inställningarna finns i `.streamlit/secrets.toml.example`. Innehåll med status utkast visas bara med `RA_SHOW_DRAFTS=1`. `python scripts/simulate_month.py` bokför simulatorns hela månad genom tjänstelagret och kontrollerar resultatet (`--manad 2026-02` för februari). `python scripts/simulate_year_end.py` gör hela bokslutet för Nordvik 2026 på samma sätt och kontrollerar årsredovisningen och deklarationen.
+Utan `DATABASE_URL` sparar appen i en lokal SQLite-fil. Utan `HF_TOKEN` körs appen utan AI. Med `REPORT_EMAIL` visas också "Rapportera fel via e-post", en e-postlänk med sidan och övningen ifylld för den som saknar GitHub-konto. Inställningarna finns i `.streamlit/secrets.toml.example`. Innehåll med status utkast visas bara med `RA_SHOW_DRAFTS=1`. `python scripts/simulate_month.py` bokför simulatorns hela månad genom tjänstelagret och kontrollerar resultatet (`--manad 2026-02` för februari). `python scripts/simulate_year_end.py` gör hela bokslutet för Nordvik 2026 på samma sätt och kontrollerar årsredovisningen och deklarationen. `python scripts/simulate_own_books.py` bokför simulatorns månader med ett fel kvar och gör bokslutet från den egna bokföringen.
 
 Felstatistik för ägaren: `python scripts/error_stats.py` läser alla sparade försök i databasen i `DATABASE_URL` (annars den lokala SQLite-filen) och skriver en tabell med antal försök, andel rätt och de vanligaste felkoderna per övning, de svåraste först. Skriptet läser varken elev-id, sparkod eller datum, och en övning med färre än fem försök visas inte, så att ingen enskild elev kan pekas ut. `--kontext ovning` begränsar till ett sammanhang (ovning, kontroll, repetition, utmaning, prov eller simulator), `--min` ändrar gränsen och `--koder` antalet felkoder per övning.
 

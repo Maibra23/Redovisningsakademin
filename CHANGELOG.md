@@ -2,6 +2,41 @@
 
 Notable changes, newest first, grouped by day and task.
 
+## Unreleased (version 2.0, phase 2, status utkast)
+
+Built on the branch `expanding-phase`. Everything in this section has status utkast and is shown only with `RA_SHOW_DRAFTS=1` until a qualified accountant has reviewed it. A published app is unchanged except where "Published" says so.
+
+### Kund- and leverantörsreskontra (19 December 2026)
+
+Added
+* Engine: `core/subledger.py`, open items with payments and credit notes, the state and days overdue on a date, and the difference against the ledger.
+* The simulator's Reskontra tab: the kundreskontra and leverantörsreskontra of the month from the documents the learner has booked, with the avstämning against 1510 and 2440. A planted bank row can name the invoice it pays (`avser`).
+* Five recipes (delbetalning from a customer and to a supplier, kreditfaktura from a supplier, befarad and konstaterad kundförlust), each with hand calculated figures.
+* Four rule entries: moms on a kundförlust (ML 7 kap. 43 and 44 §§, 8 kap. 16 §), the value of kundfordringar (K2 13.4, ÅRL 4 kap. 9 §), dröjsmålsränta with the referensränta for 2026 (räntelagen), påminnelseavgift and förseningsersättning (lag 1981:739).
+* Module M10 Kund- och leverantörsreskontra: two lessons in Swedish and English, 16 exercises, an exam, skills I1 and I2.
+
+### Payroll beyond the monthly salary (19 December 2026)
+
+Added
+* Engine: `core/payroll_rules.py`, arbetsgivaravgifter by year of birth and payment date (no avgift, ålderspensionsavgift, the temporary youth rate with its ceiling, full), semesterlön by the procentregel, semestertillägg, sjuklön with karensavdrag, särskild löneskatt and kostförmån. `core/payroll.py` is unchanged.
+* Dated parameters for all of these, each with its source; the youth birth years for 2026 only, as no source names those for 2027.
+* Six recipes (semesterlöneskuld, lön with semestertillägg, lön with sjuklön, arbetsgivaravgifter by age, kostförmån, pensionspremie), each with hand calculated figures.
+* Seven rule entries from semesterlagen, lagen om sjuklön, socialavgiftslagen, lagen om särskild löneskatt, K2 17.10 and Skatteverket's 2026 amounts.
+* Module M11 Lön: semester, sjukdom, förmåner och pension: two lessons in Swedish and English, 18 exercises, an exam, skills J1 and J2. The role target Redovisningsekonom (K2) now needs 31 skills.
+
+### The bokslut from the learner's own books (20 December 2026)
+
+Added
+* `simulator/own_books.py`: the learner's own books after the simulator's months and the supplied rest of the year, March to December. Right books give exactly the scenario's råbalans; a mistake left in the simulator carries into the bokslut once.
+* The bokslut page's Startpunkt: start from the scenario's råbalans or, once every document and bankavstämning in the simulator is booked, from the learner's own books, with each account's own balance, the supplied rest of the year and the råbalans.
+* `tests/test_own_books.py` and `scripts/simulate_own_books.py`, run in CI.
+
+Published
+* Twelve BAS accounts (1519, 2514, 2920, 6351, 6352, 7281, 7285, 7290, 7412, 7512, 7519, 7533), compared by script with BAS 2026 v 1.1, with their texts, appear on the Kontoplan page.
+
+Docs
+* `docs/METHODOLOGY.md`: the roadmap statuses, four source check rows with a correction to the row of 16 December 2026, the limitations of phase 2 and section 7.6.
+
 ## Unreleased (version 2.0, phase 1, status utkast)
 
 Everything in this section has status utkast and is shown only with `RA_SHOW_DRAFTS=1` until a qualified accountant has reviewed it. A published app is unchanged except where "Published" says so.
