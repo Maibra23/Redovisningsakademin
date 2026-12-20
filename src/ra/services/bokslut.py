@@ -501,7 +501,7 @@ def next_year(learner_id: uuid.UUID) -> tuple[OpeningRowView, ...]:
 def own_books_available(learner_id: uuid.UUID) -> bool:
     """True when every document and bankavstämning of the learner's current simulator run
     is booked."""
-    return sim_service.own_books_closing(learner_id) is not None
+    return sim_service.own_books_months(learner_id) is not None
 
 
 def _encode(amounts: Mapping[int, Money]) -> dict[str, int]:
@@ -512,15 +512,15 @@ def start_from_own_books(learner_id: uuid.UUID) -> bool:
     """Start a new bokslut run from the learner's own books after the simulator's months
     and the supplied rest of the year. False, and nothing changed, while a document or a
     bankavstämning in the simulator is not booked."""
-    found = sim_service.own_books_closing(learner_id)
+    found = sim_service.own_books_months(learner_id)
     if found is None:
         return False
-    seed, own, reference = found
-    start = own_books.year_start(ye.raabalans(scenario()), reference, own)
+    seed, months = found
+    start = own_books.year_start(ye.raabalans(scenario()), months)
     with new_session() as session, session.begin():
         queries.save_setting(session, learner_id, START_SETTING, {
             "kalla": OWN_BOOKS, "seed": seed, "eget": _encode(start.own),
-            "ovrigt": _encode(start.rest_of_year), "raabalans": _encode(start.raabalans)})
+            "ovrigt": _encode(start.given), "raabalans": _encode(start.raabalans)})
     restart(learner_id)
     return True
 

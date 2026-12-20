@@ -975,14 +975,14 @@ class OpeningRowView:
 
 @dataclass(frozen=True)
 class StartRowView:
-    """One account of the bokslut's ingående råbalans from the learner's own books: the
-    balance after the simulator's months, the supplied rest of the year and the sum.
-    Amounts are signed, debet positive."""
+    """One account of the bokslut's ingående råbalans from the learner's own books: what
+    the learner booked in the simulator's months (from January's ingående balanser), what is
+    given (March to November) and the sum. Amounts are signed, debet positive."""
 
     number: int
     name: str
     own: str
-    rest_of_year: str
+    given: str
     raabalans: str
 
 

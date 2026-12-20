@@ -1,7 +1,8 @@
 """Kundreskontra and leverantörsreskontra for a simulator month, from the documents.
 
 The reskontra holds what the documents say: the open invoices the month starts with
-(the ingående balanser of January, or the invoices carried from the month before), the
+(the ingående balanser of January, the invoices carried from the month before, or for
+December, which opens from the råbalans, one item each for the open balance), the
 month's invoices and credit notes, and the payments that name an invoice, both the
 documents in the Inkorg and the planted kontoutdrag rows once the bankavstämning is
 booked. A document enters the reskontra when the learner has booked it, as a system
@@ -77,6 +78,14 @@ def build(scenario: Scenario, month: Month, booked: Set[str], kind: Kind) -> Led
             items.append(Item(invoice.fakturanummer, invoice.part, invoice.datum,
                               invoice.forfallodag, Money(invoice.belopp_ore)))
             references[invoice.fakturanummer] = invoice.fakturanummer
+    elif scenario.year_end_start is not None:
+        start = scenario.year_end_start
+        number = start.kundfaktura if kind == "kund" else start.leverantorsfaktura
+        balance = month.journal.opening.get(ACCOUNTS[kind], Money(0))
+        amount = balance if kind == "kund" else Money(-balance.ore)
+        before = scenario.month_start - dt.timedelta(days=1)
+        items.append(Item(number, "", before, before, amount))
+        references[number] = number
     elif scenario.carry is not None:
         carried = scenario.carry.kundfakturor if kind == "kund" else \
             scenario.carry.leverantorsfakturor

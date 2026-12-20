@@ -1,16 +1,16 @@
 """Bokslutet from the learner's own books: a shorter year.
 
-The learner books January and February in the simulator. Each later month opens from the
-month before's reference solution (content/scenario_nordvik/februari/manad.yaml), so the
-learner's own books after the last month are that month's journal plus every earlier
-month's deviation from its reference solution. The rest of the year, March to December,
-is supplied as one summary: the bokslut scenario's råbalans minus the reference books
-after the last month, for the same run seed. The bokslut then opens from the learner's
-own books plus that summary. A learner who booked every month right gets exactly the
-scenario's råbalans; any mistake carries into the bokslut, and only there.
+The learner books January, February and December in the simulator. Each month opens from
+a reference, not from the learner's month before: February from January's reference
+solution, December from the bokslut's råbalans minus December's reference bookings
+(content/scenario_nordvik/december/manad.yaml). The learner's own books at the year end
+are therefore the råbalans plus every month's deviation from its reference solution. What
+the learner did not book, March to November and anything the months' openings add, is the
+given part. A learner who booked every month right gets exactly the scenario's råbalans;
+any mistake carries into the bokslut, and only there.
 """
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from ra.core.ledger import Journal, ledger, post
@@ -31,6 +31,16 @@ def reference_closing(scenario: Scenario, month: Month) -> Balances:
     return balances(post(month.journal, evaluate.reconciliation_key(scenario, month).voucher))
 
 
+@dataclass(frozen=True)
+class MonthBooks:
+    """One simulator month: its ingående balanser, the learner's utgående balanser and the
+    reference solution's."""
+
+    opening: Mapping[int, Money]
+    learner: Mapping[int, Money]
+    reference: Mapping[int, Money]
+
+
 def _add(into: Balances, amounts: Mapping[int, Money], sign: int = 1) -> None:
     for account, amount in amounts.items():
         into[account] = into.get(account, Money.zero()) + (amount if sign > 0 else -amount)
@@ -40,35 +50,29 @@ def _nonzero(amounts: Mapping[int, Money]) -> Balances:
     return {n: m for n, m in sorted(amounts.items()) if m.ore}
 
 
-def own_closing(months: Iterable[tuple[Balances, Balances]]) -> Balances:
-    """The learner's own books after the last month, from (learner, reference) closing
-    balances per month in order: the last month's own balances plus the earlier months'
-    deviations from their reference solutions."""
-    pairs = list(months)
-    if not pairs:
-        raise ValueError("No months")
-    result: Balances = dict(pairs[-1][0])
-    for own, reference in pairs[:-1]:
-        _add(result, own)
-        _add(result, reference, -1)
-    return _nonzero(result)
-
-
 @dataclass(frozen=True)
 class YearStart:
-    """The bokslut's ingående råbalans from the learner's own books."""
+    """The bokslut's ingående råbalans from the learner's own books: what the learner booked
+    (from the first month's opening), what is given, and their sum."""
 
     own: Balances
-    rest_of_year: Balances
+    given: Balances
     raabalans: Balances
 
 
-def year_start(raabalans: Mapping[int, Money], reference_last: Mapping[int, Money],
-               own: Mapping[int, Money]) -> YearStart:
-    """The supplied rest of the year (råbalans minus the reference books) and the råbalans
-    the learner's own books give with it."""
-    rest: Balances = dict(raabalans)
-    _add(rest, reference_last, -1)
-    start: Balances = dict(own)
-    _add(start, rest)
-    return YearStart(_nonzero(own), _nonzero(rest), _nonzero(start))
+def year_start(raabalans: Mapping[int, Money], months: Sequence[MonthBooks]) -> YearStart:
+    """The råbalans plus each month's deviation from its reference, split into the
+    learner's own bookings and the given rest."""
+    if not months:
+        raise ValueError("No months")
+    start: Balances = dict(raabalans)
+    given: Balances = dict(raabalans)
+    _add(given, months[0].opening, -1)
+    for month in months:
+        _add(start, month.learner)
+        _add(start, month.reference, -1)
+        _add(given, month.reference, -1)
+        _add(given, month.opening)
+    own = dict(start)
+    _add(own, given, -1)
+    return YearStart(_nonzero(own), _nonzero(given), _nonzero(start))

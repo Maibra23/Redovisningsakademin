@@ -1,0 +1,26 @@
+# December's kontoutdrag for 1930 Företagskonto. The ingående saldo is 1930 on 30 November
+# as December's opening gives it for the run seed, so it is not written here. The two
+# planted rows have no document in the Inkorg.
+bank: "Banken"
+rader:
+  - {handelse: d03, text: "Bankgiro inbetalning Fjällmo Arkitektkontor AB"}
+  - {handelse: d04, dagar_senare: 1, text: "Kortköp Ljusbergs Kontorshandel"}
+  - {handelse: d06, text: "Bankgiro Sörby Möbelgrossist AB"}
+  - datum: 2026-12-18
+    text: "Avgift bankgirotjänst"
+    planterad: true
+    recept: bankavgift
+    parametrar: {belopp_ore: {min: 5000, max: 12000, steg: 500}}
+    forklaring: >-
+      Banken har tagit ut en avgift för bankgirotjänsten. Avgiften finns bara på
+      kontoutdraget, så den saknas i bokföringen.
+  - datum: 2026-12-22
+    text: "Bankgiro inbetalning Fjällmo Arkitektkontor AB"
+    planterad: true
+    recept: inbetalning_kund
+    parametrar: {belopp_ore: 625000}
+    avser: "1188"
+    forklaring: >-
+      Fjällmo Arkitektkontor har betalat resten av faktura 1188 från november.
+      Inbetalningen finns bara på kontoutdraget, så den saknas i bokföringen.
+  - {handelse: d08, text: "Månadsavgift företagspaket"}

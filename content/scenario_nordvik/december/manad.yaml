@@ -1,0 +1,18 @@
+# December 2026, the simulator's last month before the bokslut.
+# December does not follow February. It opens from the bokslut scenario's råbalans
+# (content/bokslut_nordvik/bokslut.yaml) minus December's own reference bookings and its
+# bankavstämning, for the same run seed, so a learner who books December right ends on
+# exactly the råbalans the bokslut starts from. March to November are therefore given as
+# one trial balance on 30 November, not booked.
+# The documents that carry moms have fixed amounts: the råbalans holds December's moms
+# (2611 61 250 kronor, 2641 18 400 kronor) because the momsomföring for December is a
+# bokslutspost, so December's sales and purchases give exactly those amounts and November
+# ends with no moms left on 2611 and 2641. December holds no salaries: the råbalans's
+# salaries (110 000 kronor a month from March) do not match the three employees' salaries
+# in the simulator, so the December pay run is part of the given balances (section 6.4).
+# The open kundfordringar and leverantörsskulder on 1 December are one item each in the
+# reskontra, invoice numbers 1188 and SM-21240.
+manad: 2026-12-01
+status: utkast
+ingaende:
+  fran_raabalans: {kundfaktura: "1188", leverantorsfaktura: "SM-21240"}

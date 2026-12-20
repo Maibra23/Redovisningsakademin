@@ -1303,18 +1303,6 @@ EN: dict[str, str] = {
         "Starting point: your own books from the simulator",
     "Startpunkt: scenariots råbalans":
         "Starting point: the scenario's trial balance",
-    "Bokslutet kan börja från scenariots råbalans eller från din egen bokföring. Med din egen "
-    "bokföring är januari och februari det du har bokfört i simulatorn, och resten av året, mars "
-    "till december, är ett givet underlag. Ett fel som står kvar i simulatorn följer med in i "
-    "bokslutet.":
-        "The year-end closing can start from the scenario's trial balance or from your own books."
-        " With your own books, January and February are what you booked in the simulator, and the"
-        " rest of the year, March to December, is a given document. A mistake left in the "
-        "simulator carries into the year-end closing.",
-    "Egen bokföring januari–februari":
-        "Own books January–February",
-    "Underlag mars–december":
-        "Given March–December",
     "Råbalans 31 december":
         "Trial balance 31 December",
     "Debet är positivt och kredit negativt.":
@@ -1347,4 +1335,17 @@ EN: dict[str, str] = {
         "Number of days",
     "{0} av 365 dagar":
         "{0} of 365 days",
+    # Bokslut from the learner's own books with December (version 2.0, phase 2)
+    "Bokslutet kan börja från scenariots råbalans eller från din egen bokföring. Med din egen "
+    "bokföring är januari, februari och december det du har bokfört i simulatorn, och mars till "
+    "november är ett givet underlag. Ett fel som står kvar i simulatorn följer med in i "
+    "bokslutet.":
+        "The year-end closing can start from the scenario's trial balance or from your own books."
+        " With your own books, January, February and December are what you booked in the "
+        "simulator, and March to November is a given document. A mistake left in the simulator "
+        "carries into the year-end closing.",
+    "Egen bokföring i simulatorn":
+        "Own books in the simulator",
+    "Givet underlag mars–november":
+        "Given March–November",
 }

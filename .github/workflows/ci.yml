@@ -31,6 +31,9 @@ jobs:
       - name: Simulator month
         run: python scripts/simulate_month.py --manad 2026-02
 
+      - name: Simulator December
+        run: python scripts/simulate_month.py --manad 2026-12
+
       - name: Bokslut
         run: python scripts/simulate_year_end.py
 

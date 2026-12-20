@@ -81,3 +81,23 @@ def test_simulator_reskontra_agrees_with_the_books_and_finds_a_wrong_booking() -
     # e13, Gransjö's payment of 43 000 kronor, booked against 3001 instead of 1510: the
     # huvudbok shows 43 000 kronor more than the reskontra.
     assert subledger.difference(rows, receivables(True)) == Money(4_300_000)
+
+
+def test_december_reskontra_meets_the_raabalans() -> None:
+    ctx = recipes.load_context(CONTENT)
+    december = load_months(CONTENT / "scenario_nordvik", ctx)[-1]
+    month = realise(december, ctx, 3)
+    booked = {r.event.id for r in month.events} | {december.reconciliation_id}
+    journal = month.journal
+    for row in month.statement:
+        if row.planted is not None:
+            journal = post(journal, row.planted.voucher)
+    balances = ledger(journal)
+    # The råbalans holds 312 500 kr on 1510 and 142 000 kr on 2440; December's opening items
+    # 1188 and SM-21240 plus its invoices less its payments come to the same.
+    for kind, account, expected in (("kund", 1510, 31_250_000), ("leverantor", 2440, 14_200_000)):
+        book = sim_subledger.build(december, month, booked, kind)
+        rows = subledger.statuses(book.items, book.movements, december.month_end)
+        assert subledger.open_total(rows) == Money(expected)
+        closing = balances[account].closing
+        assert subledger.difference(rows, closing if kind == "kund" else -closing) == Money(0)

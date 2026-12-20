@@ -1,0 +1,17 @@
+# December's uppdrag. Every December event belongs to exactly one uppdrag, and one uppdrag
+# is the bankavstämning. The momsomföring, the avskrivning and the other bokslutsposter
+# for December are done in the bokslut.
+uppdrag:
+  - id: du1
+    grupp: "Löpande bokföring"
+    titel: "Bokför decembers affärshändelser"
+    beskrivning: "Bokför fakturor, kvitton och betalningar i den ordning dokumenten kommer in i inkorgen."
+    handelser: [d01, d02, d03, d04, d05, d06, d07, d08]
+  - id: du2
+    grupp: "Bankavstämning"
+    titel: "Stäm av banken"
+    beskrivning: "Jämför kontoutdraget med bankkontot 1930 i huvudboken. Markera raderna som skiljer sig och bokför det som saknas, så att saldona stämmer inför bokslutet."
+    avstamning: true
+    kompetens: D3
+    regel: bfl.5.1
+    tips: "Para ihop raderna som finns både på kontoutdraget och på bankkontot. Det som bara finns på kontoutdraget har inget underlag i inkorgen och ska bokföras nu."

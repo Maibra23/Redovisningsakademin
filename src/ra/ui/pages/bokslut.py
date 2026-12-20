@@ -90,13 +90,13 @@ def _start(learner_id: uuid.UUID) -> None:
     with st.expander(label):
         st.html(f'<p class="ra-lesson-text">{escape(t(
             "Bokslutet kan börja från scenariots råbalans eller från din egen bokföring. Med "
-            "din egen bokföring är januari och februari det du har bokfört i simulatorn, "
-            "och resten av året, mars till december, är ett givet underlag. Ett fel som står "
-            "kvar i simulatorn följer med in i bokslutet."))}</p>')
+            "din egen bokföring är januari, februari och december det du har bokfört i "
+            "simulatorn, och mars till november är ett givet underlag. Ett fel som står kvar "
+            "i simulatorn följer med in i bokslutet."))}</p>')
         if view.own_books:
-            st.html(_table([t("Konto"), t("Egen bokföring januari–februari"),
-                            t("Underlag mars–december"), t("Råbalans 31 december")],
-                           [[f"{r.number} {escape(r.name)}", r.own, r.rest_of_year, r.raabalans]
+            st.html(_table([t("Konto"), t("Egen bokföring i simulatorn"),
+                            t("Givet underlag mars–november"), t("Råbalans 31 december")],
+                           [[f"{r.number} {escape(r.name)}", r.own, r.given, r.raabalans]
                             for r in view.rows], {1, 2, 3}))
             st.caption(t("Debet är positivt och kredit negativt."))
             if st.button(t("Börja från scenariots råbalans"), key="bokslut_fran_scenario"):

@@ -27,7 +27,7 @@ from ra.core.money import Money  # noqa: E402  (after DATABASE_URL is set)
 from ra.core.voucher import Side, VoucherLine  # noqa: E402
 from ra.services import bokslut, practice, simulator  # noqa: E402
 from ra.services.views import RowInput  # noqa: E402
-from ra.simulator import evaluate, own_books  # noqa: E402
+from ra.simulator import evaluate  # noqa: E402
 from ra.simulator import year_end as ye  # noqa: E402
 from ra.simulator.scenario import realise  # noqa: E402
 from ra.storage import queries  # noqa: E402
@@ -107,14 +107,11 @@ def main() -> int:
                    if (start or {}).get(n) != expected.get(n)}
         failures.append(f"the ingående råbalans differs on {sorted(changed)}")
     view = bokslut.start_view(learner_id)
-    ctx = practice.recipe_context()
-    right = [realise(sc, ctx, args.seed) for sc in months]
-    reference = own_books.reference_closing(months[-1], right[-1])
-    rest = own_books.year_start(ye.raabalans(bokslut.scenario()), reference, reference)
-    print(f"Startpunkt: egen bokföring {view.own_books}, {len(view.rows)} konton; "
-          f"resten av året {len(rest.rest_of_year)} konton")
-    if not view.own_books or not view.rows:
-        failures.append("the start view does not show the own books")
+    given = sum(1 for row in view.rows if row.given)
+    print(f"Startpunkt: egen bokföring {view.own_books}, {len(view.rows)} konton, "
+          f"{given} med givet underlag mars–november")
+    if not view.own_books or not view.rows or not given:
+        failures.append("the start view does not show the own books and the given part")
     for task in bokslut.scenario().uppgifter:
         with new_session() as session:
             groups = bokslut._groups(bokslut._stored(session, learner_id))
