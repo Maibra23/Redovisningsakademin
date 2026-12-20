@@ -477,3 +477,19 @@ mallar:
     text: "Företaget har betalat en premie för den anställdas tjänstepension från företagskontot. Särskild löneskatt är {skattesats} procent på pensionskostnaden."
     rader:
       - {text: "Premie för pensionsförsäkring", belopp: premie}
+  - id: paminnelseavgifter
+    dokument: internt_underlag
+    titel: "Påminnelser med avgift"
+    motpart: "Internt underlag"
+    text: "Företaget skickar skriftliga påminnelser till {antal} kunder som inte har betalat i tid. Påminnelseavgiften är avtalad i kundernas villkor och läggs på kundfordran. Ingen moms."
+    rader:
+      - {text: "Påminnelseavgift per påminnelse", belopp: avgift}
+  - id: drojsmalsranta
+    dokument: kundfaktura
+    titel: "Räntefaktura"
+    motpart: "Lindqvist Arkitekter AB"
+    text: "Kunden betalade fakturan {dagar} dagar efter förfallodagen. Inget annat är avtalat om ränta, så dröjsmålsränta enligt räntelagen faktureras. Ingen moms."
+    rader:
+      - {text: "Fakturans belopp", belopp: faktura}
+    summor:
+      - {text: "Dröjsmålsränta att betala", belopp: ranta}

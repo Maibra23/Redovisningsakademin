@@ -18,6 +18,18 @@ CONTENT = Path(__file__).resolve().parents[1] / "content"
 MONTH_END = dt.date(2026, 1, 31)
 
 
+def test_late_interest_follows_the_referensranta_per_half_year() -> None:
+    params = recipes.load_context(CONTENT).params
+    # 36 500 kr due 20 June 2025, paid 10 July 2025: 10 days in June at 3,00 + 8 = 11 % and
+    # 10 days in July at 2,00 + 8 = 10 %: 36 500 x (0,11 x 10 + 0,10 x 10) / 365 = 210 kr.
+    interest = subledger.late_interest(Money(3_650_000), dt.date(2025, 6, 20),
+                                       dt.date(2025, 7, 10), params)
+    assert interest == Money(21_000)
+    # Paid on the due date: no interest.
+    assert subledger.late_interest(Money(3_650_000), dt.date(2025, 6, 20),
+                                   dt.date(2025, 6, 20), params) == Money.zero()
+
+
 def test_partial_payment_credit_note_and_overdue_days() -> None:
     items = [
         subledger.Item("1046", "k1", dt.date(2026, 1, 7), dt.date(2026, 2, 6), Money(2_000_000)),

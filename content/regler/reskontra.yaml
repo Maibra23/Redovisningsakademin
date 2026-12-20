@@ -85,3 +85,23 @@ regler:
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1981739-om-ersattning-for-inkassokostnader_sfs-1981-739/"
     kontrollerad: 2026-12-19
     status: utkast
+  - id: skv.moms.drojsmalsranta
+    namn: "Skatteverket, Rättslig vägledning"
+    lagrum: "Vad ska ingå i beskattningsunderlaget? (edition 2026.14)"
+    normtyp: myndighetsinformation
+    titel: "Ingen moms på dröjsmålsränta och påminnelseavgift"
+    forklaring: >-
+      Dröjsmålsränta ingår inte i beskattningsunderlaget för moms. Det gör inte heller
+      inkassoavgifter enligt lagen om ersättning för inkassokostnader, och det gäller hela
+      kedjan av kostnader från en betalningspåminnelse till rättegångskostnader. Sådana
+      betalningar är inte ersättning för en vara eller tjänst utan närmast av skadestånds-
+      eller sanktionskaraktär.
+    exempel: >-
+      Nordvik fakturerar en kund 60 kronor i påminnelseavgift och 410,96 kronor i
+      dröjsmålsränta. Ingen moms läggs på något av beloppen.
+    i_praktiken: >-
+      Ett högre pris om kunden betalar efter förfallodagen är något annat: en sådan
+      prishöjning ingår i beskattningsunderlaget.
+    kalla: "https://www4.skatteverket.se/rattsligvagledning/edition/2026.14/394224.html"
+    kontrollerad: 2026-12-20
+    status: utkast

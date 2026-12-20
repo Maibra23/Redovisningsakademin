@@ -18,15 +18,18 @@ hur: >-
   1510, and the rest stays unpaid in the ledger. A doubtful debt is booked at the year-end
   closing with the amount without moms in debet on 6352 and in kredit on 1519. A confirmed
   bad debt removes the whole receivable from 1510, reduces the output moms on 2611 and
-  books the rest on 6351. Reminders are sent when the invoice is overdue.
+  books the rest on 6351. Reminders are sent when the invoice is overdue. An agreed
+  reminder fee is booked in debet on 1510 and in kredit on 3590, and late payment interest
+  in kredit on 8313, both without moms.
 nar: >-
   Reconcile the sales ledger against 1510 every month and at the year-end closing. The
   moms may be reduced only once the loss is confirmed, for example after word from a
   bankruptcy administrator. During 2026 late payment interest under the Interest Act is 10
   percent a year unless something else has been agreed.
-regler: [k2.13.4, ml.kundforlust, rantelag.6, inkasso.4]
+regler: [k2.13.4, ml.kundforlust, rantelag.6, inkasso.4, skv.moms.drojsmalsranta]
 forenkling: >-
-  The invoices carry 25 percent moms. Late payment interest and reminder fees are not
+  The invoices carry 25 percent moms. Late payment interest runs from the due date to the
+  payment date with 365 days in a year. The late payment compensation of 450 kronor is not
   booked in the exercises, and recovered bad debts are not included.
 sammanfattning:
   - "The sales ledger shows every unpaid invoice and must agree with 1510 Kundfordringar."
@@ -101,6 +104,46 @@ ovningar:
       2: "The Interest Act applies precisely when nothing else has been agreed. Then the rate is the reference rate plus eight percentage points."
     regel: rantelag.6
     tips: "The Interest Act applies unless something else has been agreed."
+  - id: m10.l1.e7
+    typ: kontering
+    kompetens: I1
+    niva: grund
+    uppgift: "Book the reminder fees."
+    recept: paminnelseavgifter
+    regel: inkasso.4
+    tips: "The fees increase the customer receivables. They carry no moms."
+  - id: m10.l1.e8
+    typ: berakning
+    kompetens: I1
+    niva: medel
+    uppgift: "Calculate the late payment interest on the interest invoice."
+    recept: drojsmalsranta
+    svar: ranta
+    regel: rantelag.6
+    tips: "First work out the interest for a whole year, then the part of the year the payment was late: the days divided by 365."
+  - id: m10.l1.e9
+    typ: kontering
+    kompetens: I1
+    niva: medel
+    uppgift: "Book the interest invoice."
+    recept: drojsmalsranta
+    regel: skv.moms.drojsmalsranta
+    tips: "The interest is financial income and carries no moms."
+  - id: m10.l1.e10
+    typ: resonemang
+    kompetens: I1
+    niva: medel
+    fraga: "Nordvik invoices a customer a reminder fee and late payment interest. What about moms?"
+    alternativ:
+      - "No moms on either amount"
+      - "25 percent moms on both amounts"
+      - "Moms on the reminder fee but not on the interest"
+    ratt: 0
+    forklaringar:
+      1: "Late payment interest and reminder fees are not consideration for goods or services, so they are not part of the taxable amount."
+      2: "The reminder fee belongs to the costs of getting paid, which Skatteverket keeps outside the taxable amount, just like the interest."
+    regel: skv.moms.drojsmalsranta
+    tips: "Ask yourself whether the amount is payment for goods or services."
 kontroll:
   - id: m10.l1.k1
     typ: kontering

@@ -165,3 +165,51 @@ parameters:
     valid_to: 2026-12-31
     source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
     checked_on: 2026-12-19
+  - key: referensranta
+    value: "3.00"
+    unit: procent
+    # Riksbanken's referensränta for the first half of 2025 (räntelagen 9 §).
+    valid_from: 2025-01-01
+    valid_to: 2025-06-30
+    source: https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/
+    checked_on: 2026-12-20
+  - key: referensranta
+    value: "2.00"
+    unit: procent
+    # Riksbanken's referensränta for the second half of 2025.
+    valid_from: 2025-07-01
+    valid_to: 2025-12-31
+    source: https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/
+    checked_on: 2026-12-20
+  - key: referensranta
+    value: "2.00"
+    unit: procent
+    # Riksbanken's referensränta for the first half of 2026.
+    valid_from: 2026-01-01
+    valid_to: 2026-06-30
+    source: https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/
+    checked_on: 2026-12-20
+  - key: referensranta
+    value: "2.00"
+    unit: procent
+    # Riksbanken's referensränta for the second half of 2026.
+    valid_from: 2026-07-01
+    valid_to: 2026-12-31
+    source: https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/
+    checked_on: 2026-12-20
+  - key: drojsmalsranta_tillagg
+    value: "8"
+    unit: procentenheter
+    # Räntelagen 6 §: dröjsmålsränta is the referensränta plus eight procentenheter.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1975-635.text (6 och 9 §§)
+    checked_on: 2026-12-20
+  - key: paminnelseavgift_max
+    value: "60"
+    unit: kronor
+    # Lag (1981:739) 4 §: at most 60 kronor for a written påminnelse, if agreed when the debt arose.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1981-739.text (4 §)
+    checked_on: 2026-12-20

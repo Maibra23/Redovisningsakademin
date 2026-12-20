@@ -313,6 +313,13 @@ accounts:
     normal_side: kredit
     report_line: rr.nettoomsattning
     moms_role: forsaljning_eu_tjanster
+  - number: 3590
+    name: "Övriga fakturerade kostnader"
+    class: 3
+    kind: intakt
+    normal_side: kredit
+    report_line: rr.nettoomsattning
+    moms_role: null
   - number: 3740
     name: "Öres- och kronutjämning"
     class: 3
@@ -546,6 +553,13 @@ accounts:
     moms_role: null
   - number: 8310
     name: "Ränteintäkter från omsättningstillgångar"
+    class: 8
+    kind: intakt
+    normal_side: kredit
+    report_line: rr.ranteintakter
+    moms_role: null
+  - number: 8313
+    name: "Ränteintäkter från kortfristiga fordringar"
     class: 8
     kind: intakt
     normal_side: kredit

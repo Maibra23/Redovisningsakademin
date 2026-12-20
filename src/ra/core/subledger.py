@@ -7,13 +7,25 @@ huvudbok's account, 1510 Kundfordringar or 2440 Leverantörsskulder; a differenc
 booking that does not follow the documents. Amounts are positive: an invoice is what the
 customer owes or what the company owes the supplier, and a payment or a credit note
 reduces it.
+
+Dröjsmålsränta follows räntelagen (1975:635) when nothing else is agreed: from the due date
+(3 §) at the referensränta plus eight procentenheter (6 §), the referensränta that applies
+each kalenderhalvår (9 §). Both come from dated parameters. Days are counted from the due
+date to the payment date and a year is 365 days, which the law does not specify and the
+lessons state as a simplification.
 """
 
 import datetime as dt
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+from fractions import Fraction
 
 from ra.core.money import Money, total
+from ra.core.parameters import ParameterTable
+
+REFERENCE_RATE = "referensranta"
+LATE_INTEREST_MARGIN = "drojsmalsranta_tillagg"
+DAYS_PER_YEAR = 365
 
 
 class SubledgerError(ValueError):
@@ -85,3 +97,22 @@ def open_total(rows: Iterable[ItemStatus]) -> Money:
 def difference(rows: Iterable[ItemStatus], ledger_balance: Money) -> Money:
     """The huvudbok's balance minus the reskontra's total; zero when they agree."""
     return ledger_balance - open_total(rows)
+
+def late_interest_rate(on_date: dt.date, params: ParameterTable) -> Fraction:
+    """Dröjsmålsränta in procent per year on a day: referensräntan plus the tillägg."""
+    return (params.value_for(REFERENCE_RATE, on_date)
+            + params.value_for(LATE_INTEREST_MARGIN, on_date))
+
+
+def late_interest(amount: Money, due: dt.date, paid: dt.date, params: ParameterTable) -> Money:
+    """Dröjsmålsränta on ``amount`` for each day after the due date up to and including the
+    payment date, at the rate of that day, rounded half up to whole öre."""
+    if amount.ore < 0:
+        raise SubledgerError("The amount cannot be negative")
+    if paid <= due:
+        return Money.zero()
+    exact = sum((Fraction(amount.ore) * late_interest_rate(due + dt.timedelta(days=n), params)
+                 / 100 / DAYS_PER_YEAR for n in range(1, (paid - due).days + 1)), Fraction(0))
+    whole, rest = divmod(exact.numerator, exact.denominator)
+    return Money(whole + (1 if 2 * rest >= exact.denominator else 0))
+

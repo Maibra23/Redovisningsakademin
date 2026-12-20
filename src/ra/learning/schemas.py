@@ -366,6 +366,7 @@ class FeedbackPhrases(_Content):
     steg_plus: NonEmpty
     steg_ganger: NonEmpty
     steg_tiotal: NonEmpty
+    steg_dagar: NonEmpty
     klass_antal: NonEmpty
     klass_ratt: NonEmpty
     klass_fel: NonEmpty

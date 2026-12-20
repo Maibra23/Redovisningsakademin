@@ -84,3 +84,22 @@ regler:
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1981739-om-ersattning-for-inkassokostnader_sfs-1981-739/"
     kontrollerad: 2026-12-19
     status: utkast
+  - id: skv.moms.drojsmalsranta
+    namn: "Skatteverket, Rättslig vägledning, the Swedish Tax Agency's legal guidance"
+    lagrum: "Vad ska ingå i beskattningsunderlaget? (edition 2026.14)"
+    normtyp: myndighetsinformation
+    titel: "No moms on late payment interest and reminder fees"
+    forklaring: >-
+      Late payment interest is not part of the taxable amount for moms. Neither are
+      collection fees under the Act on compensation for collection costs, and that covers
+      the whole chain of costs from a payment reminder to legal costs. Such payments are not
+      consideration for goods or services but rather of the nature of damages or a sanction.
+    exempel: >-
+      Nordvik invoices a customer 60 kronor as a reminder fee and 410,96 kronor as late
+      payment interest. No moms is added to either amount.
+    i_praktiken: >-
+      A higher price if the customer pays after the due date is something else: such a price
+      increase is part of the taxable amount.
+    kalla: "https://www4.skatteverket.se/rattsligvagledning/edition/2026.14/394224.html"
+    kontrollerad: 2026-12-20
+    status: utkast

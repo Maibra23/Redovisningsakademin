@@ -25,7 +25,7 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
-from ra.core import closing, depreciation, payroll, payroll_rules, reports, tax
+from ra.core import closing, depreciation, payroll, payroll_rules, reports, subledger, tax
 from ra.core.chart import Chart, load_chart
 from ra.core.ledger import Journal, open_journal, post
 from ra.core.money import Money, total
@@ -95,6 +95,7 @@ class Operation(enum.Enum):
     PLUS = "plus"
     TIMES = "ganger"  # left x right, a whole number such as persons
     ROUND_TENS = "tiotal"  # left rounded down to whole tiotal kronor
+    DAYS = "dagar"  # left x right / 365 days, rounded half up to whole öre
 
 
 @dataclass(frozen=True)
@@ -1447,3 +1448,53 @@ def pension_premium(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) 
                        (PENSION_TAX_DUE, K, tax_amount))
     return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
 
+
+# --- Påminnelse and dröjsmålsränta (core.subledger) ---------------------------------------
+
+LATE_INTEREST_INCOME = 8313  # Ränteintäkter från kortfristiga fordringar
+OTHER_INVOICED_COSTS = 3590  # Övriga fakturerade kostnader
+REMINDER_FEE = "paminnelseavgift_max"
+LATE_INVOICE = RangeSpec(min=1_000_000, max=10_000_000, steg=100_000)
+DAYS_LATE = (10, 15, 20, 30, 45, 60)
+
+
+@recipe("paminnelseavgifter", antal=(2, 3, 4, 5, 6, 8))
+def reminder_fees(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """Påminnelseavgifter agreed with the customers, at the most the law allows, invoiced
+    with the påminnelser: debet 1510, kredit 3590. No moms: Skatteverket counts the costs
+    from a påminnelse onwards as outside the beskattningsunderlag."""
+    count = _choice(p, "antal", {n: n for n in (2, 3, 4, 5, 6, 8)})
+    fee = Money(int(ctx.params.value_for(REMINDER_FEE, on_date) * 100))
+    fees = Money(fee.ore * count)
+    figures = {"avgift": fee, "antal": count, "avgifter": fees}
+    step = CalcStep("avgifter", "avgift", fee, Operation.TIMES, count, fees)
+    voucher = _voucher(on_date, "Påminnelseavgifter", (CUSTOMERS, D, fees),
+                       (OTHER_INVOICED_COSTS, K, fees))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+@recipe("drojsmalsranta", faktura_ore=LATE_INVOICE, dagar=DAYS_LATE)
+def late_payment_interest(ctx: RecipeContext, on_date: dt.date,
+                          p: Mapping[str, Any]) -> RecipeResult:
+    """Dröjsmålsränta invoiced to a customer who paid ``dagar`` days late, when nothing else
+    was agreed (räntelagen): debet 1510, kredit 8313. No moms on the ränta. The date is the
+    payment date."""
+    invoice = _amount(p, "faktura_ore")
+    days = _choice(p, "dagar", {d: d for d in DAYS_LATE})
+    due = on_date - dt.timedelta(days=days)
+    interest = subledger.late_interest(invoice, due, on_date, ctx.params)
+    rates = {subledger.late_interest_rate(due + dt.timedelta(days=n), ctx.params)
+             for n in range(1, days + 1)}
+    figures: dict[str, Money | str | int] = {
+        "faktura": invoice, "dagar": days, "forfallodag": due.isoformat(), "ranta": interest}
+    steps: Steps = MappingProxyType({})
+    if len(rates) == 1:
+        rate = rates.pop()
+        yearly = invoice.percent(rate)
+        figures |= {"rantesats": percent_text(rate), "arsranta": yearly}
+        year_step = CalcStep("arsranta", "faktura", invoice, Operation.PERCENT, rate, yearly)
+        day_step = CalcStep("ranta", "arsranta", yearly, Operation.DAYS, days, interest)
+        steps = _steps((year_step, day_step))
+    voucher = _voucher(on_date, "Dröjsmålsränta", (CUSTOMERS, D, interest),
+                       (LATE_INTEREST_INCOME, K, interest))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=steps)

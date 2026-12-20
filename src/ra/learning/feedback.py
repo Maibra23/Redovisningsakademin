@@ -85,7 +85,8 @@ def _step_template(texts: FeedbackTexts, step: CalcStep) -> str:
             Operation.VAT_IN_GROSS: phrases.steg_moms_i_brutto,
             Operation.MINUS: phrases.steg_minus, Operation.PLUS: phrases.steg_plus,
             Operation.TIMES: phrases.steg_ganger,
-            Operation.ROUND_TENS: phrases.steg_tiotal}[step.operation]
+            Operation.ROUND_TENS: phrases.steg_tiotal,
+            Operation.DAYS: phrases.steg_dagar}[step.operation]
 
 
 def _named(texts: FeedbackTexts, name: str, value: str) -> str:

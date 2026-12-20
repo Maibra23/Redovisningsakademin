@@ -1342,4 +1342,9 @@ EN: dict[str, str] = {
     "Dina verifikationer och uppgifter i bokslutet lämnas och du börjar om från samma startpunkt.":
         "Your verifikationer and entries in the year-end closing are left behind and you start "
         "again from the same starting point.",
+    # Calculation step in days (version 2.0, phase 2)
+    "Antal dagar":
+        "Number of days",
+    "{0} av 365 dagar":
+        "{0} of 365 days",
 }

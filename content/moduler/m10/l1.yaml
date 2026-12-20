@@ -18,15 +18,18 @@ hur: >-
   1510, och resten står kvar som obetald i reskontran. En befarad kundförlust bokförs i
   bokslutet med beloppet utan moms i debet på 6352 och i kredit på 1519. En konstaterad
   kundförlust tar bort hela fordran från 1510, minskar den utgående momsen på 2611 och
-  bokför resten på 6351. Påminnelser skickas när fakturan har förfallit.
+  bokför resten på 6351. Påminnelser skickas när fakturan har förfallit. En avtalad
+  påminnelseavgift bokförs i debet på 1510 och i kredit på 3590 och dröjsmålsränta i
+  kredit på 8313, båda utan moms.
 nar: >-
   Stäm av kundreskontran mot 1510 varje månad och vid bokslutet. Momsen får minskas först
   när förlusten är konstaterad, till exempel efter besked från en konkursförvaltare. Under
   2026 är dröjsmålsräntan enligt räntelagen 10 procent per år om inget annat har avtalats.
-regler: [k2.13.4, ml.kundforlust, rantelag.6, inkasso.4]
+regler: [k2.13.4, ml.kundforlust, rantelag.6, inkasso.4, skv.moms.drojsmalsranta]
 forenkling: >-
-  Fakturorna har 25 procent moms. Dröjsmålsränta och påminnelseavgift bokförs inte i
-  övningarna, och återvunna kundförluster ingår inte.
+  Fakturorna har 25 procent moms. Dröjsmålsräntan räknas från förfallodagen till
+  betalningsdagen med 365 dagar på året. Förseningsersättningen på 450 kronor bokförs inte
+  i övningarna, och återvunna kundförluster ingår inte.
 sammanfattning:
   - "Kundreskontran visar varje obetald faktura och ska stämma med 1510 Kundfordringar."
   - "En befarad kundförlust bokförs utan moms på 6352 och 1519, eftersom momsen inte får minskas förrän förlusten är konstaterad."
@@ -100,6 +103,46 @@ ovningar:
       2: "Räntelagen gäller just när inget annat har avtalats. Då är räntan referensräntan plus åtta procentenheter."
     regel: rantelag.6
     tips: "Räntelagen gäller om inget annat har avtalats."
+  - id: m10.l1.e7
+    typ: kontering
+    kompetens: I1
+    niva: grund
+    uppgift: "Bokför påminnelseavgifterna."
+    recept: paminnelseavgifter
+    regel: inkasso.4
+    tips: "Avgifterna ökar kundfordringarna. De har ingen moms."
+  - id: m10.l1.e8
+    typ: berakning
+    kompetens: I1
+    niva: medel
+    uppgift: "Beräkna dröjsmålsräntan på räntefakturan."
+    recept: drojsmalsranta
+    svar: ranta
+    regel: rantelag.6
+    tips: "Räkna först räntan för ett helt år, sedan den del av året som betalningen var sen: dagarna delat med 365."
+  - id: m10.l1.e9
+    typ: kontering
+    kompetens: I1
+    niva: medel
+    uppgift: "Bokför räntefakturan."
+    recept: drojsmalsranta
+    regel: skv.moms.drojsmalsranta
+    tips: "Räntan är en finansiell intäkt och har ingen moms."
+  - id: m10.l1.e10
+    typ: resonemang
+    kompetens: I1
+    niva: medel
+    fraga: "Nordvik fakturerar en kund påminnelseavgift och dröjsmålsränta. Hur blir det med momsen?"
+    alternativ:
+      - "Ingen moms på något av beloppen"
+      - "25 procent moms på båda beloppen"
+      - "Moms på påminnelseavgiften men inte på räntan"
+    ratt: 0
+    forklaringar:
+      1: "Dröjsmålsränta och påminnelseavgift är inte ersättning för en vara eller tjänst, så de ingår inte i beskattningsunderlaget."
+      2: "Påminnelseavgiften hör till kostnaderna för att få betalt, som enligt Skatteverket inte ingår i beskattningsunderlaget, precis som räntan."
+    regel: skv.moms.drojsmalsranta
+    tips: "Fråga dig om beloppet är betalning för en vara eller tjänst."
 kontroll:
   - id: m10.l1.k1
     typ: kontering
