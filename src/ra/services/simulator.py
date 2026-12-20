@@ -75,7 +75,7 @@ from ra.services.views import (
     feedback_view,
     voucher_view,
 )
-from ra.simulator import documents, evaluate
+from ra.simulator import documents, evaluate, own_books
 from ra.simulator import subledger as sim_subledger
 from ra.simulator.scenario import SCENARIO_DIR, Event, Month, Scenario, load_months, realise
 from ra.storage import queries
@@ -906,4 +906,24 @@ def reskontra(learner_id: uuid.UUID, lang: str = "sv") -> tuple[SubledgerView, S
             format_ore(core_subledger.open_total(rows).ore), format_ore(balance.ore),
             format_ore(difference.ore), difference.ore == 0, format_date(sc.month_end, lang)))
     return views[0], views[1]
+
+def own_books_closing(learner_id: uuid.UUID
+                      ) -> tuple[int, own_books.Balances, own_books.Balances] | None:
+    """The learner's own books after the last month of the current run, with that month's
+    reference books, for the bokslut from the learner's own books (simulator.own_books).
+    None until every document and the bankavstämning of every month in the run is booked,
+    right or wrong: mistakes that are left carry into the bokslut."""
+    with new_session() as session, session.begin():
+        seed = _seed(session, learner_id)
+        stored = _stored(session, learner_id, seed)
+    pairs = []
+    reference: own_books.Balances = {}
+    for sc in all_months():
+        month, mine = _month(sc, seed), _of_month(sc, stored)
+        booked = set(_groups(mine))
+        if not {e.id for e in sc.events} | {sc.reconciliation_id} <= booked:
+            return None
+        reference = own_books.reference_closing(sc, month)
+        pairs.append((own_books.balances(_journal(month, mine)), reference))
+    return seed, own_books.own_closing(pairs), reference
 

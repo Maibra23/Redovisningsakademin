@@ -33,3 +33,6 @@ jobs:
 
       - name: Bokslut
         run: python scripts/simulate_year_end.py
+
+      - name: Bokslut from the own books
+        run: python scripts/simulate_own_books.py

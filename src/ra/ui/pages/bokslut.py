@@ -72,6 +72,50 @@ def _table(head: list[str], rows: list[list[str]], amounts: set[int]) -> str:
     return f'<table class="ra-table ra-report"><tr>{header}</tr>{body}</table>'
 
 
+# --- Startpunkt -------------------------------------------------------------------------
+
+def _restart_from(learner_id: uuid.UUID, own_books: bool) -> None:
+    if own_books:
+        bokslut.start_from_own_books(learner_id)
+    else:
+        bokslut.start_from_scenario(learner_id)
+    st.session_state.pop(RESULT_KEY, None)
+    st.session_state[ROUND_KEY] = _round() + 1
+
+
+def _start(learner_id: uuid.UUID) -> None:
+    view = bokslut.start_view(learner_id)
+    label = (t("Startpunkt: din egen bokföring från simulatorn") if view.own_books
+             else t("Startpunkt: scenariots råbalans"))
+    with st.expander(label):
+        st.html(f'<p class="ra-lesson-text">{escape(t(
+            "Bokslutet kan börja från scenariots råbalans eller från din egen bokföring. Med "
+            "din egen bokföring är januari och februari det du har bokfört i simulatorn, "
+            "och resten av året, mars till december, är ett givet underlag. Ett fel som står "
+            "kvar i simulatorn följer med in i bokslutet."))}</p>')
+        if view.own_books:
+            st.html(_table([t("Konto"), t("Egen bokföring januari–februari"),
+                            t("Underlag mars–december"), t("Råbalans 31 december")],
+                           [[f"{r.number} {escape(r.name)}", r.own, r.rest_of_year, r.raabalans]
+                            for r in view.rows], {1, 2, 3}))
+            st.caption(t("Debet är positivt och kredit negativt."))
+            if st.button(t("Börja från scenariots råbalans"), key="bokslut_fran_scenario"):
+                confirm_dialog(t("Börja från scenariots råbalans?"),
+                               t("Dina verifikationer i bokslutet lämnas och du börjar om "
+                                 "från scenariots råbalans."), t("Börja om"),
+                               lambda: _restart_from(learner_id, False), "bokslut_scenario")
+        elif view.available:
+            if st.button(t("Börja från min egen bokföring"), key="bokslut_fran_egen"):
+                confirm_dialog(t("Börja från din egen bokföring?"),
+                               t("Dina verifikationer i bokslutet lämnas och du börjar om från "
+                                 "din egen bokföring i simulatorn. Senare ändringar i "
+                                 "simulatorn påverkar inte bokslutet."), t("Börja om"),
+                               lambda: _restart_from(learner_id, True), "bokslut_egen")
+        else:
+            notice("info", t("Bokför alla dokument och bankavstämningen i simulatorns månader "
+                             "först. Då kan bokslutet börja från din egen bokföring."))
+
+
 # --- 1 Avstämning -----------------------------------------------------------------------
 
 def _reconciliation(learner_id: uuid.UUID, lang: str) -> None:
@@ -321,6 +365,7 @@ def render() -> None:
                   "årsredovisningen och deklarationen."), [t(p) for p in HELP])
     notice("info", t("Utkast: bokslutet och dess regler är inte granskade av en kvalificerad "
                      "redovisningskonsult."))
+    _start(learner_id)
     tabs = st.tabs([t("Avstämning"), t("Bokslutsposter"), t("Årsredovisning"),
                     t("Skatt och INK2"), t("Nästa år")])
     with tabs[0]:
@@ -336,5 +381,5 @@ def render() -> None:
     if st.button(t("Börja om bokslutet"), key="bokslut_borja_om"):
         confirm_dialog(t("Börja om bokslutet?"),
                        t("Dina verifikationer och uppgifter i bokslutet lämnas och du börjar "
-                         "om från råbalansen."), t("Börja om"),
+                         "om från samma startpunkt."), t("Börja om"),
                        lambda: bokslut.restart(learner_id), "bokslut_omstart")

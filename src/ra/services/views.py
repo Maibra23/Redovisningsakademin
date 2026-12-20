@@ -973,6 +973,29 @@ class OpeningRowView:
     kredit: str
 
 
+@dataclass(frozen=True)
+class StartRowView:
+    """One account of the bokslut's ingående råbalans from the learner's own books: the
+    balance after the simulator's months, the supplied rest of the year and the sum.
+    Amounts are signed, debet positive."""
+
+    number: int
+    name: str
+    own: str
+    rest_of_year: str
+    raabalans: str
+
+
+@dataclass(frozen=True)
+class BokslutStartView:
+    """Where the bokslut starts: the scenario's råbalans or the learner's own books, and
+    whether the learner's own books can be used yet."""
+
+    own_books: bool
+    available: bool
+    rows: tuple[StartRowView, ...]
+
+
 # --- Reskontra (version 2.0, phase 2) -----------------------------------------------------
 
 @dataclass(frozen=True)

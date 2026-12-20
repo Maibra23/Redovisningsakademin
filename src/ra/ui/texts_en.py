@@ -1120,9 +1120,6 @@ EN: dict[str, str] = {
         "Start the year-end closing again?",
     "Din verifikation":
         "Your verifikation",
-    "Dina verifikationer och uppgifter i bokslutet lämnas och du börjar om från råbalansen.":
-        "Your verifikationer and entries in the year-end closing are left behind and you start "
-        "again from the trial balance.",
     "Ditt belopp":
         "Your amount",
     "Enligt bokföringen":
@@ -1301,4 +1298,48 @@ EN: dict[str, str] = {
         "Overdue",
     "Inte förfallen":
         "Not yet due",
+    # Bokslut from the learner's own books (version 2.0, phase 2)
+    "Startpunkt: din egen bokföring från simulatorn":
+        "Starting point: your own books from the simulator",
+    "Startpunkt: scenariots råbalans":
+        "Starting point: the scenario's trial balance",
+    "Bokslutet kan börja från scenariots råbalans eller från din egen bokföring. Med din egen "
+    "bokföring är januari och februari det du har bokfört i simulatorn, och resten av året, mars "
+    "till december, är ett givet underlag. Ett fel som står kvar i simulatorn följer med in i "
+    "bokslutet.":
+        "The year-end closing can start from the scenario's trial balance or from your own books."
+        " With your own books, January and February are what you booked in the simulator, and the"
+        " rest of the year, March to December, is a given document. A mistake left in the "
+        "simulator carries into the year-end closing.",
+    "Egen bokföring januari–februari":
+        "Own books January–February",
+    "Underlag mars–december":
+        "Given March–December",
+    "Råbalans 31 december":
+        "Trial balance 31 December",
+    "Debet är positivt och kredit negativt.":
+        "Debet is positive and kredit negative.",
+    "Börja från scenariots råbalans":
+        "Start from the scenario's trial balance",
+    "Börja från scenariots råbalans?":
+        "Start from the scenario's trial balance?",
+    "Dina verifikationer i bokslutet lämnas och du börjar om från scenariots råbalans.":
+        "Your verifikationer in the year-end closing are left behind and you start again from the"
+        " scenario's trial balance.",
+    "Börja från min egen bokföring":
+        "Start from my own books",
+    "Börja från din egen bokföring?":
+        "Start from your own books?",
+    "Dina verifikationer i bokslutet lämnas och du börjar om från din egen bokföring i "
+    "simulatorn. Senare ändringar i simulatorn påverkar inte bokslutet.":
+        "Your verifikationer in the year-end closing are left behind and you start again from "
+        "your own books in the simulator. Later changes in the simulator do not affect the "
+        "year-end closing.",
+    "Bokför alla dokument och bankavstämningen i simulatorns månader först. Då kan bokslutet "
+    "börja från din egen bokföring.":
+        "Book every document and the bank reconciliation in the simulator's months first. Then "
+        "the year-end closing can start from your own books.",
+    "Dina verifikationer och uppgifter i bokslutet lämnas och du börjar om från samma startpunkt.":
+        "Your verifikationer and entries in the year-end closing are left behind and you start "
+        "again from the same starting point.",
 }

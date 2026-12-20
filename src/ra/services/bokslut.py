@@ -6,6 +6,10 @@ workspace's own serie and a run number of its own, a negative sim_seed that the
 simulator never draws. Every booking that balances is stored, right or wrong, and a
 wrong one is put right with a rättelse, graded on the net effect as in the simulator.
 The inputs for the årsredovisning and the deklaration are kept in the learner's settings.
+The bokslut opens from the scenario's råbalans, or, when the learner chooses it after
+booking every document of the simulator's months, from the learner's own books plus the
+supplied rest of the year (simulator.own_books). That start is kept in the settings as a
+snapshot, so later changes in the simulator do not move it.
 The scenario has status utkast until it is reviewed, and the page is shown only when
 drafts are shown.
 """
@@ -28,11 +32,13 @@ from ra.learning.grading import Grade
 from ra.learning.recipes import RecipeResult
 from ra.paths import content_root
 from ra.services import accounts, practice
+from ra.services import simulator as sim_service
 from ra.services.formatting import format_date, format_ore
 from ra.services.views import (
     AnnualReportLineView,
     AnnualReportView,
     BokslutOverviewView,
+    BokslutStartView,
     BokslutTaskView,
     CheckView,
     DocumentView,
@@ -43,13 +49,14 @@ from ra.services.views import (
     OutsideRowView,
     RowInput,
     SimSubmitResult,
+    StartRowView,
     TrialBalanceRowView,
     TrialBalanceView,
     document_view,
     feedback_view,
     voucher_view,
 )
-from ra.simulator import evaluate
+from ra.simulator import evaluate, own_books
 from ra.simulator import year_end as ye
 from ra.storage import queries
 from ra.storage.db import new_session
@@ -58,6 +65,8 @@ CONTEXT = "bokslut"
 MAX_VOUCHERS = 200  # per learner and run, as the simulator caps a run
 RUN_SETTING = "bokslut_run"
 INPUTS_SETTING = "bokslut_inputs"
+START_SETTING = "bokslut_start"
+OWN_BOOKS = "egen"
 STATUS_LOCKED, STATUS_NEW, STATUS_RIGHT, STATUS_WRONG = "last", "ny", "ratt", "fel"
 INK2S_INPUTS = ("4.1", "4.3a", "4.3c", "4.5c", "4.15")
 HIDDEN_FIGURES = frozenset({"skatt", "max_avsattning", "moms_att_betala"})
@@ -111,9 +120,27 @@ def _stored(session: Session, learner_id: uuid.UUID) -> list[tuple[int, str | No
     return stored
 
 
-def _journal(vouchers: Sequence[Voucher]) -> Journal:
+Start = Mapping[int, Money] | None
+
+
+def _amounts(raw: Mapping[str, int]) -> dict[int, Money]:
+    return {int(n): Money(int(ore)) for n, ore in raw.items()}
+
+
+def _start_setting(session: Session, learner_id: uuid.UUID) -> dict[str, Any]:
+    raw = queries.learner_settings(session, learner_id).get(START_SETTING)
+    return raw if isinstance(raw, dict) and raw.get("kalla") == OWN_BOOKS else {}
+
+
+def _start(session: Session, learner_id: uuid.UUID) -> Start:
+    """The ingående råbalans from the learner's own books, or None for the scenario's."""
+    raw = _start_setting(session, learner_id)
+    return _amounts(raw["raabalans"]) if raw else None
+
+
+def _journal(vouchers: Sequence[Voucher], start: Start = None) -> Journal:
     """The råbalans with the given verifikationer; the journal numbers them itself."""
-    journal = ye.open_year(scenario(), practice.recipe_context().chart)
+    journal = ye.open_year(scenario(), practice.recipe_context().chart, start)
     for voucher in vouchers:
         journal = post(journal, replace(voucher, number=None, corrects=None))
     return journal
@@ -127,29 +154,31 @@ def _groups(stored: Sequence[tuple[int, str | None, Voucher]]) -> dict[str, list
     return groups
 
 
-def _key(task: ye.Task, groups: Mapping[str, list[Voucher]]) -> RecipeResult:
+def _key(task: ye.Task, groups: Mapping[str, list[Voucher]], start: Start) -> RecipeResult:
     """The task's key, from the råbalans and the learner's bookings for the tasks before it."""
     earlier: list[Voucher] = []
     for other in scenario().uppgifter:
         if other.id == task.id:
             break
         earlier += groups.get(other.id, [])
-    return ye.task_key(scenario(), practice.recipe_context(), task, _journal(earlier))
+    return ye.task_key(scenario(), practice.recipe_context(), task, _journal(earlier, start))
 
 
-def _grade(task: ye.Task, groups: Mapping[str, list[Voucher]]) -> tuple[Grade, RecipeResult]:
-    solution = _key(task, groups)
+def _grade(task: ye.Task, groups: Mapping[str, list[Voucher]],
+           start: Start) -> tuple[Grade, RecipeResult]:
+    solution = _key(task, groups, start)
     grade = evaluate.grade_group(practice.recipe_context().chart, solution,
                                  [v.lines for v in groups[task.id]])
     return grade, solution
 
 
-def _statuses(groups: Mapping[str, list[Voucher]]) -> dict[str, str]:
+def _statuses(groups: Mapping[str, list[Voucher]], start: Start) -> dict[str, str]:
     statuses: dict[str, str] = {}
     open_next = True
     for task in scenario().uppgifter:
         if task.id in groups:
-            statuses[task.id] = STATUS_RIGHT if _grade(task, groups)[0].correct else STATUS_WRONG
+            right = _grade(task, groups, start)[0].correct
+            statuses[task.id] = STATUS_RIGHT if right else STATUS_WRONG
         else:
             statuses[task.id] = STATUS_NEW if open_next else STATUS_LOCKED
             open_next = False
@@ -181,10 +210,10 @@ def _document(task: ye.Task, solution: RecipeResult, lang: str) -> DocumentView:
 
 
 def _task_view(task: ye.Task, status: str, groups: Mapping[str, list[Voucher]],
-               lang: str) -> BokslutTaskView:
+               start: Start, lang: str) -> BokslutTaskView:
     chart = practice.recipe_context().chart
     booked = tuple(voucher_view(chart, v.lines) for v in groups.get(task.id, []))
-    document = (_document(task, _key(task, groups), lang)
+    document = (_document(task, _key(task, groups, start), lang)
                 if status != STATUS_LOCKED else None)
     skills = practice.library(lang).skills
     return BokslutTaskView(task.id, task.titel, format_date(task.datum, lang), status,
@@ -209,9 +238,10 @@ def overview(learner_id: uuid.UUID, lang: str) -> BokslutOverviewView:
     the balance accounts against the underlag outside the books."""
     with new_session() as session:
         stored = _stored(session, learner_id)
+        start = _start(session, learner_id)
     groups = _groups(stored)
-    journal = _journal([v for _, _, v in stored])
-    statuses = _statuses(groups)
+    journal = _journal([v for _, _, v in stored], start)
+    statuses = _statuses(groups, start)
     chart = journal.chart
     balances = ledger(journal)
     outside = tuple(OutsideRowView(
@@ -220,7 +250,7 @@ def overview(learner_id: uuid.UUID, lang: str) -> BokslutOverviewView:
         format_ore(_signed(balances, row.konto) - row.belopp * 100),
         _signed(balances, row.konto) == row.belopp * 100)
         for row in scenario().externa_underlag)
-    tasks = tuple(_task_view(task, statuses[task.id], groups, lang)
+    tasks = tuple(_task_view(task, statuses[task.id], groups, start, lang)
                   for task in scenario().uppgifter)
     done = sum(1 for s in statuses.values() if s == STATUS_RIGHT)
     next_task = next((task.id for task in scenario().uppgifter
@@ -276,8 +306,9 @@ def _book(learner_id: uuid.UUID, task_id: str, rows: Sequence[RowInput], lang: s
     chart = practice.recipe_context().chart
     with new_session() as session, session.begin():
         stored = _stored(session, learner_id)
+        start = _start(session, learner_id)
         groups = _groups(stored)
-        statuses = _statuses(groups)
+        statuses = _statuses(groups, start)
         if statuses[task.id] == STATUS_LOCKED:
             return SimSubmitResult(problems=(InputProblem.INTE_I_INKORGEN,))
         if (task.id in groups) != correcting:
@@ -302,7 +333,7 @@ def _book(learner_id: uuid.UUID, task_id: str, rows: Sequence[RowInput], lang: s
              "credit_ore": ln.amount.ore if ln.side is Side.KREDIT else 0}
             for ln in voucher.lines])
         groups.setdefault(task.id, []).append(voucher)
-        grade, solution = _grade(task, groups)
+        grade, solution = _grade(task, groups, start)
         recorded = practice.record_graded(session, learner_id, ye.as_exercise(task), run,
                                           grade, 0, CONTEXT, practice.today())
     return _result(lang, task, grade, solution, f"{voucher.series} {number}", recorded,
@@ -323,7 +354,8 @@ def correct(learner_id: uuid.UUID, task_id: str, rows: Sequence[RowInput],
 
 
 def restart(learner_id: uuid.UUID) -> None:
-    """Börja om: a new run; the old verifikationer stay stored but are no longer read."""
+    """Börja om: a new run from the same start; the old verifikationer stay stored but are
+    no longer read."""
     with new_session() as session, session.begin():
         queries.save_setting(session, learner_id, RUN_SETTING, _run(session, learner_id) + 1)
         queries.save_setting(session, learner_id, INPUTS_SETTING, {})
@@ -359,8 +391,9 @@ def _state(learner_id: uuid.UUID) -> tuple[Journal, set[str], ye.Inputs]:
     with new_session() as session:
         stored = _stored(session, learner_id)
         inputs = _inputs(session, learner_id)
+        start = _start(session, learner_id)
     groups = _groups(stored)
-    return _journal([v for _, _, v in stored]), set(groups), inputs
+    return _journal([v for _, _, v in stored], start), set(groups), inputs
 
 
 def _kr(amount: int) -> str:
@@ -462,3 +495,59 @@ def next_year(learner_id: uuid.UUID) -> tuple[OpeningRowView, ...]:
                                 format_ore(m.ore) if m.ore > 0 else "",
                                 format_ore(-m.ore) if m.ore < 0 else "")
                  for n, m in sorted(ye.next_year_opening(chart, journal).items()))
+
+# --- Where the bokslut starts -------------------------------------------------------------
+
+def own_books_available(learner_id: uuid.UUID) -> bool:
+    """True when every document and bankavstämning of the learner's current simulator run
+    is booked."""
+    return sim_service.own_books_closing(learner_id) is not None
+
+
+def _encode(amounts: Mapping[int, Money]) -> dict[str, int]:
+    return {str(n): m.ore for n, m in amounts.items()}
+
+
+def start_from_own_books(learner_id: uuid.UUID) -> bool:
+    """Start a new bokslut run from the learner's own books after the simulator's months
+    and the supplied rest of the year. False, and nothing changed, while a document or a
+    bankavstämning in the simulator is not booked."""
+    found = sim_service.own_books_closing(learner_id)
+    if found is None:
+        return False
+    seed, own, reference = found
+    start = own_books.year_start(ye.raabalans(scenario()), reference, own)
+    with new_session() as session, session.begin():
+        queries.save_setting(session, learner_id, START_SETTING, {
+            "kalla": OWN_BOOKS, "seed": seed, "eget": _encode(start.own),
+            "ovrigt": _encode(start.rest_of_year), "raabalans": _encode(start.raabalans)})
+    restart(learner_id)
+    return True
+
+
+def start_from_scenario(learner_id: uuid.UUID) -> None:
+    """Start a new bokslut run from the scenario's råbalans."""
+    with new_session() as session, session.begin():
+        queries.save_setting(session, learner_id, START_SETTING, {})
+    restart(learner_id)
+
+
+def _signed_text(amount: Money | None) -> str:
+    return format_ore(amount.ore) if amount is not None and amount.ore else ""
+
+
+def start_view(learner_id: uuid.UUID) -> BokslutStartView:
+    """The current start, whether the learner's own books can be used, and for a start from
+    them, each account's own balance, the rest of the year and the råbalans."""
+    with new_session() as session:
+        raw = _start_setting(session, learner_id)
+    available = own_books_available(learner_id)
+    if not raw:
+        return BokslutStartView(False, available, ())
+    own, rest, start = (_amounts(raw[k]) for k in ("eget", "ovrigt", "raabalans"))
+    chart = practice.recipe_context().chart
+    rows = tuple(StartRowView(n, chart[n].name, _signed_text(own.get(n)),
+                              _signed_text(rest.get(n)), _signed_text(start.get(n)))
+                 for n in sorted(set(own) | set(rest) | set(start)))
+    return BokslutStartView(True, available, rows)
+

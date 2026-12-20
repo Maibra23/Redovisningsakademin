@@ -57,7 +57,7 @@ def main() -> int:
     for task in scenario.uppgifter:
         with new_session() as session:
             groups = bokslut._groups(bokslut._stored(session, learner_id))
-        key = bokslut._key(task, groups)
+        key = bokslut._key(task, groups, None)
         lines = list(key.voucher.lines)
         if task.id == WRONG_TASK:
             wrong = [VoucherLine(ln.account, ln.side, ln.amount - WRONG_BY) for ln in lines]

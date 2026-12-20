@@ -166,9 +166,16 @@ def check(scenario: YearEndFile, chart: Chart, ctx: RecipeContext) -> list[str]:
     return errors
 
 
-def open_year(scenario: YearEndFile, chart: Chart) -> Journal:
-    """The journal the learner books in: the råbalans as ingående balanser."""
-    return open_journal(chart, {n: kr(v) for n, v in scenario.raabalans.items() if v})
+def raabalans(scenario: YearEndFile) -> dict[int, Money]:
+    """The scenario's råbalans in öre."""
+    return {n: kr(v) for n, v in scenario.raabalans.items() if v}
+
+
+def open_year(scenario: YearEndFile, chart: Chart,
+              start: Mapping[int, Money] | None = None) -> Journal:
+    """The journal the learner books in: the råbalans as ingående balanser, or ``start``
+    when the bokslut continues from the learner's own books (simulator.own_books)."""
+    return open_journal(chart, dict(start) if start is not None else raabalans(scenario))
 
 
 def as_exercise(task: Task) -> Exercise:
@@ -286,7 +293,8 @@ class AnnualReport:
 
 
 def kronor(amount: Money) -> int:
-    """Whole kronor, half up; the scenario's books are whole kronor already."""
+    """Whole kronor, half up. The scenario's books are whole kronor already; a learner's
+    own books from the simulator may have öre."""
     whole, rest = divmod(abs(amount.ore), KRONA)
     value = whole + (1 if rest * 2 >= KRONA else 0)
     return value if amount.ore >= 0 else -value
