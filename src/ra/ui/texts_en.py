@@ -1417,4 +1417,41 @@ EN: dict[str, str] = {
         "Cash and bank at the start of the year",
     "Likvida medel vid årets slut":
         "Cash and bank at the end of the year",
+    # Employer declaration in the simulator (version 2.0, phase 2)
+    "Arbetsgivardeklaration":
+        "Employer declaration (arbetsgivardeklaration)",
+    "Månaden har ingen löneutbetalning, så arbetsgivardeklarationen har inga individuppgifter.":
+        "The month has no salary payment, so the employer declaration has no individual returns.",
+    "Individuppgifter för {0}: ruta 011 kontant bruttolön, 012 förmåner och 001 avdragen skatt. "
+    "Avgifterna räknas per person med {1} procent på 011 och 012. Deklarationen ska vara inlämnad"
+    " och betald senast den 12 i månaden efter.":
+        "Individual returns for {0}: box 011 cash gross pay, 012 benefits and 001 tax withheld. "
+        "The contributions are calculated per person at {1} percent on 011 and 012. The "
+        "declaration must be filed and paid by the 12th of the following month.",
+    "Anställd":
+        "Employee",
+    "Ruta 011":
+        "Box 011",
+    "Ruta 012":
+        "Box 012",
+    "Ruta 001":
+        "Box 001",
+    "Arbetsgivaravgifter":
+        "Employer's contributions",
+    "Summa skatteavdrag, ruta 497":
+        "Total tax withheld, box 497",
+    "Summa arbetsgivaravgifter, ruta 487":
+        "Total employer's contributions, box 487",
+    "Skatteavdraget på 2710 stämmer med deklarationen: {0}.":
+        "The tax withheld on 2710 agrees with the declaration: {0}.",
+    "Löneverifikationen har {0} på 2710 men deklarationen {1}.":
+        "The salary verifikation has {0} on 2710 but the declaration {1}.",
+    "Bokför lönerna för att jämföra skatteavdraget med deklarationen.":
+        "Book the salaries to compare the tax withheld with the declaration.",
+    "Arbetsgivaravgifterna på 2731 stämmer med deklarationen: {0}.":
+        "The employer's contributions on 2731 agree with the declaration: {0}.",
+    "Verifikationen har {0} på 2731 men deklarationen {1}.":
+        "The verifikation has {0} on 2731 but the declaration {1}.",
+    "Bokför arbetsgivaravgifterna för att jämföra dem med deklarationen.":
+        "Book the employer's contributions to compare them with the declaration.",
 }

@@ -1017,6 +1017,36 @@ class BokslutStartView:
     rows: tuple[StartRowView, ...]
 
 
+# --- Arbetsgivardeklaration (version 2.0, phase 2) ----------------------------------------
+
+@dataclass(frozen=True)
+class AgiRowView:
+    """One employee's individuppgift: ruta 011, 012 and 001 and the avgifter on 011 + 012."""
+
+    name: str
+    ruta_011: str
+    ruta_012: str
+    ruta_001: str
+    fees: str
+
+
+@dataclass(frozen=True)
+class AgiView:
+    """The month's arbetsgivardeklaration from the pay run, and whether the learner's
+    bookings on 2710 and 2731 agree with its totals (ruta 497 and 487)."""
+
+    has_salaries: bool
+    period: str
+    rows: tuple[AgiRowView, ...]
+    total_tax: str
+    total_fees: str
+    booked_tax: str
+    booked_fees: str
+    tax_agrees: bool
+    fees_agrees: bool
+    rate: str
+
+
 # --- Reskontra (version 2.0, phase 2) -----------------------------------------------------
 
 @dataclass(frozen=True)

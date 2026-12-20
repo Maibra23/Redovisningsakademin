@@ -15,6 +15,7 @@ from html import escape
 import streamlit as st
 
 from ra.services.views import (
+    AgiView,
     BalanceSheetView,
     FacitComparisonView,
     IncomeStatementView,
@@ -281,4 +282,44 @@ def subledger(view: SubledgerView) -> None:
            t("Reskontran och {0} {1} skiljer sig med {2}. Huvudboken visar {3}. Leta efter "
              "en bokning som inte följer underlaget.", view.account, view.account_name,
              view.difference, view.ledger_balance))
+
+def employer_declaration(view: AgiView) -> None:
+    """The month's arbetsgivardeklaration: an individuppgift per employee and the totals,
+    checked against the bookings on 2710 and 2731."""
+    st.html(f'<h3 class="ra-report-title">{escape(t("Arbetsgivardeklaration"))}</h3>')
+    if not view.has_salaries:
+        _about(t("Månaden har ingen löneutbetalning, så arbetsgivardeklarationen har inga "
+                 "individuppgifter."))
+        return
+    _about(t("Individuppgifter för {0}: ruta 011 kontant bruttolön, 012 förmåner och 001 "
+             "avdragen skatt. Avgifterna räknas per person med {1} procent på 011 och 012. "
+             "Deklarationen ska vara inlämnad och betald senast den 12 i månaden efter.",
+             view.period, view.rate))
+    rows = _head("Anställd", "Ruta 011", "Ruta 012", "Ruta 001", "Arbetsgivaravgifter",
+                 amounts=4)
+    for row in view.rows:
+        rows += ("<tr>" + _cell(row.name) + _cell(row.ruta_011, True)
+                 + _cell(row.ruta_012, True) + _cell(row.ruta_001, True)
+                 + _cell(row.fees, True) + "</tr>")
+    rows += ('<tr class="ra-row-total">' + _cell(t("Summa skatteavdrag, ruta 497"), colspan=4)
+             + _cell(view.total_tax, True) + "</tr>")
+    rows += ('<tr class="ra-row-total">' + _cell(t("Summa arbetsgivaravgifter, ruta 487"),
+                                                  colspan=4)
+             + _cell(view.total_fees, True) + "</tr>")
+    _table(rows)
+    if view.booked_tax:
+        _check(view.tax_agrees,
+               t("Skatteavdraget på 2710 stämmer med deklarationen: {0}.", view.booked_tax),
+               t("Löneverifikationen har {0} på 2710 men deklarationen {1}.", view.booked_tax,
+                 view.total_tax))
+    else:
+        _about(t("Bokför lönerna för att jämföra skatteavdraget med deklarationen."))
+    if view.booked_fees:
+        _check(view.fees_agrees,
+               t("Arbetsgivaravgifterna på 2731 stämmer med deklarationen: {0}.",
+                 view.booked_fees),
+               t("Verifikationen har {0} på 2731 men deklarationen {1}.", view.booked_fees,
+                 view.total_fees))
+    else:
+        _about(t("Bokför arbetsgivaravgifterna för att jämföra dem med deklarationen."))
 

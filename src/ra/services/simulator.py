@@ -26,13 +26,13 @@ from functools import lru_cache
 
 from sqlalchemy.orm import Session
 
+from ra.core import payroll, vat
 from ra.core import reports as core_reports
 from ra.core import subledger as core_subledger
-from ra.core import vat
 from ra.core.ledger import Journal, ledger, open_journal, post, trial_balance
-from ra.core.money import Money
+from ra.core.money import Money, total
 from ra.core.voucher import IssueCode, Side, Voucher, VoucherKey, VoucherLine, validate
-from ra.learning import feedback
+from ra.learning import feedback, recipes
 from ra.learning.grading import Grade
 from ra.learning.loader import DRAFT
 from ra.learning.recipes import RecipeResult
@@ -41,6 +41,8 @@ from ra.paths import content_root
 from ra.services import accounts, practice
 from ra.services.formatting import format_date, format_ore, month_label
 from ra.services.views import (
+    AgiRowView,
+    AgiView,
     BalanceSheetView,
     CompanyView,
     CorrectionView,
@@ -926,4 +928,41 @@ def own_books_months(learner_id: uuid.UUID
                                            own_books.balances(_journal(month, mine)),
                                            own_books.reference_closing(sc, month)))
     return seed, tuple(months)
+
+def employer_declaration(learner_id: uuid.UUID, lang: str = "sv") -> AgiView:
+    """The month's arbetsgivardeklaration from the pay run: an individuppgift per employee
+    (ruta 011 bruttolön, 012 förmåner, 001 avdragen skatt) and the avgifter per person, as
+    Skatteverket's e-tjänst computes them, against what the learner booked on 2710 and 2731
+    for the month's salaries."""
+    sc, _, stored = _run(learner_id)
+    salary = next((e for e in sc.events if e.recept == "lon_manad"), None)
+    fee_event = next((e for e in sc.events if e.recept == "arbetsgivaravgifter_manad"), None)
+    period = month_label(sc.month_start, lang)
+    if salary is None:
+        return AgiView(False, period, (), "", "", "", "", False, False, "")
+    rate = practice.recipe_context().params.value_for(payroll.EMPLOYER_FEE_KEY, salary.datum)
+    rows, taxes, fees = [], [], []
+    for employee in sc.employees:
+        gross = Money(employee.bruttolon_ore)
+        tax = recipes.tax_withheld(gross, employee.skatt_procent)
+        fee = gross.percent(rate)
+        taxes.append(tax)
+        fees.append(fee)
+        rows.append(AgiRowView(employee.namn, _amount(gross), _amount(Money.zero()),
+                               _amount(tax), _amount(fee)))
+    groups = _groups(stored)
+
+    def credited(event: Event | None, account: int) -> Money | None:
+        if event is None or event.id not in groups:
+            return None
+        return total([ln.amount for item in groups[event.id] for ln in item.voucher.lines
+                      if ln.account == account and ln.side is Side.KREDIT])
+
+    booked_tax, booked_fees = credited(salary, 2710), credited(fee_event, 2731)
+    tax_total, fee_total = total(taxes), total(fees)
+    return AgiView(True, period, tuple(rows), _amount(tax_total), _amount(fee_total),
+                   _amount(booked_tax) if booked_tax is not None else "",
+                   _amount(booked_fees) if booked_fees is not None else "",
+                   booked_tax == tax_total, booked_fees == fee_total,
+                   recipes.percent_text(rate))
 
