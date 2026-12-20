@@ -193,7 +193,7 @@ accounts:
     kind: skuld
     normal_side: kredit
     report_line: br.ovriga_kortfristiga_skulder
-    moms_role: null
+    moms_role: utgaende_import_25
   - number: 2621
     name: "Utgående moms på försäljning inom Sverige, 12 %"
     class: 2
@@ -333,7 +333,7 @@ accounts:
     kind: intakt
     normal_side: kredit
     report_line: rr.nettoomsattning
-    moms_role: null
+    moms_role: forsaljning_export
   - number: 3108
     name: "Försäljning varor till annat EU-land, momsfri"
     class: 3
@@ -347,7 +347,7 @@ accounts:
     kind: intakt
     normal_side: kredit
     report_line: rr.nettoomsattning
-    moms_role: null
+    moms_role: forsaljning_omvand_sverige
   - number: 3308
     name: "Försäljning tjänster till annat EU-land"
     class: 3
@@ -396,14 +396,14 @@ accounts:
     kind: kostnad
     normal_side: debet
     report_line: rr.handelsvaror
-    moms_role: null
+    moms_role: import_underlag
   - number: 4425
     name: "Inköp av tjänster i Sverige, omvänd betalningsskyldighet, 25 % moms"
     class: 4
     kind: kostnad
     normal_side: debet
     report_line: rr.ravaror_fornodenheter
-    moms_role: null
+    moms_role: inkop_omvand_sverige
   - number: 4535
     name: "Inköp av tjänster från annat EU-land, 25 %"
     class: 4

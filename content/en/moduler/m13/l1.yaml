@@ -27,8 +27,7 @@ nar: >-
 regler: [ml.export_import, ml.16.13]
 forenkling: >-
   The import carries no duty, so the taxable amount is the invoice amount. All amounts are
-  in Swedish kronor and the moms is 25 percent. The simulator's VAT report does not show
-  fields 24, 36, 41, 50 and 60.
+  in Swedish kronor and the moms is 25 percent.
 sammanfattning:
   - "Export of goods outside the EU carries no moms and is reported in field 36."
   - "On import the company reports the moms itself, both as output and input moms."

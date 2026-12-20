@@ -37,17 +37,23 @@ VAT_FIELDS = {
     "12": "Utgående moms 6 %",
     "20": "Inköp av varor från ett annat EU-land",
     "21": "Inköp av tjänster från ett annat EU-land",
-    "30": "Utgående moms 25 % på inköp från ett annat EU-land",
+    "24": "Övriga inköp av tjänster i Sverige som köparen är betalningsskyldig för",
+    "30": "Utgående moms 25 % på inköp i fält 20–24",
     "35": "Försäljning av varor till ett annat EU-land",
+    "36": "Försäljning av varor utanför EU",
     "39": "Försäljning av tjänster till ett annat EU-land enligt huvudregeln",
+    "41": "Försäljning när köparen är betalningsskyldig i Sverige",
     "48": "Ingående moms att dra av",
+    "50": "Beskattningsunderlag vid import",
+    "60": "Utgående moms 25 % på import",
 }
 # The momsdeklaration's own sections, in the order of the form
 VAT_SECTIONS = (
     ("Utgående moms på försäljning", ("10", "11", "12")),
-    ("Inköp med omvänd betalningsskyldighet", ("20", "21")),
+    ("Inköp med omvänd betalningsskyldighet", ("20", "21", "24")),
     ("Utgående moms på inköp", ("30",)),
-    ("Försäljning som är undantagen från moms", ("35", "39")),
+    ("Försäljning som är undantagen från moms", ("35", "36", "39", "41")),
+    ("Import", ("50", "60")),
     ("Ingående moms", ("48",)),
 )
 def _cell(text: str, amount: bool = False, css: str = "", colspan: int = 1) -> str:

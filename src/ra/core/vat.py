@@ -14,6 +14,12 @@ no Swedish moms. Rutor in the momsdeklaration: 20 inköp av varor från annat
 EU-land, 21 inköp av tjänster från annat EU-land, 30 utgående moms 25 % on
 those purchases, 35 försäljning av varor till annat EU-land, 39 försäljning
 av tjänster till annat EU-land, 48 ingående moms att dra av.
+
+Outside the EU and in the byggsektor (version 2.0, phase 3): 24 inköp av tjänster i
+Sverige där köparen är betalningsskyldig (its moms goes in 30), 36 försäljning av varor
+utanför EU, 41 försäljning där köparen är betalningsskyldig i Sverige, 50
+beskattningsunderlag vid import and 60 utgående moms 25 % on it. Fält 49 is the sum of the
+utgående moms in 10 to 12, 30 and 60 minus 48.
 """
 
 import datetime as dt
@@ -36,6 +42,11 @@ INPUT_ROLE = "ingaende"
 CALCULATED_INPUT_ROLE = "ingaende_beraknad"
 EU_PURCHASE_ROLES = {True: "inkop_eu_varor", False: "inkop_eu_tjanster"}
 EU_SALE_ROLES = {True: "forsaljning_eu_varor", False: "forsaljning_eu_tjanster"}
+EXPORT_SALE_ROLE = "forsaljning_export"
+DOMESTIC_REVERSE_SALE_ROLE = "forsaljning_omvand_sverige"
+DOMESTIC_REVERSE_PURCHASE_ROLE = "inkop_omvand_sverige"
+IMPORT_BASE_ROLE = "import_underlag"
+IMPORT_OUTPUT_ROLE = "utgaende_import_25"
 SETTLEMENT_ROLE = "momsredovisning"
 SETTLEMENT_TEXT = "Omföring av moms"
 
@@ -153,10 +164,16 @@ class VatReport:
     eu_services_purchases: Money = Money(0)
     eu_goods_sales: Money = Money(0)
     eu_services_sales: Money = Money(0)
+    domestic_reverse_purchases: Money = Money(0)
+    export_sales: Money = Money(0)
+    domestic_reverse_sales: Money = Money(0)
+    import_base: Money = Money(0)
+    import_output: Money = Money(0)
 
     @property
     def output_total(self) -> Money:
-        return total(list(self.output_by_rate.values())) + self.reverse_charge_output
+        return (total(list(self.output_by_rate.values())) + self.reverse_charge_output
+                + self.import_output)
 
     @property
     def net(self) -> Money:
@@ -213,6 +230,11 @@ def report(
         eu_services_purchases=debet(EU_PURCHASE_ROLES[False]),
         eu_goods_sales=kredit(EU_SALE_ROLES[True]),
         eu_services_sales=kredit(EU_SALE_ROLES[False]),
+        domestic_reverse_purchases=debet(DOMESTIC_REVERSE_PURCHASE_ROLE),
+        export_sales=kredit(EXPORT_SALE_ROLE),
+        domestic_reverse_sales=kredit(DOMESTIC_REVERSE_SALE_ROLE),
+        import_base=debet(IMPORT_BASE_ROLE),
+        import_output=kredit(IMPORT_OUTPUT_ROLE),
     )
 
 
@@ -231,7 +253,7 @@ def settlement(
     """
     vouchers = _period_vouchers(chart, journal, period_from, period_to)
     lines: list[VoucherLine] = []
-    for role in (*OUTPUT_ROLES, REVERSE_CHARGE_OUTPUT_ROLE):
+    for role in (*OUTPUT_ROLES, REVERSE_CHARGE_OUTPUT_ROLE, IMPORT_OUTPUT_ROLE):
         for account in chart.by_moms_role(role):
             lines += _clearing_line(account.number, _movement(vouchers, account.number,
                                                               Side.KREDIT), Side.DEBET)

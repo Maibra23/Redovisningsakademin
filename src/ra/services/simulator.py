@@ -751,6 +751,9 @@ def _lines(lines: Sequence[core_reports.ReportLine]) -> tuple[ReportLineView, ..
                  for ln in lines)
 
 
+OPTIONAL_VAT_FIELDS = frozenset({"24", "36", "41", "50", "60"})
+
+
 def _vat_view(sc: Scenario, journal: Journal) -> VatReportView:
     month = vat.report(journal.chart, journal, sc.month_start, sc.month_end)
     rows = (
@@ -758,9 +761,15 @@ def _vat_view(sc: Scenario, journal: Journal) -> VatReportView:
         ("11", month.output_by_rate.get(12, Money.zero())),
         ("12", month.output_by_rate.get(6, Money.zero())),
         ("20", month.eu_goods_purchases), ("21", month.eu_services_purchases),
+        ("24", month.domestic_reverse_purchases),
         ("30", month.reverse_charge_output), ("35", month.eu_goods_sales),
-        ("39", month.eu_services_sales), ("48", month.input_vat),
+        ("36", month.export_sales), ("39", month.eu_services_sales),
+        ("41", month.domestic_reverse_sales), ("48", month.input_vat),
+        ("50", month.import_base), ("60", month.import_output),
     )
+    # The fält of version 2.0, phase 3 are shown only when the month uses them.
+    rows = tuple((code, amount) for code, amount in rows
+                 if amount.ore or code not in OPTIONAL_VAT_FIELDS)
     return VatReportView(tuple((code, format_ore(amount.ore)) for code, amount in rows),
                          format_ore(abs(month.net.ore)), month.net.ore >= 0,
                          format_ore(month.output_total.ore), format_ore(month.input_vat.ore),

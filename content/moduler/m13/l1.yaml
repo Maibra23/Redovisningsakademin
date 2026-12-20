@@ -26,8 +26,7 @@ nar: >-
 regler: [ml.export_import, ml.16.13]
 forenkling: >-
   Importen har ingen tull, så beskattningsunderlaget är fakturans belopp. Alla belopp är i
-  svenska kronor och momsen är 25 procent. Simulatorns momsrapport visar inte fälten 24,
-  36, 41, 50 och 60.
+  svenska kronor och momsen är 25 procent.
 sammanfattning:
   - "Export av varor utanför EU har ingen moms och redovisas i fält 36."
   - "Vid import redovisar företaget själv momsen, både som utgående och ingående moms."

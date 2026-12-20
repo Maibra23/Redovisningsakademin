@@ -46,6 +46,8 @@ MOMS_ROLES = frozenset({
     "forsaljning_25", "forsaljning_12", "forsaljning_6", "forsaljning_momsfri",
     "forsaljning_eu_varor", "forsaljning_eu_tjanster",
     "inkop_eu_varor", "inkop_eu_tjanster",
+    "forsaljning_export", "forsaljning_omvand_sverige", "inkop_omvand_sverige",
+    "import_underlag", "utgaende_import_25",
 })
 
 REPORT_LINE_PREFIXES = ("rr.", "br.")
