@@ -341,6 +341,32 @@ def _ink2(learner_id: uuid.UUID) -> None:
             notice("info", t("Överskottet i 4.15 flyttas till punkt 1.1 på huvudblanketten."))
 
 
+# --- Nyckeltal och kassaflöde -------------------------------------------------------------
+
+def _key_figures(learner_id: uuid.UUID) -> None:
+    view = bokslut.key_figures(learner_id)
+    if not view.ratios:
+        notice("info", t("Nyckeltalen och kassaflödesanalysen visas när årets resultat är "
+                         "bokfört."))
+        return
+    section_heading(t("Nyckeltal"))
+    st.html(_table([t("Nyckeltal"), t("Värde"), t("Så räknas det")],
+                   [[escape(t(r.label)), r.value, escape(t(r.formula))] for r in view.ratios],
+                   {1}))
+    st.caption(t("Definitionerna följer SCB:s Nyckeltalshandbok. Justerat eget kapital är eget "
+                 "kapital plus periodiseringsfonder efter uppskjuten skatt."))
+    section_heading(t("Kassaflödesanalys"))
+    if not view.reconciles:
+        notice("warning", t("Kassaflödet stämmer inte med förändringen av likvida medel."))
+        return
+    st.html(_table([t("Post"), t("Belopp")],
+                   [[f"<strong>{escape(t(r.label))}</strong>" if r.total else escape(t(r.label)),
+                     f"<strong>{r.value}</strong>" if r.total else r.value]
+                    for r in view.cash_flow], {1}))
+    st.caption(t("Indirekt metod enligt K3 kapitel 7. Ett mindre företag som följer K2 behöver "
+                 "ingen kassaflödesanalys, men den visar var pengarna kom ifrån och tog vägen."))
+
+
 # --- 5 Nästa år -------------------------------------------------------------------------
 
 def _next_year(learner_id: uuid.UUID) -> None:
@@ -367,7 +393,7 @@ def render() -> None:
                      "redovisningskonsult."))
     _start(learner_id)
     tabs = st.tabs([t("Avstämning"), t("Bokslutsposter"), t("Årsredovisning"),
-                    t("Skatt och INK2"), t("Nästa år")])
+                    t("Skatt och INK2"), t("Nästa år"), t("Nyckeltal och kassaflöde")])
     with tabs[0]:
         _reconciliation(learner_id, lang)
     with tabs[1]:
@@ -378,6 +404,8 @@ def render() -> None:
         _ink2(learner_id)
     with tabs[4]:
         _next_year(learner_id)
+    with tabs[5]:
+        _key_figures(learner_id)
     if st.button(t("Börja om bokslutet"), key="bokslut_borja_om"):
         confirm_dialog(t("Börja om bokslutet?"),
                        t("Dina verifikationer och uppgifter i bokslutet lämnas och du börjar "

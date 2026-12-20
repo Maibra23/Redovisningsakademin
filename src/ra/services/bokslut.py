@@ -17,12 +17,13 @@ drafts are shown.
 import uuid
 from collections.abc import Mapping, Sequence
 from dataclasses import replace
+from fractions import Fraction
 from functools import lru_cache
 from typing import Any
 
 from sqlalchemy.orm import Session
 
-from ra.core import reports
+from ra.core import cashflow, reports
 from ra.core.ledger import Journal, ledger, post, trial_balance
 from ra.core.money import Money
 from ra.core.voucher import IssueCode, Side, Voucher, VoucherKey, VoucherLine, validate
@@ -42,9 +43,11 @@ from ra.services.views import (
     BokslutTaskView,
     CheckView,
     DocumentView,
+    FigureRowView,
     Ink2FieldView,
     Ink2View,
     InputProblem,
+    KeyFiguresView,
     OpeningRowView,
     OutsideRowView,
     RowInput,
@@ -550,4 +553,69 @@ def start_view(learner_id: uuid.UUID) -> BokslutStartView:
                               _signed_text(rest.get(n)), _signed_text(start.get(n)))
                  for n in sorted(set(own) | set(rest) | set(start)))
     return BokslutStartView(True, available, rows)
+
+# --- Nyckeltal and kassaflödesanalys (version 2.0, phase 3) -------------------------------
+
+TAX_RATE_KEY = "bolagsskatt"
+RATIO_TEXTS = (
+    ("kassalikviditet", "Kassalikviditet",
+     "Omsättningstillgångar utom varulager i procent av kortfristiga skulder"),
+    ("soliditet", "Soliditet",
+     "Justerat eget kapital i procent av balansomslutningen"),
+    ("rorelsemarginal", "Rörelsemarginal", "Rörelseresultat i procent av nettoomsättningen"),
+    ("avkastning_totalt_kapital", "Avkastning på totalt kapital",
+     "Rörelseresultat plus finansiella intäkter i procent av balansomslutningen"),
+    ("skuldsattningsgrad", "Skuldsättningsgrad",
+     "Avsättningar och skulder med uppskjuten skatt i procent av justerat eget kapital"),
+)
+
+
+def _percent(value: Any) -> str:
+    """One decimal, half away from zero, with a decimal comma."""
+    tenths = int(abs(value) * 10 + Fraction(1, 2))
+    sign = "-" if value < 0 and tenths else ""
+    return f"{sign}{tenths // 10},{tenths % 10} %"
+
+
+def key_figures(learner_id: uuid.UUID) -> KeyFiguresView:
+    """The nyckeltal (SCB) and the kassaflödesanalys (K3 kapitel 7) from the learner's books,
+    once årets resultat is booked; the year starts from January's ingående balanser."""
+    journal, _, _ = _state(learner_id)
+    chart = journal.chart
+    if reports.result_to_date(chart, journal).ore != 0:
+        return KeyFiguresView((), (), False)
+    closing = {n: a.closing for n, a in ledger(journal).items() if a.closing.ore}
+    opening = sim_service.scenario().opening_balances()
+    result = reports.income_statement(chart, journal, year_to_date=True).net_result
+    rate = practice.recipe_context().params.value_for(TAX_RATE_KEY, scenario().rakenskapsar.till)
+    figures = cashflow.key_figures(closing, rate)
+    ratios = tuple(FigureRowView(label, _percent(getattr(figures, key)), formula)
+                   for key, label, formula in RATIO_TEXTS)
+    try:
+        flow = cashflow.cash_flow(opening, closing, result)
+    except cashflow.CashFlowError:
+        return KeyFiguresView(ratios, (), False)
+    row = FigureRowView
+    lines = (
+        row("Årets resultat", format_ore(flow.result.ore)),
+        row("Avskrivningar", format_ore(flow.depreciation.ore)),
+        row("Förändring av periodiseringsfonder", format_ore(flow.reserves.ore)),
+        row("Kassaflöde före förändring av rörelsekapital",
+            format_ore(flow.before_working_capital.ore), total=True),
+        row("Förändring av varulager", format_ore(flow.inventory.ore)),
+        row("Förändring av kundfordringar", format_ore(flow.receivables.ore)),
+        row("Förändring av övriga rörelsefordringar", format_ore(flow.other_receivables.ore)),
+        row("Förändring av leverantörsskulder", format_ore(flow.payables.ore)),
+        row("Förändring av övriga rörelseskulder", format_ore(flow.other_liabilities.ore)),
+        row("Kassaflöde från den löpande verksamheten", format_ore(flow.operating.ore),
+            total=True),
+        row("Kassaflöde från investeringsverksamheten", format_ore(flow.investing.ore),
+            total=True),
+        row("Kassaflöde från finansieringsverksamheten", format_ore(flow.financing.ore),
+            total=True),
+        row("Årets kassaflöde", format_ore(flow.net.ore), total=True),
+        row("Likvida medel vid årets början", format_ore(flow.cash_opening.ore)),
+        row("Likvida medel vid årets slut", format_ore(flow.cash_closing.ore), total=True),
+    )
+    return KeyFiguresView(ratios, lines, True)
 

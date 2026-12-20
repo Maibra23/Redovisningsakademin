@@ -1348,4 +1348,73 @@ EN: dict[str, str] = {
         "Own books in the simulator",
     "Givet underlag mars–november":
         "Given March–November",
+    # Key ratios and cash flow (version 2.0, phase 3)
+    "Nyckeltal och kassaflöde":
+        "Key ratios and cash flow",
+    "Nyckeltalen och kassaflödesanalysen visas när årets resultat är bokfört.":
+        "The key ratios and the cash flow statement are shown once the year's result is booked.",
+    "Nyckeltal":
+        "Key ratios",
+    "Värde":
+        "Value",
+    "Så räknas det":
+        "How it is calculated",
+    "Definitionerna följer SCB:s Nyckeltalshandbok. Justerat eget kapital är eget kapital plus "
+    "periodiseringsfonder efter uppskjuten skatt.":
+        "The definitions follow Statistics Sweden's key ratio handbook (Nyckeltalshandboken). "
+        "Adjusted equity is equity plus tax allocation reserves after deferred tax.",
+    "Kassaflödesanalys":
+        "Cash flow statement",
+    "Kassaflödet stämmer inte med förändringen av likvida medel.":
+        "The cash flow does not agree with the change in cash and bank.",
+    "Indirekt metod enligt K3 kapitel 7. Ett mindre företag som följer K2 behöver ingen "
+    "kassaflödesanalys, men den visar var pengarna kom ifrån och tog vägen.":
+        "Indirect method under K3 chapter 7. A smaller company that follows K2 needs no cash flow"
+        " statement, but it shows where the money came from and went.",
+    "Kassalikviditet":
+        "Quick ratio (kassalikviditet)",
+    "Omsättningstillgångar utom varulager i procent av kortfristiga skulder":
+        "Current assets except inventory as a percentage of current liabilities",
+    "Justerat eget kapital i procent av balansomslutningen":
+        "Adjusted equity as a percentage of total assets",
+    "Rörelsemarginal":
+        "Operating margin (rörelsemarginal)",
+    "Rörelseresultat i procent av nettoomsättningen":
+        "Operating result as a percentage of net sales",
+    "Avkastning på totalt kapital":
+        "Return on total capital",
+    "Rörelseresultat plus finansiella intäkter i procent av balansomslutningen":
+        "Operating result plus financial income as a percentage of total assets",
+    "Skuldsättningsgrad":
+        "Debt-to-equity ratio (skuldsättningsgrad)",
+    "Avsättningar och skulder med uppskjuten skatt i procent av justerat eget kapital":
+        "Provisions and liabilities with deferred tax as a percentage of adjusted equity",
+    "Avskrivningar":
+        "Depreciation",
+    "Förändring av periodiseringsfonder":
+        "Change in tax allocation reserves",
+    "Kassaflöde före förändring av rörelsekapital":
+        "Cash flow before changes in working capital",
+    "Förändring av varulager":
+        "Change in inventory",
+    "Förändring av kundfordringar":
+        "Change in customer receivables",
+    "Förändring av övriga rörelsefordringar":
+        "Change in other operating receivables",
+    "Förändring av leverantörsskulder":
+        "Change in supplier liabilities",
+    "Förändring av övriga rörelseskulder":
+        "Change in other operating liabilities",
+    "Kassaflöde från den löpande verksamheten":
+        "Cash flow from operating activities",
+    "Kassaflöde från investeringsverksamheten":
+        "Cash flow from investing activities",
+    "Kassaflöde från finansieringsverksamheten":
+        "Cash flow from financing activities",
+    "Årets kassaflöde":
+        "Cash flow for the year",
+    "Likvida medel vid årets början":
+        "Cash and bank at the start of the year",
+    "Likvida medel vid årets slut":
+        "Cash and bank at the end of the year",
 }

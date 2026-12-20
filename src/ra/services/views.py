@@ -987,6 +987,27 @@ class StartRowView:
 
 
 @dataclass(frozen=True)
+class FigureRowView:
+    """One line of the kassaflödesanalys or one nyckeltal: its name and its value, with
+    the formula for a nyckeltal; ``total`` marks a sum line."""
+
+    label: str
+    value: str
+    formula: str = ""
+    total: bool = False
+
+
+@dataclass(frozen=True)
+class KeyFiguresView:
+    """Nyckeltal and the kassaflödesanalys from the learner's bokslut, empty until årets
+    resultat is booked."""
+
+    ratios: tuple[FigureRowView, ...]
+    cash_flow: tuple[FigureRowView, ...]
+    reconciles: bool
+
+
+@dataclass(frozen=True)
 class BokslutStartView:
     """Where the bokslut starts: the scenario's råbalans or the learner's own books, and
     whether the learner's own books can be used yet."""
