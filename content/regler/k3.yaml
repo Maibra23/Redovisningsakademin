@@ -63,3 +63,46 @@ regler:
     kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
     kontrollerad: 2026-12-20
     status: utkast
+  - id: k3.23
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) om årsredovisning och koncernredovisning (K3)"
+    lagrum: "Punkterna 23.17, 23.18 och 23.31"
+    normtyp: allmänt råd
+    titel: "Intäkter från uppdrag"
+    forklaring: >-
+      Inkomst från ett uppdrag på löpande räkning redovisas som intäkt i takt med att arbetet
+      utförs. För ett uppdrag till fast pris, där utfallet kan beräknas tillförlitligt,
+      redovisas inkomst och utgifter efter färdigställandegraden på balansdagen
+      (successiv vinstavräkning). En juridisk person får i vissa branscher i stället
+      redovisa intäkten när arbetet väsentligen är fullgjort, om den gör så för alla sådana
+      uppdrag.
+    exempel: >-
+      Ett uppdrag till fast pris på 1 000 000 kronor har beräknade utgifter på 800 000
+      kronor, varav 400 000 är upparbetade. Färdigställandegraden är 50 procent och
+      intäkten 500 000 kronor.
+    i_praktiken: >-
+      Följ upp kalkylen vid varje bokslut. Fakturerat belopp påverkar inte när intäkten
+      redovisas.
+    kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
+    kontrollerad: 2026-12-21
+    status: utkast
+  - id: k3.18
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) och årsredovisningslagen (1995:1554)"
+    lagrum: "K3 punkterna 18.8 till 18.12 och ÅRL 4 kap. 2 §"
+    normtyp: allmänt råd
+    titel: "Egna utvecklingsutgifter"
+    forklaring: >-
+      Ett företag väljer kostnadsföringsmodellen, där alla utgifter för en internt
+      upparbetad immateriell tillgång kostnadsförs, eller aktiveringsmodellen. Med
+      aktiveringsmodellen kostnadsförs utgifter i forskningsfasen och utgifter i
+      utvecklingsfasen aktiveras när villkoren är uppfyllda. Ett aktiebolag som aktiverar
+      egna utvecklingsutgifter ska föra över motsvarande belopp från fritt eget kapital till
+      en fond för utvecklingsutgifter, som är bundet eget kapital.
+    exempel: >-
+      Löner på 300 000 kronor för ett utvecklingsprojekt aktiveras. Tillgången ökar med
+      300 000 kronor och lika mycket förs från balanserad vinst till fonden.
+    i_praktiken: >-
+      Fonden minskas i takt med att tillgången skrivs av, så att det bundna egna kapitalet
+      följer tillgången.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-21
+    status: utkast

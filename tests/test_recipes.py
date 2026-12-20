@@ -244,6 +244,16 @@ CASES: list[tuple[str, dict[str, int | str], set[tuple[int, Side, int]]]] = [
     ("valutakursdifferens", {"belopp_eur": 2000, "kurs_faktura": "11.20",
                              "kurs_betalning": "11.05"},
      {(1930, D, 2_210_000), (7960, D, 30_000), (1510, K, 2_240_000)}),
+    # K3 fixed price 1 000 000 kr, 50 % complete: income 500 000 kr, nothing invoiced.
+    ("successiv_vinstavrakning", {"pris_ore": 100_000_000, "fardigstallandegrad": 50},
+     {(1620, D, 50_000_000), (3001, K, 50_000_000)}),
+    # Underskott 200 000 kr x 20,6 % = 41 200 kr uppskjuten skattefordran.
+    ("uppskjuten_skattefordran", {"underskott_ore": 20_000_000},
+     {(1370, D, 4_120_000), (8940, K, 4_120_000)}),
+    # Utvecklingsutgifter 300 000 kr capitalised, the same to the fond.
+    ("aktivering_utvecklingsutgifter", {"utgifter_ore": 30_000_000},
+     {(1010, D, 30_000_000), (3870, K, 30_000_000), (2091, D, 30_000_000),
+      (2089, K, 30_000_000)}),
     # K3 komponenter: stomme 6 000 000 / 50 = 120 000, tak 600 000 / 25 = 24 000 kr a year.
     ("komponentavskrivning", {"stomme_ore": 600_000_000, "tak_ore": 60_000_000},
      {(7821, D, 14_400_000), (1119, K, 14_400_000)}),

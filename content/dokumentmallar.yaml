@@ -589,3 +589,26 @@ mallar:
     rader:
       - {text: "Fordran i kronor enligt fakturadagens kurs", belopp: fordran_sek}
       - {text: "Insatt på kontot i kronor", belopp: betalt_sek}
+  - id: successiv_vinstavrakning
+    dokument: internt_underlag
+    titel: "Uppdragskalkyl vid balansdagen"
+    motpart: "Internt underlag"
+    text: "Ett ombyggnadsuppdrag till fast pris pågår vid balansdagen och utfallet kan beräknas tillförlitligt. Företaget tillämpar K3 och redovisar intäkten med successiv vinstavräkning. Inget är fakturerat ännu."
+    rader:
+      - {text: "Avtalat fast pris", belopp: pris}
+      - {text: "Beräknade totala uppdragsutgifter", belopp: totala_utgifter}
+      - {text: "Upparbetade utgifter till och med balansdagen", belopp: upparbetade_utgifter}
+  - id: uppskjuten_skattefordran
+    dokument: internt_underlag
+    titel: "Underlag för uppskjuten skatt"
+    motpart: "Internt underlag"
+    text: "Företaget tillämpar K3 och har ett skattemässigt underskott att dra av mot framtida vinster. Budgeten visar att det sannolikt kommer att utnyttjas. Bolagsskatten är {skattesats} procent."
+    rader:
+      - {text: "Skattemässigt underskott att föra vidare", belopp: underskott}
+  - id: aktivering_utvecklingsutgifter
+    dokument: internt_underlag
+    titel: "Aktivering av utvecklingsutgifter"
+    motpart: "Internt underlag"
+    text: "Företaget tillämpar K3 och aktiveringsmodellen. Projektet att ta fram ett nytt system för kontorsbokning är i utvecklingsfasen och villkoren för att aktivera är uppfyllda. Lönerna för projektet är redan bokförda som kostnad. Motsvarande belopp förs till fonden för utvecklingsutgifter."
+    rader:
+      - {text: "Löner för utvecklingsarbetet under året", belopp: utgifter}

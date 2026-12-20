@@ -12,7 +12,8 @@ kassa och bank (7.4). Accounts are grouped by BAS kontoklass:
 * 1400-1499 varulager, 1500-1599 kundfordringar, 1600-1899 other rörelsefordringar.
 * 1900-1999 likvida medel.
 * 2000-2098 eget kapital other than årets resultat (2099), 2100-2199 obeskattade reserver
-  (a change is a bokslutsdisposition that moves no cash), 2300-2399 långfristiga skulder.
+  (a change is a bokslutsdisposition that moves no cash) and 1370 uppskjuten skattefordran
+  (K3, no cash either), 2300-2399 långfristiga skulder.
 * 2440 leverantörsskulder, the rest of 2200-2999 other rörelseskulder.
 
 The year's result is the resultaträkning's årets resultat, so the statement is right both
@@ -32,6 +33,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from ra.core.money import Money, total
+
+DEFERRED_TAX_ASSET = 1370  # Uppskjuten skattefordran: a change moves no cash
 
 
 class CashFlowError(ValueError):
@@ -100,7 +103,9 @@ def cash_flow(opening: Mapping[int, Money], closing: Mapping[int, Money],
         if account >= 3000 or account == 2099:
             continue
         flow = -_change(opening, closing, account)  # a growing asset uses cash
-        if _in(account, 1000, 1399):
+        if account == DEFERRED_TAX_ASSET:
+            buckets["reserves"].append(flow)
+        elif _in(account, 1000, 1399):
             buckets["depreciation" if account % 10 == 9 else "investing"].append(flow)
         elif _in(account, 1400, 1499):
             buckets["inventory"].append(flow)

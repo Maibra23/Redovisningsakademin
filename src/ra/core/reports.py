@@ -28,6 +28,7 @@ from ra.core.money import Money, total
 # (report line code, label). Amounts: intäkter positive, kostnader negative.
 OPERATING_LINES: tuple[tuple[str, str], ...] = (
     ("rr.nettoomsattning", "Nettoomsättning"),
+    ("rr.aktiverat_arbete", "Aktiverat arbete för egen räkning"),
     ("rr.ovriga_rorelseintakter", "Övriga rörelseintäkter"),
     ("rr.ravaror_fornodenheter", "Råvaror och förnödenheter"),
     ("rr.handelsvaror", "Handelsvaror"),
@@ -49,8 +50,10 @@ TAX_LINES: tuple[tuple[str, str], ...] = (("rr.skatt", "Skatt på årets resulta
 CLOSING_LINE = "rr.arets_resultat"
 
 ASSET_LINES: tuple[tuple[str, str], ...] = (
+    ("br.utvecklingsutgifter", "Balanserade utgifter för utvecklingsarbeten och liknande arbeten"),
     ("br.byggnader_mark", "Byggnader och mark"),
     ("br.inventarier", "Inventarier, verktyg och installationer"),
+    ("br.uppskjuten_skattefordran", "Uppskjuten skattefordran"),
     ("br.varulager", "Färdiga varor och handelsvaror"),
     ("br.kundfordringar", "Kundfordringar"),
     ("br.ovriga_fordringar", "Övriga fordringar"),
@@ -59,6 +62,7 @@ ASSET_LINES: tuple[tuple[str, str], ...] = (
 )
 EQUITY_LIABILITY_LINES: tuple[tuple[str, str], ...] = (
     ("br.aktiekapital", "Aktiekapital"),
+    ("br.fond_utvecklingsutgifter", "Fond för utvecklingsutgifter"),
     ("br.balanserat_resultat", "Balanserad vinst eller förlust"),
     ("br.arets_resultat", "Årets resultat"),
     ("br.periodiseringsfonder", "Periodiseringsfonder"),
@@ -73,6 +77,9 @@ RESULT_LINE = "br.arets_resultat"
 BOKSLUT_LINES = frozenset({
     "rr.ovriga_rorelseintakter", "rr.ovriga_rorelsekostnader", "rr.bokslutsdispositioner",
     "br.periodiseringsfonder", "br.byggnader_mark",
+    # K3 lines (version 2.0, phase 3), shown only when they hold an amount
+    "rr.aktiverat_arbete", "br.utvecklingsutgifter", "br.uppskjuten_skattefordran",
+    "br.fond_utvecklingsutgifter",
 })
 
 

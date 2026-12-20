@@ -12,6 +12,13 @@ source:
   url: https://www.bas.se/wp-content/uploads/2026/04/BAS_kontoplan_2026_v2.xlsx
   checked_on: 2026-11-11
 accounts:
+  - number: 1010
+    name: "Utvecklingsutgifter"
+    class: 1
+    kind: tillgang
+    normal_side: debet
+    report_line: br.utvecklingsutgifter
+    moms_role: null
   - number: 1110
     name: "Byggnader"
     class: 1
@@ -40,6 +47,13 @@ accounts:
     normal_side: kredit
     report_line: br.inventarier
     moms_role: null
+  - number: 1370
+    name: "Uppskjuten skattefordran"
+    class: 1
+    kind: tillgang
+    normal_side: debet
+    report_line: br.uppskjuten_skattefordran
+    moms_role: null
   - number: 1460
     name: "Lager av handelsvaror"
     class: 1
@@ -60,6 +74,13 @@ accounts:
     kind: tillgang
     normal_side: kredit
     report_line: br.kundfordringar
+    moms_role: null
+  - number: 1620
+    name: "Upparbetad men ej fakturerad intäkt"
+    class: 1
+    kind: tillgang
+    normal_side: debet
+    report_line: br.ovriga_fordringar
     moms_role: null
   - number: 1630
     name: "Avräkning för skatter och avgifter (skattekonto)"
@@ -109,6 +130,13 @@ accounts:
     kind: eget_kapital
     normal_side: kredit
     report_line: br.aktiekapital
+    moms_role: null
+  - number: 2089
+    name: "Fond för utvecklingsutgifter"
+    class: 2
+    kind: eget_kapital
+    normal_side: kredit
+    report_line: br.fond_utvecklingsutgifter
     moms_role: null
   - number: 2091
     name: "Balanserad vinst eller förlust"
@@ -382,6 +410,13 @@ accounts:
     kind: intakt
     normal_side: kredit
     report_line: rr.nettoomsattning
+    moms_role: null
+  - number: 3870
+    name: "Aktiverat arbete (personal)"
+    class: 3
+    kind: intakt
+    normal_side: kredit
+    report_line: rr.aktiverat_arbete
     moms_role: null
   - number: 3960
     name: "Valutakursvinster på fordringar och skulder av rörelsekaraktär"
@@ -686,6 +721,13 @@ accounts:
     moms_role: null
   - number: 8910
     name: "Skatt som belastar årets resultat"
+    class: 8
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.skatt
+    moms_role: null
+  - number: 8940
+    name: "Uppskjuten skatt"
     class: 8
     kind: kostnad
     normal_side: debet

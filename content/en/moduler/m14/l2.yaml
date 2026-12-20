@@ -1,0 +1,107 @@
+id: m14.l2
+modul: m14
+titel: "K3: income from contracts"
+status: utkast
+kompetenser: [K1]
+vad: >-
+  A contract on current account is invoiced by time and material spent, a fixed-price
+  contract for an agreed amount. Under K3 the income from a fixed-price contract is
+  recognised by percentage of completion (successiv vinstavräkning): as the contract is
+  completed, not when it is invoiced.
+varfor: >-
+  A contract running over the year end would otherwise give all its profit in the year it is
+  finished. Percentage of completion spreads the income over the years in which the work is
+  done, so that each year shows its own result.
+hur: >-
+  Calculate the stage of completion as expenditure incurred divided by estimated total
+  expenditure. The income is the agreed price times the stage of completion. If nothing is
+  invoiced, the income is booked in debet on 1620 Upparbetad men ej fakturerad intäkt and in
+  kredit on an income account.
+nar: >-
+  Percentage of completion is used when the outcome of the fixed-price contract can be
+  estimated reliably. A legal entity in certain industries may instead wait until the work
+  is substantially complete, if it does so with all such contracts.
+regler: [k3.23, k3.1.3]
+forenkling: >-
+  The estimated total expenditure is 80 percent of the price and nothing is invoiced. Moms
+  arises only on invoicing and is not included.
+sammanfattning:
+  - "A contract on current account gives income as the work is performed."
+  - "A fixed-price contract under K3 gives income by the stage of completion at the balance sheet date."
+  - "Income earned but not invoiced is booked on 1620."
+exempel:
+  text: >-
+    A fixed-price rebuilding contract is in progress at the year end. The estimate shows how
+    much of the expenditure has been incurred.
+  recept: successiv_vinstavrakning
+  datum: 2026-12-31
+  parametrar: {pris_ore: 100000000, fardigstallandegrad: 50}
+  motivering:
+    1620: "The income is earned but not invoiced. It is a claim on the client, and an asset increases in debet."
+    3001: "Half the contract is done, so half the price is the year's income. Income increases in kredit."
+ovningar:
+  - id: m14.l2.e1
+    typ: berakning
+    kompetens: K1
+    niva: medel
+    uppgift: "Calculate the income to recognise at the balance sheet date."
+    recept: successiv_vinstavrakning
+    svar: intakt
+    regel: k3.23
+    tips: "The stage of completion is expenditure incurred divided by total expenditure. Multiply the price by it."
+  - id: m14.l2.e2
+    typ: kontering
+    kompetens: K1
+    niva: medel
+    uppgift: "Book the income earned."
+    recept: successiv_vinstavrakning
+    regel: k3.23
+    tips: "Nothing is invoiced, so the income is a receivable earned but not invoiced."
+  - id: m14.l2.e3
+    typ: resonemang
+    kompetens: K1
+    niva: grund
+    fraga: "When is the income from a contract on current account recognised?"
+    alternativ:
+      - "As the work is performed"
+      - "When the invoice is sent"
+      - "When the client pays"
+    ratt: 0
+    forklaringar:
+      1: "The time of invoicing does not govern income recognition under K3 23.17."
+      2: "The payment affects cash, not when the income is earned."
+    regel: k3.23
+    tips: "What decides when the income is earned?"
+  - id: m14.l2.e4
+    typ: resonemang
+    kompetens: K1
+    niva: avancerad
+    fraga: "What is a condition for percentage of completion on a fixed-price contract under K3?"
+    alternativ:
+      - "That the financial outcome can be estimated reliably"
+      - "That the contract is invoiced in advance"
+      - "That the contract is smaller than one price base amount"
+    ratt: 0
+    forklaringar:
+      1: "Invoicing in advance does not affect how the income is recognised."
+      2: "K3 has no amount limit for percentage of completion."
+    regel: k3.23
+    tips: "Read point 23.18."
+kontroll:
+  - id: m14.l2.k1
+    typ: kontering
+    kompetens: K1
+    niva: medel
+    uppgift: "Book the income earned."
+    recept: successiv_vinstavrakning
+    regel: k3.23
+    tips: "Two rows: the receivable and the income."
+  - id: m14.l2.k2
+    typ: berakning
+    kompetens: K1
+    niva: medel
+    uppgift: "Calculate the income to recognise at the balance sheet date."
+    recept: successiv_vinstavrakning
+    svar: intakt
+    regel: k3.23
+    tips: "The price times the stage of completion."

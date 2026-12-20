@@ -1782,3 +1782,70 @@ def exchange_difference(ctx: RecipeContext, on_date: dt.date,
         lines = ((BANK, D, paid), (EXCHANGE_LOSS, D, difference), (CUSTOMERS, K, receivable))
     voucher = _voucher(on_date, "Inbetalning i euro", *lines)
     return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+# --- K3: uppdrag, uppskjuten skatt, utvecklingsutgifter -----------------------------------
+
+ACCRUED_CONTRACT_INCOME = 1620  # Upparbetad men ej fakturerad intäkt
+DEFERRED_TAX_ASSET = 1370  # Uppskjuten skattefordran
+DEFERRED_TAX = 8940  # Uppskjuten skatt
+DEVELOPMENT = 1010  # Utvecklingsutgifter
+CAPITALISED_WORK = 3870  # Aktiverat arbete (personal)
+DEVELOPMENT_FUND = 2089  # Fond för utvecklingsutgifter
+RETAINED_EARNINGS = 2091  # Balanserad vinst eller förlust
+COMPLETION = (25, 40, 50, 60, 75)
+CONTRACT_SALES = 3001  # Försäljning inom Sverige, 25 % moms
+
+
+@recipe("successiv_vinstavrakning",
+        pris_ore=RangeSpec(min=80_000_000, max=200_000_000, steg=1_000_000),
+        fardigstallandegrad=COMPLETION)
+def percentage_of_completion(ctx: RecipeContext, on_date: dt.date,
+                             p: Mapping[str, Any]) -> RecipeResult:
+    """A fixed-price uppdrag at the balansdag under K3 punkt 23.18: the income is the agreed
+    price times the färdigställandegrad, the share of the estimated total utgifter spent so
+    far. Nothing is invoiced yet: debet 1620, kredit 3001."""
+    price = _amount(p, "pris_ore")
+    share = _choice(p, "fardigstallandegrad", {c: c for c in COMPLETION})
+    total_costs = Money(price.ore * 8 // 10)
+    spent = Money(total_costs.ore * share // 100)
+    income = price.percent(share)
+    figures = {"pris": price, "totala_utgifter": total_costs, "upparbetade_utgifter": spent,
+               "fardigstallandegrad": share, "intakt": income}
+    step = CalcStep("intakt", "pris", price, Operation.PERCENT, Fraction(share), income,
+                    "fardigstallandegrad")
+    voucher = _voucher(on_date, "Upparbetad intäkt på fastprisuppdrag",
+                       (ACCRUED_CONTRACT_INCOME, D, income), (CONTRACT_SALES, K, income))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+@recipe("uppskjuten_skattefordran",
+        underskott_ore=RangeSpec(min=5_000_000, max=60_000_000, steg=100_000))
+def deferred_tax_asset(ctx: RecipeContext, on_date: dt.date,
+                       p: Mapping[str, Any]) -> RecipeResult:
+    """An uppskjuten skattefordran on a skattemässigt underskott that will probably be used
+    against future profits (K3 punkterna 29.12 and 29.29), at the bolagsskatt rate: debet
+    1370, kredit 8940."""
+    loss = _amount(p, "underskott_ore")
+    rate = ctx.params.value_for(CORPORATE_TAX_KEY, on_date)
+    asset = loss.percent(rate)
+    figures = {"underskott": loss, "skattefordran": asset, "skattesats": percent_text(rate)}
+    step = CalcStep("skattefordran", "underskott", loss, Operation.PERCENT, rate, asset)
+    voucher = _voucher(on_date, "Uppskjuten skattefordran på underskott",
+                       (DEFERRED_TAX_ASSET, D, asset), (DEFERRED_TAX, K, asset))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+@recipe("aktivering_utvecklingsutgifter",
+        utgifter_ore=RangeSpec(min=10_000_000, max=80_000_000, steg=100_000))
+def capitalised_development(ctx: RecipeContext, on_date: dt.date,
+                            p: Mapping[str, Any]) -> RecipeResult:
+    """The year's salaries for an utvecklingsprojekt capitalised under the aktiveringsmodellen
+    (K3 18.8 and 18.12), with the same amount moved from fritt eget kapital to the fond för
+    utvecklingsutgifter (ÅRL 4 kap. 2 §): debet 1010 and 2091, kredit 3870 and 2089."""
+    spent = _amount(p, "utgifter_ore")
+    figures = {"utgifter": spent}
+    voucher = _voucher(on_date, "Aktivering av utvecklingsutgifter",
+                       (DEVELOPMENT, D, spent), (CAPITALISED_WORK, K, spent),
+                       (RETAINED_EARNINGS, D, spent), (DEVELOPMENT_FUND, K, spent))
+    return RecipeResult(MappingProxyType(figures), voucher)

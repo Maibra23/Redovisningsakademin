@@ -5,13 +5,16 @@
 # section 6). The only figures are the moms rates, checked with momssatser.yaml.
 # Every account in kontoplan.yaml has exactly one text (scripts/validate_content.py).
 konton:
+  1010: "Aktiverade utgifter för företagets eget utvecklingsarbete, bara enligt K3."
   1110: "Byggnader som företaget äger, till anskaffningsvärdet."
   1119: "Summan av årens avskrivningar på byggnaderna."
   1220: "Inventarier som företaget köper för att använda i flera år, till exempel möbler och maskiner, till sitt anskaffningsvärde."
   1229: "Avskrivningarna som hittills har gjorts på inventarierna. Kontot minskar tillgången och ökar därför i kredit."
+  1370: "Framtida skattelättnad, till exempel för ett underskott, bara enligt K3."
   1460: "Varor i lager som företaget har köpt för att sälja vidare."
   1510: "Fakturor som kunderna ännu inte har betalat."
   1519: "Nedskrivningen av kundfordringar som troligen inte blir betalda. Kontot minskar kundfordringarna och ökar därför i kredit."
+  1620: "Intäkt för utfört arbete på ett uppdrag som ännu inte är fakturerat."
   1630: "Företagets skattekonto hos Skatteverket: insättningar dit och dragningar för skatter och avgifter."
   1650: "Moms som företaget har att få tillbaka från Skatteverket, när den ingående momsen är större än den utgående."
   1710: "Hyra som är betald i förväg för en senare period."
@@ -19,6 +22,7 @@ konton:
   1910: "Kontanter i företagets kassa."
   1930: "Pengar på företagets bankkonto."
   2081: "Det kapital som ägarna har satsat i aktiebolaget."
+  2089: "Bundet eget kapital som motsvarar aktiverade utvecklingsutgifter."
   2091: "Tidigare års vinster och förluster som står kvar i företaget."
   2099: "Årets vinst eller förlust, när bokslutet är gjort."
   2126: "Avsättningen till periodiseringsfond som görs i bokslutet för räkenskapsåret 2026. Den är en obeskattad reserv och ska återföras senast det sjätte året efter."
@@ -58,6 +62,7 @@ konton:
   3308: "Försäljning av tjänster till företag i ett annat EU-land, utan svensk moms."
   3590: "Kostnader och avgifter som företaget fakturerar kunden, till exempel påminnelseavgifter."
   3740: "Små skillnader när ett belopp avrundas till hela kronor."
+  3870: "Personalkostnader som har aktiverats som en tillgång."
   3960: "Vinst när en kundfordran eller leverantörsskuld i utländsk valuta ändrar värde i kronor."
   3973: "Skillnaden när en inventarie säljs för mer än sitt bokförda värde."
   4010: "Varor som köps i Sverige för att säljas vidare."
@@ -102,4 +107,5 @@ konton:
   8423: "Ränta på skatter och avgifter, till exempel kostnadsränta på skattekontot, som inte får dras av."
   8811: "Bokslutsdispositionen när bolaget sätter av en del av årets överskott till en periodiseringsfond."
   8910: "Skatten på företagets vinst för året."
+  8940: "Årets förändring av uppskjuten skatt, bara enligt K3."
   8999: "Bokslutsposten som för årets resultat från resultatkontona till 2099 Årets resultat i eget kapital."
