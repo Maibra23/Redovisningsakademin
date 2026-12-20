@@ -1,0 +1,148 @@
+id: m12.l1
+modul: m12
+titel: "Nyckeltal och kassaflödesanalys"
+status: utkast
+kompetenser: [N1]
+vad: >-
+  Nyckeltal (key ratios) gör årsredovisningen jämförbar: kassalikviditeten visar om
+  företaget kan betala sina kortfristiga skulder, soliditeten hur stor del av tillgångarna
+  som är finansierad med eget kapital och rörelsemarginalen hur mycket av försäljningen som
+  blir kvar som rörelseresultat. Kassaflödesanalysen (cash flow statement) visar var
+  pengarna kom ifrån och vart de tog vägen under året.
+varfor: >-
+  Ett företag kan gå med vinst och ändå få slut på pengar, till exempel när kunderna betalar
+  sent. Kassaflödesanalysen förklarar skillnaden mellan resultatet och förändringen på
+  bankkontot, och nyckeltalen visar styrka och svagheter som en enskild siffra döljer.
+hur: >-
+  Med den indirekta metoden börjar du med årets resultat. Lägg till avskrivningarna, som inte
+  är utbetalningar. Dra av ökningen av varulager och kundfordringar och lägg till ökningen
+  av leverantörsskulder och andra skulder i rörelsen. Det är kassaflödet från den löpande
+  verksamheten. Köp och försäljning av anläggningstillgångar är investeringsverksamhet, lån
+  och utdelning finansieringsverksamhet. Summan är förändringen av kassa och bank.
+nar: >-
+  Ett större företag ska ha en kassaflödesanalys i årsredovisningen; ett mindre företag
+  enligt K2 behöver ingen men kan göra en frivilligt. Nyckeltal räknas vid varje bokslut och
+  jämförs med tidigare år. I bokslutsarbetsytan räknas de fram ur din egen bokföring.
+regler: [scb.nyckeltal, k3.7]
+forenkling: >-
+  Kassaflödet från den löpande verksamheten räknas här bara med avskrivningar, kundfordringar
+  och leverantörsskulder. En vinst eller förlust vid försäljning av en inventarie ligger kvar
+  i resultatet i arbetsytan.
+sammanfattning:
+  - "Kassaflöde från den löpande verksamheten: resultatet plus avskrivningar, minus ökade fordringar och varulager, plus ökade skulder i rörelsen."
+  - "Investeringar och försäljningar av anläggningstillgångar är investeringsverksamhet, lån och utdelning finansieringsverksamhet."
+  - "Kassalikviditet, soliditet och rörelsemarginal visar betalningsförmåga, stabilitet och lönsamhet."
+exempel:
+  text: >-
+    Årets resultat, avskrivningarna och förändringen av kundfordringar och
+    leverantörsskulder ger kassaflödet från den löpande verksamheten. Verifikationen är årets
+    avskrivning, som inte är en utbetalning.
+  recept: kassaflode_lopande
+  datum: 2026-12-31
+  parametrar: {resultat_ore: 20000000, avskrivning_ore: 2000000, kundfordringar_okning_ore: 3000000, leverantorsskulder_okning_ore: 1000000}
+  motivering:
+    7832: "Avskrivningen är en kostnad som minskar resultatet men inte kassan. Kostnader ökar i debet."
+    1229: "De ackumulerade avskrivningarna ökar och minskar inventariernas värde. De ökar i kredit."
+ovningar:
+  - id: m12.l1.e1
+    typ: berakning
+    kompetens: N1
+    niva: medel
+    uppgift: "Beräkna kassaflödet från den löpande verksamheten."
+    recept: kassaflode_lopande
+    svar: lopande
+    regel: k3.7
+    tips: "Börja med resultatet, lägg till avskrivningarna, dra av ökningen av kundfordringarna och lägg till ökningen av leverantörsskulderna."
+  - id: m12.l1.e2
+    typ: berakning
+    kompetens: N1
+    niva: grund
+    uppgift: "Beräkna kassaflödet före förändring av rörelsekapital."
+    recept: kassaflode_lopande
+    svar: fore_rorelsekapital
+    regel: k3.7
+    tips: "Avskrivningarna är inga utbetalningar, så de läggs tillbaka till resultatet."
+  - id: m12.l1.e3
+    typ: klassificering
+    kompetens: N1
+    niva: medel
+    uppgift: "Ange var i kassaflödesanalysen händelsen hör hemma."
+    kategorier: ["Löpande verksamhet", "Investeringsverksamhet", "Finansieringsverksamhet"]
+    poster:
+      - {text: "Kundfordringarna har ökat", kategori: "Löpande verksamhet"}
+      - {text: "Betald inkomstskatt", kategori: "Löpande verksamhet"}
+      - {text: "Köp av nya inventarier", kategori: "Investeringsverksamhet"}
+      - {text: "Utbetald utdelning till ägarna", kategori: "Finansieringsverksamhet"}
+      - {text: "Ett nytt banklån", kategori: "Finansieringsverksamhet"}
+    regel: k3.7
+    tips: "Rörelsens fordringar, skulder och skatt hör till den löpande verksamheten. Anläggningstillgångar är investeringar. Eget kapital och lån är finansiering."
+  - id: m12.l1.e4
+    typ: resonemang
+    kompetens: N1
+    niva: grund
+    fraga: "Omsättningstillgångarna utom varulager är 300 000 kronor och de kortfristiga skulderna 200 000 kronor. Vilken är kassalikviditeten?"
+    alternativ:
+      - "150 procent"
+      - "67 procent"
+      - "100 000 kronor"
+    ratt: 0
+    forklaringar:
+      1: "Det är kvoten åt fel håll. Kassalikviditeten är tillgångarna i procent av skulderna."
+      2: "Kassalikviditeten är ett procenttal, inte en skillnad i kronor."
+    regel: scb.nyckeltal
+    tips: "Dela omsättningstillgångarna utom varulager med de kortfristiga skulderna."
+  - id: m12.l1.e5
+    typ: resonemang
+    kompetens: N1
+    niva: medel
+    fraga: "Varför är årets resultat inte lika med förändringen av bankkontot?"
+    alternativ:
+      - "Resultatet innehåller poster som inte är betalningar, till exempel avskrivningar och fakturor som kunderna inte har betalat än"
+      - "Resultatet räknas alltid utan moms"
+      - "Bankkontot visar bara kortköp"
+    ratt: 0
+    forklaringar:
+      1: "Momsen påverkar bankkontot men inte resultatet, men det är inte hela förklaringen. Avskrivningar och obetalda fakturor påverkar resultatet utan att pengar rör sig."
+      2: "Alla in- och utbetalningar syns på bankkontot. Skillnaden beror på det som finns i resultatet men inte är betalningar."
+    regel: k3.7
+    tips: "Tänk på vad som är en kostnad eller intäkt men inte en betalning."
+  - id: m12.l1.e6
+    typ: resonemang
+    kompetens: N1
+    niva: avancerad
+    fraga: "Ett företag har eget kapital på 600 000 kronor och en periodiseringsfond på 100 000 kronor. Bolagsskatten är 20,6 procent. Vilket är det justerade egna kapitalet?"
+    alternativ:
+      - "679 400 kronor"
+      - "700 000 kronor"
+      - "600 000 kronor"
+    ratt: 0
+    forklaringar:
+      1: "Periodiseringsfonden innehåller en uppskjuten skatt. Bara 79,4 procent av den räknas som eget kapital."
+      2: "En periodiseringsfond är till största delen eget kapital. Räkna med den del som blir kvar efter uppskjuten skatt."
+    regel: scb.nyckeltal
+    tips: "600 000 plus periodiseringsfonden gånger 1 minus skattesatsen."
+kontroll:
+  - id: m12.l1.k1
+    typ: berakning
+    kompetens: N1
+    niva: medel
+    uppgift: "Beräkna kassaflödet från den löpande verksamheten."
+    recept: kassaflode_lopande
+    svar: lopande
+    regel: k3.7
+    tips: "Resultat plus avskrivningar, minus ökade kundfordringar, plus ökade leverantörsskulder."
+  - id: m12.l1.k2
+    typ: resonemang
+    kompetens: N1
+    niva: grund
+    fraga: "Var i kassaflödesanalysen redovisas utbetald utdelning?"
+    alternativ:
+      - "I finansieringsverksamheten"
+      - "I den löpande verksamheten"
+      - "I investeringsverksamheten"
+    ratt: 0
+    forklaringar:
+      1: "Utdelning gäller företagets finansiering, inte rörelsen. K3 punkt 7.16 säger finansieringsverksamheten."
+      2: "Investeringsverksamheten gäller anläggningstillgångar. Utdelning är en betalning till ägarna."
+    regel: k3.7
+    tips: "Utdelning är en betalning till ägarna."

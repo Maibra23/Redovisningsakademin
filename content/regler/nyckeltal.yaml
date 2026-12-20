@@ -1,0 +1,48 @@
+# Regler för nyckeltal och kassaflödesanalys. Checked on 2026-12-20 against SCB's
+# Nyckeltalshandboken and Bokföringsnämndens vägledning K3 (BFNAR 2012:1), consolidated,
+# "Uppdaterad 2026-11-18", kapitel 7; see docs/METHODOLOGY.md section 5. Status utkast
+# until a qualified reviewer has read them.
+regler:
+  - id: scb.nyckeltal
+    namn: "Statistiska centralbyrån, Nyckeltalshandboken"
+    lagrum: "Definitioner av nyckeltal"
+    normtyp: myndighetsinformation
+    titel: "Nyckeltal för likviditet, soliditet och lönsamhet"
+    forklaring: >-
+      Kassalikviditet är omsättningstillgångar utom varulager och pågående arbeten i procent
+      av kortfristiga skulder. Soliditet är justerat eget kapital i procent av
+      balansomslutningen. Rörelsemarginal är rörelseresultatet i procent av
+      nettoomsättningen. Avkastning på totalt kapital är rörelseresultatet plus finansiella
+      intäkter i procent av balansomslutningen. Justerat eget kapital är eget kapital plus
+      obeskattade reserver med avdrag för uppskjuten skatt.
+    exempel: >-
+      Omsättningstillgångar utom varulager på 300 000 kronor och kortfristiga skulder på
+      200 000 kronor ger en kassalikviditet på 150 procent.
+    i_praktiken: >-
+      Jämför nyckeltalen med förra året och med andra företag i samma bransch. Ett enstaka
+      tal säger lite om det inte ställs mot något.
+    kalla: "https://www.scb.se/contentassets/be571d7719744bec99a4c8e8a6ced2d3/nyckeltalshandboken.pdf"
+    kontrollerad: 2026-12-20
+    status: utkast
+  - id: k3.7
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) om årsredovisning och koncernredovisning (K3)"
+    lagrum: "Kapitel 7, punkterna 7.1, 7.4, 7.7, 7.9, 7.16 och 7.17"
+    normtyp: allmänt råd
+    titel: "Kassaflödesanalys"
+    forklaring: >-
+      En kassaflödesanalys visar in- och utbetalningar uppdelade på den löpande
+      verksamheten, investeringsverksamheten och finansieringsverksamheten, och tillsammans
+      förändringen av likvida medel. Med den indirekta metoden justeras resultatet för
+      poster som inte påverkar kassaflödet, till exempel avskrivningar, och för årets
+      förändring av varulager, fordringar och skulder i rörelsen. Utbetald utdelning hör
+      till finansieringsverksamheten och betald inkomstskatt till den löpande verksamheten.
+    exempel: >-
+      Årets resultat är 200 000 kronor och avskrivningarna 20 000 kronor. Kundfordringarna
+      har ökat med 30 000 kronor och leverantörsskulderna med 10 000 kronor. Kassaflödet
+      från den löpande verksamheten är 200 000 + 20 000 − 30 000 + 10 000 = 200 000 kronor.
+    i_praktiken: >-
+      Ett större företag ska ha en kassaflödesanalys i årsredovisningen. Ett mindre
+      företag behöver ingen, men om det gör en frivilligt ska kapitel 7 följas.
+    kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
+    kontrollerad: 2026-12-20
+    status: utkast

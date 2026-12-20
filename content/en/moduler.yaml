@@ -38,3 +38,7 @@ moduler:
     titel: "Payroll: holiday, sickness, benefits and pension"
     beskrivning: "Holiday pay and the holiday pay liability, sick pay and the qualifying day deduction, employer's contributions by age, meal benefits and the special payroll tax on pensions."
     status: utkast
+  - id: m12
+    titel: "Key ratios and cash flow statement"
+    beskrivning: "Quick ratio, equity ratio, operating margin and return, and the cash flow statement by the indirect method."
+    status: utkast

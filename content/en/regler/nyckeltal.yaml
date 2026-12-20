@@ -1,0 +1,46 @@
+# English version of content/regler/nyckeltal.yaml: explanations translated; ids, sources
+# and dates unchanged.
+regler:
+  - id: scb.nyckeltal
+    namn: "Statistiska centralbyrån, Nyckeltalshandboken, Statistics Sweden's key ratio handbook"
+    lagrum: "Definitioner av nyckeltal"
+    normtyp: myndighetsinformation
+    titel: "Key ratios for liquidity, solvency and profitability"
+    forklaring: >-
+      The quick ratio (kassalikviditet) is current assets except inventory and work in
+      progress as a percentage of current liabilities. The equity ratio (soliditet) is
+      adjusted equity as a percentage of total assets. The operating margin is the operating
+      result as a percentage of net sales. Return on total capital is the operating result
+      plus financial income as a percentage of total assets. Adjusted equity is equity plus
+      untaxed reserves less deferred tax.
+    exempel: >-
+      Current assets except inventory of 300 000 kronor and current liabilities of 200 000
+      kronor give a quick ratio of 150 percent.
+    i_praktiken: >-
+      Compare the ratios with last year and with other companies in the same industry. A
+      single figure says little unless it is set against something.
+    kalla: "https://www.scb.se/contentassets/be571d7719744bec99a4c8e8a6ced2d3/nyckeltalshandboken.pdf"
+    kontrollerad: 2026-12-20
+    status: utkast
+  - id: k3.7
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) om årsredovisning och koncernredovisning (K3), the K3 general advice"
+    lagrum: "Kapitel 7, punkterna 7.1, 7.4, 7.7, 7.9, 7.16 och 7.17"
+    normtyp: allmänt råd
+    titel: "Cash flow statement"
+    forklaring: >-
+      A cash flow statement shows receipts and payments split into operating activities,
+      investing activities and financing activities, and together the change in cash and
+      bank. With the indirect method the result is adjusted for items that do not affect
+      cash flow, for example depreciation, and for the year's changes in inventory,
+      receivables and liabilities in the business. Dividends paid belong to financing
+      activities and income tax paid to operating activities.
+    exempel: >-
+      The result for the year is 200 000 kronor and depreciation 20 000 kronor. Customer
+      receivables grew by 30 000 kronor and supplier liabilities by 10 000 kronor. Cash flow
+      from operating activities is 200 000 + 20 000 − 30 000 + 10 000 = 200 000 kronor.
+    i_praktiken: >-
+      A larger company must include a cash flow statement in its annual report. A smaller
+      company needs none, but if it prepares one voluntarily chapter 7 applies.
+    kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
+    kontrollerad: 2026-12-20
+    status: utkast

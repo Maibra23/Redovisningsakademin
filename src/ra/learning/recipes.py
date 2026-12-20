@@ -25,7 +25,16 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
-from ra.core import closing, depreciation, payroll, payroll_rules, reports, subledger, tax
+from ra.core import (
+    cashflow,
+    closing,
+    depreciation,
+    payroll,
+    payroll_rules,
+    reports,
+    subledger,
+    tax,
+)
 from ra.core.chart import Chart, load_chart
 from ra.core.ledger import Journal, open_journal, post
 from ra.core.money import Money, total
@@ -1533,3 +1542,45 @@ def agi_individual(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -
                        (EMPLOYER_FEES, D, fee), (EMPLOYER_FEES_DUE, K, fee))
     return RecipeResult(MappingProxyType(figures), voucher,
                         steps=_steps((base_step,), (base_step, fee_step)))
+
+
+# --- Kassaflödesanalys (core.cashflow) ----------------------------------------------------
+
+@recipe("kassaflode_lopande",
+        resultat_ore=RangeSpec(min=10_000_000, max=40_000_000, steg=100_000),
+        avskrivning_ore=RangeSpec(min=1_000_000, max=4_000_000, steg=100_000),
+        kundfordringar_okning_ore=RangeSpec(min=500_000, max=8_000_000, steg=50_000),
+        leverantorsskulder_okning_ore=RangeSpec(min=500_000, max=6_000_000, steg=50_000))
+def operating_cash_flow(ctx: RecipeContext, on_date: dt.date,
+                        p: Mapping[str, Any]) -> RecipeResult:
+    """Kassaflöde från den löpande verksamheten by the indirect method (K3 7.9): the year's
+    result, the avskrivningar added back, the kundfordringar that grew taken off and the
+    leverantörsskulder that grew added, computed by core.cashflow from two balance sheets.
+    The voucher is the year's avskrivning, debet 7832, kredit 1229."""
+    result = _amount(p, "resultat_ore")
+    written_off = _amount(p, "avskrivning_ore")
+    receivables = _amount(p, "kundfordringar_okning_ore")
+    payables = _amount(p, "leverantorsskulder_okning_ore")
+    equity = Money(-(10_000_000 + 5_000_000 + 2_000_000 - 1_000_000))
+    opening = {EQUIPMENT: Money(10_000_000), ACCUMULATED_DEPRECIATION: Money(-1_000_000),
+               CUSTOMERS: Money(5_000_000), BANK: Money(2_000_000), 2091: equity}
+    closing = {EQUIPMENT: Money(10_000_000),
+               ACCUMULATED_DEPRECIATION: Money(-1_000_000) - written_off,
+               CUSTOMERS: Money(5_000_000) + receivables, SUPPLIERS: -payables,
+               2091: equity, 2099: -result}
+    closing[BANK] = -total(list(closing.values()))
+    flow = cashflow.cash_flow(opening, closing, result)
+    before = flow.before_working_capital
+    after_receivables = before + flow.receivables
+    figures = {"resultat": result, "avskrivningar": written_off,
+               "okning_kundfordringar": receivables, "okning_leverantorsskulder": payables,
+               "fore_rorelsekapital": before, "lopande": flow.operating}
+    steps = (CalcStep("fore_rorelsekapital", "resultat", result, Operation.PLUS, written_off,
+                      before, "avskrivningar"),
+             CalcStep("efter_kundfordringar", "fore_rorelsekapital", before, Operation.MINUS,
+                      receivables, after_receivables, "okning_kundfordringar"),
+             CalcStep("lopande", "efter_kundfordringar", after_receivables, Operation.PLUS,
+                      payables, flow.operating, "okning_leverantorsskulder"))
+    voucher = _voucher(on_date, "Årets avskrivning", (depreciation.EXPENSE_ACCOUNT, D, written_off),
+                       (ACCUMULATED_DEPRECIATION, K, written_off))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps(steps[:1], steps))

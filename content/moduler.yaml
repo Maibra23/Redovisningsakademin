@@ -38,3 +38,7 @@ moduler:
     titel: "Lön: semester, sjukdom, förmåner och pension"
     beskrivning: "Semesterlön och semesterlöneskuld, sjuklön och karensavdrag, arbetsgivaravgifter efter ålder, kostförmån och särskild löneskatt på pension."
     status: utkast
+  - id: m12
+    titel: "Nyckeltal och kassaflödesanalys"
+    beskrivning: "Kassalikviditet, soliditet, rörelsemarginal och avkastning, och kassaflödesanalysen med indirekt metod."
+    status: utkast

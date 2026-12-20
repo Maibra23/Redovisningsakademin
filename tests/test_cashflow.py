@@ -64,3 +64,16 @@ def test_key_figures_follow_scb(books: tuple) -> None:
     # Skuldsättningsgrad: 347 153 + deferred tax 104 500 x 0,206 = 21 527, so 368 680,
     # over 772 368.
     assert figures.skuldsattningsgrad == Fraction(36_868_000 * 100, 77_236_800)
+
+
+def test_operating_cash_flow_recipe() -> None:
+    import datetime as dt
+
+    from ra.learning import recipes
+    ctx = recipes.load_context(CONTENT)
+    result = recipes.run(ctx, "kassaflode_lopande", dt.date(2026, 12, 31), {
+        "resultat_ore": 20_000_000, "avskrivning_ore": 2_000_000,
+        "kundfordringar_okning_ore": 3_000_000, "leverantorsskulder_okning_ore": 1_000_000})
+    # 200 000 + 20 000 = 220 000 before rörelsekapital; - 30 000 + 10 000 = 200 000.
+    assert result.figures["fore_rorelsekapital"] == Money(22_000_000)
+    assert result.figures["lopande"] == Money(20_000_000)
