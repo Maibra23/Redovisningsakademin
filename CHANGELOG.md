@@ -34,6 +34,16 @@ Added
 Published
 * Twelve BAS accounts (1519, 2514, 2920, 6351, 6352, 7281, 7285, 7290, 7412, 7512, 7519, 7533), compared by script with BAS 2026 v 1.1, with their texts, appear on the Kontoplan page.
 
+### Limitations of phase 2 removed (20 December 2026)
+
+Added
+* The youth arbetsgivaravgift by age at the start of the year, as lag (2026:100) states it, so the birth years for 2027 come from the law; a test that 20,81 procent follows from the law's formula.
+* Påminnelseavgifter (1510 and 3590) and dröjsmålsränta (1510 and 8313) as recipes, both without moms after Skatteverket's rättsliga vägledning; the ränta at the referensränta of each kalenderhalvår from dated parameters, with a calculation step in days. A rule on the moms and four exercises in M10 L1.
+* The individuppgift of the arbetsgivardeklaration: rutor 001, 011 and 012 and the avgifter on their sum, as Skatteverket's e-tjänst computes them. A rule and two exercises in M11 L2.
+
+Published
+* Two BAS accounts, 3590 and 8313, with their texts, on the Kontoplan page.
+
 Docs
 * `docs/METHODOLOGY.md`: the roadmap statuses, four source check rows with a correction to the row of 16 December 2026, the limitations of phase 2 and section 7.6.
 

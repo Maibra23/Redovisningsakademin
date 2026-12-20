@@ -37,8 +37,8 @@ Den första delen av version 2.0 är byggd men har status utkast. Den visas bara
 
 Fas 2 är byggd på grenen `expanding-phase` och har också status utkast. Den visas bara med `RA_SHOW_DRAFTS=1` och är inte granskad av en kvalificerad redovisningskonsult.
 
-* **M10 Kund- och leverantörsreskontra:** delbetalningar, kreditfakturor, befarade och konstaterade kundförluster, påminnelser och dröjsmålsränta. I simulatorn finns fliken Reskontra med varje obetald faktura, förfallodag och avstämning mot 1510 och 2440.
-* **M11 Lön: semester, sjukdom, förmåner och pension:** semestertillägg och semesterlöneskuld, sjuklön med karensavdrag, arbetsgivaravgifter efter födelseår, kostförmån och särskild löneskatt på pension. Skatteavdraget är fortfarande en given procent.
+* **M10 Kund- och leverantörsreskontra:** delbetalningar, kreditfakturor, befarade och konstaterade kundförluster, påminnelseavgifter och dröjsmålsränta utan moms. I simulatorn finns fliken Reskontra med varje obetald faktura, förfallodag och avstämning mot 1510 och 2440.
+* **M11 Lön: semester, sjukdom, förmåner och pension:** semestertillägg och semesterlöneskuld, sjuklön med karensavdrag, arbetsgivaravgifter efter födelseår, kostförmån, särskild löneskatt på pension och arbetsgivardeklarationen per person (ruta 001, 011 och 012). Skatteavdraget är fortfarande en given procent.
 * **Bokslut från din egen bokföring:** när alla dokument och bankavstämningar i simulatorn är bokförda kan bokslutet börja från din egen januari och februari, med mars till december som ett givet underlag. Ett fel som står kvar i simulatorn följer med in i bokslutet.
 * **Källor:** mervärdesskattelagen, räntelagen, lagen om ersättning för inkassokostnader, semesterlagen, lagen om sjuklön, socialavgiftslagen och lagen om särskild löneskatt från riksdagen.se, Riksbankens referensränta, K2 och Skatteverkets belopp för 2026, alla kontrollerade den 19 december 2026.
 
