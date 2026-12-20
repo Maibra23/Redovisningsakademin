@@ -83,3 +83,20 @@ def test_mistakes_in_each_month_carry_into_the_bokslut(setup: tuple) -> None:
     journal = ye.open_year(scenario, ctx.chart, start.raabalans)
     report = ye.annual_report(scenario, ctx.chart, journal)
     assert report.total_assets == report.total_equity_and_liabilities
+
+
+def test_december_agrees_with_the_hand_calculation(setup: tuple) -> None:
+    # Methodology section 4.6, run seed 3: 1930 on 30 November 656 510 - (-140 662) =
+    # 797 172; 1510 57 500; 2440 -97 000; 2710 -33 860 and 2731 -34 562 (November's).
+    _, months, _ = setup
+    december, month = months[-1]
+    opening = month.journal.opening
+    assert (opening[1930], opening[1510], opening[2440], opening[2710], opening[2731]) == (
+        Money(79_717_200), Money(5_750_000), Money(-9_700_000), Money(-3_386_000),
+        Money(-3_456_200))
+    assert month.statement_opening == Money(79_717_200)
+    # December's result: 245 000 - 48 000 - 5 600 - 20 000 - 110 000 - 34 562 - 350 = 26 488.
+    closing = own_books.reference_closing(december, month)
+    result = -sum((closing.get(n, Money.zero()) - opening.get(n, Money.zero())).ore
+                  for n in set(closing) | set(opening) if n >= 3000)
+    assert result == 2_648_800
