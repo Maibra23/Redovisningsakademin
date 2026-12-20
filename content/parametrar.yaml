@@ -221,3 +221,11 @@ parameters:
     valid_to: null
     source: https://data.riksdagen.se/dokument/sfs-1981-739.text (4 a §)
     checked_on: 2026-12-20
+  - key: moms_finland_standard
+    value: "25.5"
+    unit: procent
+    # Finland's general VAT rate from 1 September 2024 (Verohallinto), for OSS sales to consumers in Finland.
+    valid_from: 2024-09-01
+    valid_to: null
+    source: https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/rates-of-vat/
+    checked_on: 2026-12-21

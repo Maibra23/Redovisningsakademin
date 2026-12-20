@@ -236,6 +236,13 @@ accounts:
     normal_side: kredit
     report_line: br.ovriga_kortfristiga_skulder
     moms_role: momsredovisning
+  - number: 2670
+    name: "Utgående moms på försäljning inom EU, OSS"
+    class: 2
+    kind: skuld
+    normal_side: kredit
+    report_line: br.ovriga_kortfristiga_skulder
+    moms_role: null
   - number: 2710
     name: "Personalskatt"
     class: 2
@@ -334,6 +341,13 @@ accounts:
     normal_side: kredit
     report_line: rr.nettoomsattning
     moms_role: forsaljning_export
+  - number: 3106
+    name: "Försäljning varor till annat EU-land, momspliktig"
+    class: 3
+    kind: intakt
+    normal_side: kredit
+    report_line: rr.nettoomsattning
+    moms_role: null
   - number: 3108
     name: "Försäljning varor till annat EU-land, momsfri"
     class: 3
@@ -368,6 +382,13 @@ accounts:
     kind: intakt
     normal_side: kredit
     report_line: rr.nettoomsattning
+    moms_role: null
+  - number: 3960
+    name: "Valutakursvinster på fordringar och skulder av rörelsekaraktär"
+    class: 3
+    kind: intakt
+    normal_side: kredit
+    report_line: rr.ovriga_rorelseintakter
     moms_role: null
   - number: 3973
     name: "Vinst vid avyttring av maskiner och inventarier"
@@ -606,6 +627,13 @@ accounts:
     kind: kostnad
     normal_side: debet
     report_line: rr.avskrivningar
+    moms_role: null
+  - number: 7960
+    name: "Valutakursförluster på fordringar och skulder av rörelsekaraktär"
+    class: 7
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.ovriga_rorelsekostnader
     moms_role: null
   - number: 7973
     name: "Förlust vid avyttring av maskiner och inventarier"

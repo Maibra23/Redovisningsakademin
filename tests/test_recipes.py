@@ -229,6 +229,21 @@ CASES: list[tuple[str, dict[str, int | str], set[tuple[int, Side, int]]]] = [
     # The seller's invoice of 30 000 kr has no moms.
     ("byggtjanst_forsaljning_omvand", {"netto_ore": 3_000_000},
      {(1510, D, 3_000_000), (3231, K, 3_000_000)}),
+    # EC sales list voucher: the kreditfaktura of 4 000 kr to the EU customer.
+    ("periodisk_sammanstallning", {"faktura1_ore": 5_000_000, "faktura2_ore": 2_000_000,
+                                   "kredit_ore": 400_000},
+     {(3108, D, 400_000), (1510, K, 400_000)}),
+    # OSS: 4 000 kr to a consumer in Finland, Finnish moms 25,5 % = 1 020 kr.
+    ("oss_forsaljning", {"netto_ore": 400_000},
+     {(1510, D, 502_000), (3106, K, 400_000), (2670, K, 102_000)}),
+    # 2 000 EUR at 11,20 = 22 400 kr; paid at 11,35 = 22 700 kr; gain 300 kr.
+    ("valutakursdifferens", {"belopp_eur": 2000, "kurs_faktura": "11.20",
+                             "kurs_betalning": "11.35"},
+     {(1930, D, 2_270_000), (1510, K, 2_240_000), (3960, K, 30_000)}),
+    # Paid at 11,05 = 22 100 kr instead: loss 300 kr.
+    ("valutakursdifferens", {"belopp_eur": 2000, "kurs_faktura": "11.20",
+                             "kurs_betalning": "11.05"},
+     {(1930, D, 2_210_000), (7960, D, 30_000), (1510, K, 2_240_000)}),
     # K3 komponenter: stomme 6 000 000 / 50 = 120 000, tak 600 000 / 25 = 24 000 kr a year.
     ("komponentavskrivning", {"stomme_ore": 600_000_000, "tak_ore": 60_000_000},
      {(7821, D, 14_400_000), (1119, K, 14_400_000)}),

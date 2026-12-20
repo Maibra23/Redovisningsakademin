@@ -1,0 +1,141 @@
+id: m13.l2
+modul: m13
+titel: "Periodisk sammanställning, OSS, utländsk valuta och rättelse"
+status: utkast
+kompetenser: [M1]
+vad: >-
+  Den periodiska sammanställningen (EC sales list) visar momsfri försäljning till företag i
+  andra EU-länder per köpares VAT-nummer. OSS (One Stop Shop) är det sätt som ett svenskt
+  företag kan redovisa moms på distansförsäljning till privatpersoner i andra EU-länder.
+  En faktura i utländsk valuta räknas om till kronor, och en kursdifferens uppstår när
+  betalningen kommer in till en annan kurs. En felaktig momsdeklaration rättas.
+varfor: >-
+  Skatteverket jämför den periodiska sammanställningen med köparens uppgifter i det andra
+  landet. Moms på distansförsäljning ska till köparens land, och en kursdifferens är en
+  intäkt eller kostnad som måste bokföras för att kundfordran ska bli noll.
+hur: >-
+  Summera momsfri försäljning till varje VAT-nummer och dra av kreditfakturor. Bokför en
+  OSS-försäljning med kundfordran i debet, försäljningen på 3106 och den utländska momsen
+  på 2670 i kredit. Bokför en betalning i euro med det insatta beloppet på 1930, hela
+  fordran på 1510 och skillnaden på 3960 som vinst eller 7960 som förlust. Rätta en
+  momsdeklaration för den period där felet finns.
+nar: >-
+  Den periodiska sammanställningen lämnas senast den 25:e i månaden efter perioden; varor
+  varje månad, tjänster varje kvartal. OSS gäller när distansförsäljningen överstiger 10 000
+  euro om året, och OSS-deklarationen lämnas per kvartal senast den sista dagen i månaden
+  efter. En fordran i utländsk valuta värderas i bokslutet till balansdagens kurs.
+regler: [skv.periodisk_sammanstallning, ml.22.oss, ml.7.21, skv.ratta_momsdeklaration]
+forenkling: >-
+  OSS-övningen gäller försäljning till Finland med Finlands allmänna momssats. Kurserna är
+  givna på underlaget. Rättelsen av momsdeklarationen övas som resonemang.
+sammanfattning:
+  - "Den periodiska sammanställningen visar momsfri EU-försäljning per VAT-nummer, varor varje månad och tjänster varje kvartal."
+  - "Med OSS redovisas köparlandets moms på distansförsäljning i en enda deklaration per kvartal."
+  - "En betalning i utländsk valuta till en annan kurs ger en valutakursvinst på 3960 eller förlust på 7960."
+exempel:
+  text: >-
+    En kund i Finland betalar en faktura i euro. Kursen har ändrats sedan fakturadagen, så
+    det som kommer in på kontot skiljer sig från fordran.
+  recept: valutakursdifferens
+  datum: 2026-10-20
+  parametrar: {belopp_eur: 2000, kurs_faktura: "11.20", kurs_betalning: "11.35"}
+  motivering:
+    1930: "Det insatta beloppet i kronor ökar företagskontot. En tillgång ökar i debet."
+    1510: "Hela fordran, bokförd med fakturadagens kurs, är betald. Tillgången minskar i kredit."
+    3960: "Kunden betalade mer i kronor än fordran var bokförd till. Vinsten är en intäkt och ökar i kredit."
+ovningar:
+  - id: m13.l2.e1
+    typ: berakning
+    kompetens: M1
+    niva: grund
+    uppgift: "Beräkna värdet som ska stå på kundens VAT-nummer i den periodiska sammanställningen."
+    recept: periodisk_sammanstallning
+    svar: ps_varde
+    regel: skv.periodisk_sammanstallning
+    tips: "Lägg ihop fakturorna och dra av kreditfakturan."
+  - id: m13.l2.e2
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Bokför OSS-försäljningen till privatkunden i Finland."
+    recept: oss_forsaljning
+    regel: ml.22.oss
+    tips: "Den finska momsen bokförs på ett eget konto, eftersom den redovisas i OSS och inte i den svenska momsdeklarationen."
+  - id: m13.l2.e3
+    typ: berakning
+    kompetens: M1
+    niva: grund
+    uppgift: "Beräkna den finska momsen som ska redovisas i OSS."
+    recept: oss_forsaljning
+    svar: moms
+    regel: ml.22.oss
+    tips: "Finlands momssats står på fakturan."
+  - id: m13.l2.e4
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Bokför kundens betalning i euro."
+    recept: valutakursdifferens
+    regel: ml.7.21
+    tips: "Hela fordran ska bort från 1510. Skillnaden mot det insatta beloppet är en kursvinst eller kursförlust."
+  - id: m13.l2.e5
+    typ: berakning
+    kompetens: M1
+    niva: medel
+    uppgift: "Beräkna kursdifferensen."
+    recept: valutakursdifferens
+    svar: kursdifferens
+    regel: ml.7.21
+    tips: "Jämför fordran i kronor med det insatta beloppet i kronor."
+  - id: m13.l2.e6
+    typ: resonemang
+    kompetens: M1
+    niva: medel
+    fraga: "I mars upptäcker Nordvik att en kundfaktura från januari saknas i januaris momsdeklaration. Vad ska rättas?"
+    alternativ:
+      - "Januaris momsdeklaration rättas, och fakturan bokförs med en ny verifikation"
+      - "Fakturan tas med i mars momsdeklaration och januari lämnas som den är"
+      - "Inget, eftersom deklarationen redan är lämnad"
+    ratt: 0
+    forklaringar:
+      1: "En momsdeklaration rättas för den period där felet finns, inte i en senare period."
+      2: "En felaktig deklaration ska rättas. Skatteverket har en e-tjänst för det."
+    regel: skv.ratta_momsdeklaration
+    tips: "Vilken period gäller felet?"
+  - id: m13.l2.e7
+    typ: klassificering
+    kompetens: M1
+    niva: medel
+    uppgift: "Ange var försäljningen redovisas."
+    kategorier: ["Bara i momsdeklarationen", "I momsdeklarationen och den periodiska sammanställningen", "I OSS-deklarationen"]
+    poster:
+      - {text: "Försäljning med 25 procent moms till en svensk kund", kategori: "Bara i momsdeklarationen"}
+      - {text: "Momsfri försäljning av varor till ett företag i Tyskland", kategori: "I momsdeklarationen och den periodiska sammanställningen"}
+      - {text: "Momsfri försäljning av en tjänst till ett företag i Danmark enligt huvudregeln", kategori: "I momsdeklarationen och den periodiska sammanställningen"}
+      - {text: "Distansförsäljning till en privatperson i Finland över tröskelvärdet", kategori: "I OSS-deklarationen"}
+    regel: skv.periodisk_sammanstallning
+    tips: "Momsfri försäljning till företag i EU kräver en periodisk sammanställning. Utländsk moms på distansförsäljning går i OSS."
+kontroll:
+  - id: m13.l2.k1
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Bokför kundens betalning i euro."
+    recept: valutakursdifferens
+    regel: ml.7.21
+    tips: "Tre rader: banken, fordran och kursdifferensen."
+  - id: m13.l2.k2
+    typ: resonemang
+    kompetens: M1
+    niva: grund
+    fraga: "När ska OSS-deklarationen för tredje kvartalet ha kommit in till Skatteverket?"
+    alternativ:
+      - "Senast den 31 oktober"
+      - "Senast den 12 november"
+      - "Senast den 25 oktober"
+    ratt: 0
+    forklaringar:
+      1: "Den 12 i andra månaden gäller den vanliga momsdeklarationen per kvartal, inte OSS."
+      2: "Den 25:e gäller den periodiska sammanställningen i e-tjänsten."
+    regel: ml.22.oss
+    tips: "Sista dagen i månaden efter kvartalet."

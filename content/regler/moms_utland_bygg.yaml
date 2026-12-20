@@ -45,3 +45,86 @@ regler:
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
     kontrollerad: 2026-12-20
     status: utkast
+  - id: skv.periodisk_sammanstallning
+    namn: "Skatteverket"
+    lagrum: "Periodisk sammanställning för varor och tjänster"
+    normtyp: myndighetsinformation
+    titel: "Periodisk sammanställning"
+    forklaring: >-
+      Ett företag som säljer varor eller tjänster utan moms till företag i andra EU-länder
+      lämnar en periodisk sammanställning med värdet per köpares VAT-nummer, i hela kronor
+      och med kreditfakturor avdragna. Varor redovisas varje kalendermånad, tjänster varje
+      kalenderkvartal och både varor och tjänster varje kalendermånad. Sammanställningen
+      ska ha kommit in senast den 25:e i månaden efter perioden i e-tjänsten, den 20:e på
+      papper, oavsett när momsdeklarationen lämnas.
+    exempel: >-
+      Nordvik säljer varor till en kund i Finland för 50 000 och 20 000 kronor och
+      krediterar 4 000 kronor samma månad. I sammanställningen står 66 000 kronor på kundens
+      VAT-nummer.
+    i_praktiken: >-
+      Stäm av sammanställningen mot fält 35 och 39 i momsdeklarationen för samma period.
+    kalla: "https://www.skatteverket.se/foretag/moms/deklareramoms/periodisksammanstallningforvarorochtjanster.4.58d555751259e4d661680001093.html"
+    kontrollerad: 2026-12-21
+    status: utkast
+  - id: ml.22.oss
+    namn: "Mervärdesskattelag (2023:200) och Skatteverkets rättsliga vägledning"
+    lagrum: "22 kap. 35, 43 och 44 §§"
+    normtyp: lag
+    titel: "Distansförsäljning och OSS"
+    forklaring: >-
+      Säljer ett företag varor på distans till privatpersoner i andra EU-länder för mer än
+      det EU-gemensamma tröskelvärdet på 10 000 euro om året, 99 680 kronor, ska momsen tas
+      ut i köparens land. I stället för att registrera sig i varje land kan företaget
+      redovisa momsen i OSS, unionsordningen, hos Skatteverket. Deklarationen omfattar ett
+      kalenderkvartal och ska ha kommit in och momsen betalats senast den sista dagen i
+      månaden efter kvartalet.
+    exempel: >-
+      Nordvik säljer en kontorsstol för 4 000 kronor till en privatperson i Finland. Finsk
+      moms 25,5 procent, 1 020 kronor, redovisas i OSS-deklarationen och inte i den svenska
+      momsdeklarationen.
+    i_praktiken: >-
+      Håll reda på försäljningen per land och momssats, eftersom OSS-deklarationen visar
+      momsen för varje land.
+    kalla: "https://www4.skatteverket.se/rattsligvagledning/edition/2026.14/431046.html"
+    kontrollerad: 2026-12-21
+    status: utkast
+  - id: ml.7.21
+    namn: "Mervärdesskattelag (2023:200) och K2 (BFNAR 2016:10)"
+    lagrum: "7 kap. 21 § och K2 punkt 13.5"
+    normtyp: lag
+    titel: "Fakturor i utländsk valuta"
+    forklaring: >-
+      Uttrycks beskattningsunderlaget i en annan valuta räknas det om till kronor med den
+      senaste kursen när den beskattningsgrundande händelsen inträffar, antingen den
+      genomsnittliga kursen på den svenska valutamarknaden eller Europeiska centralbankens
+      kurs. Kommer betalningen in till en annan kurs blir skillnaden en valutakursvinst
+      eller valutakursförlust. En kortfristig fordran i utländsk valuta värderas i
+      bokslutet till balansdagens kurs.
+    exempel: >-
+      En faktura på 2 000 euro bokförs med kursen 11,20, alltså 22 400 kronor. Kunden betalar
+      när kursen är 11,35, så 22 700 kronor kommer in och 300 kronor är en valutakursvinst.
+    i_praktiken: >-
+      Spara kursen som användes på fakturadagen, så att kursdifferensen kan räknas när
+      betalningen kommer.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-12-21
+    status: utkast
+  - id: skv.ratta_momsdeklaration
+    namn: "Skatteverket"
+    lagrum: "Rätta en momsdeklaration"
+    normtyp: myndighetsinformation
+    titel: "Rätta en momsdeklaration"
+    forklaring: >-
+      Är en lämnad momsdeklaration fel rättar företaget deklarationen för den period där
+      felet finns, i e-tjänsten, i redovisningssystemet, med en ny deklaration på papper
+      eller med ett brev. Ska mer moms betalas får företaget besked om belopp och sista dag.
+    exempel: >-
+      I februari upptäcker Nordvik att en kundfaktura i januari saknades i
+      momsdeklarationen. Januarideklarationen rättas, och fakturan bokförs i februari med en
+      rättelse i bokföringen.
+    i_praktiken: >-
+      Rättelsen i bokföringen görs med en ny verifikation, medan deklarationen rättas för den
+      period felet gäller.
+    kalla: "https://www.skatteverket.se/foretag/moms/deklareramoms/rattaenmomsdeklaration.4.3684199413c956649b552c4.html"
+    kontrollerad: 2026-12-21
+    status: utkast

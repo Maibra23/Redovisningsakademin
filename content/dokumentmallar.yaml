@@ -562,3 +562,30 @@ mallar:
     text: "{antal} företagskunder har betalat fakturor efter förfallodagen. Företaget har rätt till dröjsmålsränta och därmed till förseningsersättning enligt lag, och fakturerar den. Ingen moms, och ingen påminnelseavgift läggs på."
     rader:
       - {text: "Förseningsersättning per faktura", belopp: ersattning}
+  - id: periodisk_sammanstallning
+    dokument: internt_underlag
+    titel: "Underlag för periodisk sammanställning"
+    motpart: "Internt underlag"
+    text: "Försäljning av varor utan moms till Routakorpi Insinööritoimisto Oy, VAT-nummer FI12345678, under månaden. Varorna har transporterats från Sverige till Finland. Kreditfakturan gäller en retur under samma månad."
+    rader:
+      - {text: "Faktura 1", belopp: faktura1}
+      - {text: "Faktura 2", belopp: faktura2}
+      - {text: "Kreditfaktura", belopp: kredit}
+  - id: oss_forsaljning
+    dokument: kundfaktura
+    titel: "Faktura"
+    motpart: "Privatkund i Helsingfors, Finland"
+    text: "Varorna har skickats från Sverige till en privatperson i Finland. Företagets distansförsäljning till andra EU-länder överstiger tröskelvärdet, och företaget redovisar finsk moms i OSS. Finsk moms {momssats} procent."
+    rader:
+      - {text: "Kontorsstol", belopp: netto}
+    summor:
+      - {text: "Moms {momssats} %", belopp: moms}
+      - {text: "Att betala", belopp: brutto}
+  - id: valutakursdifferens
+    dokument: kontoutdrag
+    titel: "Kontoutdrag"
+    motpart: "Banken"
+    text: "Kunden i Finland har betalat en faktura på {belopp_eur} euro. Fordran bokfördes med kursen {kurs_faktura} kronor per euro på fakturadagen. Banken har växlat beloppet till kursen {kurs_betalning} kronor per euro."
+    rader:
+      - {text: "Fordran i kronor enligt fakturadagens kurs", belopp: fordran_sek}
+      - {text: "Insatt på kontot i kronor", belopp: betalt_sek}

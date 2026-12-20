@@ -1703,3 +1703,82 @@ def late_payment_compensation(ctx: RecipeContext, on_date: dt.date,
     voucher = _voucher(on_date, "Förseningsersättning", (CUSTOMERS, D, amount),
                        (OTHER_INVOICED_COSTS, K, amount))
     return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+# --- Periodisk sammanställning, OSS and valuta --------------------------------------------
+
+EU_GOODS_SALES = 3108  # Försäljning varor till annat EU-land, momsfri
+EU_GOODS_SALES_VAT = 3106  # Försäljning varor till annat EU-land, momspliktig
+OSS_OUTPUT_VAT = 2670  # Utgående moms på försäljning inom EU, OSS
+EXCHANGE_GAIN = 3960  # Valutakursvinster på fordringar och skulder av rörelsekaraktär
+EXCHANGE_LOSS = 7960  # Valutakursförluster på fordringar och skulder av rörelsekaraktär
+FINNISH_VAT = "moms_finland_standard"
+INVOICE_RATES = ("11.10", "11.20", "11.30")
+PAYMENT_RATES = ("11.05", "11.15", "11.25", "11.35")
+
+
+@recipe("periodisk_sammanstallning",
+        faktura1_ore=RangeSpec(min=3_000_000, max=9_000_000, steg=100_000),
+        faktura2_ore=RangeSpec(min=1_000_000, max=6_000_000, steg=100_000),
+        kredit_ore=RangeSpec(min=200_000, max=900_000, steg=100_000))
+def ec_sales_list(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """The value for one buyer's VAT-nummer in the periodisk sammanställning: two momsfria
+    sales of goods to the buyer in the month less a kreditfaktura to it, in whole kronor.
+    The voucher is the kreditfaktura: debet 3108, kredit 1510."""
+    first, second = _amount(p, "faktura1_ore"), _amount(p, "faktura2_ore")
+    credit = _amount(p, "kredit_ore")
+    both = first + second
+    value = both - credit
+    figures = {"faktura1": first, "faktura2": second, "kredit": credit, "fakturor": both,
+               "ps_varde": value}
+    steps = (CalcStep("fakturor", "faktura1", first, Operation.PLUS, second, both, "faktura2"),
+             CalcStep("ps_varde", "fakturor", both, Operation.MINUS, credit, value, "kredit"))
+    voucher = _voucher(on_date, "Kreditfaktura till kund i annat EU-land",
+                       (EU_GOODS_SALES, D, credit), (CUSTOMERS, K, credit))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps(steps))
+
+
+@recipe("oss_forsaljning", netto_ore=RangeSpec(min=100_000, max=2_000_000, steg=10_000))
+def oss_sale(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """A distansförsäljning of goods to a consumer in Finland, above the EU threshold and
+    reported in OSS: Finnish moms at Finland's rate, debet 1510, kredit 3106 and 2670. The
+    moms is reported in the OSS declaration, not in the Swedish momsdeklaration."""
+    net = _amount(p, "netto_ore")
+    rate = ctx.params.value_for(FINNISH_VAT, on_date)
+    vat_amount = net.percent(rate)
+    figures = {"netto": net, "moms": vat_amount, "brutto": net + vat_amount,
+               "momssats": percent_text(rate)}
+    step = CalcStep("moms", "netto", net, Operation.PERCENT, rate, vat_amount)
+    voucher = _voucher(on_date, "Distansförsäljning till Finland, OSS",
+                       (CUSTOMERS, D, net + vat_amount), (EU_GOODS_SALES_VAT, K, net),
+                       (OSS_OUTPUT_VAT, K, vat_amount))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+@recipe("valutakursdifferens", belopp_eur=RangeSpec(min=1_000, max=9_000, steg=10),
+        kurs_faktura=INVOICE_RATES, kurs_betalning=PAYMENT_RATES)
+def exchange_difference(ctx: RecipeContext, on_date: dt.date,
+                        p: Mapping[str, Any]) -> RecipeResult:
+    """A customer in another EU country pays an invoice in euro: the kundfordran was booked
+    at the rate on the invoice day, the payment comes in at the day's rate, and the
+    difference is a valutakursvinst (3960) or valutakursförlust (7960)."""
+    euros = int(p["belopp_eur"])
+    invoice_rate = Fraction(_choice(p, "kurs_faktura", {r: r for r in INVOICE_RATES}))
+    payment_rate = Fraction(_choice(p, "kurs_betalning", {r: r for r in PAYMENT_RATES}))
+    receivable = Money(int(euros * invoice_rate * 100))
+    paid = Money(int(euros * payment_rate * 100))
+    gain = paid.ore > receivable.ore
+    difference = paid - receivable if gain else receivable - paid
+    figures = {"belopp_eur": euros, "kurs_faktura": str(invoice_rate).replace(".", ","),
+               "kurs_betalning": str(payment_rate).replace(".", ","),
+               "fordran_sek": receivable, "betalt_sek": paid, "kursdifferens": difference}
+    if gain:
+        step = CalcStep("kursdifferens", "betalt_sek", paid, Operation.MINUS, receivable,
+                        difference, "fordran_sek")
+        lines = ((BANK, D, paid), (CUSTOMERS, K, receivable), (EXCHANGE_GAIN, K, difference))
+    else:
+        step = CalcStep("kursdifferens", "fordran_sek", receivable, Operation.MINUS, paid,
+                        difference, "betalt_sek")
+        lines = ((BANK, D, paid), (EXCHANGE_LOSS, D, difference), (CUSTOMERS, K, receivable))
+    voucher = _voucher(on_date, "Inbetalning i euro", *lines)
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
