@@ -1,0 +1,133 @@
+id: m13.l1
+modul: m13
+titel: "Export, import och omvänd betalningsskyldighet i byggsektorn"
+status: utkast
+kompetenser: [M1]
+vad: >-
+  Export (export) är försäljning av varor som förs ut ur EU, och den har ingen moms. Import
+  (import) är köp av varor som förs in i EU från ett land utanför, och där redovisar ett
+  momsregistrerat företag själv importmomsen. Omvänd betalningsskyldighet (reverse charge)
+  i byggsektorn betyder att köparen av en byggtjänst redovisar momsen i stället för
+  säljaren.
+varfor: >-
+  Fel moms på en faktura blir fel i momsdeklarationen. Momsen på import och på byggtjänster
+  med omvänd betalningsskyldighet redovisas både som utgående och ingående moms, så den
+  kostar normalt inget, men den måste redovisas i rätt fält.
+hur: >-
+  Export: kundfordran i debet och försäljningen på 3105 i kredit, utan moms, fält 36.
+  Import: inköpet på 4085 och skulden till leverantören, och dessutom importmomsen i kredit
+  på 2615 och i debet på 2645, fält 50, 60 och 48. Byggtjänst till ett byggföretag: köparen
+  bokför inköpet på 4425, momsen i kredit på 2614 och i debet på 2647, fält 24, 30 och 48;
+  säljaren bokför försäljningen på 3231 utan moms, fält 41.
+nar: >-
+  Omvänd betalningsskyldighet för byggtjänster gäller bara när köparen självt säljer
+  byggtjänster mer än tillfälligt. Importmomsen redovisas för den period då Tullverket har
+  ställt ut tullräkningen eller tullkvittot.
+regler: [ml.export_import, ml.16.13]
+forenkling: >-
+  Importen har ingen tull, så beskattningsunderlaget är fakturans belopp. Alla belopp är i
+  svenska kronor och momsen är 25 procent. Simulatorns momsrapport visar inte fälten 24,
+  36, 41, 50 och 60.
+sammanfattning:
+  - "Export av varor utanför EU har ingen moms och redovisas i fält 36."
+  - "Vid import redovisar företaget själv momsen, både som utgående och ingående moms."
+  - "Köper ett byggföretag en byggtjänst redovisar köparen momsen; säljaren fakturerar utan moms."
+exempel:
+  text: >-
+    Nordvik köper skrivbordsstolar från Storbritannien. Leverantören tar inte ut svensk moms,
+    så Nordvik redovisar importmomsen själv.
+  recept: import_varor
+  datum: 2026-10-12
+  parametrar: {netto_ore: 4000000}
+  motivering:
+    4085: "Stolarna ska säljas vidare och är ett inköp av handelsvaror från ett land utanför EU. Kostnader ökar i debet."
+    2645: "Importmomsen får dras av som ingående moms. Den bokförs i debet."
+    2615: "Företaget redovisar själv den utgående momsen på importen. Skulden till staten ökar i kredit."
+    2440: "Fakturans belopp, utan moms, är en skuld till leverantören. Skulder ökar i kredit."
+ovningar:
+  - id: m13.l1.e1
+    typ: kontering
+    kompetens: M1
+    niva: grund
+    uppgift: "Bokför exportfakturan."
+    recept: export_varor
+    regel: ml.export_import
+    tips: "Varorna förs ut ur EU, så fakturan har ingen moms."
+  - id: m13.l1.e2
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Bokför importen med importmomsen."
+    recept: import_varor
+    regel: ml.export_import
+    tips: "Leverantörens faktura har ingen moms. Företaget redovisar importmomsen som både utgående och ingående moms."
+  - id: m13.l1.e3
+    typ: berakning
+    kompetens: M1
+    niva: grund
+    uppgift: "Beräkna importmomsen som ska redovisas i fält 60."
+    recept: import_varor
+    svar: moms
+    regel: ml.export_import
+    tips: "25 procent av beskattningsunderlaget, här fakturans belopp."
+  - id: m13.l1.e4
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Bokför byggföretagets inköp av byggtjänsten."
+    recept: byggtjanst_kop_omvand
+    regel: ml.16.13
+    tips: "Köparen är betalningsskyldig. Bokför momsen både som utgående och ingående moms."
+  - id: m13.l1.e5
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Bokför underentreprenörens faktura till byggföretaget."
+    recept: byggtjanst_forsaljning_omvand
+    regel: ml.16.13
+    tips: "Säljaren tar inte ut moms när köparen är betalningsskyldig."
+  - id: m13.l1.e6
+    typ: klassificering
+    kompetens: M1
+    niva: medel
+    uppgift: "Ange i vilket fält i momsdeklarationen beloppet redovisas."
+    kategorier: ["Fält 36", "Fält 41", "Fält 50", "Fält 24"]
+    poster:
+      - {text: "Försäljning av varor till en kund i Norge", kategori: "Fält 36"}
+      - {text: "Säljarens byggtjänst till ett byggföretag", kategori: "Fält 41"}
+      - {text: "Beskattningsunderlaget vid import från Storbritannien", kategori: "Fält 50"}
+      - {text: "Byggföretagets inköp av en byggtjänst", kategori: "Fält 24"}
+    regel: ml.16.13
+    tips: "Fält 36 och 41 är försäljning, fält 24 och 50 är inköp där köparen redovisar momsen."
+  - id: m13.l1.e7
+    typ: resonemang
+    kompetens: M1
+    niva: avancerad
+    fraga: "Nordvik, som säljer kontorsmöbler, låter en målare måla om butiken. Hur blir det med momsen?"
+    alternativ:
+      - "Målaren tar ut vanlig moms, eftersom Nordvik inte självt säljer byggtjänster"
+      - "Nordvik redovisar momsen med omvänd betalningsskyldighet"
+      - "Målningen är undantagen från moms"
+    ratt: 0
+    forklaringar:
+      1: "Omvänd betalningsskyldighet gäller bara när köparen självt säljer byggtjänster mer än tillfälligt. Nordvik gör inte det."
+      2: "Målning är en byggtjänst med moms. Frågan är bara vem som redovisar den."
+    regel: ml.16.13
+    tips: "Titta på vad köparen självt säljer."
+kontroll:
+  - id: m13.l1.k1
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Bokför importen med importmomsen."
+    recept: import_varor
+    regel: ml.export_import
+    tips: "Fyra rader: inköpet, den ingående och den utgående importmomsen och skulden."
+  - id: m13.l1.k2
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Bokför byggföretagets inköp av byggtjänsten."
+    recept: byggtjanst_kop_omvand
+    regel: ml.16.13
+    tips: "Fyra rader: inköpet, momsen i debet och kredit och skulden."

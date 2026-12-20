@@ -42,3 +42,7 @@ moduler:
     titel: "Key ratios and cash flow statement"
     beskrivning: "Quick ratio, equity ratio, operating margin and return, and the cash flow statement by the indirect method."
     status: utkast
+  - id: m13
+    titel: "Moms on export, import and in the construction sector"
+    beskrivning: "Export and import of goods outside the EU and reverse charge for construction services, with the fields of the VAT return."
+    status: utkast

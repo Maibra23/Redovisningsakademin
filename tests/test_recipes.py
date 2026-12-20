@@ -216,6 +216,17 @@ CASES: list[tuple[str, dict[str, int | str], set[tuple[int, Side, int]]]] = [
      {(7510, D, 981_561), (2731, K, 981_561)}),
     ("agi_individuppgift", {"manadslon_ore": 3_000_000, "lunchdagar": 10, "fodelsear": 1958},
      {(7510, D, 318_960), (2731, K, 318_960)}),
+    # Export 50 000 kr outside the EU: no moms.
+    ("export_varor", {"netto_ore": 5_000_000}, {(1510, D, 5_000_000), (3105, K, 5_000_000)}),
+    # Import 40 000 kr: import moms 25 % = 10 000 kr, both output (2615) and input (2645).
+    ("import_varor", {"netto_ore": 4_000_000},
+     {(4085, D, 4_000_000), (2645, D, 1_000_000), (2615, K, 1_000_000), (2440, K, 4_000_000)}),
+    # Byggtjänst 50 000 kr to a byggföretag: the buyer reports 12 500 kr both ways.
+    ("byggtjanst_kop_omvand", {"netto_ore": 5_000_000},
+     {(4425, D, 5_000_000), (2647, D, 1_250_000), (2614, K, 1_250_000), (2440, K, 5_000_000)}),
+    # The seller's invoice of 30 000 kr has no moms.
+    ("byggtjanst_forsaljning_omvand", {"netto_ore": 3_000_000},
+     {(1510, D, 3_000_000), (3231, K, 3_000_000)}),
 ]
 
 

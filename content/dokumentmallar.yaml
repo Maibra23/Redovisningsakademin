@@ -511,3 +511,39 @@ mallar:
       - {text: "Årets avskrivningar", belopp: avskrivningar}
       - {text: "Kundfordringarna har ökat med", belopp: okning_kundfordringar}
       - {text: "Leverantörsskulderna har ökat med", belopp: okning_leverantorsskulder}
+  - id: export_varor
+    dokument: kundfaktura
+    titel: "Faktura"
+    motpart: "Fjordline Kontor AS, Norge"
+    text: "Varorna transporteras av en fraktförare från lagret till köparen i Norge, utanför EU. Fakturan har ingen moms."
+    rader:
+      - {text: "Kontorsstolar", belopp: netto}
+    summor:
+      - {text: "Att betala", belopp: netto}
+  - id: import_varor
+    dokument: leverantorsfaktura
+    titel: "Faktura"
+    motpart: "Northwood Furniture Ltd, Storbritannien"
+    text: "Varorna har förts in från Storbritannien, utanför EU, och tullats. Leverantören tar inte ut svensk moms. Företaget är momsregistrerat och redovisar importmomsen själv. Ingen tull tas ut på varorna."
+    rader:
+      - {text: "Skrivbordsstolar för vidareförsäljning", belopp: netto}
+    summor:
+      - {text: "Att betala", belopp: netto}
+  - id: byggtjanst_kop_omvand
+    dokument: leverantorsfaktura
+    titel: "Faktura"
+    motpart: "Sjöhagens Golv AB"
+    text: "Företaget är ett byggföretag som regelbundet säljer byggtjänster. Underentreprenören har lagt golv i ett kontor som företaget bygger om åt en kund. Omvänd betalningsskyldighet för byggtjänster, köparens momsregistreringsnummer finns på fakturan."
+    rader:
+      - {text: "Golvläggning, underentreprenad", belopp: netto}
+    summor:
+      - {text: "Att betala", belopp: netto}
+  - id: byggtjanst_forsaljning_omvand
+    dokument: kundfaktura
+    titel: "Faktura"
+    motpart: "Bergqvist Bygg AB"
+    text: "Företaget har utfört målning som underentreprenör åt ett byggföretag. Omvänd betalningsskyldighet för byggtjänster. Fakturan har ingen moms."
+    rader:
+      - {text: "Målning, underentreprenad", belopp: netto}
+    summor:
+      - {text: "Att betala", belopp: netto}

@@ -173,6 +173,13 @@ accounts:
     normal_side: kredit
     report_line: br.ovriga_kortfristiga_skulder
     moms_role: utgaende_omvand_25
+  - number: 2615
+    name: "Utgående moms import av varor, 25 %"
+    class: 2
+    kind: skuld
+    normal_side: kredit
+    report_line: br.ovriga_kortfristiga_skulder
+    moms_role: null
   - number: 2621
     name: "Utgående moms på försäljning inom Sverige, 12 %"
     class: 2
@@ -201,6 +208,13 @@ accounts:
     normal_side: debet
     report_line: br.ovriga_kortfristiga_skulder
     moms_role: ingaende_beraknad
+  - number: 2647
+    name: "Ingående moms omvänd betalningsskyldighet varor och tjänster i Sverige"
+    class: 2
+    kind: skuld
+    normal_side: kredit
+    report_line: br.ovriga_kortfristiga_skulder
+    moms_role: ingaende
   - number: 2650
     name: "Redovisningskonto för moms"
     class: 2
@@ -299,6 +313,13 @@ accounts:
     normal_side: kredit
     report_line: rr.nettoomsattning
     moms_role: forsaljning_momsfri
+  - number: 3105
+    name: "Försäljning varor till land utanför EU"
+    class: 3
+    kind: intakt
+    normal_side: kredit
+    report_line: rr.nettoomsattning
+    moms_role: null
   - number: 3108
     name: "Försäljning varor till annat EU-land, momsfri"
     class: 3
@@ -306,6 +327,13 @@ accounts:
     normal_side: kredit
     report_line: rr.nettoomsattning
     moms_role: forsaljning_eu_varor
+  - number: 3231
+    name: "Försäljning inom byggsektorn, omvänd betalningsskyldighet moms"
+    class: 3
+    kind: intakt
+    normal_side: kredit
+    report_line: rr.nettoomsattning
+    moms_role: null
   - number: 3308
     name: "Försäljning tjänster till annat EU-land"
     class: 3
@@ -348,6 +376,20 @@ accounts:
     normal_side: debet
     report_line: rr.handelsvaror
     moms_role: inkop_eu_varor
+  - number: 4085
+    name: "Import av handelsvaror, 25 % moms"
+    class: 4
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.handelsvaror
+    moms_role: null
+  - number: 4425
+    name: "Inköp av tjänster i Sverige, omvänd betalningsskyldighet, 25 % moms"
+    class: 4
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.ravaror_fornodenheter
+    moms_role: null
   - number: 4535
     name: "Inköp av tjänster från annat EU-land, 25 %"
     class: 4

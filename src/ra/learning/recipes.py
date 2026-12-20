@@ -1584,3 +1584,72 @@ def operating_cash_flow(ctx: RecipeContext, on_date: dt.date,
     voucher = _voucher(on_date, "Årets avskrivning", (depreciation.EXPENSE_ACCOUNT, D, written_off),
                        (ACCUMULATED_DEPRECIATION, K, written_off))
     return RecipeResult(MappingProxyType(figures), voucher, steps=_steps(steps[:1], steps))
+
+
+# --- Moms vid export, import och omvänd betalningsskyldighet i byggsektorn ----------------
+
+EXPORT_GOODS = 3105  # Försäljning varor till land utanför EU
+IMPORT_GOODS = 4085  # Import av handelsvaror, 25 % moms
+IMPORT_OUTPUT_VAT = 2615  # Utgående moms import av varor, 25 %
+CALCULATED_INPUT_VAT = 2645  # Beräknad ingående moms på förvärv från utlandet
+REVERSE_SERVICES = 4425  # Inköp av tjänster i Sverige, omvänd betalningsskyldighet, 25 % moms
+REVERSE_OUTPUT_VAT = 2614  # Utgående moms omvänd betalskyldighet, 25 %
+REVERSE_INPUT_VAT = 2647  # Ingående moms omvänd betalningsskyldighet varor och tjänster i Sverige
+CONSTRUCTION_SALES = 3231  # Försäljning inom byggsektorn, omvänd betalningsskyldighet moms
+FOREIGN_AMOUNT = RangeSpec(min=1_000_000, max=15_000_000, steg=10_000)
+
+
+def _self_assessed(ctx: RecipeContext, on_date: dt.date, net: Money) -> tuple[Money, Fraction,
+                                                                              CalcStep]:
+    amounts = ctx.vat.add(net, VAT_25, on_date)
+    rate = ctx.vat.rate_for(VAT_25, on_date)
+    return amounts.vat, rate, _vat_step(amounts, rate)
+
+
+@recipe("export_varor", netto_ore=FOREIGN_AMOUNT)
+def export_goods(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """Försäljning av varor till en köpare utanför EU, no moms (ML 10 kap. 64 §), fält 36:
+    debet 1510, kredit 3105."""
+    net = _amount(p, "netto_ore")
+    voucher = _voucher(on_date, "Export av varor", (CUSTOMERS, D, net), (EXPORT_GOODS, K, net))
+    return RecipeResult(MappingProxyType({"netto": net}), voucher)
+
+
+@recipe("import_varor", netto_ore=FOREIGN_AMOUNT)
+def import_goods(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """Import of goods from outside the EU by a momsregistrerat företag: the supplier's
+    invoice without moms, and the import moms reported by the company itself (fält 50, 60
+    and 48): debet 4085 and 2645, kredit 2615 and 2440."""
+    net = _amount(p, "netto_ore")
+    vat_amount, rate, step = _self_assessed(ctx, on_date, net)
+    figures = {"netto": net, "moms": vat_amount, "momssats": int(rate)}
+    voucher = _voucher(on_date, "Import av varor", (IMPORT_GOODS, D, net),
+                       (CALCULATED_INPUT_VAT, D, vat_amount),
+                       (IMPORT_OUTPUT_VAT, K, vat_amount), (SUPPLIERS, K, net))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+@recipe("byggtjanst_kop_omvand", netto_ore=FOREIGN_AMOUNT)
+def construction_purchase(ctx: RecipeContext, on_date: dt.date,
+                          p: Mapping[str, Any]) -> RecipeResult:
+    """A byggföretag buys a byggtjänst from an underentreprenör: the buyer is
+    betalningsskyldig (ML 16 kap. 13 §) and reports the moms itself (fält 24, 30 and 48):
+    debet 4425 and 2647, kredit 2614 and 2440."""
+    net = _amount(p, "netto_ore")
+    vat_amount, rate, step = _self_assessed(ctx, on_date, net)
+    figures = {"netto": net, "moms": vat_amount, "momssats": int(rate)}
+    voucher = _voucher(on_date, "Byggtjänst, omvänd betalningsskyldighet",
+                       (REVERSE_SERVICES, D, net), (REVERSE_INPUT_VAT, D, vat_amount),
+                       (REVERSE_OUTPUT_VAT, K, vat_amount), (SUPPLIERS, K, net))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+@recipe("byggtjanst_forsaljning_omvand", netto_ore=FOREIGN_AMOUNT)
+def construction_sale(ctx: RecipeContext, on_date: dt.date,
+                      p: Mapping[str, Any]) -> RecipeResult:
+    """An underentreprenör sells a byggtjänst to a byggföretag: no moms on the invoice, the
+    buyer reports it (fält 41): debet 1510, kredit 3231."""
+    net = _amount(p, "netto_ore")
+    voucher = _voucher(on_date, "Byggtjänst, omvänd betalningsskyldighet",
+                       (CUSTOMERS, D, net), (CONSTRUCTION_SALES, K, net))
+    return RecipeResult(MappingProxyType({"netto": net}), voucher)

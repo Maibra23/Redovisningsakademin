@@ -1,0 +1,44 @@
+# English version of content/regler/moms_utland_bygg.yaml: explanations translated; ids,
+# sources and dates unchanged.
+regler:
+  - id: ml.export_import
+    namn: "Mervärdesskattelag (2023:200), the Swedish VAT Act"
+    lagrum: "10 kap. 64 § och 7 kap. 13, 27 och 41 §§"
+    normtyp: lag
+    titel: "Moms on export and import of goods outside the EU"
+    forklaring: >-
+      A supply of goods to a place outside the EU is exempt, so the invoice carries no moms;
+      the sale is reported in field 36. On import of goods from a country outside the EU a
+      VAT-registered company reports the moms itself: the taxable amount in field 50, the
+      output moms in field 60 and the same amount as input moms in field 48, for the period
+      in which Tullverket issued the customs bill or receipt.
+    exempel: >-
+      Nordvik buys chairs from the United Kingdom for 40 000 kronor. The moms on the import
+      is 10 000 kronor, reported both as output and as input moms.
+    i_praktiken: >-
+      The taxable amount on import is the customs value with duty, other state charges and
+      incidental costs such as transport. Keep proof of export, for example the consignment
+      note, for every sale without moms.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-12-20
+    status: utkast
+  - id: ml.16.13
+    namn: "Mervärdesskattelag (2023:200), the Swedish VAT Act"
+    lagrum: "16 kap. 13 §"
+    normtyp: lag
+    titel: "Reverse charge for construction services"
+    forklaring: >-
+      When a construction service, for example building work, construction cleaning or
+      supplying staff for such work, is sold to a company that itself sells construction
+      services more than occasionally, the buyer must pay the moms. The seller invoices
+      without moms and reports the sale in field 41. The buyer reports the purchase in field
+      24, the output moms in field 30 and the same amount as input moms in field 48.
+    exempel: >-
+      A construction company buys floor laying from a subcontractor for 50 000 kronor. The
+      buyer reports 12 500 kronor in output moms and deducts the same amount as input moms.
+    i_praktiken: >-
+      A company that does not itself sell construction services, for example Nordvik, which
+      sells office furniture, pays ordinary moms to the tradesman when it rebuilds its shop.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-12-20
+    status: utkast

@@ -42,3 +42,7 @@ moduler:
     titel: "Nyckeltal och kassaflödesanalys"
     beskrivning: "Kassalikviditet, soliditet, rörelsemarginal och avkastning, och kassaflödesanalysen med indirekt metod."
     status: utkast
+  - id: m13
+    titel: "Moms vid export, import och i byggsektorn"
+    beskrivning: "Export och import av varor utanför EU och omvänd betalningsskyldighet för byggtjänster, med fälten i momsdeklarationen."
+    status: utkast

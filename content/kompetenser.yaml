@@ -32,6 +32,7 @@ kompetenser:
   - {id: J1, namn: "Semesterlön och sjuklön", modul: m11, status: utkast}
   - {id: J2, namn: "Arbetsgivaravgifter, förmåner och pension", modul: m11, status: utkast}
   - {id: N1, namn: "Nyckeltal och kassaflödesanalys", modul: m12, status: utkast}
+  - {id: M1, namn: "Moms vid export, import och i byggsektorn", modul: m13, status: utkast}
 roller:
   - id: ekonomiassistent
     namn: "Ekonomiassistent"
@@ -41,5 +42,5 @@ roller:
     kompetenser: [A1, A2, A3, A4, B5, B1, B2, B3, B4, C1, C2, C3, C4, L1, L2, D1, D2, D3, E1]
   - id: redovisningsekonom
     namn: "Redovisningsekonom (K2)"
-    kompetenser: [A1, A2, A3, A4, B5, B1, B2, B3, B4, C1, C2, C3, C4, L1, L2, D1, D2, D3, E1, F1, F2, F3, G1, G2, H1, H2, H3, I1, I2, J1, J2, N1]
+    kompetenser: [A1, A2, A3, A4, B5, B1, B2, B3, B4, C1, C2, C3, C4, L1, L2, D1, D2, D3, E1, F1, F2, F3, G1, G2, H1, H2, H3, I1, I2, J1, J2, N1, M1]
     status: utkast
