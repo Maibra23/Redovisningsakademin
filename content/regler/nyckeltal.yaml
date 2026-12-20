@@ -13,8 +13,9 @@ regler:
       av kortfristiga skulder. Soliditet är justerat eget kapital i procent av
       balansomslutningen. Rörelsemarginal är rörelseresultatet i procent av
       nettoomsättningen. Avkastning på totalt kapital är rörelseresultatet plus finansiella
-      intäkter i procent av balansomslutningen. Justerat eget kapital är eget kapital plus
-      obeskattade reserver med avdrag för uppskjuten skatt.
+      intäkter i procent av balansomslutningen. Räntetäckningsgraden är rörelseresultatet
+      plus finansiella intäkter delat med finansiella kostnader. Justerat eget kapital är
+      eget kapital plus obeskattade reserver med avdrag för uppskjuten skatt.
     exempel: >-
       Omsättningstillgångar utom varulager på 300 000 kronor och kortfristiga skulder på
       200 000 kronor ger en kassalikviditet på 150 procent.

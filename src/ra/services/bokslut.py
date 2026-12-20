@@ -567,7 +567,29 @@ RATIO_TEXTS = (
      "Rörelseresultat plus finansiella intäkter i procent av balansomslutningen"),
     ("skuldsattningsgrad", "Skuldsättningsgrad",
      "Avsättningar och skulder med uppskjuten skatt i procent av justerat eget kapital"),
+    ("rantetackningsgrad", "Räntetäckningsgrad",
+     "Rörelseresultat plus finansiella intäkter delat med finansiella kostnader"),
 )
+
+
+def _last_year(rate: Fraction) -> cashflow.KeyFigures:
+    """Last year's nyckeltal: the balances at its end are this year's ingående balanser,
+    and its resultaträkning is the jämförelsetal of the årsredovisning."""
+    lines = scenario().jamforelsetal.resultatrakning
+    operating = sum(lines.get(code, 0) for code, _ in reports.OPERATING_LINES)
+    income = lines.get("rr.ranteintakter", 0)
+    costs = -lines.get("rr.rantekostnader", 0)
+    result = cashflow.YearResult(ye.kr(lines.get("rr.nettoomsattning", 0)), ye.kr(operating),
+                                 ye.kr(income), ye.kr(costs))
+    return cashflow.key_figures(sim_service.scenario().opening_balances(), rate, result)
+
+
+def _ratio_text(key: str, value: Any) -> str:
+    if value is None:
+        return "–"
+    if key == "rantetackningsgrad":
+        return _percent(value).replace(" %", " ggr")
+    return _percent(value)
 
 
 def _percent(value: Any) -> str:
@@ -588,8 +610,9 @@ def key_figures(learner_id: uuid.UUID) -> KeyFiguresView:
     opening = sim_service.scenario().opening_balances()
     result = reports.income_statement(chart, journal, year_to_date=True).net_result
     rate = practice.recipe_context().params.value_for(TAX_RATE_KEY, scenario().rakenskapsar.till)
-    figures = cashflow.key_figures(closing, rate)
-    ratios = tuple(FigureRowView(label, _percent(getattr(figures, key)), formula)
+    figures, last = cashflow.key_figures(closing, rate), _last_year(rate)
+    ratios = tuple(FigureRowView(label, _ratio_text(key, getattr(figures, key)), formula,
+                                 last_year=_ratio_text(key, getattr(last, key)))
                    for key, label, formula in RATIO_TEXTS)
     try:
         flow = cashflow.cash_flow(opening, closing, result)

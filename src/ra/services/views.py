@@ -995,6 +995,7 @@ class FigureRowView:
     value: str
     formula: str = ""
     total: bool = False
+    last_year: str = ""
 
 
 @dataclass(frozen=True)

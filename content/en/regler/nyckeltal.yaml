@@ -11,8 +11,9 @@ regler:
       progress as a percentage of current liabilities. The equity ratio (soliditet) is
       adjusted equity as a percentage of total assets. The operating margin is the operating
       result as a percentage of net sales. Return on total capital is the operating result
-      plus financial income as a percentage of total assets. Adjusted equity is equity plus
-      untaxed reserves less deferred tax.
+      plus financial income as a percentage of total assets. The interest coverage ratio is
+      the operating result plus financial income divided by financial costs. Adjusted
+      equity is equity plus untaxed reserves less deferred tax.
     exempel: >-
       Current assets except inventory of 300 000 kronor and current liabilities of 200 000
       kronor give a quick ratio of 150 percent.

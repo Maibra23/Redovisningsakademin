@@ -350,9 +350,9 @@ def _key_figures(learner_id: uuid.UUID) -> None:
                          "bokfört."))
         return
     section_heading(t("Nyckeltal"))
-    st.html(_table([t("Nyckeltal"), t("Värde"), t("Så räknas det")],
-                   [[escape(t(r.label)), r.value, escape(t(r.formula))] for r in view.ratios],
-                   {1}))
+    st.html(_table([t("Nyckeltal"), t("I år"), t("Förra året"), t("Så räknas det")],
+                   [[escape(t(r.label)), r.value, r.last_year, escape(t(r.formula))]
+                    for r in view.ratios], {1, 2}))
     st.caption(t("Definitionerna följer SCB:s Nyckeltalshandbok. Justerat eget kapital är eget "
                  "kapital plus periodiseringsfonder efter uppskjuten skatt."))
     section_heading(t("Kassaflödesanalys"))

@@ -121,6 +121,21 @@ ovningar:
       2: "En periodiseringsfond är till största delen eget kapital. Räkna med den del som blir kvar efter uppskjuten skatt."
     regel: scb.nyckeltal
     tips: "600 000 plus periodiseringsfonden gånger 1 minus skattesatsen."
+  - id: m12.l1.e7
+    typ: resonemang
+    kompetens: N1
+    niva: medel
+    fraga: "Nordviks soliditet var 92 procent förra året och är 68 procent i år, fast eget kapital har ökat. Vad är den troliga förklaringen?"
+    alternativ:
+      - "Balansomslutningen har ökat mer än det egna kapitalet, till exempel genom större kundfordringar och skulder"
+      - "Företaget har gått med förlust"
+      - "Soliditeten räknas olika olika år"
+    ratt: 0
+    forklaringar:
+      1: "Eget kapital har ökat, så en förlust förklarar det inte. Det är nämnaren, balansomslutningen, som har vuxit snabbare."
+      2: "Definitionen är densamma varje år; det är just därför talen går att jämföra."
+    regel: scb.nyckeltal
+    tips: "Soliditeten är en kvot. Titta på både täljaren och nämnaren."
 kontroll:
   - id: m12.l1.k1
     typ: berakning

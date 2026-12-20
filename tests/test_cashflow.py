@@ -77,3 +77,20 @@ def test_operating_cash_flow_recipe() -> None:
     # 200 000 + 20 000 = 220 000 before rörelsekapital; - 30 000 + 10 000 = 200 000.
     assert result.figures["fore_rorelsekapital"] == Money(22_000_000)
     assert result.figures["lopande"] == Money(20_000_000)
+
+
+def test_last_years_key_figures(books: tuple) -> None:
+    opening, closing, _ = books
+    # 2025: nettoomsättning 3 620 000; rörelseresultat 3 620 000 - 1 392 000 - 512 300
+    # - 1 542 200 - 24 000 = 149 500; no finansiella poster.
+    last = cashflow.YearResult(Money(362_000_000), Money(14_950_000), Money(0), Money(0))
+    figures = cashflow.key_figures(opening, Fraction("20.6"), last)
+    # Balansomslutning 96 000 + 85 000 + 46 250 + 18 500 + 240 000 = 485 750; eget kapital
+    # 25 000 + 423 250 = 448 250, soliditet 92,28 %, as the flerårsöversikt's 92.
+    assert figures.soliditet == Fraction(44_825_000 * 100, 48_575_000)
+    # Kassalikviditet (46 250 + 18 500 + 240 000) / 37 500 = 812,67 %.
+    assert figures.kassalikviditet == Fraction(30_475_000 * 100, 3_750_000)
+    assert figures.rorelsemarginal == Fraction(14_950_000 * 100, 362_000_000)
+    assert figures.rantetackningsgrad is None
+    # This year has finansiella kostnader (48 kronor on 8423), so the ratio exists.
+    assert cashflow.key_figures(closing, Fraction("20.6")).rantetackningsgrad is not None

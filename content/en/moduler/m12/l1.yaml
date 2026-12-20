@@ -123,6 +123,21 @@ ovningar:
       2: "A tax allocation reserve is mostly equity. Count the part left after deferred tax."
     regel: scb.nyckeltal
     tips: "600 000 plus the reserve times 1 minus the tax rate."
+  - id: m12.l1.e7
+    typ: resonemang
+    kompetens: N1
+    niva: medel
+    fraga: "Nordvik's equity ratio was 92 percent last year and is 68 percent this year, although equity has grown. What is the likely explanation?"
+    alternativ:
+      - "Total assets have grown more than equity, for example through larger receivables and liabilities"
+      - "The company has made a loss"
+      - "The equity ratio is calculated differently in different years"
+    ratt: 0
+    forklaringar:
+      1: "Equity has grown, so a loss does not explain it. It is the denominator, total assets, that has grown faster."
+      2: "The definition is the same every year; that is exactly why the figures can be compared."
+    regel: scb.nyckeltal
+    tips: "The equity ratio is a ratio. Look at both the numerator and the denominator."
 kontroll:
   - id: m12.l1.k1
     typ: berakning

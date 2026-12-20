@@ -21,7 +21,10 @@ a gain or loss on a sold inventarie stays in the result rather than moving the p
 investeringsverksamhet.
 
 Nyckeltal follow SCB's Nyckeltalshandboken: values at the year's end, justerat eget kapital
-as eget kapital plus obeskattade reserver less deferred tax at the bolagsskatt rate.
+as eget kapital plus obeskattade reserver less deferred tax at the bolagsskatt rate, and the
+räntetäckningsgrad as rörelseresultat plus finansiella intäkter divided by finansiella
+kostnader. Last year's are computed the same way from its closing balances and its
+resultaträkning, for comparison over periods.
 """
 
 from collections.abc import Mapping
@@ -139,19 +142,41 @@ def _sum(balances: Mapping[int, Money], low: int, high: int) -> Money:
 
 @dataclass(frozen=True)
 class KeyFigures:
-    """Nyckeltal in procent, exact; the caller rounds for display."""
+    """Nyckeltal in procent, exact, and the räntetäckningsgrad in times (None without
+    finansiella kostnader); the caller rounds for display."""
 
     kassalikviditet: Fraction
     soliditet: Fraction
     rorelsemarginal: Fraction
     avkastning_totalt_kapital: Fraction
     skuldsattningsgrad: Fraction
+    rantetackningsgrad: Fraction | None = None
 
 
-def key_figures(closing: Mapping[int, Money], tax_rate: Fraction) -> KeyFigures:
-    """Nyckeltal from the balances at the year's end, result accounts included, debet
-    positive. ``tax_rate`` is the bolagsskatt in procent, for the deferred tax in the
-    obeskattade reserver."""
+@dataclass(frozen=True)
+class YearResult:
+    """The resultaträkning figures the nyckeltal use, in öre, income positive."""
+
+    revenue: Money
+    operating: Money
+    financial_income: Money
+    financial_costs: Money
+
+
+def year_result(closing: Mapping[int, Money]) -> YearResult:
+    """The year's figures from the result accounts: nettoomsättning 3000-3799, rörelseresultat
+    3000-7999, finansiella intäkter 8000-8399 and finansiella kostnader 8400-8499."""
+    return YearResult(-_sum(closing, 3000, 3799), -_sum(closing, 3000, 7999),
+                      -_sum(closing, 8000, 8399), _sum(closing, 8400, 8499))
+
+
+def key_figures(closing: Mapping[int, Money], tax_rate: Fraction,
+                result: YearResult | None = None) -> KeyFigures:
+    """Nyckeltal from the balances at the year's end, debet positive. ``tax_rate`` is the
+    bolagsskatt in procent, for the deferred tax in the obeskattade reserver. The year's
+    figures come from the result accounts in ``closing`` unless ``result`` is given, as for
+    last year, whose result accounts are already closed."""
+    year = result if result is not None else year_result(closing)
     total_assets = Fraction(_sum(closing, 1000, 1999).ore)
     if total_assets <= 0:
         raise ValueError("The balansomslutning must be positive")
@@ -162,9 +187,8 @@ def key_figures(closing: Mapping[int, Money], tax_rate: Fraction) -> KeyFigures:
     current_liabilities = Fraction(-_sum(closing, 2400, 2999).ore)
     liabilities = Fraction(-_sum(closing, 2200, 2999).ore) + deferred
     quick_assets = Fraction(_sum(closing, 1500, 1999).ore)
-    revenue = Fraction(-_sum(closing, 3000, 3799).ore)
-    operating = Fraction(-_sum(closing, 3000, 7999).ore)
-    financial_income = Fraction(-_sum(closing, 8000, 8399).ore)
+    operating = Fraction(year.operating.ore)
+    earned = operating + year.financial_income.ore
 
     def share(part: Fraction, whole: Fraction) -> Fraction:
         return part * 100 / whole if whole else Fraction(0)
@@ -172,6 +196,8 @@ def key_figures(closing: Mapping[int, Money], tax_rate: Fraction) -> KeyFigures:
     return KeyFigures(
         kassalikviditet=share(quick_assets, current_liabilities),
         soliditet=share(adjusted, total_assets),
-        rorelsemarginal=share(operating, revenue),
-        avkastning_totalt_kapital=share(operating + financial_income, total_assets),
-        skuldsattningsgrad=share(liabilities, adjusted))
+        rorelsemarginal=share(operating, Fraction(year.revenue.ore)),
+        avkastning_totalt_kapital=share(earned, total_assets),
+        skuldsattningsgrad=share(liabilities, adjusted),
+        rantetackningsgrad=(earned / year.financial_costs.ore if year.financial_costs.ore
+                            else None))

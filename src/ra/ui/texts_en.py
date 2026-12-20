@@ -1454,4 +1454,13 @@ EN: dict[str, str] = {
         "The verifikation has {0} on 2731 but the declaration {1}.",
     "Bokför arbetsgivaravgifterna för att jämföra dem med deklarationen.":
         "Book the employer's contributions to compare them with the declaration.",
+    # Key ratios over two years (version 2.0, phase 3)
+    "I år":
+        "This year",
+    "Förra året":
+        "Last year",
+    "Räntetäckningsgrad":
+        "Interest coverage ratio (räntetäckningsgrad)",
+    "Rörelseresultat plus finansiella intäkter delat med finansiella kostnader":
+        "Operating result plus financial income divided by financial costs",
 }
