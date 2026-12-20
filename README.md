@@ -42,6 +42,13 @@ Fas 2 är byggd på grenen `expanding-phase` och har också status utkast. Den v
 * **Bokslut från din egen bokföring:** när alla dokument och bankavstämningar i simulatorn är bokförda kan bokslutet börja från din egen januari och februari, med mars till december som ett givet underlag. Ett fel som står kvar i simulatorn följer med in i bokslutet.
 * **Källor:** mervärdesskattelagen, räntelagen, lagen om ersättning för inkassokostnader, semesterlagen, lagen om sjuklön, socialavgiftslagen och lagen om särskild löneskatt från riksdagen.se, Riksbankens referensränta, K2 och Skatteverkets belopp för 2026, alla kontrollerade den 19 december 2026.
 
+### December och version 2.0, fas 3 (utkast)
+
+* **December 2026 i simulatorn:** månaden öppnar från bokslutets råbalans, så att januari, februari och december leder in i bokslutet från din egen bokföring.
+* **M12 Nyckeltal och kassaflödesanalys:** fem nyckeltal enligt SCB och kassaflödesanalys med indirekt metod enligt K3, också i bokslutets arbetsyta.
+* **M13 Moms vid export, import och i byggsektorn:** fälten 24, 30, 36, 41, 48, 50 och 60.
+* **M14 K3 för större företag:** när K3 gäller, komponentavskrivning och uppskjuten skatt.
+
 ## Arkitektur
 
 ```mermaid
@@ -124,6 +131,7 @@ pytest
 ruff check .
 python scripts/validate_content.py
 python scripts/simulate_month.py --manad 2026-02
+python scripts/simulate_month.py --manad 2026-12
 python scripts/simulate_year_end.py
 python scripts/simulate_own_books.py
 ```

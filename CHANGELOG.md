@@ -2,6 +2,20 @@
 
 Notable changes, newest first, grouped by day and task.
 
+## Unreleased (December and version 2.0, phase 3, status utkast)
+
+Built on the branch `expanding-phase` on 20 December 2026. Everything here has status utkast and is shown only with `RA_SHOW_DRAFTS=1`.
+
+Added
+* December 2026 in the simulator: eight documents and a bankavstämning, opening from the bokslut's råbalans minus December's bookings, so January, February and December lead into the bokslut from the learner's own books; in CI.
+* `core/cashflow.py`: the kassaflödesanalys by the indirect method (K3 kapitel 7) and five nyckeltal by SCB's definitions, in a new tab of the bokslut workspace; module M12 with a recipe, two rules, a lesson and an exam.
+* Module M13: moms at export and import outside the EU and omvänd betalningsskyldighet for byggtjänster, four recipes, two rules, a lesson and an exam.
+* Module M14: K3 as a separate pathway, when K3 applies, komponentavskrivning and uppskjuten skatt, a recipe, three rules, a lesson and an exam.
+* The balansräkning line Byggnader och mark, hidden while zero.
+
+Published
+* Nine BAS accounts (1110, 1119, 2615, 2647, 3105, 3231, 4085, 4425, 7821), compared by script with BAS 2026 v 1.1, on the Kontoplan page.
+
 ## Unreleased (version 2.0, phase 2, status utkast)
 
 Built on the branch `expanding-phase`. Everything in this section has status utkast and is shown only with `RA_SHOW_DRAFTS=1` until a qualified accountant has reviewed it. A published app is unchanged except where "Published" says so.
