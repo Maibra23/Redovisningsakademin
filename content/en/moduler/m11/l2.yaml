@@ -24,7 +24,7 @@ nar: >-
   percent for those born 1959 to 2002 and only the old-age pension contribution, 10,21
   percent, for those born 1938 to 1958. From 1 April 2026 it is temporarily reduced for
   those born 2003 to 2007.
-regler: [saf.2, skv.arbetsgivaravgifter.2026, skv.kostforman.2026, slp.1]
+regler: [saf.2, skv.arbetsgivaravgifter.2026, skv.kostforman.2026, slp.1, skv.agi.individuppgift]
 forenkling: >-
   Every exercise concerns one employee and one month. The benefit value is booked only
   with its employer's contributions, and the pension premium is paid straight from the
@@ -117,6 +117,28 @@ ovningar:
       - {text: "Holiday supplement", kategori: "Employer's contributions"}
     regel: saf.2
     tips: "Salaries and benefits are subject to contributions, but pension is not."
+  - id: m11.l2.e8
+    typ: berakning
+    kompetens: J2
+    niva: medel
+    uppgift: "Calculate the employer's contributions in the employee's individual return."
+    recept: agi_individuppgift
+    svar: arbetsgivaravgifter
+    regel: skv.agi.individuppgift
+    tips: "Add box 011 and box 012 and use the rate for the year of birth."
+  - id: m11.l2.e9
+    typ: klassificering
+    kompetens: J2
+    niva: grund
+    uppgift: "State which box of the individual return the amount goes in."
+    kategorier: ["Box 001 Tax withheld", "Box 011 Cash gross pay etc.", "Box 012 Other taxable benefits"]
+    poster:
+      - {text: "The monthly salary", kategori: "Box 011 Cash gross pay etc."}
+      - {text: "The value of free lunch", kategori: "Box 012 Other taxable benefits"}
+      - {text: "The value of free parking at the workplace", kategori: "Box 012 Other taxable benefits"}
+      - {text: "The tax withheld from the salary", kategori: "Box 001 Tax withheld"}
+    regel: skv.agi.individuppgift
+    tips: "Cash in box 011, benefits in box 012, the tax in box 001."
 kontroll:
   - id: m11.l2.k1
     typ: kontering

@@ -1498,3 +1498,38 @@ def late_payment_interest(ctx: RecipeContext, on_date: dt.date,
     voucher = _voucher(on_date, "Dröjsmålsränta", (CUSTOMERS, D, interest),
                        (LATE_INTEREST_INCOME, K, interest))
     return RecipeResult(MappingProxyType(figures), voucher, steps=steps)
+
+
+# --- Arbetsgivardeklaration per person (individuppgift) -----------------------------------
+
+AGI_BIRTH_YEARS = (1985, 1972, 1958)
+AGI_LUNCH_DAYS = (5, 8, 10, 12, 15, 20)
+
+
+@recipe("agi_individuppgift", manadslon_ore=RangeSpec(min=2_500_000, max=4_500_000,
+                                                      steg=50_000),
+        lunchdagar=AGI_LUNCH_DAYS, fodelsear=AGI_BIRTH_YEARS)
+def agi_individual(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """One employee's individuppgift: the månadslön in ruta 011, the kostförmån in ruta 012,
+    and the arbetsgivaravgifter on their sum at the rate for the year of birth, as
+    Skatteverket's e-tjänst computes them: debet 7510, kredit 2731."""
+    monthly = _amount(p, "manadslon_ore")
+    days = _choice(p, "lunchdagar", {d: d for d in AGI_LUNCH_DAYS})
+    born = _choice(p, "fodelsear", {y: y for y in AGI_BIRTH_YEARS})
+    benefit = payroll_rules.meal_benefit(days, "lunch", on_date, ctx.params)
+    base = monthly + benefit
+    fee = payroll_rules.employer_fee(base, born, on_date, ctx.params)
+    group = payroll_rules.fee_group(born, on_date, ctx.params)
+    rate = ctx.params.value_for(payroll_rules.PENSION_FEE if group == "alderspension"
+                                else payroll_rules.FULL_FEE, on_date)
+    figures = {"ruta_011": monthly, "ruta_012": benefit, "underlag": base,
+               "arbetsgivaravgifter": fee, "lunchdagar": days, "fodelsear": born,
+               "varde_per_dag": payroll_rules.meal_benefit(1, "lunch", on_date, ctx.params),
+               "avgiftssats": percent_text(rate)}
+    base_step = CalcStep("underlag", "ruta_011", monthly, Operation.PLUS, benefit, base,
+                         "ruta_012")
+    fee_step = CalcStep("arbetsgivaravgifter", "underlag", base, Operation.PERCENT, rate, fee)
+    voucher = _voucher(on_date, "Arbetsgivaravgifter enligt arbetsgivardeklarationen",
+                       (EMPLOYER_FEES, D, fee), (EMPLOYER_FEES_DUE, K, fee))
+    return RecipeResult(MappingProxyType(figures), voucher,
+                        steps=_steps((base_step,), (base_step, fee_step)))

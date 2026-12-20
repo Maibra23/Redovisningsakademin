@@ -23,7 +23,7 @@ nar: >-
   procent för den som är född 1959 till 2002 och bara ålderspensionsavgiften, 10,21
   procent, för den som är född 1938 till 1958. Från 1 april 2026 är avgiften tillfälligt
   sänkt för den som är född 2003 till 2007.
-regler: [saf.2, skv.arbetsgivaravgifter.2026, skv.kostforman.2026, slp.1]
+regler: [saf.2, skv.arbetsgivaravgifter.2026, skv.kostforman.2026, slp.1, skv.agi.individuppgift]
 forenkling: >-
   Varje övning gäller en anställd och en månad. Förmånsvärdet bokförs bara med sina
   arbetsgivaravgifter, och pensionspremien betalas direkt från företagskontot.
@@ -114,6 +114,28 @@ ovningar:
       - {text: "Semestertillägg", kategori: "Arbetsgivaravgifter"}
     regel: saf.2
     tips: "Löner och förmåner är avgiftspliktiga, men inte pension."
+  - id: m11.l2.e8
+    typ: berakning
+    kompetens: J2
+    niva: medel
+    uppgift: "Beräkna arbetsgivaravgifterna i den anställdas individuppgift."
+    recept: agi_individuppgift
+    svar: arbetsgivaravgifter
+    regel: skv.agi.individuppgift
+    tips: "Lägg ihop ruta 011 och ruta 012 och använd avgiften för födelseåret."
+  - id: m11.l2.e9
+    typ: klassificering
+    kompetens: J2
+    niva: grund
+    uppgift: "Ange i vilken ruta i individuppgiften beloppet ska stå."
+    kategorier: ["Ruta 001 Avdragen preliminärskatt", "Ruta 011 Kontant bruttolön med mera", "Ruta 012 Övriga skattepliktiga förmåner"]
+    poster:
+      - {text: "Månadslönen", kategori: "Ruta 011 Kontant bruttolön med mera"}
+      - {text: "Värdet av fri lunch", kategori: "Ruta 012 Övriga skattepliktiga förmåner"}
+      - {text: "Värdet av fri parkering vid arbetsplatsen", kategori: "Ruta 012 Övriga skattepliktiga förmåner"}
+      - {text: "Skatteavdraget på lönen", kategori: "Ruta 001 Avdragen preliminärskatt"}
+    regel: skv.agi.individuppgift
+    tips: "Kontanter i ruta 011, förmåner i ruta 012, skatten i ruta 001."
 kontroll:
   - id: m11.l2.k1
     typ: kontering

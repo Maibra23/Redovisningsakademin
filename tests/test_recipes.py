@@ -209,6 +209,13 @@ CASES: list[tuple[str, dict[str, int | str], set[tuple[int, Side, int]]]] = [
     # 5 000 kr a year x 30 / 365 = 410,958..., so 410,96 kr, no moms.
     ("drojsmalsranta", {"faktura_ore": 5_000_000, "dagar": 30},
      {(1510, D, 41_096), (8313, K, 41_096)}),
+    # Individuppgift: ruta 011 30 000 + ruta 012 10 x 124 = 1 240, underlag 31 240 kr;
+    # born 1985: 31,42 % = 9 815,608, so 9 815,61 kr; born 1958: 10,21 % = 3 189,604, so
+    # 3 189,60 kr.
+    ("agi_individuppgift", {"manadslon_ore": 3_000_000, "lunchdagar": 10, "fodelsear": 1985},
+     {(7510, D, 981_561), (2731, K, 981_561)}),
+    ("agi_individuppgift", {"manadslon_ore": 3_000_000, "lunchdagar": 10, "fodelsear": 1958},
+     {(7510, D, 318_960), (2731, K, 318_960)}),
 ]
 
 

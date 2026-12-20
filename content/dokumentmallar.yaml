@@ -493,3 +493,11 @@ mallar:
       - {text: "Fakturans belopp", belopp: faktura}
     summor:
       - {text: "Dröjsmålsränta att betala", belopp: ranta}
+  - id: agi_individuppgift
+    dokument: internt_underlag
+    titel: "Underlag för arbetsgivardeklarationen"
+    motpart: "Internt underlag"
+    text: "Den anställda är född {fodelsear} och har fått månadslön och fri lunch {lunchdagar} dagar under månaden. Arbetsgivaravgiften för födelseåret är {avgiftssats} procent."
+    rader:
+      - {text: "Månadslön", belopp: ruta_011}
+      - {text: "Skatteverkets värde för lunch per dag", belopp: varde_per_dag}

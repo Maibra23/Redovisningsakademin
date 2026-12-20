@@ -139,3 +139,24 @@ regler:
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1991687-om-sarskild-loneskatt-pa_sfs-1991-687/"
     kontrollerad: 2026-12-19
     status: utkast
+  - id: skv.agi.individuppgift
+    namn: "Skatteverket, the Swedish Tax Agency"
+    lagrum: "Så fyller du i arbetsgivardeklarationen – ruta för ruta; Lämna arbetsgivardeklaration"
+    normtyp: myndighetsinformation
+    titel: "The employer declaration per person"
+    forklaring: >-
+      In the employer declaration (arbetsgivardeklaration) the employer gives an individual
+      return (individuppgift) for every employee. Tax withheld goes in box 001, cash pay for
+      work, for example the gross salary, in box 011, and other taxable benefits, for example
+      free meals, in box 012. The employer's contributions are calculated for each person on
+      the sum of boxes 011 and 012, among others, at the rate that applies to the person.
+    exempel: >-
+      An employee born 1985 has a monthly salary of 30 000 kronor and free lunch on ten
+      days. Box 011 is 30 000 kronor and box 012 is 10 × 124 = 1 240 kronor. The employer's
+      contributions are 31 240 × 31,42 % = 9 815,61 kronor.
+    i_praktiken: >-
+      The payroll system creates the individual returns. Reconcile the total contributions
+      and tax withheld against 2731 and 2710 before the declaration is filed.
+    kalla: "https://www.skatteverket.se/foretag/arbetsgivare/lamnaarbetsgivardeklaration/safyllerduiarbetsgivardeklarationen.4.2cf1b5cd163796a5c8b66a8.html"
+    kontrollerad: 2026-12-20
+    status: utkast

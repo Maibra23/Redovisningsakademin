@@ -139,3 +139,24 @@ regler:
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1991687-om-sarskild-loneskatt-pa_sfs-1991-687/"
     kontrollerad: 2026-12-19
     status: utkast
+  - id: skv.agi.individuppgift
+    namn: "Skatteverket"
+    lagrum: "Så fyller du i arbetsgivardeklarationen – ruta för ruta; Lämna arbetsgivardeklaration"
+    normtyp: myndighetsinformation
+    titel: "Arbetsgivardeklarationen per person"
+    forklaring: >-
+      I arbetsgivardeklarationen lämnar arbetsgivaren en individuppgift för varje anställd.
+      Avdragen preliminärskatt står i ruta 001, kontant ersättning för arbete, till exempel
+      bruttolön, i ruta 011 och övriga skattepliktiga förmåner, till exempel fri kost, i
+      ruta 012. Arbetsgivaravgifterna räknas för varje person på summan av bland annat ruta
+      011 och 012 med den procentsats som gäller för personen.
+    exempel: >-
+      En anställd född 1985 har 30 000 kronor i månadslön och fri lunch tio dagar. Ruta 011
+      är 30 000 kronor och ruta 012 är 10 × 124 = 1 240 kronor. Arbetsgivaravgifterna är
+      31 240 × 31,42 % = 9 815,61 kronor.
+    i_praktiken: >-
+      Lönesystemet skapar individuppgifterna. Stäm av summan av avgifterna och skatteavdragen
+      mot 2731 och 2710 innan deklarationen lämnas.
+    kalla: "https://www.skatteverket.se/foretag/arbetsgivare/lamnaarbetsgivardeklaration/safyllerduiarbetsgivardeklarationen.4.2cf1b5cd163796a5c8b66a8.html"
+    kontrollerad: 2026-12-20
+    status: utkast
