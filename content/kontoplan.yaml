@@ -12,6 +12,20 @@ source:
   url: https://www.bas.se/wp-content/uploads/2026/04/BAS_kontoplan_2026_v2.xlsx
   checked_on: 2026-11-11
 accounts:
+  - number: 1110
+    name: "Byggnader"
+    class: 1
+    kind: tillgang
+    normal_side: debet
+    report_line: br.byggnader_mark
+    moms_role: null
+  - number: 1119
+    name: "Ackumulerade avskrivningar på byggnader"
+    class: 1
+    kind: tillgang
+    normal_side: kredit
+    report_line: br.byggnader_mark
+    moms_role: null
   - number: 1220
     name: "Inventarier, verktyg och installationer"
     class: 1
@@ -578,6 +592,13 @@ accounts:
     kind: kostnad
     normal_side: debet
     report_line: rr.personalkostnader
+    moms_role: null
+  - number: 7821
+    name: "Avskrivningar på byggnader"
+    class: 7
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.avskrivningar
     moms_role: null
   - number: 7832
     name: "Avskrivningar på inventarier, verktyg och installationer"

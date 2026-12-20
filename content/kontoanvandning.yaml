@@ -5,6 +5,8 @@
 # section 6). The only figures are the moms rates, checked with momssatser.yaml.
 # Every account in kontoplan.yaml has exactly one text (scripts/validate_content.py).
 konton:
+  1110: "Byggnader som företaget äger, till anskaffningsvärdet."
+  1119: "Summan av årens avskrivningar på byggnaderna."
   1220: "Inventarier som företaget köper för att använda i flera år, till exempel möbler och maskiner, till sitt anskaffningsvärde."
   1229: "Avskrivningarna som hittills har gjorts på inventarierna. Kontot minskar tillgången och ökar därför i kredit."
   1460: "Varor i lager som företaget har köpt för att sälja vidare."
@@ -86,6 +88,7 @@ konton:
   7512: "Arbetsgivaravgifter på förmåner, till exempel fri lunch."
   7519: "Arbetsgivaravgifter på semesterlöneskulden och andra upplupna löner."
   7533: "Den särskilda löneskatten på företagets pensionskostnader."
+  7821: "Årets avskrivning på byggnaderna."
   7832: "Den del av inventariernas värde som förbrukas under perioden."
   7973: "Skillnaden när en inventarie säljs för mindre än sitt bokförda värde."
   8310: "Ränta som företaget får, till exempel på pengar på banken."

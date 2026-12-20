@@ -46,3 +46,7 @@ moduler:
     titel: "Moms vid export, import och i byggsektorn"
     beskrivning: "Export och import av varor utanför EU och omvänd betalningsskyldighet för byggtjänster, med fälten i momsdeklarationen."
     status: utkast
+  - id: m14
+    titel: "K3 för större företag"
+    beskrivning: "När K3 gäller, komponentavskrivning, uppskjuten skatt och kassaflödesanalysen, som ett eget spår skilt från K2."
+    status: utkast

@@ -1653,3 +1653,35 @@ def construction_sale(ctx: RecipeContext, on_date: dt.date,
     voucher = _voucher(on_date, "Byggtjänst, omvänd betalningsskyldighet",
                        (CUSTOMERS, D, net), (CONSTRUCTION_SALES, K, net))
     return RecipeResult(MappingProxyType({"netto": net}), voucher)
+
+
+# --- K3: komponentavskrivning -------------------------------------------------------------
+
+BUILDING_DEPRECIATION = 7821  # Avskrivningar på byggnader
+BUILDING_ACCUMULATED = 1119  # Ackumulerade avskrivningar på byggnader
+FRAME_YEARS, ROOF_YEARS = 50, 25
+
+
+@recipe("komponentavskrivning",
+        stomme_ore=RangeSpec(min=300_000_000, max=900_000_000, steg=600_000),
+        tak_ore=RangeSpec(min=30_000_000, max=120_000_000, steg=300_000))
+def component_depreciation(ctx: RecipeContext, on_date: dt.date,
+                           p: Mapping[str, Any]) -> RecipeResult:
+    """A year's avskrivning on a building split into components under K3 punkt 17.4: the
+    stomme over 50 years and the tak over 25, linear; the mark is not written off. Debet
+    7821, kredit 1119."""
+    frame, roof = _amount(p, "stomme_ore"), _amount(p, "tak_ore")
+    frame_month = Money(frame.ore // (FRAME_YEARS * 12))
+    roof_month = Money(roof.ore // (ROOF_YEARS * 12))
+    frame_year, roof_year = Money(frame_month.ore * 12), Money(roof_month.ore * 12)
+    yearly = frame_year + roof_year
+    figures = {"stomme": frame, "tak": roof, "avskrivning_stomme": frame_year,
+               "avskrivning_tak": roof_year, "avskrivning": yearly,
+               "ar_stomme": FRAME_YEARS, "ar_tak": ROOF_YEARS}
+    roof_steps = (CalcStep("avskrivning_tak_manad", "tak", roof, Operation.MONTHS,
+                           ROOF_YEARS * 12, roof_month),
+                  CalcStep("avskrivning_tak", "avskrivning_tak_manad", roof_month,
+                           Operation.TIMES, 12, roof_year))
+    voucher = _voucher(on_date, "Årets avskrivning på byggnaden",
+                       (BUILDING_DEPRECIATION, D, yearly), (BUILDING_ACCUMULATED, K, yearly))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps(roof_steps))

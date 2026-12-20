@@ -1,0 +1,129 @@
+id: m14.l1
+modul: m14
+titel: "K3: when it applies, component depreciation and deferred tax"
+status: utkast
+kompetenser: [K1]
+vad: >-
+  K3 is Bokföringsnämnden's main framework for the annual report. A larger company must
+  follow K3, and a smaller company may choose it instead of K2. K3 requires among other
+  things component depreciation (komponentavskrivning) when an asset's parts are consumed
+  at different rates, and has rules on deferred tax (uppskjuten skatt).
+varfor: >-
+  K3 aims for an annual report that shows the company's finances as fairly as possible,
+  even when that requires judgement. Component depreciation gives a depreciation that
+  follows how fast each part of a building actually wears.
+hur: >-
+  Split a building into land, which is not depreciated, and significant components such as
+  frame and roof. Calculate the depreciation for each component over its own useful life
+  and add them. Book the year's depreciation in debet on 7821 Avskrivningar på byggnader
+  and in kredit on 1119 Ackumulerade avskrivningar på byggnader.
+nar: >-
+  Component depreciation is used when the difference in consumption between the components
+  is expected to be material. Depreciation starts when the asset can be taken into use.
+  When a component is replaced, the expenditure is added to the asset's value.
+regler: [k3.1.3, k3.17.4, k3.29, k3.7]
+forenkling: >-
+  The building has two components, frame and roof, depreciated on a straight line for the
+  whole year. Residual values and impairments are not included. This module is an
+  introduction to K3; it does not replace a review of the whole framework.
+sammanfattning:
+  - "A larger company must follow K3; K2 may only be applied by smaller companies."
+  - "With component depreciation each significant component is depreciated over its own useful life, and land is not depreciated."
+  - "Deferred tax is tax on future taxable profit as a result of earlier events."
+exempel:
+  text: >-
+    The company owns its office building and applies K3. The frame and the roof are
+    depreciated separately under the depreciation plan.
+  recept: komponentavskrivning
+  datum: 2026-12-31
+  parametrar: {stomme_ore: 600000000, tak_ore: 60000000}
+  motivering:
+    7821: "The year's depreciation on the frame and the roof is a cost. Costs increase in debet."
+    1119: "Accumulated depreciation grows and reduces the building's carrying amount. It increases in kredit."
+ovningar:
+  - id: m14.l1.e1
+    typ: kontering
+    kompetens: K1
+    niva: medel
+    uppgift: "Book the year's depreciation on the building."
+    recept: komponentavskrivning
+    regel: k3.17.4
+    tips: "Calculate the frame's and the roof's depreciation separately and add them."
+  - id: m14.l1.e2
+    typ: berakning
+    kompetens: K1
+    niva: grund
+    uppgift: "Calculate the year's depreciation on the roof."
+    recept: komponentavskrivning
+    svar: avskrivning_tak
+    regel: k3.17.4
+    tips: "The roof's cost divided by its useful life in years."
+  - id: m14.l1.e3
+    typ: resonemang
+    kompetens: K1
+    niva: grund
+    fraga: "A limited company has grown and is now a larger company. Which framework must it follow?"
+    alternativ:
+      - "K3"
+      - "K2, if it wishes"
+      - "None, a limited company chooses freely"
+    ratt: 0
+    forklaringar:
+      1: "K2 may only be applied by smaller companies."
+      2: "A company that follows the Annual Accounts Act must apply K3 unless it is an IFRS company or has chosen K2, and K2 is only for smaller companies."
+    regel: k3.1.3
+    tips: "Which companies may use K2?"
+  - id: m14.l1.e4
+    typ: resonemang
+    kompetens: K1
+    niva: medel
+    fraga: "When must a tangible fixed asset be split into components under K3?"
+    alternativ:
+      - "When the difference in consumption between significant components is expected to be material"
+      - "Always, for all equipment"
+      - "Only when the asset costs more than one price base amount"
+    ratt: 0
+    forklaringar:
+      1: "Components are required only when the parts are consumed materially differently, like frame and roof in a building."
+      2: "K3 sets no limit in kronor; what decides is whether the consumption differs materially."
+    regel: k3.17.4
+    tips: "Think of a building where the roof is replaced long before the frame."
+  - id: m14.l1.e5
+    typ: resonemang
+    kompetens: K1
+    niva: avancerad
+    fraga: "What is a deferred tax liability under K3?"
+    alternativ:
+      - "Income tax relating to taxable temporary differences that will be settled in the future"
+      - "This year's tax not yet paid to Skatteverket"
+      - "A tax Skatteverket has deferred after an application"
+    ratt: 0
+    forklaringar:
+      1: "This year's unpaid tax is an ordinary tax liability. Deferred tax concerns future financial years."
+      2: "Deferred tax is an accounting concept for temporary differences, not a respite from Skatteverket."
+    regel: k3.29
+    tips: "The word temporary is the key."
+kontroll:
+  - id: m14.l1.k1
+    typ: kontering
+    kompetens: K1
+    niva: medel
+    uppgift: "Book the year's depreciation on the building."
+    recept: komponentavskrivning
+    regel: k3.17.4
+    tips: "Two rows: the depreciation and the accumulated depreciation."
+  - id: m14.l1.k2
+    typ: resonemang
+    kompetens: K1
+    niva: grund
+    fraga: "Which part of a property is not depreciated?"
+    alternativ:
+      - "The land"
+      - "The roof"
+      - "The frame"
+    ratt: 0
+    forklaringar:
+      1: "The roof wears and is replaced, so it is depreciated over its useful life."
+      2: "The frame has a long useful life but is depreciated. The land is not consumed."
+    regel: k3.17.4
+    tips: "What is not consumed?"

@@ -1,6 +1,8 @@
 # English version of content/kontoanvandning.yaml: what each account is used for.
 # The account names stay in Swedish in the app; only these sentences are translated.
 konton:
+  1110: "Buildings the company owns, at cost."
+  1119: "The sum of the years' depreciation on the buildings."
   1220: "Equipment the company buys to use for several years, such as furniture and machinery, at its acquisition cost."
   1229: "The depreciation booked on the equipment so far. The account reduces the asset and so increases on the kredit side."
   1460: "Goods in stock that the company has bought to sell on."
@@ -82,6 +84,7 @@ konton:
   7512: "Employer's contributions on benefits, for example free lunch."
   7519: "Employer's contributions on the holiday pay liability and other accrued salaries."
   7533: "The special payroll tax on the company's pension costs."
+  7821: "The year's depreciation on the buildings."
   7832: "The part of the equipment's value used up in the period."
   7973: "The difference when equipment is sold for less than its book value."
   8310: "Interest the company receives, for example on money in the bank."

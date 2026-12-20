@@ -46,3 +46,7 @@ moduler:
     titel: "Moms on export, import and in the construction sector"
     beskrivning: "Export and import of goods outside the EU and reverse charge for construction services, with the fields of the VAT return."
     status: utkast
+  - id: m14
+    titel: "K3 for larger companies"
+    beskrivning: "When K3 applies, component depreciation, deferred tax and the cash flow statement, as a separate pathway apart from K2."
+    status: utkast

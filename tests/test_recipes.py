@@ -227,6 +227,9 @@ CASES: list[tuple[str, dict[str, int | str], set[tuple[int, Side, int]]]] = [
     # The seller's invoice of 30 000 kr has no moms.
     ("byggtjanst_forsaljning_omvand", {"netto_ore": 3_000_000},
      {(1510, D, 3_000_000), (3231, K, 3_000_000)}),
+    # K3 komponenter: stomme 6 000 000 / 50 = 120 000, tak 600 000 / 25 = 24 000 kr a year.
+    ("komponentavskrivning", {"stomme_ore": 600_000_000, "tak_ore": 60_000_000},
+     {(7821, D, 14_400_000), (1119, K, 14_400_000)}),
 ]
 
 

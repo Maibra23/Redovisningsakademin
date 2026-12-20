@@ -49,6 +49,7 @@ TAX_LINES: tuple[tuple[str, str], ...] = (("rr.skatt", "Skatt på årets resulta
 CLOSING_LINE = "rr.arets_resultat"
 
 ASSET_LINES: tuple[tuple[str, str], ...] = (
+    ("br.byggnader_mark", "Byggnader och mark"),
     ("br.inventarier", "Inventarier, verktyg och installationer"),
     ("br.varulager", "Färdiga varor och handelsvaror"),
     ("br.kundfordringar", "Kundfordringar"),
@@ -71,7 +72,7 @@ RESULT_LINE = "br.arets_resultat"
 # Shown only when they hold an amount, unless every line is asked for.
 BOKSLUT_LINES = frozenset({
     "rr.ovriga_rorelseintakter", "rr.ovriga_rorelsekostnader", "rr.bokslutsdispositioner",
-    "br.periodiseringsfonder",
+    "br.periodiseringsfonder", "br.byggnader_mark",
 })
 
 

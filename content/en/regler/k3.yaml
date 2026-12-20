@@ -1,0 +1,63 @@
+# English version of content/regler/k3.yaml: explanations translated; ids, sources and
+# dates unchanged.
+regler:
+  - id: k3.1.3
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) om årsredovisning och koncernredovisning (K3), the K3 general advice"
+    lagrum: "Punkt 1.3 och K2 (BFNAR 2016:10) punkt 1.1"
+    normtyp: allmänt råd
+    titel: "When K3 applies"
+    forklaring: >-
+      K3 must be applied by every company that follows the Annual Accounts Act when it
+      prepares a financial report, except IFRS companies and companies that have chosen K2.
+      K2 may only be applied by smaller companies, and not for example by public limited
+      companies. A larger company must therefore follow K3.
+    exempel: >-
+      A limited company that has grown into a larger company can no longer choose K2 and
+      must prepare its annual report under K3.
+    i_praktiken: >-
+      A smaller company may choose K3 voluntarily, for example to show components of a
+      property or deferred tax.
+    kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
+    kontrollerad: 2026-12-20
+    status: utkast
+  - id: k3.17.4
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) om årsredovisning och koncernredovisning (K3), the K3 general advice"
+    lagrum: "Punkterna 17.4, 17.5 och 17.18"
+    normtyp: allmänt råd
+    titel: "Component depreciation"
+    forklaring: >-
+      If the difference in the consumption of a tangible fixed asset's significant
+      components is expected to be material, the asset must be split into them, and each
+      component is depreciated over its own useful life. A property is the example: the
+      land is separated, and the building has components such as frame, pipes, facade and
+      roof. Expenditure on replacing a component is added to the asset's value. Depreciation
+      starts when the asset can be taken into use.
+    exempel: >-
+      A building has a frame costing 6 000 000 kronor depreciated over 50 years and a roof
+      costing 600 000 kronor depreciated over 25 years. The year's depreciation is 120 000 +
+      24 000 = 144 000 kronor.
+    i_praktiken: >-
+      When the roof is replaced after 25 years, the new roof is capitalised as a new
+      component instead of being expensed.
+    kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
+    kontrollerad: 2026-12-20
+    status: utkast
+  - id: k3.29
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) om årsredovisning och koncernredovisning (K3), the K3 general advice"
+    lagrum: "Punkterna 29.11 till 29.13"
+    normtyp: allmänt råd
+    titel: "Deferred tax"
+    forklaring: >-
+      Deferred tax is income tax on taxable profit in future financial years as a result of
+      earlier transactions or events. A deferred tax liability relates to taxable temporary
+      differences and is settled in the future. A deferred tax asset reduces future tax, for
+      example through deductible temporary differences or tax losses carried forward.
+    exempel: >-
+      A company with a tax loss to deduct against future profits may have a deferred tax
+      asset.
+    i_praktiken: >-
+      K2 has no rules on deferred tax in the legal entity's balance sheet; that is one of
+      the differences from K3.
+    kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
+    kontrollerad: 2026-12-20
+    status: utkast

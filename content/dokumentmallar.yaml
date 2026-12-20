@@ -547,3 +547,11 @@ mallar:
       - {text: "Målning, underentreprenad", belopp: netto}
     summor:
       - {text: "Att betala", belopp: netto}
+  - id: komponentavskrivning
+    dokument: internt_underlag
+    titel: "Avskrivningsplan för byggnaden"
+    motpart: "Internt underlag"
+    text: "Företaget tillämpar K3 och har delat upp byggnaden i komponenter. Stommen skrivs av linjärt på {ar_stomme} år och taket på {ar_tak} år. Marken skrivs inte av. Byggnaden har använts hela året."
+    rader:
+      - {text: "Anskaffningsvärde stomme", belopp: stomme}
+      - {text: "Anskaffningsvärde tak", belopp: tak}
