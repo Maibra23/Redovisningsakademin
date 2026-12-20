@@ -213,3 +213,11 @@ parameters:
     valid_to: null
     source: https://data.riksdagen.se/dokument/sfs-1981-739.text (4 §)
     checked_on: 2026-12-20
+  - key: forseningsersattning
+    value: "450"
+    unit: kronor
+    # Lag (1981:739) 4 a §: förseningsersättning between näringsidkare when the creditor has a right to dröjsmålsränta.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1981-739.text (4 a §)
+    checked_on: 2026-12-20

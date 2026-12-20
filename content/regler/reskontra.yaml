@@ -67,23 +67,26 @@ regler:
     status: utkast
   - id: inkasso.4
     namn: "Lag (1981:739) om ersättning för inkassokostnader m.m."
-    lagrum: "2, 4 och 4 a §§"
+    lagrum: "2, 4, 4 a och 5 §§"
     normtyp: lag
     titel: "Påminnelseavgift och förseningsersättning"
     forklaring: >-
       En gäldenär ska ersätta en skriftlig betalningspåminnelse bara om det har avtalats
       senast när skulden uppkom, och med högst 60 kronor. Mellan näringsidkare har
       borgenären, när den har rätt till dröjsmålsränta för en vara eller tjänst, också
-      rätt till en förseningsersättning på 450 kronor.
+      rätt till en förseningsersättning på 450 kronor. Har borgenären rätt till
+      förseningsersättning ska gäldenären betala för påminnelser och krav bara till den del
+      de tillsammans överstiger förseningsersättningen.
     exempel: >-
-      Kunden är ett företag som betalar för sent. Nordvik har rätt till dröjsmålsränta och
-      450 kronor i förseningsersättning. En påminnelseavgift på 60 kronor får tas ut bara
-      om den var avtalad när fakturan skickades.
+      En företagskund betalar för sent. Nordvik har rätt till dröjsmålsränta och 450 kronor
+      i förseningsersättning, men kan inte också ta 60 kronor för en påminnelse, eftersom
+      avgiften ryms i förseningsersättningen. En privatkund betalar bara en avtalad
+      påminnelseavgift på högst 60 kronor.
     i_praktiken: >-
       Skicka en påminnelse när en faktura har förfallit och för in den i kundreskontran,
       så att du ser vilka kunder som har fått påminnelse.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1981739-om-ersattning-for-inkassokostnader_sfs-1981-739/"
-    kontrollerad: 2026-12-19
+    kontrollerad: 2026-12-20
     status: utkast
   - id: skv.moms.drojsmalsranta
     namn: "Skatteverket, Rättslig vägledning"

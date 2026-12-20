@@ -66,23 +66,26 @@ regler:
     status: utkast
   - id: inkasso.4
     namn: "Lag (1981:739) om ersättning för inkassokostnader m.m., the Act on compensation for collection costs"
-    lagrum: "2, 4 och 4 a §§"
+    lagrum: "2, 4, 4 a och 5 §§"
     normtyp: lag
     titel: "Reminder fee and late payment compensation"
     forklaring: >-
       A debtor must pay for a written payment reminder only if that was agreed no later
       than when the debt arose, and with at most 60 kronor. Between businesses, a creditor
       that has a right to late payment interest for goods or services also has a right to
-      late payment compensation of 450 kronor.
+      late payment compensation of 450 kronor. When the creditor has a right to the
+      compensation, the debtor pays for reminders and demands only to the extent that they
+      together exceed it.
     exempel: >-
-      The customer is a company that pays late. Nordvik has a right to late payment
-      interest and 450 kronor in late payment compensation. A reminder fee of 60 kronor
-      may be charged only if it was agreed when the invoice was sent.
+      A business customer pays late. Nordvik has a right to late payment interest and 450
+      kronor in late payment compensation, but cannot also charge 60 kronor for a reminder,
+      because the fee is covered by the compensation. A private customer pays only an
+      agreed reminder fee of at most 60 kronor.
     i_praktiken: >-
       Send a reminder when an invoice is overdue and note it in the sales ledger, so that
       you can see which customers have had a reminder.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1981739-om-ersattning-for-inkassokostnader_sfs-1981-739/"
-    kontrollerad: 2026-12-19
+    kontrollerad: 2026-12-20
     status: utkast
   - id: skv.moms.drojsmalsranta
     namn: "Skatteverket, Rättslig vägledning, the Swedish Tax Agency's legal guidance"

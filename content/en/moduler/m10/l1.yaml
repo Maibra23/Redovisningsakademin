@@ -20,7 +20,8 @@ hur: >-
   bad debt removes the whole receivable from 1510, reduces the output moms on 2611 and
   books the rest on 6351. Reminders are sent when the invoice is overdue. An agreed
   reminder fee is booked in debet on 1510 and in kredit on 3590, and late payment interest
-  in kredit on 8313, both without moms.
+  in kredit on 8313, both without moms. Between businesses Nordvik instead invoices late
+  payment compensation of 450 kronor, also on 3590 and without moms.
 nar: >-
   Reconcile the sales ledger against 1510 every month and at the year-end closing. The
   moms may be reduced only once the loss is confirmed, for example after word from a
@@ -29,8 +30,8 @@ nar: >-
 regler: [k2.13.4, ml.kundforlust, rantelag.6, inkasso.4, skv.moms.drojsmalsranta]
 forenkling: >-
   The invoices carry 25 percent moms. Late payment interest runs from the due date to the
-  payment date with 365 days in a year. The late payment compensation of 450 kronor is not
-  booked in the exercises, and recovered bad debts are not included.
+  payment date with 365 days in a year. The reminder fees concern private customers who
+  bought on invoice in the shop. Recovered bad debts are not included.
 sammanfattning:
   - "The sales ledger shows every unpaid invoice and must agree with 1510 Kundfordringar."
   - "A doubtful debt is booked without moms on 6352 and 1519, because the moms may not be reduced until the loss is confirmed."
@@ -144,6 +145,29 @@ ovningar:
       2: "The reminder fee belongs to the costs of getting paid, which Skatteverket keeps outside the taxable amount, just like the interest."
     regel: skv.moms.drojsmalsranta
     tips: "Ask yourself whether the amount is payment for goods or services."
+  - id: m10.l1.e11
+    typ: kontering
+    kompetens: I1
+    niva: medel
+    uppgift: "Book the late payment compensation to the business customers."
+    recept: forseningsersattning
+    regel: inkasso.4
+    tips: "450 kronor per late invoice is added to the customer receivable, without moms."
+  - id: m10.l1.e12
+    typ: resonemang
+    kompetens: I1
+    niva: avancerad
+    fraga: "A business customer pays late and Nordvik has a right to late payment compensation. May Nordvik also charge a reminder fee of 60 kronor?"
+    alternativ:
+      - "No, the reminder fee is covered by the late payment compensation of 450 kronor"
+      - "Yes, both may always be charged"
+      - "Yes, if the reminder fee was agreed"
+    ratt: 0
+    forklaringar:
+      1: "The law says reminders and demands are paid for only to the extent they together exceed the late payment compensation."
+      2: "An agreement is not enough here. As long as the fees do not exceed 450 kronor, they are covered by the compensation."
+    regel: inkasso.4
+    tips: "Read 5 § of the Act on compensation for collection costs."
 kontroll:
   - id: m10.l1.k1
     typ: kontering

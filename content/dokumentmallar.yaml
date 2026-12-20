@@ -481,7 +481,7 @@ mallar:
     dokument: internt_underlag
     titel: "Påminnelser med avgift"
     motpart: "Internt underlag"
-    text: "Företaget skickar skriftliga påminnelser till {antal} kunder som inte har betalat i tid. Påminnelseavgiften är avtalad i kundernas villkor och läggs på kundfordran. Ingen moms."
+    text: "Företaget skickar skriftliga påminnelser till {antal} privatkunder som har köpt på faktura i butiken och inte har betalat i tid. Påminnelseavgiften är avtalad i köpvillkoren och läggs på kundfordran. Ingen moms."
     rader:
       - {text: "Påminnelseavgift per påminnelse", belopp: avgift}
   - id: drojsmalsranta
@@ -555,3 +555,10 @@ mallar:
     rader:
       - {text: "Anskaffningsvärde stomme", belopp: stomme}
       - {text: "Anskaffningsvärde tak", belopp: tak}
+  - id: forseningsersattning
+    dokument: internt_underlag
+    titel: "Förseningsersättning"
+    motpart: "Internt underlag"
+    text: "{antal} företagskunder har betalat fakturor efter förfallodagen. Företaget har rätt till dröjsmålsränta och därmed till förseningsersättning enligt lag, och fakturerar den. Ingen moms, och ingen påminnelseavgift läggs på."
+    rader:
+      - {text: "Förseningsersättning per faktura", belopp: ersattning}

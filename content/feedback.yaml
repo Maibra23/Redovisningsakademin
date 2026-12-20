@@ -163,6 +163,8 @@ berakningssteg:
   faktura: "fakturans belopp"
   betalt: "betalt belopp"
   kvar: "kvar att betala"
+  ersattning: "förseningsersättning per faktura"
+  forseningsersattning: "förseningsersättning"
   avskrivning_tak: "årets avskrivning på taket"
   avskrivning_tak_manad: "avskrivning på taket per månad"
   avskrivning_stomme: "årets avskrivning på stommen"

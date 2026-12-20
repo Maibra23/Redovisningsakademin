@@ -20,7 +20,8 @@ hur: >-
   kundförlust tar bort hela fordran från 1510, minskar den utgående momsen på 2611 och
   bokför resten på 6351. Påminnelser skickas när fakturan har förfallit. En avtalad
   påminnelseavgift bokförs i debet på 1510 och i kredit på 3590 och dröjsmålsränta i
-  kredit på 8313, båda utan moms.
+  kredit på 8313, båda utan moms. Mellan företag fakturerar Nordvik i stället
+  förseningsersättning på 450 kronor, också på 3590 och utan moms.
 nar: >-
   Stäm av kundreskontran mot 1510 varje månad och vid bokslutet. Momsen får minskas först
   när förlusten är konstaterad, till exempel efter besked från en konkursförvaltare. Under
@@ -28,8 +29,8 @@ nar: >-
 regler: [k2.13.4, ml.kundforlust, rantelag.6, inkasso.4, skv.moms.drojsmalsranta]
 forenkling: >-
   Fakturorna har 25 procent moms. Dröjsmålsräntan räknas från förfallodagen till
-  betalningsdagen med 365 dagar på året. Förseningsersättningen på 450 kronor bokförs inte
-  i övningarna, och återvunna kundförluster ingår inte.
+  betalningsdagen med 365 dagar på året. Påminnelseavgifterna gäller privatkunder som har
+  köpt på faktura i butiken. Återvunna kundförluster ingår inte.
 sammanfattning:
   - "Kundreskontran visar varje obetald faktura och ska stämma med 1510 Kundfordringar."
   - "En befarad kundförlust bokförs utan moms på 6352 och 1519, eftersom momsen inte får minskas förrän förlusten är konstaterad."
@@ -143,6 +144,29 @@ ovningar:
       2: "Påminnelseavgiften hör till kostnaderna för att få betalt, som enligt Skatteverket inte ingår i beskattningsunderlaget, precis som räntan."
     regel: skv.moms.drojsmalsranta
     tips: "Fråga dig om beloppet är betalning för en vara eller tjänst."
+  - id: m10.l1.e11
+    typ: kontering
+    kompetens: I1
+    niva: medel
+    uppgift: "Bokför förseningsersättningen till företagskunderna."
+    recept: forseningsersattning
+    regel: inkasso.4
+    tips: "450 kronor per försenad faktura läggs på kundfordran, utan moms."
+  - id: m10.l1.e12
+    typ: resonemang
+    kompetens: I1
+    niva: avancerad
+    fraga: "En företagskund betalar för sent och Nordvik har rätt till förseningsersättning. Kan Nordvik också ta 60 kronor i påminnelseavgift?"
+    alternativ:
+      - "Nej, påminnelseavgiften ryms i förseningsersättningen på 450 kronor"
+      - "Ja, båda kan alltid tas ut"
+      - "Ja, om påminnelseavgiften var avtalad"
+    ratt: 0
+    forklaringar:
+      1: "Lagen säger att påminnelser och krav bara ersätts till den del de tillsammans överstiger förseningsersättningen."
+      2: "Ett avtal räcker inte här. Så länge avgifterna inte överstiger 450 kronor ryms de i förseningsersättningen."
+    regel: inkasso.4
+    tips: "Läs 5 § i lagen om ersättning för inkassokostnader."
 kontroll:
   - id: m10.l1.k1
     typ: kontering

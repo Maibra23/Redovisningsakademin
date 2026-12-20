@@ -161,6 +161,8 @@ berakningssteg:
   faktura: "the invoice amount"
   betalt: "amount paid"
   kvar: "left to pay"
+  ersattning: "late payment compensation per invoice"
+  forseningsersattning: "late payment compensation"
   avskrivning_tak: "the depreciation on the roof for the year"
   avskrivning_tak_manad: "depreciation on the roof per month"
   avskrivning_stomme: "the depreciation on the frame for the year"

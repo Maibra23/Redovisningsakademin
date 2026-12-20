@@ -1463,15 +1463,17 @@ def pension_premium(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) 
 LATE_INTEREST_INCOME = 8313  # Ränteintäkter från kortfristiga fordringar
 OTHER_INVOICED_COSTS = 3590  # Övriga fakturerade kostnader
 REMINDER_FEE = "paminnelseavgift_max"
+LATE_COMPENSATION = "forseningsersattning"
 LATE_INVOICE = RangeSpec(min=1_000_000, max=10_000_000, steg=100_000)
 DAYS_LATE = (10, 15, 20, 30, 45, 60)
 
 
 @recipe("paminnelseavgifter", antal=(2, 3, 4, 5, 6, 8))
 def reminder_fees(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
-    """Påminnelseavgifter agreed with the customers, at the most the law allows, invoiced
-    with the påminnelser: debet 1510, kredit 3590. No moms: Skatteverket counts the costs
-    from a påminnelse onwards as outside the beskattningsunderlag."""
+    """Påminnelseavgifter agreed with private customers, at the most the law allows,
+    invoiced with the påminnelser: debet 1510, kredit 3590. No moms: Skatteverket counts the
+    costs from a påminnelse onwards as outside the beskattningsunderlag. Between businesses
+    the förseningsersättning replaces the fee (lag 1981:739 5 §)."""
     count = _choice(p, "antal", {n: n for n in (2, 3, 4, 5, 6, 8)})
     fee = Money(int(ctx.params.value_for(REMINDER_FEE, on_date) * 100))
     fees = Money(fee.ore * count)
@@ -1685,3 +1687,19 @@ def component_depreciation(ctx: RecipeContext, on_date: dt.date,
     voucher = _voucher(on_date, "Årets avskrivning på byggnaden",
                        (BUILDING_DEPRECIATION, D, yearly), (BUILDING_ACCUMULATED, K, yearly))
     return RecipeResult(MappingProxyType(figures), voucher, steps=_steps(roof_steps))
+
+
+@recipe("forseningsersattning", antal=(1, 2, 3, 4))
+def late_payment_compensation(ctx: RecipeContext, on_date: dt.date,
+                              p: Mapping[str, Any]) -> RecipeResult:
+    """Förseningsersättning from business customers who paid late (lag 1981:739 4 a §),
+    invoiced to them: debet 1510, kredit 3590, the same account as a påminnelseavgift, as
+    both compensate the costs of getting paid. No moms."""
+    count = _choice(p, "antal", {n: n for n in (1, 2, 3, 4)})
+    each = Money(int(ctx.params.value_for(LATE_COMPENSATION, on_date) * 100))
+    amount = Money(each.ore * count)
+    figures = {"ersattning": each, "antal": count, "forseningsersattning": amount}
+    step = CalcStep("forseningsersattning", "ersattning", each, Operation.TIMES, count, amount)
+    voucher = _voucher(on_date, "Förseningsersättning", (CUSTOMERS, D, amount),
+                       (OTHER_INVOICED_COSTS, K, amount))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
