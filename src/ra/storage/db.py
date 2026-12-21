@@ -1,8 +1,10 @@
 """Database engine and sessions.
 
 The address comes from DATABASE_URL: first the environment, then Streamlit
-secrets, else a local SQLite file. Tables are created with create_all when
-the engine is first built.
+secrets, else a local SQLite file. A configured address is checked before it
+is used, so a placeholder pasted into the secrets gives a readable error
+instead of a failure deep inside the network code. Tables are created with
+create_all when the engine is first built.
 """
 
 import os
@@ -10,6 +12,8 @@ from functools import lru_cache
 
 import streamlit as st
 from sqlalchemy import Engine, create_engine
+from sqlalchemy.engine import make_url
+from sqlalchemy.exc import ArgumentError
 from sqlalchemy.orm import Session, sessionmaker
 
 from ra.paths import repo_root
@@ -22,6 +26,12 @@ PLAIN_POSTGRES_PREFIXES = ("postgresql://", "postgres://")
 POOL_SIZE = 2
 POOL_MAX_OVERFLOW = 2
 POOL_RECYCLE_SECONDS = 300
+# Characters that only appear in a template, never in a real server name.
+PLACEHOLDER_CHARACTERS = frozenset("<>[] ")
+
+
+class DatabaseUrlError(ValueError):
+    """DATABASE_URL is set but cannot be the address of a real database server."""
 
 
 def database_url() -> str:
@@ -32,7 +42,31 @@ def database_url() -> str:
             url = st.secrets.get(URL_KEY)
         except FileNotFoundError:
             url = None
-    return normalise_url(url) if url else f"sqlite:///{repo_root() / LOCAL_DB_NAME}"
+    if not url:
+        return f"sqlite:///{repo_root() / LOCAL_DB_NAME}"
+    url = normalise_url(str(url).strip())
+    check_url(url)
+    return url
+
+
+def check_url(url: str) -> None:
+    """Raise DatabaseUrlError for an address no server can have.
+
+    The message names the server part only, never the password.
+    """
+    if url.startswith("sqlite"):
+        return
+    try:
+        parsed = make_url(url)
+    except ArgumentError as error:
+        raise DatabaseUrlError(f"{URL_KEY} could not be read as a database address.") from error
+    host = parsed.host or ""
+    if (not host or "" in host.split(".") or PLACEHOLDER_CHARACTERS & set(host)
+            or not parsed.username or not parsed.password):
+        raise DatabaseUrlError(
+            f"{URL_KEY} is not a complete address (server part: {host!r}). It must look like "
+            "postgresql://postgres.<project>:<password>@<server>:6543/postgres, "
+            "copied from Supabase: Connect, Transaction pooler.")
 
 
 def normalise_url(url: str) -> str:

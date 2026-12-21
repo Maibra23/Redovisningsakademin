@@ -1470,4 +1470,11 @@ EN: dict[str, str] = {
     "Ladda ner bokslutet som SIE-fil":
         "Download the year-end closing as an SIE file",
     # SIE export (version 1.1 roadmap)
+    # Database errors at start (app.py)
+    "Databasadressen i appens secrets är ogiltig. {0}":
+        "The database address in the app's secrets is invalid. {0}",
+    ("Appen kan inte nå sin databas just nu. Om Supabase-projektet är pausat "
+     "återställs det under Supabase, Project, Restore. Prova sedan igen."):
+        ("The app cannot reach its database right now. If the Supabase project is paused, "
+         "restore it under Supabase, Project, Restore. Then try again."),
 }
