@@ -392,8 +392,6 @@ def render() -> None:
     page_header(t("Öva"), t("Bokslut och årsredovisning"),
                 t("Gör bokslutet för Nordvik Kontorsmiljö AB 2026, från råbalansen till "
                   "årsredovisningen och deklarationen."), [t(p) for p in HELP])
-    notice("info", t("Bokslutet och dess regler är kontrollerade mot källorna men inte "
-                     "granskade av en kvalificerad redovisningskonsult."))
     _start(learner_id)
     tabs = st.tabs([t("Avstämning"), t("Bokslutsposter"), t("Årsredovisning"),
                     t("Skatt och INK2"), t("Nästa år"), t("Nyckeltal och kassaflöde")])
