@@ -9,3 +9,223 @@ parameters:
     valid_to: null
     source: https://www.skatteverket.se/foretag/arbetsgivare/arbetsgivaravgifterochskatteavdrag/arbetsgivaravgifter.4.233f91f71260075abe8800020817.html
     checked_on: 2026-11-11
+  - key: bolagsskatt
+    value: "20.6"
+    unit: procent
+    # Statlig inkomstskatt för juridiska personer, inkomstskattelag 65 kap. 10 §
+    # (lag 2018:1206), for beskattningsår that begin after 31 December 2020.
+    valid_from: 2021-01-01
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1999-1229.text (65 kap. 10 §, ändrad t.o.m. SFS 2026:2175); https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-18
+  - key: periodiseringsfond_juridisk_person
+    value: "25"
+    unit: procent
+    # Högsta avsättning, share of the överskott före avdraget, inkomstskattelag
+    # 30 kap. 5 §. Checked for the law as it reads in 2026; earlier years are not used.
+    valid_from: 2026-01-01
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1999-1229.text (30 kap. 5 §, ändrad t.o.m. SFS 2026:2175); https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-18
+  - key: statslaneranta_schablonintakt
+    value: "2.55"
+    unit: procent
+    # Statslåneräntan den 30 november 2025, used for the schablonintäkt on
+    # periodiseringsfonder for beskattningsår that end in 2026 (inkomstskattelag
+    # 30 kap. 6 a §). Looked up by the last day of the beskattningsår.
+    valid_from: 2026-01-01
+    valid_to: 2026-12-31
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html ; Skatteverket SKV 294 utgåva 25, punkt 4.6 a
+    checked_on: 2026-12-18
+  - key: statslaneranta_golv
+    value: "0.5"
+    unit: procent
+    # The lowest statslåneränta used for the schablonintäkt, inkomstskattelag 30 kap. 6 a §.
+    valid_from: 2026-01-01
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1999-1229.text (30 kap. 6 a §, ändrad t.o.m. SFS 2026:2175)
+    checked_on: 2026-12-18
+  - key: arbetsgivaravgift_ungdom
+    value: "20.81"
+    unit: procent
+    # Lag (2026:100) 2 §: the whole ålderspensionsavgift (10,21) and half of the other avgifter (21,21 / 2), cut to two decimals: 20,81. On ersättning paid 1 April 2026 to 30 September 2027.
+    valid_from: 2026-04-01
+    valid_to: 2027-09-30
+    source: https://data.riksdagen.se/dokument/sfs-2026-100.text (2 § and övergångsbestämmelser); https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-20
+  - key: arbetsgivaravgift_ungdom_tak
+    value: "25000"
+    unit: kronor per kalendermånad
+    # Lag (2026:100) 2 § andra stycket: the reduction applies up to 25 000 kronor per kalendermånad; above it the full avgift.
+    valid_from: 2026-04-01
+    valid_to: 2027-09-30
+    source: https://data.riksdagen.se/dokument/sfs-2026-100.text (2 §)
+    checked_on: 2026-12-20
+  - key: ungdom_alder_fran
+    value: "18"
+    unit: år
+    # Lag (2026:100) 2 §: those who at the start of the year have turned 18 but not 23; born 2003 to 2007 in 2026 (as Skatteverket's page says) and 2004 to 2008 in 2027.
+    valid_from: 2026-04-01
+    valid_to: 2027-09-30
+    source: https://data.riksdagen.se/dokument/sfs-2026-100.text (2 §)
+    checked_on: 2026-12-20
+  - key: ungdom_alder_till
+    value: "23"
+    unit: år
+    # Lag (2026:100) 2 §: not those who at the start of the year have turned 23.
+    valid_from: 2026-04-01
+    valid_to: 2027-09-30
+    source: https://data.riksdagen.se/dokument/sfs-2026-100.text (2 §)
+    checked_on: 2026-12-20
+  - key: alderspensionsavgift
+    value: "10.21"
+    unit: procent
+    # Only the ålderspensionsavgift for those who have turned 67 at the start of the year, from 1 January 2026.
+    valid_from: 2026-01-01
+    valid_to: null
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: alderspensionsavgift_alder
+    value: "67"
+    unit: år
+    # Has turned this age at the start of the year.
+    valid_from: 2026-01-01
+    valid_to: null
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: semesterlon_procentregel
+    value: "12"
+    unit: procent
+    # Semesterlön enligt procentregeln, semesterlagen 16 b §.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1977-480.text (16 b §)
+    checked_on: 2026-12-19
+  - key: semestertillagg_manadslon
+    value: "0.43"
+    unit: procent per semesterdag
+    # Semestertillägg for månadsavlönade, semesterlagen 16 a §.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1977-480.text (16 a §)
+    checked_on: 2026-12-19
+  - key: sjuklon_procent
+    value: "80"
+    unit: procent
+    # Sjuklön, lagen om sjuklön 6 § första stycket.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1991-1047.text (6 §)
+    checked_on: 2026-12-19
+  - key: karensavdrag_procent
+    value: "20"
+    unit: procent
+    # Karensavdrag of the sjuklön for an average week, lagen om sjuklön 6 § andra stycket.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1991-1047.text (6 §)
+    checked_on: 2026-12-19
+  - key: sarskild_loneskatt_pension
+    value: "24.26"
+    unit: procent
+    # Särskild löneskatt on pensionskostnader, lagen (1991:687) 1 §.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1991-687.text (1 §)
+    checked_on: 2026-12-19
+  - key: kostforman_frukost
+    value: "62"
+    unit: kronor per dag
+    # Kostförmån 2026.
+    valid_from: 2026-01-01
+    valid_to: 2026-12-31
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: kostforman_lunch
+    value: "124"
+    unit: kronor per dag
+    # Kostförmån 2026, lunch eller middag.
+    valid_from: 2026-01-01
+    valid_to: 2026-12-31
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: kostforman_helt_fri
+    value: "310"
+    unit: kronor per dag
+    # Kostförmån 2026, helt fri kost (minst tre mål).
+    valid_from: 2026-01-01
+    valid_to: 2026-12-31
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: ingen_avgift_fodd_till
+    value: "1937"
+    unit: födelseår
+    # No arbetsgivaravgift at all for those born 1937 or earlier, 2026.
+    valid_from: 2026-01-01
+    valid_to: 2026-12-31
+    source: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+    checked_on: 2026-12-19
+  - key: referensranta
+    value: "3.00"
+    unit: procent
+    # Riksbanken's referensränta for the first half of 2025 (räntelagen 9 §).
+    valid_from: 2025-01-01
+    valid_to: 2025-06-30
+    source: https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/
+    checked_on: 2026-12-20
+  - key: referensranta
+    value: "2.00"
+    unit: procent
+    # Riksbanken's referensränta for the second half of 2025.
+    valid_from: 2025-07-01
+    valid_to: 2025-12-31
+    source: https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/
+    checked_on: 2026-12-20
+  - key: referensranta
+    value: "2.00"
+    unit: procent
+    # Riksbanken's referensränta for the first half of 2026.
+    valid_from: 2026-01-01
+    valid_to: 2026-06-30
+    source: https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/
+    checked_on: 2026-12-20
+  - key: referensranta
+    value: "2.00"
+    unit: procent
+    # Riksbanken's referensränta for the second half of 2026.
+    valid_from: 2026-07-01
+    valid_to: 2026-12-31
+    source: https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/
+    checked_on: 2026-12-20
+  - key: drojsmalsranta_tillagg
+    value: "8"
+    unit: procentenheter
+    # Räntelagen 6 §: dröjsmålsränta is the referensränta plus eight procentenheter.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1975-635.text (6 och 9 §§)
+    checked_on: 2026-12-20
+  - key: paminnelseavgift_max
+    value: "60"
+    unit: kronor
+    # Lag (1981:739) 4 §: at most 60 kronor for a written påminnelse, if agreed when the debt arose.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1981-739.text (4 §)
+    checked_on: 2026-12-20
+  - key: forseningsersattning
+    value: "450"
+    unit: kronor
+    # Lag (1981:739) 4 a §: förseningsersättning between näringsidkare when the creditor has a right to dröjsmålsränta.
+    valid_from: null
+    valid_to: null
+    source: https://data.riksdagen.se/dokument/sfs-1981-739.text (4 a §)
+    checked_on: 2026-12-20
+  - key: moms_finland_standard
+    value: "25.5"
+    unit: procent
+    # Finland's general VAT rate from 1 September 2024 (Verohallinto), for OSS sales to consumers in Finland.
+    valid_from: 2024-09-01
+    valid_to: null
+    source: https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/rates-of-vat/
+    checked_on: 2026-12-21

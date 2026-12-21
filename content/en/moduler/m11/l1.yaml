@@ -1,0 +1,135 @@
+id: m11.l1
+modul: m11
+titel: "Holiday pay, sick pay and the holiday pay liability"
+status: utkast
+kompetenser: [J1]
+vad: >-
+  Holiday pay (semesterlön) is the pay during the holiday. A monthly salaried employee
+  keeps the usual monthly salary and gets a holiday supplement (semestertillägg) for every
+  paid holiday day. The employer pays sick pay (sjuklön) for the first two weeks of a
+  sickness period, with a qualifying day deduction (karensavdrag). The holiday pay
+  liability (semesterlöneskuld) is holiday the employees have earned but not yet taken.
+varfor: >-
+  Holiday and sickness change the salary and the costs, and the payslip must agree with
+  the voucher. Holiday that is earned but not taken is a cost for the year in which it was
+  earned, so it is booked as a liability at the year-end closing.
+hur: >-
+  The holiday supplement is booked in debet on 7285 Semesterlöner till tjänstemän, the
+  monthly salary as usual on 7210. For sickness the salary for the sick days is deducted,
+  and the sick pay after the qualifying day deduction is booked in debet on 7281
+  Sjuklöner till tjänstemän. The holiday pay liability is booked at the year-end closing
+  in debet on 7290 and in kredit on 2920, and the employer's contributions on it in debet
+  on 7519 and in kredit on 2940.
+nar: >-
+  The holiday supplement is paid with the salary for the month in which the holiday is
+  taken. Sick pay covers the first day of sickness and the following thirteen calendar
+  days. The holiday pay liability is calculated at every year-end closing, for each
+  employee.
+regler: [semesterlag.16, sjuklon.6, k2.17.10, skv.arbetsgivardeklaration]
+forenkling: >-
+  Tax withheld is a given percentage of the gross salary. For sickness the weekly salary is
+  the monthly salary × 12 / 52 and a sick day is a fifth of the weekly salary, and the sick
+  days are at the start of a sickness period. The holiday pay liability uses the percentage
+  rule. Collective agreements are not included.
+sammanfattning:
+  - "The holiday supplement is 0,43 percent of the monthly salary per paid holiday day and is booked on 7285."
+  - "Sick pay is 80 percent of the salary lost, minus a qualifying day deduction of 20 percent of a week's sick pay."
+  - "Holiday earned but not taken is booked as a holiday pay liability on 2920, with the employer's contributions on 2940."
+exempel:
+  text: >-
+    A salaried employee with a monthly salary of 35 100 kronor is sick for three days at the
+    start of June. The salary for the days is deducted, sick pay is paid and the qualifying
+    day deduction is made.
+  recept: sjuklon_manad
+  datum: 2026-06-25
+  parametrar: {manadslon_ore: 3510000, sjukdagar: 3, skatt_procent: 30}
+  motivering:
+    7210: "The salary for the days the employee worked is a cost. Costs increase in debet."
+    7281: "The sick pay after the qualifying day deduction is also a cost, on its own account. Costs increase in debet."
+    2710: "Tax is withheld on the whole gross salary and is a liability to Skatteverket. Liabilities increase in kredit."
+    1930: "The net salary is paid from the business account. An asset decreases in kredit."
+ovningar:
+  - id: m11.l1.e1
+    typ: berakning
+    kompetens: J1
+    niva: grund
+    uppgift: "Calculate the holiday supplement for the month."
+    recept: semestertillagg_lon
+    svar: semestertillagg
+    regel: semesterlag.16
+    tips: "0,43 percent of the monthly salary for every paid holiday day."
+  - id: m11.l1.e2
+    typ: kontering
+    kompetens: J1
+    niva: grund
+    uppgift: "Book the salary with the holiday supplement."
+    recept: semestertillagg_lon
+    regel: semesterlag.16
+    tips: "The monthly salary and the holiday supplement on separate cost accounts, the tax and the net salary in kredit."
+  - id: m11.l1.e3
+    typ: berakning
+    kompetens: J1
+    niva: medel
+    uppgift: "Calculate the sick pay after the qualifying day deduction."
+    recept: sjuklon_manad
+    svar: utbetald_sjuklon
+    regel: sjuklon.6
+    tips: "First calculate the sick pay, 80 percent of the salary deduction, then subtract the qualifying day deduction."
+  - id: m11.l1.e4
+    typ: kontering
+    kompetens: J1
+    niva: medel
+    uppgift: "Book the salary for the month with the sick days."
+    recept: sjuklon_manad
+    regel: sjuklon.6
+    tips: "The salary for the days worked on 7210 and the sick pay after the deduction on 7281."
+  - id: m11.l1.e5
+    typ: berakning
+    kompetens: J1
+    niva: medel
+    uppgift: "Calculate the holiday pay liability by the percentage rule."
+    recept: semesterloneskuld
+    svar: semesterloneskuld
+    regel: semesterlag.16
+    tips: "The percentage rule gives twelve percent of the salary that earns holiday pay."
+  - id: m11.l1.e6
+    typ: kontering
+    kompetens: J1
+    niva: avancerad
+    uppgift: "Book the holiday pay liability with the employer's contributions at the year-end closing."
+    recept: semesterloneskuld
+    regel: k2.17.10
+    tips: "Four rows: the cost and the liability for the holiday pay and for the employer's contributions."
+  - id: m11.l1.e7
+    typ: resonemang
+    kompetens: J1
+    niva: medel
+    fraga: "Why are the employer's contributions on the holiday pay liability booked already at the year-end closing?"
+    alternativ:
+      - "They belong to holiday earned during the year, and K2 requires them to be included in the liability"
+      - "The employer's contributions must be paid to Skatteverket on 31 December"
+      - "They should not be booked until the holiday is taken"
+    ratt: 0
+    forklaringar:
+      1: "The contributions are paid when the holiday pay is paid out. They are booked at the closing because the cost belongs to the year the holiday was earned."
+      2: "Under punkt 17.10 the statutory employer's contributions must be included in the holiday pay liability."
+    regel: k2.17.10
+    tips: "Think about which year the cost belongs to."
+kontroll:
+  - id: m11.l1.k1
+    typ: kontering
+    kompetens: J1
+    niva: medel
+    uppgift: "Book the salary for the month with the sick days."
+    recept: sjuklon_manad
+    regel: sjuklon.6
+    tips: "Four rows: the salary, the sick pay, the tax and the net salary."
+  - id: m11.l1.k2
+    typ: berakning
+    kompetens: J1
+    niva: grund
+    uppgift: "Calculate the holiday supplement for the month."
+    recept: semestertillagg_lon
+    svar: semestertillagg
+    regel: semesterlag.16
+    tips: "The holiday supplement per day times the number of holiday days."

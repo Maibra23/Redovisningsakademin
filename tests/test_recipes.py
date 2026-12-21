@@ -111,6 +111,167 @@ CASES: list[tuple[str, dict[str, int | str], set[tuple[int, Side, int]]]] = [
     # 12 000 kr without moms.
     ("eu_forsaljning_tjanst", {"netto_ore": 1_200_000},
      {(1510, D, 1_200_000), (3308, K, 1_200_000)}),
+    # Bokslut. Counted stock 85 000 + 7 400 kr: the larger stock is debet 1460.
+    ("lagerforandring", {"bokfort_ore": 8_500_000, "skillnad_ore": 740_000, "riktning": "okning"},
+     {(1460, D, 740_000), (4960, K, 740_000)}),
+    # Counted stock 60 000 - 2 500 kr: the smaller stock is kredit 1460.
+    ("lagerforandring", {"bokfort_ore": 6_000_000, "skillnad_ore": 250_000,
+                         "riktning": "minskning"},
+     {(4960, D, 250_000), (1460, K, 250_000)}),
+    # Cost 20 000 kr, two of five years written off: 8 000 kr; book value 12 000 kr. Sold for
+    # 10 000 + 25 % moms 2 500 = 12 500 kr to the bank; loss 12 000 - 10 000 = 2 000 kr.
+    ("avyttring_inventarie", {"anskaffning_ore": 2_000_000, "avskrivna_ar": 2,
+                              "pris_ore": 1_000_000, "motkonto": "bank"},
+     {(1930, D, 1_250_000), (1229, D, 800_000), (1220, K, 2_000_000), (2611, K, 250_000),
+      (7973, D, 200_000)}),
+    # Cost 30 000 kr, four years written off: 24 000 kr; book value 6 000 kr. Sold for
+    # 9 000 + 2 250 moms = 11 250 kr on invoice; gain 9 000 - 6 000 = 3 000 kr.
+    ("avyttring_inventarie", {"anskaffning_ore": 3_000_000, "avskrivna_ar": 4,
+                              "pris_ore": 900_000, "motkonto": "kundfordran"},
+     {(1510, D, 1_125_000), (1229, D, 2_400_000), (1220, K, 3_000_000), (2611, K, 225_000),
+      (3973, K, 300_000)}),
+    # Kostnadsränta 112 kr and intäktsränta 186 kr on the skattekonto.
+    ("ranta_skattekonto", {"belopp_ore": 11_200, "typ": "kostnadsranta"},
+     {(8423, D, 11_200), (1630, K, 11_200)}),
+    ("ranta_skattekonto", {"belopp_ore": 18_600, "typ": "intaktsranta"},
+     {(1630, D, 18_600), (8314, K, 18_600)}),
+    # Utgående 61 250 kr, ingående 18 400 kr: 42 850 kr to pay on 2650.
+    ("momsomforing_belopp", {"utgaende_ore": 6_125_000, "ingaende_ore": 1_840_000},
+     {(2611, D, 6_125_000), (2641, K, 1_840_000), (2650, K, 4_285_000)}),
+    # 412 345 + 7 960 - 186 = 420 119 kr; 25 % = 105 029,75, whole kronor 105 029 kr.
+    ("avsattning_periodiseringsfond", {"resultat_ore": 41_234_500,
+                                       "ej_avdragsgilla_ore": 796_000, "skattefria_ore": 18_600},
+     {(8811, D, 10_502_900), (2126, K, 10_502_900)}),
+    # 300 000 + 7 960 - 186 = 307 774 kr; rounded down to tiotal 307 770 kr;
+    # 20,6 %: 61 554 + 1 846,62 = 63 400,62 kr.
+    ("beraknad_skatt", {"resultat_ore": 30_000_000, "ej_avdragsgilla_ore": 796_000,
+                        "skattefria_ore": 18_600},
+     {(8910, D, 6_340_062), (2512, K, 6_340_062)}),
+    # Schablonintäkt 100 000 x 2,55 % = 2 550 kr; 200 000 + 2 550 = 202 550 kr;
+    # 20,6 %: 40 510 + 1 215,30 = 41 725,30 kr.
+    ("skatt_med_schablonintakt", {"resultat_ore": 20_000_000, "fond_ore": 10_000_000},
+     {(8910, D, 4_172_530), (2512, K, 4_172_530)}),
+    # 2 960 000 - 2 700 000 = 260 000 kr vinst: debet 8999, kredit 2099.
+    ("arets_resultat", {"intakter_ore": 296_000_000, "kostnader_ore": 270_000_000},
+     {(8999, D, 26_000_000), (2099, K, 26_000_000)}),
+    # 1 500 000 - 1 600 000 = 100 000 kr förlust: debet 2099, kredit 8999.
+    ("arets_resultat", {"intakter_ore": 150_000_000, "kostnader_ore": 160_000_000},
+     {(2099, D, 10_000_000), (8999, K, 10_000_000)}),
+    # Vinst 118 400 kr, utdelning 40 000 kr: 118 400 - 40 000 = 78 400 kr to 2091.
+    ("resultatdisposition", {"vinst_ore": 11_840_000, "utdelning_ore": 4_000_000},
+     {(2099, D, 11_840_000), (2898, K, 4_000_000), (2091, K, 7_840_000)}),
+    # Lunch 4 x 450 = 1 800 kr + 12 % moms 216 = 2 016 kr. Moms deductible on 4 x 300 =
+    # 1 200 kr: 144 kr; the other 72 kr is cost. 6072: 1 800 + 72 = 1 872 kr.
+    ("representation_maltid", {"personer": 4, "pris_per_person_ore": 45_000},
+     {(6072, D, 187_200), (2641, D, 14_400), (1930, K, 201_600)}),
+    # Balanserat 304 850 + årets vinst 118 400 = 423 250 kr fritt eget kapital; no
+    # utdelning, so the whole vinst moves from 2099 to 2091.
+    ("fritt_eget_kapital", {"balanserat_ore": 30_485_000, "vinst_ore": 11_840_000},
+     {(2099, D, 11_840_000), (2091, K, 11_840_000)}),
+    # Reskontra. 40 % of 25 000 kr = 10 000 kr paid; 15 000 kr stays open.
+    ("delbetalning_kund", {"faktura_ore": 2_500_000, "andel": 40},
+     {(1930, D, 1_000_000), (1510, K, 1_000_000)}),
+    # 25 % of 12 345 kr = 3 086,25, whole kronor down 3 086 kr paid.
+    ("delbetalning_leverantor", {"faktura_ore": 1_234_500, "andel": 25},
+     {(2440, D, 308_600), (1930, K, 308_600)}),
+    # Credit 4 000 kr + 25 % moms 1 000 = 5 000 kr off 2440.
+    ("kreditfaktura_leverantor", {"netto_ore": 400_000, "avser": "handelsvaror"},
+     {(2440, D, 500_000), (4010, K, 400_000), (2641, K, 100_000)}),
+    # Lost invoice 8 000 + 2 000 moms = 10 000 kr: the moms comes back, 8 000 kr is the loss.
+    ("konstaterad_kundforlust", {"netto_ore": 800_000},
+     {(6351, D, 800_000), (2611, D, 200_000), (1510, K, 1_000_000)}),
+    # Doubtful 10 000 kr incl. moms: written down by 8 000 kr, the moms not yet reduced.
+    ("befarad_kundforlust", {"netto_ore": 800_000}, {(6352, D, 800_000), (1519, K, 800_000)}),
+    # Semesterlöneskuld on 400 000 kr earned: 12 % = 48 000 kr, avgifter 31,42 % of it
+    # = 15 081,60 kr.
+    ("semesterloneskuld", {"intjanad_lon_ore": 40_000_000},
+     {(7290, D, 4_800_000), (7519, D, 1_508_160), (2920, K, 4_800_000), (2940, K, 1_508_160)}),
+    # Månadslön 35 000 kr with five semesterdagar: tillägg 0,43 % x 5 = 752,50 kr; brutto
+    # 35 752,50, skatt 30 % = 10 725,75 rounded down to 10 725, netto 25 027,50.
+    ("semestertillagg_lon", {"manadslon_ore": 3_500_000, "dagar": 5, "skatt_procent": 30},
+     {(7210, D, 3_500_000), (7285, D, 75_250), (2710, K, 1_072_500), (1930, K, 2_502_750)}),
+    # Månadslön 35 100 kr, three sick days: week 35 100 x 12 / 52 = 8 100; lost 8 100 / 5 x 3
+    # = 4 860; sjuklön 80 % = 3 888; karensavdrag 20 % x 80 % x 8 100 = 1 296; paid 2 592.
+    # Lön worked 30 240, brutto 32 832, skatt 30 % = 9 849,60 rounded down to 9 849.
+    ("sjuklon_manad", {"manadslon_ore": 3_510_000, "sjukdagar": 3, "skatt_procent": 30},
+     {(7210, D, 3_024_000), (7281, D, 259_200), (2710, K, 984_900), (1930, K, 2_298_300)}),
+    # Born 2005, paid in June 2026: 25 000 x 20,81 % + 5 000 x 31,42 % = 6 773,50 kr.
+    ("arbetsgivaravgifter_alder", {"bruttolon_ore": 3_000_000, "fodelsear": 2005},
+     {(7510, D, 677_350), (2731, K, 677_350)}),
+    # Fri lunch ten days: 10 x 124 = 1 240 kr, avgifter 31,42 % = 389,608, so 389,61 kr.
+    ("kostforman_lunch", {"dagar": 10}, {(7512, D, 38_961), (2731, K, 38_961)}),
+    # Premie 2 000 kr, särskild löneskatt 24,26 % = 485,20 kr.
+    ("pensionspremie", {"premie_ore": 200_000},
+     {(7412, D, 200_000), (7533, D, 48_520), (1930, K, 200_000), (2514, K, 48_520)}),
+    # Three påminnelser at the legal maximum 60 kr = 180 kr, no moms.
+    ("paminnelseavgifter", {"antal": 3}, {(1510, D, 18_000), (3590, K, 18_000)}),
+    # A supplier's påminnelseavgift of 60 kr and förseningsersättning of 450 kr, no moms.
+    ("avgift_till_leverantor", {"avgift": "paminnelseavgift"},
+     {(6991, D, 6_000), (2440, K, 6_000)}),
+    ("avgift_till_leverantor", {"avgift": "forseningsersattning"},
+     {(6991, D, 45_000), (2440, K, 45_000)}),
+    # Two late business invoices: 2 x 450 kr förseningsersättning, no moms.
+    ("forseningsersattning", {"antal": 2}, {(1510, D, 90_000), (3590, K, 90_000)}),
+    # 50 000 kr paid 30 days late in May and June 2026: referensräntan 2,00 + 8 = 10 %;
+    # 5 000 kr a year x 30 / 365 = 410,958..., so 410,96 kr, no moms.
+    ("drojsmalsranta", {"faktura_ore": 5_000_000, "dagar": 30},
+     {(1510, D, 41_096), (8313, K, 41_096)}),
+    # Individuppgift: ruta 011 30 000 + ruta 012 10 x 124 = 1 240, underlag 31 240 kr;
+    # born 1985: 31,42 % = 9 815,608, so 9 815,61 kr; born 1958: 10,21 % = 3 189,604, so
+    # 3 189,60 kr.
+    ("agi_individuppgift", {"manadslon_ore": 3_000_000, "lunchdagar": 10, "fodelsear": 1985},
+     {(7510, D, 981_561), (2731, K, 981_561)}),
+    ("agi_individuppgift", {"manadslon_ore": 3_000_000, "lunchdagar": 10, "fodelsear": 1958},
+     {(7510, D, 318_960), (2731, K, 318_960)}),
+    # Export 50 000 kr outside the EU: no moms.
+    ("export_varor", {"netto_ore": 5_000_000}, {(1510, D, 5_000_000), (3105, K, 5_000_000)}),
+    # Import 40 000 kr: import moms 25 % = 10 000 kr, both output (2615) and input (2645).
+    ("import_varor", {"netto_ore": 4_000_000},
+     {(4085, D, 4_000_000), (2645, D, 1_000_000), (2615, K, 1_000_000), (2440, K, 4_000_000)}),
+    # Byggtjänst 50 000 kr to a byggföretag: the buyer reports 12 500 kr both ways.
+    ("byggtjanst_kop_omvand", {"netto_ore": 5_000_000},
+     {(4425, D, 5_000_000), (2647, D, 1_250_000), (2614, K, 1_250_000), (2440, K, 5_000_000)}),
+    # The seller's invoice of 30 000 kr has no moms.
+    ("byggtjanst_forsaljning_omvand", {"netto_ore": 3_000_000},
+     {(1510, D, 3_000_000), (3231, K, 3_000_000)}),
+    # EC sales list voucher: the kreditfaktura of 4 000 kr to the EU customer.
+    ("periodisk_sammanstallning", {"faktura1_ore": 5_000_000, "faktura2_ore": 2_000_000,
+                                   "kredit_ore": 400_000},
+     {(3108, D, 400_000), (1510, K, 400_000)}),
+    # OSS: 4 000 kr to a consumer in Finland, Finnish moms 25,5 % = 1 020 kr.
+    ("oss_forsaljning", {"netto_ore": 400_000},
+     {(1510, D, 502_000), (3106, K, 400_000), (2670, K, 102_000)}),
+    # 2 000 EUR at 11,20 = 22 400 kr; paid at 11,35 = 22 700 kr; gain 300 kr.
+    ("valutakursdifferens", {"belopp_eur": 2000, "kurs_faktura": "11.20",
+                             "kurs_betalning": "11.35"},
+     {(1930, D, 2_270_000), (1510, K, 2_240_000), (3960, K, 30_000)}),
+    # Paid at 11,05 = 22 100 kr instead: loss 300 kr.
+    ("valutakursdifferens", {"belopp_eur": 2000, "kurs_faktura": "11.20",
+                             "kurs_betalning": "11.05"},
+     {(1930, D, 2_210_000), (7960, D, 30_000), (1510, K, 2_240_000)}),
+    # K3 fixed price 1 000 000 kr, 50 % complete: income 500 000 kr, nothing invoiced.
+    ("successiv_vinstavrakning", {"pris_ore": 100_000_000, "fardigstallandegrad": 50},
+     {(1620, D, 50_000_000), (3001, K, 50_000_000)}),
+    # Underskott 200 000 kr x 20,6 % = 41 200 kr uppskjuten skattefordran.
+    ("uppskjuten_skattefordran", {"underskott_ore": 20_000_000},
+     {(1370, D, 4_120_000), (8940, K, 4_120_000)}),
+    # Utvecklingsutgifter 300 000 kr capitalised, the same to the fond.
+    ("aktivering_utvecklingsutgifter", {"utgifter_ore": 30_000_000},
+     {(1010, D, 30_000_000), (3870, K, 30_000_000), (2091, D, 30_000_000),
+      (2089, K, 30_000_000)}),
+    # Bokslutsmetoden: a customer pays 20 000 + 25 % = 25 000 kr, booked only now.
+    ("bokslutsmetoden_kundbetalning", {"netto_ore": 2_000_000},
+     {(1930, D, 2_500_000), (3001, K, 2_000_000), (2611, K, 500_000)}),
+    ("bokslutsmetoden_leverantorsbetalning", {"netto_ore": 800_000},
+     {(4310, D, 800_000), (2641, D, 200_000), (1930, K, 1_000_000)}),
+    # Year end: unpaid customer invoices 40 000 + 10 000 moms, supplier 8 000 + 2 000.
+    ("bokslutsmetoden_obetalda_kundfakturor", {"netto_ore": 4_000_000},
+     {(1510, D, 5_000_000), (3001, K, 4_000_000), (2611, K, 1_000_000)}),
+    ("bokslutsmetoden_obetalda_leverantorsfakturor", {"netto_ore": 800_000},
+     {(4310, D, 800_000), (2641, D, 200_000), (2440, K, 1_000_000)}),
+    # K3 komponenter: stomme 6 000 000 / 50 = 120 000, tak 600 000 / 25 = 24 000 kr a year.
+    ("komponentavskrivning", {"stomme_ore": 600_000_000, "tak_ore": 60_000_000},
+     {(7821, D, 14_400_000), (1119, K, 14_400_000)}),
 ]
 
 

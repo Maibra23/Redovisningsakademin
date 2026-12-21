@@ -9,7 +9,8 @@ from html import escape
 from ra.services.views import CalcStepView
 from ra.ui.i18n import t
 
-SYMBOLS = {"procent": "×", "moms_i_brutto": "×", "manader": "÷", "minus": "−", "plus": "+"}
+SYMBOLS = {"procent": "×", "moms_i_brutto": "×", "manader": "÷", "minus": "−", "plus": "+",
+           "ganger": "×", "tiotal": "↓", "dagar": "×"}
 
 
 def _box(label: str, value: str, kind: str = "input") -> str:
@@ -30,6 +31,12 @@ def _right(step: CalcStepView) -> tuple[str, str]:
         return step.right_name or t("Momssats"), f"{step.right} / {step.base}"
     if step.operation == "manader":
         return step.right_name or t("Antal månader"), t("{0} månader", step.right)
+    if step.operation == "ganger":
+        return step.right_name or t("Antal"), step.right
+    if step.operation == "tiotal":
+        return t("Avrundning"), t("Nedåt till hela tiotal kronor")
+    if step.operation == "dagar":
+        return step.right_name or t("Antal dagar"), t("{0} av 365 dagar", step.right)
     return step.right_name or t("Belopp"), step.right
 
 

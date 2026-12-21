@@ -1,0 +1,8 @@
+# English version of content/prov/m11.yaml: title translated, the rest unchanged.
+id: prov.m11
+titel: "Exam: Payroll, holiday, sickness, benefits and pension"
+modul: m11
+antal: 8
+godkant_procent: 80
+kompetenser: [J1, J2]
+status: utkast

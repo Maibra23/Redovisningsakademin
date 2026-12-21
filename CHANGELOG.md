@@ -2,7 +2,114 @@
 
 Notable changes, newest first, grouped by day and task.
 
+## Unreleased (phases 2 and 3 completed and the version 1.1 leftovers, status utkast)
+
+Built on the branch `expanding-phase` on 21 December 2026. Content has status utkast.
+
+Added
+* December's salary run and the payment of November's skatt and avgifter, meeting the råbalans; December hand calculated for run seed 3 (`docs/METHODOLOGY.md` section 4.6), with a test.
+* Förseningsersättning as a recipe; the simulator's arbetsgivardeklaration per person, checked against 2710 and 2731, also in `simulate_month.py`.
+* The momsrapport and momsomföring with fält 24, 36, 41, 50 and 60; M13 lesson 2 on the periodisk sammanställning, OSS, invoices in foreign currency and the rättelse of a momsdeklaration.
+* Nyckeltal for last year beside this year, and räntetäckningsgrad.
+* K3 as a pathway: M14 lessons on income from uppdrag by successiv vinstavräkning and on uppskjuten skatt and egna utvecklingsutgifter with the fond.
+* SIE export (type 4E) of the learner's month and bokslut; `scripts/cleanup_inactive_learners.py`; module M15 on bokslutsmetoden with a second company, Ljungdals Måleri.
+
+* A påminnelseavgift or förseningsersättning charged by a supplier, on 6991, with an exercise in M10 L2; 3590 for fees charged to customers is the owner's confirmed practice.
+
+Fixed
+* The rule on påminnelseavgift and förseningsersättning now follows lag 1981:739 5 §: between businesses the förseningsersättning covers the påminnelseavgift.
+
+Published
+* BAS accounts 1010, 1370, 1620, 2089, 2670, 3106, 3870, 3960, 4310, 6991, 7960 and 8940 on the Kontoplan page.
+
+## Unreleased (December and version 2.0, phase 3, status utkast)
+
+Built on the branch `expanding-phase` on 20 December 2026. Everything here has status utkast and is shown only with `RA_SHOW_DRAFTS=1`.
+
+Added
+* December 2026 in the simulator: documents and a bankavstämning, opening from the bokslut's råbalans minus December's bookings, so January, February and December lead into the bokslut from the learner's own books; in CI.
+* `core/cashflow.py`: the kassaflödesanalys by the indirect method (K3 kapitel 7) and five nyckeltal by SCB's definitions, in a new tab of the bokslut workspace; module M12 with a recipe, two rules, a lesson and an exam.
+* Module M13: moms at export and import outside the EU and omvänd betalningsskyldighet for byggtjänster, four recipes, two rules, a lesson and an exam.
+* Module M14: K3 as a separate pathway, when K3 applies, komponentavskrivning and uppskjuten skatt, a recipe, three rules, a lesson and an exam.
+* The balansräkning line Byggnader och mark, hidden while zero.
+
+Published
+* Nine BAS accounts (1110, 1119, 2615, 2647, 3105, 3231, 4085, 4425, 7821), compared by script with BAS 2026 v 1.1, on the Kontoplan page.
+
+## Unreleased (version 2.0, phase 2, status utkast)
+
+Built on the branch `expanding-phase`. Everything in this section has status utkast and is shown only with `RA_SHOW_DRAFTS=1` until a qualified accountant has reviewed it. A published app is unchanged except where "Published" says so.
+
+### Kund- and leverantörsreskontra (19 December 2026)
+
+Added
+* Engine: `core/subledger.py`, open items with payments and credit notes, the state and days overdue on a date, and the difference against the ledger.
+* The simulator's Reskontra tab: the kundreskontra and leverantörsreskontra of the month from the documents the learner has booked, with the avstämning against 1510 and 2440. A planted bank row can name the invoice it pays (`avser`).
+* Five recipes (delbetalning from a customer and to a supplier, kreditfaktura from a supplier, befarad and konstaterad kundförlust), each with hand calculated figures.
+* Four rule entries: moms on a kundförlust (ML 7 kap. 43 and 44 §§, 8 kap. 16 §), the value of kundfordringar (K2 13.4, ÅRL 4 kap. 9 §), dröjsmålsränta with the referensränta for 2026 (räntelagen), påminnelseavgift and förseningsersättning (lag 1981:739).
+* Module M10 Kund- och leverantörsreskontra: two lessons in Swedish and English, 16 exercises, an exam, skills I1 and I2.
+
+### Payroll beyond the monthly salary (19 December 2026)
+
+Added
+* Engine: `core/payroll_rules.py`, arbetsgivaravgifter by year of birth and payment date (no avgift, ålderspensionsavgift, the temporary youth rate with its ceiling, full), semesterlön by the procentregel, semestertillägg, sjuklön with karensavdrag, särskild löneskatt and kostförmån. `core/payroll.py` is unchanged.
+* Dated parameters for all of these, each with its source; the youth birth years for 2026 only, as no source names those for 2027.
+* Six recipes (semesterlöneskuld, lön with semestertillägg, lön with sjuklön, arbetsgivaravgifter by age, kostförmån, pensionspremie), each with hand calculated figures.
+* Seven rule entries from semesterlagen, lagen om sjuklön, socialavgiftslagen, lagen om särskild löneskatt, K2 17.10 and Skatteverket's 2026 amounts.
+* Module M11 Lön: semester, sjukdom, förmåner och pension: two lessons in Swedish and English, 18 exercises, an exam, skills J1 and J2. The role target Redovisningsekonom (K2) now needs 31 skills.
+
+### The bokslut from the learner's own books (20 December 2026)
+
+Added
+* `simulator/own_books.py`: the learner's own books after the simulator's months and the supplied rest of the year, March to December. Right books give exactly the scenario's råbalans; a mistake left in the simulator carries into the bokslut once.
+* The bokslut page's Startpunkt: start from the scenario's råbalans or, once every document and bankavstämning in the simulator is booked, from the learner's own books, with each account's own balance, the supplied rest of the year and the råbalans.
+* `tests/test_own_books.py` and `scripts/simulate_own_books.py`, run in CI.
+
+Published
+* Twelve BAS accounts (1519, 2514, 2920, 6351, 6352, 7281, 7285, 7290, 7412, 7512, 7519, 7533), compared by script with BAS 2026 v 1.1, with their texts, appear on the Kontoplan page.
+
+### Limitations of phase 2 removed (20 December 2026)
+
+Added
+* The youth arbetsgivaravgift by age at the start of the year, as lag (2026:100) states it, so the birth years for 2027 come from the law; a test that 20,81 procent follows from the law's formula.
+* Påminnelseavgifter (1510 and 3590) and dröjsmålsränta (1510 and 8313) as recipes, both without moms after Skatteverket's rättsliga vägledning; the ränta at the referensränta of each kalenderhalvår from dated parameters, with a calculation step in days. A rule on the moms and four exercises in M10 L1.
+* The individuppgift of the arbetsgivardeklaration: rutor 001, 011 and 012 and the avgifter on their sum, as Skatteverket's e-tjänst computes them. A rule and two exercises in M11 L2.
+
+Published
+* Two BAS accounts, 3590 and 8313, with their texts, on the Kontoplan page.
+
+Docs
+* `docs/METHODOLOGY.md`: the roadmap statuses, four source check rows with a correction to the row of 16 December 2026, the limitations of phase 2 and section 7.6.
+
+## Unreleased (version 2.0, phase 1, status utkast)
+
+Everything in this section has status utkast and is shown only with `RA_SHOW_DRAFTS=1` until a qualified accountant has reviewed it. A published app is unchanged except where "Published" says so.
+
+### Bokslut, årsredovisning enligt K2 and bolagsskatt (18 and 19 December 2026)
+
+Added
+* Engine: `core/closing.py` (årets resultat from 8999 to 2099, next year's ingående balanser, the stämma's disposition with utdelning on 2898), `core/tax.py` (överskott, beskattningsbar inkomst rounded down to tiotal kronor, bolagsskatt, largest avsättning till periodiseringsfond, schablonintäkt) and `core/ink2.py` (INK2R and INK2S from the books, fields from `content/ink2.yaml`). The report engine has the lines a bokslut needs, hidden while zero, a `year_to_date` resultaträkning and leaves 8999 out of the resultaträkning. Engine changes approved by the owner in the plan of 18 December 2026; existing reports and both simulator months give the same results as before.
+* Dated parameters: bolagsskatt 20,6 procent, periodiseringsfond 25 procent, statslåneräntan 2,55 procent for beskattningsår ending in 2026 and its floor 0,5 procent, each with its source.
+* Eleven recipes for the bokslut and the skatt, each with a test of hand calculated figures, and two calculation operations (an amount times a number, rounding down to tiotal kronor).
+* Sixteen rule entries from inkomstskattelagen, årsredovisningslagen, aktiebolagslagen, K2 and Skatteverket, each checked against the primary source (`docs/METHODOLOGY.md` section 5).
+* Modules M7 Bokslut, M8 Årsredovisning enligt K2 and M9 Bolagsskatt och inkomstdeklaration: eight lessons in Swedish and English, 61 exercises (each lesson with at least three, one of them a beräkning), three module exams, skills F1 to H3 and the role target Redovisningsekonom (K2), which needs all 27 skills at Kompetent. Modules, skills and role targets can now have status utkast.
+* The bokslut workspace (Praktik, Bokslut och årsredovisning): avstämning against the underlag outside the books, ten bokslutsposter with rättelser and keys from the learner's own books, the årsredovisning with förvaltningsberättelse, resultaträkning, balansräkning, noter and underskrifter from the learner's books with ten checks, INK2R and INK2S, and next year's ingående balanser. Hand calculated in `docs/METHODOLOGY.md` section 4.5.
+* `scripts/simulate_year_end.py`, run in CI together with `simulate_month.py --manad 2026-02`; `tests/test_bokslut.py`; the smoke test covers the new page; the content validator checks the bokslut scenario and that its jämförelsetal are the simulator's ingående balanser.
+* The nivå Redovisningsekonom, after Avancerad nivå, reached only with the role target of the same name and hidden while that role target is a draft.
+* A roadmap for phases 2 and 3 with status, dependencies and acceptance criteria (`docs/METHODOLOGY.md` section 2.10).
+
+Published
+* Twelve BAS accounts for the bokslut (2126, 2512, 2518, 2898, 3973, 4960, 6072, 7973, 8314, 8423, 8811, 8999), checked against BAS 2026 v 1.1, with their texts, appear on the Kontoplan page, which is not hidden with the drafts. The kind Obeskattad reserv is new on that page.
+
 ## Unreleased (version 1.1)
+
+### Levels and the notice on qualifications (18 December 2026)
+
+Changed
+* The highest nivå, Redovisningsekonom, is now Avancerad nivå: the course does not cover bokslut, årsredovisning or skatt, so a professional title promised more than it held. It still needs 3 000 XP and every skill of Redovisningsassistent at Kompetent. In English mode the level names carry an English gloss, as the role targets already did.
+
+Added
+* Prestationer, Kompetensprofil, Om appen and the README say that levels, role targets and Kompetent are the app's own assessment and not a qualification, certification or authorisation.
 
 ### External review (15 and 16 December 2026)
 

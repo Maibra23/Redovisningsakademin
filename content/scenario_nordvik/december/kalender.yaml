@@ -1,0 +1,152 @@
+# December's events in date order. Amounts with moms are fixed (see manad.yaml); the
+# payments of the open balances on 1 December are fixed and the bank fee is drawn as in
+# the other months.
+handelser:
+  - id: d01
+    datum: 2026-12-02
+    titel: "Kundfaktura för kontorsmöbler"
+    dokument: kundfaktura
+    motpart: k1
+    fakturanummer: "1190"
+    recept: forsaljning_faktura
+    parametrar: {netto_ore: 14000000, momskod: moms_25}
+    beskrivning: "Höj- och sänkbara skrivbord till kundens nya våning"
+    kompetens: B1
+    regel: ml.16.5
+    tips: "Hela fakturabeloppet är en fordran på kunden. Nettot är försäljning och momsen är en skuld till staten."
+    text: "Faktura {fakturanummer} från {bolag}, organisationsnummer {bolag_orgnr}, momsregistreringsnummer {bolag_momsnr}. Kund: {motpart}. Förfallodag {forfallodag}, {villkor} dagar netto."
+
+  - id: d02
+    datum: 2026-12-04
+    titel: "Leverantörsfaktura för handelsvaror"
+    dokument: leverantorsfaktura
+    motpart: l1
+    fakturanummer: "SM-21305"
+    recept: leverantorsfaktura_varor
+    parametrar: {netto_ore: 4800000}
+    beskrivning: "Kontorsstolar för vidareförsäljning"
+    kompetens: B2
+    regel: bfl.5.7
+    tips: "Fakturans totalbelopp är en skuld till leverantören. Varorna ska säljas vidare, så nettot är ett inköp av handelsvaror."
+    text: "Faktura {fakturanummer} från {motpart}, organisationsnummer {motpart_orgnr}. Förfallodag {forfallodag}, {villkor} dagar netto. Varorna ska säljas i Nordviks butik."
+
+  - id: d03
+    datum: 2026-12-08
+    titel: "Inbetalning av kundfaktura från november"
+    dokument: kontoutdrag
+    motpart: k1
+    avser: "1188"
+    recept: inbetalning_kund
+    parametrar: {belopp_ore: 4500000}
+    kompetens: B1
+    regel: bfl.5.6
+    tips: "Kundfakturan bokfördes i november. Nu minskar fordran på kunden och pengarna kommer in på företagskontot."
+    text: "{motpart} har betalat faktura {avser}. Fakturan bokfördes i november."
+
+  - id: d04
+    datum: 2026-12-10
+    titel: "Kvitto för kontorsmateriel"
+    dokument: kvitto
+    motpart: butik
+    recept: kortkop_kvitto
+    parametrar: {brutto_ore: 700000}
+    beskrivning: "Skrivarpapper, toner och pärmar för bokslutet"
+    kompetens: B3
+    regel: ml.13.6
+    tips: "Kortet dras direkt från företagskontot. Momsen ingår i totalbeloppet och är ingående moms."
+    text: "Kvitto från {motpart}, organisationsnummer {motpart_orgnr}. Betalt med företagets betalkort, som dras från företagskontot."
+
+  - id: d05
+    datum: 2026-12-11
+    titel: "Leverantörsfaktura för IT-tjänster"
+    dokument: leverantorsfaktura
+    motpart: l2
+    fakturanummer: "KD-4720"
+    recept: leverantorsfaktura_kostnad
+    parametrar: {netto_ore: 2000000, kostnad: it_tjanster}
+    beskrivning: "Uppgradering av kassasystemet och IT-support för december"
+    kompetens: B2
+    regel: bfl.5.7
+    tips: "IT-tjänster är en kostnad för företaget. Nettot är kostnad, momsen är ingående moms och totalbeloppet är en skuld."
+    text: "Faktura {fakturanummer} från {motpart}, organisationsnummer {motpart_orgnr}. Förfallodag {forfallodag}, {villkor} dagar netto."
+
+  - id: d06
+    datum: 2026-12-14
+    titel: "Betalning till skattekontot för novemberlönerna"
+    dokument: kontoutdrag
+    recept: insattning_skattekonto
+    parametrar: {belopp_ore: 6842200}
+    kompetens: L2
+    regel: skv.arbetsgivardeklaration
+    tips: "Pengarna går från företagskontot till skattekontot. Skulderna för skatteavdrag och arbetsgivaravgifter finns kvar tills Skatteverket drar beloppet."
+    text: "Banken har betalat avdragen skatt och arbetsgivaravgifter för november till skattekontot. Arbetsgivardeklarationen för november ska vara inlämnad och beloppet betalt senast den 14 december: den 12 december är en lördag, så sista dagen flyttas till närmaste vardag."
+
+  - id: d07
+    datum: 2026-12-14
+    titel: "Skatteverket drar skatt och avgifter för november"
+    dokument: internt_underlag
+    recept: dragning_arbetsgivardeklaration
+    parametrar: {skatteavdrag_ore: 3386000, arbetsgivaravgifter_ore: 3456200}
+    kompetens: L2
+    regel: skv.skattekonto
+    tips: "Skatteverket drar det som arbetsgivardeklarationen visar. Skulderna för skatteavdrag och arbetsgivaravgifter försvinner och skattekontot minskar lika mycket."
+    text: "Utdrag från skattekontot. Skatteverket har dragit avdragen skatt och arbetsgivaravgifter för november enligt arbetsgivardeklarationen."
+
+  - id: d08
+    datum: 2026-12-14
+    titel: "Betalning av leverantörsfaktura från november"
+    dokument: kontoutdrag
+    motpart: l1
+    avser: "SM-21240"
+    recept: utbetalning_leverantor
+    parametrar: {belopp_ore: 4000000}
+    kompetens: B2
+    regel: bfl.5.7
+    tips: "Fakturan bokfördes i november. Nu minskar skulden till leverantören och pengarna lämnar företagskontot."
+    text: "Banken har betalat faktura {avser} till {motpart}. Fakturan bokfördes i november."
+
+  - id: d09
+    datum: 2026-12-16
+    titel: "Kundfaktura för ergonomiutbildning"
+    dokument: kundfaktura
+    motpart: k2
+    fakturanummer: "1191"
+    recept: forsaljning_faktura
+    parametrar: {netto_ore: 10500000, momskod: moms_25}
+    beskrivning: "Utbildning i arbetsplatsergonomi för klinikens personal"
+    kompetens: B1
+    regel: ml.9.2
+    tips: "En utbildning i ergonomi är en tjänst med 25 procent moms. Bokför den som en vanlig kundfaktura."
+    text: "Faktura {fakturanummer} från {bolag}, organisationsnummer {bolag_orgnr}, momsregistreringsnummer {bolag_momsnr}. Kund: {motpart}. Förfallodag {forfallodag}, {villkor} dagar netto."
+
+  - id: d10
+    datum: 2026-12-23
+    titel: "Lönespecifikationer för december"
+    dokument: lonespecifikation
+    recept: lon_manad
+    kompetens: L1
+    regel: skv.arbetsgivardeklaration
+    tips: "Bruttolönen är kostnaden. Skatteavdraget är en skuld till Skatteverket och nettolönen lämnar företagskontot."
+    text: "Lönen för december betalas ut den 23 december, före julhelgen. Nettolönen dras från företagskontot."
+
+  - id: d11
+    datum: 2026-12-23
+    titel: "Arbetsgivaravgifter för december"
+    dokument: internt_underlag
+    recept: arbetsgivaravgifter_manad
+    kompetens: L2
+    regel: skv.arbetsgivardeklaration
+    tips: "Arbetsgivaravgifterna är en kostnad för företaget och en skuld tills de betalas till skattekontot i januari."
+    text: "Arbetsgivaravgifterna är {avgiftssats} procent av månadens sammanlagda bruttolön. De betalas till skattekontot i januari."
+
+  - id: d12
+    datum: 2026-12-30
+    titel: "Månadsavgift från banken"
+    dokument: kontoutdrag
+    motpart: bank
+    recept: bankavgift
+    parametrar: {belopp_ore: {min: 15000, max: 35000, steg: 500}}
+    kompetens: B3
+    regel: bfl.5.2
+    tips: "Bankavgifter har ingen moms. Avgiften är en kostnad och dras från företagskontot."
+    text: "Banken har dragit månadsavgiften för företagspaketet från företagskontot."

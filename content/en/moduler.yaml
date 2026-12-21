@@ -18,3 +18,39 @@ moduler:
   - id: m6
     titel: "Month end and reports"
     beskrivning: "Bank reconciliation, accruals, the råbalans, finding errors and reading the reports."
+  - id: m7
+    titel: "Year-end closing (bokslut)"
+    beskrivning: "Reconciliations before the closing, valuing stock and equipment, year-end entries, the year's result and the next financial year."
+    status: utkast
+  - id: m8
+    titel: "Annual report under K2"
+    beskrivning: "The parts and form of the annual report, the directors' report, notes, appropriation of profits and signatures."
+    status: utkast
+  - id: m9
+    titel: "Corporate tax and the income tax return"
+    beskrivning: "Tax adjustments, the periodiseringsfond, corporate tax and Inkomstdeklaration 2."
+    status: utkast
+  - id: m10
+    titel: "Sales and purchase ledgers"
+    beskrivning: "Unpaid invoices per customer and supplier, partial payments, credit notes, reminders, bad debts and reconciliation against the general ledger."
+    status: utkast
+  - id: m11
+    titel: "Payroll: holiday, sickness, benefits and pension"
+    beskrivning: "Holiday pay and the holiday pay liability, sick pay and the qualifying day deduction, employer's contributions by age, meal benefits and the special payroll tax on pensions."
+    status: utkast
+  - id: m12
+    titel: "Key ratios and cash flow statement"
+    beskrivning: "Quick ratio, equity ratio, operating margin and return, and the cash flow statement by the indirect method."
+    status: utkast
+  - id: m13
+    titel: "Moms on export, import and in the construction sector"
+    beskrivning: "Export and import of goods outside the EU and reverse charge for construction services, with the fields of the VAT return."
+    status: utkast
+  - id: m14
+    titel: "K3 for larger companies"
+    beskrivning: "When K3 applies, component depreciation, income from contracts by percentage of completion, deferred tax and own development expenditure, as a separate pathway apart from K2."
+    status: utkast
+  - id: m15
+    titel: "The cash method"
+    beskrivning: "A second company, Ljungdals Måleri, that books invoices at payment and books unpaid invoices at the year end."
+    status: utkast

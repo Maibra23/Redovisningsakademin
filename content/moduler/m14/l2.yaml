@@ -1,0 +1,107 @@
+id: m14.l2
+modul: m14
+titel: "K3: intäkter från uppdrag"
+status: utkast
+kompetenser: [K1]
+vad: >-
+  Ett uppdrag på löpande räkning faktureras efter nedlagd tid och material, ett uppdrag
+  till fast pris för ett avtalat belopp. Enligt K3 redovisas intäkten från ett fastprisuppdrag
+  med successiv vinstavräkning (percentage of completion): i takt med att uppdraget blir
+  färdigt, inte när det faktureras.
+varfor: >-
+  Ett uppdrag som pågår över årsskiftet ger annars hela vinsten det år det blir klart.
+  Successiv vinstavräkning fördelar intäkten på de år då arbetet utförs, så att varje år
+  visar sitt resultat.
+hur: >-
+  Räkna färdigställandegraden som upparbetade utgifter delat med beräknade totala utgifter.
+  Intäkten är det avtalade priset gånger färdigställandegraden. Är inget fakturerat bokförs
+  intäkten i debet på 1620 Upparbetad men ej fakturerad intäkt och i kredit på ett
+  intäktskonto.
+nar: >-
+  Successiv vinstavräkning används när utfallet av fastprisuppdraget kan beräknas
+  tillförlitligt. En juridisk person i vissa branscher får i stället vänta till arbetet
+  väsentligen är fullgjort, om den gör så med alla sådana uppdrag.
+regler: [k3.23, k3.1.3]
+forenkling: >-
+  De beräknade totala utgifterna är 80 procent av priset och inget är fakturerat. Momsen
+  uppstår först vid faktureringen och ingår inte.
+sammanfattning:
+  - "Ett uppdrag på löpande räkning ger intäkt i takt med att arbetet utförs."
+  - "Ett fastprisuppdrag ger enligt K3 intäkt efter färdigställandegraden på balansdagen."
+  - "Upparbetad men ej fakturerad intäkt bokförs på 1620."
+exempel:
+  text: >-
+    Ett ombyggnadsuppdrag till fast pris pågår vid årsskiftet. Kalkylen visar hur stor del av
+    utgifterna som är upparbetade.
+  recept: successiv_vinstavrakning
+  datum: 2026-12-31
+  parametrar: {pris_ore: 100000000, fardigstallandegrad: 50}
+  motivering:
+    1620: "Intäkten är intjänad men inte fakturerad. Den är en fordran på beställaren, och en tillgång ökar i debet."
+    3001: "Halva uppdraget är utfört, så halva priset är årets intäkt. Intäkter ökar i kredit."
+ovningar:
+  - id: m14.l2.e1
+    typ: berakning
+    kompetens: K1
+    niva: medel
+    uppgift: "Beräkna den intäkt som ska redovisas på balansdagen."
+    recept: successiv_vinstavrakning
+    svar: intakt
+    regel: k3.23
+    tips: "Färdigställandegraden är upparbetade utgifter delat med totala utgifter. Gånga priset med den."
+  - id: m14.l2.e2
+    typ: kontering
+    kompetens: K1
+    niva: medel
+    uppgift: "Bokför den upparbetade intäkten."
+    recept: successiv_vinstavrakning
+    regel: k3.23
+    tips: "Inget är fakturerat, så intäkten är en upparbetad men ej fakturerad fordran."
+  - id: m14.l2.e3
+    typ: resonemang
+    kompetens: K1
+    niva: grund
+    fraga: "När redovisas intäkten från ett uppdrag på löpande räkning?"
+    alternativ:
+      - "I takt med att arbetet utförs"
+      - "När fakturan skickas"
+      - "När kunden betalar"
+    ratt: 0
+    forklaringar:
+      1: "Faktureringstidpunkten styr inte intäktsredovisningen enligt K3 23.17."
+      2: "Betalningen påverkar kassan, inte när intäkten är intjänad."
+    regel: k3.23
+    tips: "Vad avgör när intäkten är intjänad?"
+  - id: m14.l2.e4
+    typ: resonemang
+    kompetens: K1
+    niva: avancerad
+    fraga: "Vad är ett villkor för successiv vinstavräkning av ett fastprisuppdrag enligt K3?"
+    alternativ:
+      - "Att det ekonomiska utfallet kan beräknas på ett tillförlitligt sätt"
+      - "Att uppdraget är fakturerat i förskott"
+      - "Att uppdraget är mindre än ett prisbasbelopp"
+    ratt: 0
+    forklaringar:
+      1: "Fakturering i förskott spelar ingen roll för hur intäkten redovisas."
+      2: "K3 har ingen beloppsgräns för successiv vinstavräkning."
+    regel: k3.23
+    tips: "Läs punkt 23.18."
+kontroll:
+  - id: m14.l2.k1
+    typ: kontering
+    kompetens: K1
+    niva: medel
+    uppgift: "Bokför den upparbetade intäkten."
+    recept: successiv_vinstavrakning
+    regel: k3.23
+    tips: "Två rader: fordran och intäkten."
+  - id: m14.l2.k2
+    typ: berakning
+    kompetens: K1
+    niva: medel
+    uppgift: "Beräkna den intäkt som ska redovisas på balansdagen."
+    recept: successiv_vinstavrakning
+    svar: intakt
+    regel: k3.23
+    tips: "Priset gånger färdigställandegraden."

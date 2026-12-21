@@ -1,0 +1,116 @@
+id: m14.l3
+modul: m14
+titel: "K3: uppskjuten skatt och utvecklingsutgifter"
+status: utkast
+kompetenser: [K1]
+vad: >-
+  Enligt K3 kan ett företag redovisa uppskjuten skatt (deferred tax), till exempel en
+  uppskjuten skattefordran på ett skattemässigt underskott som kan dras av mot framtida
+  vinster. K3 tillåter också att egna utvecklingsutgifter (development expenditure) tas upp
+  som tillgång med aktiveringsmodellen, vilket K2 inte gör.
+varfor: >-
+  Ett underskott som sänker framtida skatt har ett värde. Utgifter för att ta fram något som
+  ger intäkter i flera år hör ihop med de åren. Fonden för utvecklingsutgifter hindrar att
+  det aktiverade beloppet delas ut, eftersom det är bundet eget kapital.
+hur: >-
+  En uppskjuten skattefordran är underskottet gånger bolagsskatten: debet 1370, kredit 8940.
+  Aktiverade utvecklingsutgifter bokförs i debet på 1010 och i kredit på 3870 Aktiverat arbete,
+  och samma belopp förs från 2091 Balanserad vinst till 2089 Fond för utvecklingsutgifter.
+nar: >-
+  En uppskjuten skattefordran tas upp bara till det belopp som sannolikt kommer att utnyttjas.
+  Utvecklingsutgifter aktiveras först i utvecklingsfasen när villkoren är uppfyllda; i
+  forskningsfasen kostnadsförs de.
+regler: [k3.29, k3.18, k3.1.3]
+forenkling: >-
+  Underskottet utnyttjas med säkerhet enligt budgeten, och utvecklingsutgifterna är löner som
+  redan är bokförda som kostnad. Avskrivningen av utvecklingsutgifterna ingår inte.
+sammanfattning:
+  - "En uppskjuten skattefordran på ett underskott är underskottet gånger bolagsskatten, om det sannolikt utnyttjas."
+  - "Med aktiveringsmodellen aktiveras utgifter i utvecklingsfasen, inte i forskningsfasen."
+  - "Ett aktiebolag för motsvarande belopp till fonden för utvecklingsutgifter, som är bundet eget kapital."
+exempel:
+  text: >-
+    Företaget har aktiverat lönerna för ett utvecklingsprojekt och för samma belopp till
+    fonden för utvecklingsutgifter.
+  recept: aktivering_utvecklingsutgifter
+  datum: 2026-12-31
+  parametrar: {utgifter_ore: 30000000}
+  motivering:
+    1010: "Utvecklingsutgifterna blir en immateriell tillgång. En tillgång ökar i debet."
+    3870: "Lönerna är redan kostnadsförda. Aktiverat arbete är en intäkt som tar ut kostnaden, och den ökar i kredit."
+    2091: "Beloppet förs från det fria egna kapitalet. Eget kapital minskar i debet."
+    2089: "Fonden för utvecklingsutgifter är bundet eget kapital och ökar i kredit."
+ovningar:
+  - id: m14.l3.e1
+    typ: berakning
+    kompetens: K1
+    niva: grund
+    uppgift: "Beräkna den uppskjutna skattefordran på underskottet."
+    recept: uppskjuten_skattefordran
+    svar: skattefordran
+    regel: k3.29
+    tips: "Underskottet gånger bolagsskatten."
+  - id: m14.l3.e2
+    typ: kontering
+    kompetens: K1
+    niva: medel
+    uppgift: "Bokför den uppskjutna skattefordran."
+    recept: uppskjuten_skattefordran
+    regel: k3.29
+    tips: "Fordran är en tillgång. Motkontot är uppskjuten skatt i resultaträkningen."
+  - id: m14.l3.e3
+    typ: kontering
+    kompetens: K1
+    niva: avancerad
+    uppgift: "Bokför aktiveringen av utvecklingsutgifterna med överföringen till fonden."
+    recept: aktivering_utvecklingsutgifter
+    regel: k3.18
+    tips: "Fyra rader: tillgången, aktiverat arbete, och överföringen från fritt till bundet eget kapital."
+  - id: m14.l3.e4
+    typ: resonemang
+    kompetens: K1
+    niva: medel
+    fraga: "Ett företag som tillämpar aktiveringsmodellen har utgifter för forskning om nya material. Hur redovisas de?"
+    alternativ:
+      - "Som kostnad, eftersom utgifter i forskningsfasen alltid kostnadsförs"
+      - "Som tillgång, eftersom de kan ge intäkter i framtiden"
+      - "Som fond för utvecklingsutgifter"
+    ratt: 0
+    forklaringar:
+      1: "Bara utgifter i utvecklingsfasen får aktiveras, och bara när villkoren är uppfyllda."
+      2: "Fonden är eget kapital, inte ett sätt att redovisa utgifter."
+    regel: k3.18
+    tips: "Skilj på forskningsfasen och utvecklingsfasen."
+  - id: m14.l3.e5
+    typ: resonemang
+    kompetens: K1
+    niva: medel
+    fraga: "Varför ska ett aktiebolag föra aktiverade utvecklingsutgifter till en fond?"
+    alternativ:
+      - "Fonden är bundet eget kapital, så beloppet kan inte delas ut till ägarna"
+      - "Fonden ger ett avdrag i deklarationen"
+      - "Fonden ersätter avskrivningen av tillgången"
+    ratt: 0
+    forklaringar:
+      1: "Fonden påverkar inte skatten. Den skyddar det bundna egna kapitalet."
+      2: "Tillgången skrivs av som vanligt, och fonden minskas i samma takt."
+    regel: k3.18
+    tips: "Tänk på skillnaden mellan bundet och fritt eget kapital."
+kontroll:
+  - id: m14.l3.k1
+    typ: kontering
+    kompetens: K1
+    niva: avancerad
+    uppgift: "Bokför aktiveringen av utvecklingsutgifterna med överföringen till fonden."
+    recept: aktivering_utvecklingsutgifter
+    regel: k3.18
+    tips: "Fyra rader."
+  - id: m14.l3.k2
+    typ: berakning
+    kompetens: K1
+    niva: grund
+    uppgift: "Beräkna den uppskjutna skattefordran på underskottet."
+    recept: uppskjuten_skattefordran
+    svar: skattefordran
+    regel: k3.29
+    tips: "Underskottet gånger bolagsskatten."

@@ -47,6 +47,11 @@ def count_learners(session: Session) -> int:
     return session.scalar(select(func.count()).select_from(Learner)) or 0
 
 
+def inactive_learners(session: Session, seen_before: datetime) -> list[uuid.UUID]:
+    """Learners not seen since ``seen_before``."""
+    return list(session.scalars(select(Learner.id).where(Learner.last_seen_at < seen_before)))
+
+
 def delete_sim_vouchers(session: Session, learner_id: uuid.UUID) -> None:
     """Remove every simulator verifikation and its lines for one learner."""
     voucher_ids = select(SimVoucher.id).where(SimVoucher.learner_id == learner_id)

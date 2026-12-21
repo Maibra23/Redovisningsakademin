@@ -1,0 +1,120 @@
+id: m9.l2
+modul: m9
+titel: "Periodiseringsfond and corporate tax"
+status: utkast
+kompetenser: [H2]
+vad: >-
+  Corporate income tax (bolagsskatt) is 20,6 percent of the taxable income. Before the tax
+  is calculated the company may set aside at most 25 percent of the surplus to a
+  periodiseringsfond (tax allocation reserve), an untaxed reserve that defers part of the
+  tax for at most six years.
+varfor: >-
+  The tax is a cost for the year and must be in the year-end closing, even though the
+  final tax is set only after the tax return. The periodiseringsfond lets the company even
+  out the tax between good and bad years.
+hur: >-
+  Work out the surplus before the allocation: the result before year-end appropriations
+  and tax plus non-deductible costs minus tax-exempt income. Set aside at most 25 percent,
+  in whole kronor, in debet on 8811 and in kredit on 2126. Then work out the surplus again,
+  round down to whole tens of kronor and calculate the tax at 20,6 percent. Book the tax in
+  debet on 8910 and in kredit on 2512. If the company holds periodiseringsfonder at the
+  start of the year, a standard income is added in the tax return.
+nar: >-
+  The allocation and the tax are the last year-end entries before the year's result. An
+  allocation made for 2026 must be reversed by 2032 at the latest. For tax years ending in
+  2026 the government borrowing rate for the standard income is 2,55 percent.
+regler: [il.30, il.65.10, il.1.7, skv.preliminarskatt]
+forenkling: >-
+  The company has no losses from earlier years and no adjustments other than those on the
+  document. Reversing funds is not part of the exercises.
+sammanfattning:
+  - "The allocation to a periodiseringsfond is at most 25 percent of the surplus before the deduction and is booked on 8811 and 2126."
+  - "The surplus is rounded down to whole tens of kronor, and corporate tax is 20,6 percent of the taxable income."
+  - "The tax is booked in debet on 8910 and in kredit on 2512, and the funds give a standard income the year after."
+exempel:
+  text: >-
+    All year-end entries except the tax are booked. The tax is worked out on the result
+    before tax with the tax adjustments, and the estimated tax is booked as a liability.
+  recept: beraknad_skatt
+  datum: 2026-12-31
+  parametrar: {resultat_ore: 30000000, ej_avdragsgilla_ore: 796000, skattefria_ore: 18600}
+  motivering:
+    8910: "The tax on the year's result is a cost for the year. Costs increase in debet."
+    2512: "The tax is not yet finally set and paid. The estimated tax is a liability, and liabilities increase in kredit."
+ovningar:
+  - id: m9.l2.e1
+    typ: berakning
+    kompetens: H2
+    niva: medel
+    uppgift: "Calculate the tax on the year's result."
+    recept: beraknad_skatt
+    svar: skatt
+    regel: il.65.10
+    tips: "Add the non-deductible costs, subtract the tax-exempt income, round down to whole tens of kronor and take 20,6 percent."
+  - id: m9.l2.e2
+    typ: kontering
+    kompetens: H2
+    niva: grund
+    uppgift: "Book the estimated tax."
+    recept: beraknad_skatt
+    regel: il.65.10
+    tips: "The tax is a cost in account class 8 and a liability in account group 25."
+  - id: m9.l2.e3
+    typ: berakning
+    kompetens: H2
+    niva: avancerad
+    uppgift: "Calculate the largest allocation to a periodiseringsfond, in whole kronor."
+    recept: avsattning_periodiseringsfond
+    svar: max_avsattning
+    regel: il.30
+    tips: "First work out the surplus before the allocation. The allocation is at most 25 percent of it, rounded down to whole kronor."
+  - id: m9.l2.e4
+    typ: kontering
+    kompetens: H2
+    niva: medel
+    uppgift: "Book the allocation to a periodiseringsfond."
+    recept: avsattning_periodiseringsfond
+    regel: il.30
+    tips: "The allocation is a year-end appropriation in account class 8, and the fund is an untaxed reserve in account group 21."
+  - id: m9.l2.e5
+    typ: berakning
+    kompetens: H2
+    niva: medel
+    uppgift: "Calculate the standard income on the periodiseringsfonder."
+    recept: skatt_med_schablonintakt
+    svar: schablonintakt
+    regel: il.30
+    tips: "The funds at the start of the year times the government borrowing rate on the document."
+  - id: m9.l2.e6
+    typ: resonemang
+    kompetens: H2
+    niva: grund
+    fraga: "An aktiebolag makes an allocation to a periodiseringsfond at the year-end closing for 2026. By when must it be reversed?"
+    alternativ:
+      - "By 2032, the sixth year after the year of the allocation"
+      - "By 2027, the year after"
+      - "It never has to be reversed"
+    ratt: 0
+    forklaringar:
+      1: "The fund may remain longer than one year. It must be reversed no later than the sixth tax year after the allocation."
+      2: "A periodiseringsfond only defers the tax. It must be reversed no later than the sixth year after the year of the allocation."
+    regel: il.30
+    tips: "Count six years after the year of the allocation."
+kontroll:
+  - id: m9.l2.k1
+    typ: berakning
+    kompetens: H2
+    niva: medel
+    uppgift: "Calculate the tax on the year's result."
+    recept: beraknad_skatt
+    svar: skatt
+    regel: il.65.10
+    tips: "Surplus, rounding to tens of kronor, then 20,6 percent."
+  - id: m9.l2.k2
+    typ: kontering
+    kompetens: H2
+    niva: medel
+    uppgift: "Book the allocation to a periodiseringsfond."
+    recept: avsattning_periodiseringsfond
+    regel: il.30
+    tips: "8811 in debet and 2126 in kredit, with at most 25 percent of the surplus before the allocation."

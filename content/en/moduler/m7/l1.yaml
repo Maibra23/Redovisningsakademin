@@ -1,0 +1,127 @@
+id: m7.l1
+modul: m7
+titel: "Reconciliations and the stock count"
+status: utkast
+kompetenser: [F1]
+vad: >-
+  The year-end closing (bokslut) ends the financial year. Before the year-end entries are
+  booked, you reconcile the accounts against documents from outside the books: the
+  business account against the bank statement, the tax account against Skatteverket's
+  statement, customer receivables and supplier payables against the sales and purchase
+  ledgers (reskontror), and the stock against a stock count (inventering).
+varfor: >-
+  The balance sheet must show what actually exists on the balance sheet date. A
+  difference between the account and the document is a sign that something is missing or
+  wrong in the books, and it must be corrected before the annual report is prepared.
+hur: >-
+  Compare the balance of each balance sheet account with its document and find every
+  difference. The stock is counted on the balance sheet date and valued at the lower of
+  acquisition cost and net realisable value. Book the difference against the stock
+  account as a change in stock (lagerförändring): a larger stock in debet on 1460 and in
+  kredit on 4960, a smaller stock the other way round. Interest on the tax account that
+  is not booked goes on 8423 or 8314 against 1630.
+nar: >-
+  The reconciliations are done after December is booked and before the year-end entries.
+  A company that buys goods and books the purchases as a cost straight away changes the
+  value of its stock only at the stock count.
+regler: [arl.4.9, bfl.5.1, skv.skattekonto, il.skattekonto]
+forenkling: >-
+  The stock consists of goods for resale valued at acquisition cost, and no goods are
+  obsolete. The K2 rule of thumb of 97 percent of acquisition cost is not included.
+sammanfattning:
+  - "Before the year-end entries every balance sheet account is reconciled against a document from outside the books."
+  - "The stock is valued at the lower of acquisition cost and net realisable value on the balance sheet date."
+  - "A larger stock at the count is booked in debet on 1460 and in kredit on 4960 and reduces the cost of goods for resale."
+exempel:
+  text: >-
+    The stock in the books is the amount there was at the end of last year. The count on
+    31 December shows a larger stock, so the difference is booked as a change in stock.
+  recept: lagerforandring
+  datum: 2026-12-31
+  parametrar: {bokfort_ore: 8500000, skillnad_ore: 740000, riktning: okning}
+  motivering:
+    1460: "The stock is an asset and must show the counted value. Assets increase in debet."
+    4960: "A larger stock means that part of the year's purchases is still there. The cost of goods for resale falls, and a cost decreases in kredit."
+ovningar:
+  - id: m7.l1.e1
+    typ: kontering
+    kompetens: F1
+    niva: grund
+    uppgift: "Book the change in stock after the count."
+    recept: lagerforandring
+    regel: arl.4.9
+    tips: "Compare the stock according to the count with the stock in the books. If the stock is larger, 1460 must increase."
+  - id: m7.l1.e2
+    typ: berakning
+    kompetens: F1
+    niva: medel
+    uppgift: "Calculate the change in stock."
+    recept: lagerforandring
+    svar: lagerforandring
+    regel: arl.4.9
+    tips: "The change in stock is the difference between the counted stock and the stock in the books."
+  - id: m7.l1.e3
+    typ: klassificering
+    kompetens: F1
+    niva: grund
+    uppgift: "State which document the account is reconciled against at the year-end closing."
+    kategorier: ["The bank statement", "The tax account statement", "The sales ledger", "The purchase ledger", "The stock count list"]
+    poster:
+      - {text: "1930 Företagskonto", kategori: "The bank statement", konto: 1930}
+      - {text: "1630 Avräkning för skatter och avgifter (skattekonto)", kategori: "The tax account statement", konto: 1630}
+      - {text: "1510 Kundfordringar", kategori: "The sales ledger", konto: 1510}
+      - {text: "2440 Leverantörsskulder", kategori: "The purchase ledger", konto: 2440}
+      - {text: "1460 Lager av handelsvaror", kategori: "The stock count list", konto: 1460}
+    regel: bfl.5.1
+    tips: "Ask yourself who outside the company, or which list, shows the same amount as the account."
+  - id: m7.l1.e4
+    typ: kontering
+    kompetens: F1
+    niva: medel
+    uppgift: "The tax account statement shows interest that is not booked. Book the interest."
+    recept: ranta_skattekonto
+    parametrar:
+      typ: [kostnadsranta]
+    regel: il.skattekonto
+    tips: "The interest charge reduces the tax account. It is a financial cost that may not be deducted, and it has its own account in account group 84."
+  - id: m7.l1.e5
+    typ: resonemang
+    kompetens: F1
+    niva: medel
+    fraga: "The goods in stock cost 50 000 kronor. After a fall in market prices they can only be sold for 40 000 kronor. At what value is the stock taken up at the year-end closing?"
+    alternativ:
+      - "40 000 kronor, because it is lower than the acquisition cost"
+      - "50 000 kronor, the acquisition cost"
+      - "45 000 kronor, an average of the two"
+    ratt: 0
+    forklaringar:
+      1: "The acquisition cost applies only if the goods can be sold for at least as much. Here the net realisable value is lower, and then that value applies."
+      2: "There is no average in the rules. The stock is taken up at the lower of acquisition cost and net realisable value."
+    regel: arl.4.9
+    tips: "Think of the lower of cost or market principle."
+kontroll:
+  - id: m7.l1.k1
+    typ: kontering
+    kompetens: F1
+    niva: medel
+    uppgift: "The count shows a smaller stock than the books. Book the change in stock."
+    recept: lagerforandring
+    parametrar:
+      riktning: [minskning]
+    regel: arl.4.9
+    tips: "A smaller stock means that more of the year's purchases has been used up. The cost increases."
+  - id: m7.l1.k2
+    typ: resonemang
+    kompetens: F1
+    niva: grund
+    fraga: "Account 1930 and the bank statement differ by 55 kronor on the balance sheet date. What do you do first?"
+    alternativ:
+      - "Find out what the difference consists of, for example a bank fee missing from the books"
+      - "Change the balance on 1930 so that it agrees with the bank statement"
+      - "Nothing, such a small difference does not matter"
+    ratt: 0
+    forklaringar:
+      1: "A balance is never changed directly. The difference must be explained and corrected with a verifikation for what is missing or wrong."
+      2: "Small differences must be explained too. They can hide an error that cancels out another one."
+    regel: bfl.5.1
+    tips: "A reconciliation is complete only when every difference is explained."

@@ -214,11 +214,16 @@ def _index(items: tuple[Any, ...], key: Callable[[Any], str], kind: str,
 def _check_lesson(lesson: Lesson, skills: Mapping[str, Skill], rules: Mapping[str, Rule],
                   modules: Mapping[str, Module], errors: list[str]) -> None:
     where = f"lesson {lesson.id}"
+    published = lesson.status != DRAFT
     if modules and lesson.modul not in modules:
         errors.append(f"{where}: unknown module {lesson.modul}")
+    elif published and modules and modules[lesson.modul].status == DRAFT:
+        errors.append(f"{where}: published lesson in module {lesson.modul} with status utkast")
     for skill in lesson.kompetenser:
         if skill not in skills:
             errors.append(f"{where}: unknown skill {skill}")
+        elif published and skills[skill].status == DRAFT:
+            errors.append(f"{where}: published lesson trains skill {skill} with status utkast")
     cited = set(lesson.regler) | {e.regel for e in lesson.ovningar + lesson.kontroll}
     for rule_id in sorted(cited):
         rule = rules.get(rule_id)
@@ -282,6 +287,9 @@ def resolve(raw: RawContent, include_drafts: bool = False) -> tuple[ContentLibra
         for skill in role.kompetenser:
             if skill not in skills:
                 errors.append(f"role {role.id}: unknown skill {skill}")
+            elif role.status != DRAFT and skills[skill].status == DRAFT:
+                errors.append(f"role {role.id}: published role needs skill {skill} "
+                              "with status utkast")
     for lesson in raw.lessons:
         _check_lesson(lesson, skills, all_rules, modules, errors)
     _index(raw.badges, lambda b: b.id, "badge", errors)
@@ -307,8 +315,8 @@ def resolve(raw: RawContent, include_drafts: bool = False) -> tuple[ContentLibra
 
     lessons = {k: v for k, v in all_lessons.items() if visible(v)}
     library = ContentLibrary(
-        skills=MappingProxyType(skills),
-        roles=raw.roles,
+        skills=MappingProxyType({k: v for k, v in skills.items() if visible(v)}),
+        roles=tuple(r for r in raw.roles if visible(r)),
         lessons=MappingProxyType(lessons),
         rules=MappingProxyType({k: v for k, v in all_rules.items() if visible(v)}),
         templates=MappingProxyType(templates),
@@ -318,7 +326,7 @@ def resolve(raw: RawContent, include_drafts: bool = False) -> tuple[ContentLibra
         exercises=MappingProxyType({
             e.id: e for lesson in lessons.values() for e in lesson.ovningar + lesson.kontroll
         }),
-        modules=MappingProxyType(modules),
+        modules=MappingProxyType({k: v for k, v in modules.items() if visible(v)}),
         badges=raw.badges,
         guide=raw.guide,
         placement=raw.placement,

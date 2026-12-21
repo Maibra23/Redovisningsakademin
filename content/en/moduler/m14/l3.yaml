@@ -1,0 +1,118 @@
+id: m14.l3
+modul: m14
+titel: "K3: deferred tax and development expenditure"
+status: utkast
+kompetenser: [K1]
+vad: >-
+  Under K3 a company can recognise deferred tax (uppskjuten skatt), for example a deferred
+  tax asset on a tax loss that can be deducted against future profits. K3 also allows the
+  company's own development expenditure (utvecklingsutgifter) to be capitalised under the
+  capitalisation model, which K2 does not.
+varfor: >-
+  A loss that lowers future tax has a value. Expenditure on creating something that brings
+  income for several years belongs to those years. The fund for development expenditure
+  keeps the capitalised amount from being paid out, because it is restricted equity.
+hur: >-
+  A deferred tax asset is the loss times the corporate tax rate: debet 1370, kredit 8940.
+  Capitalised development expenditure is booked in debet on 1010 and in kredit on 3870
+  Aktiverat arbete, and the same amount is moved from 2091 Balanserad vinst to 2089 Fond för
+  utvecklingsutgifter.
+nar: >-
+  A deferred tax asset is recognised only up to the amount that will probably be used.
+  Development expenditure is capitalised only in the development phase when the conditions
+  are met; in the research phase it is expensed.
+regler: [k3.29, k3.18, k3.1.3]
+forenkling: >-
+  The loss will certainly be used according to the budget, and the development expenditure
+  is salaries already booked as a cost. Depreciation of the development expenditure is not
+  included.
+sammanfattning:
+  - "A deferred tax asset on a loss is the loss times the corporate tax rate, if it will probably be used."
+  - "Under the capitalisation model development-phase expenditure is capitalised, research-phase expenditure is not."
+  - "A limited company moves the same amount to the fund for development expenditure, which is restricted equity."
+exempel:
+  text: >-
+    The company has capitalised the salaries for a development project and moves the same
+    amount to the fund for development expenditure.
+  recept: aktivering_utvecklingsutgifter
+  datum: 2026-12-31
+  parametrar: {utgifter_ore: 30000000}
+  motivering:
+    1010: "The development expenditure becomes an intangible asset. An asset increases in debet."
+    3870: "The salaries are already expensed. Capitalised work is income that offsets the cost, and it increases in kredit."
+    2091: "The amount is moved from free equity. Equity decreases in debet."
+    2089: "The fund for development expenditure is restricted equity and increases in kredit."
+ovningar:
+  - id: m14.l3.e1
+    typ: berakning
+    kompetens: K1
+    niva: grund
+    uppgift: "Calculate the deferred tax asset on the tax loss."
+    recept: uppskjuten_skattefordran
+    svar: skattefordran
+    regel: k3.29
+    tips: "The loss times the corporate tax rate."
+  - id: m14.l3.e2
+    typ: kontering
+    kompetens: K1
+    niva: medel
+    uppgift: "Book the deferred tax asset."
+    recept: uppskjuten_skattefordran
+    regel: k3.29
+    tips: "The asset is a receivable. The other side is deferred tax in the income statement."
+  - id: m14.l3.e3
+    typ: kontering
+    kompetens: K1
+    niva: avancerad
+    uppgift: "Book the capitalisation of the development expenditure with the transfer to the fund."
+    recept: aktivering_utvecklingsutgifter
+    regel: k3.18
+    tips: "Four rows: the asset, capitalised work, and the transfer from free to restricted equity."
+  - id: m14.l3.e4
+    typ: resonemang
+    kompetens: K1
+    niva: medel
+    fraga: "A company using the capitalisation model has expenditure on research into new materials. How is it recognised?"
+    alternativ:
+      - "As a cost, because research-phase expenditure is always expensed"
+      - "As an asset, because it may bring income in the future"
+      - "As a fund for development expenditure"
+    ratt: 0
+    forklaringar:
+      1: "Only development-phase expenditure may be capitalised, and only when the conditions are met."
+      2: "The fund is equity, not a way of recognising expenditure."
+    regel: k3.18
+    tips: "Distinguish the research phase from the development phase."
+  - id: m14.l3.e5
+    typ: resonemang
+    kompetens: K1
+    niva: medel
+    fraga: "Why must a limited company move capitalised development expenditure to a fund?"
+    alternativ:
+      - "The fund is restricted equity, so the amount cannot be paid out to the owners"
+      - "The fund gives a deduction in the tax return"
+      - "The fund replaces the depreciation of the asset"
+    ratt: 0
+    forklaringar:
+      1: "The fund does not affect tax. It protects restricted equity."
+      2: "The asset is depreciated as usual, and the fund is reduced at the same pace."
+    regel: k3.18
+    tips: "Think of the difference between restricted and free equity."
+kontroll:
+  - id: m14.l3.k1
+    typ: kontering
+    kompetens: K1
+    niva: avancerad
+    uppgift: "Book the capitalisation of the development expenditure with the transfer to the fund."
+    recept: aktivering_utvecklingsutgifter
+    regel: k3.18
+    tips: "Four rows."
+  - id: m14.l3.k2
+    typ: berakning
+    kompetens: K1
+    niva: grund
+    uppgift: "Calculate the deferred tax asset on the tax loss."
+    recept: uppskjuten_skattefordran
+    svar: skattefordran
+    regel: k3.29
+    tips: "The loss times the corporate tax rate."

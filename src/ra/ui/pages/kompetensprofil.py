@@ -44,6 +44,8 @@ def _roles(view: ProfileView) -> None:
         cells.append(f'<div class="ra-role"><h3>{escape(role.name)}</h3>{bar}'
                      f'<p class="ra-muted">{note}</p></div>')
     st.html(f'<div class="ra-roles">{"".join(cells)}</div>')
+    st.caption(t("Nivåer, rollmål och Kompetent är appens egen bedömning av vad du har övat. "
+                 "De är ingen examen, certifiering eller behörighet."))
 
 
 def _accuracy(skill: ProfileSkillView) -> str:

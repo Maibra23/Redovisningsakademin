@@ -1,0 +1,126 @@
+id: m9.l1
+modul: m9
+titel: "From booked result to taxable result"
+status: utkast
+kompetenser: [H1]
+vad: >-
+  An aktiebolag is not taxed directly on the booked result. Some booked costs may not be
+  deducted, and some booked income is not taxed. The differences are handled with tax
+  adjustments (skattemässiga justeringar) in the income tax return, and the outcome is
+  the surplus of the business (överskott).
+varfor: >-
+  The books must show what has happened, including costs the tax law does not accept.
+  The tax is then worked out on a result where those costs have been added back and the
+  tax-exempt income has been taken off.
+hur: >-
+  Book costs that may not be deducted on their own accounts, for example meals at
+  entertainment on 6072 and interest charged on the tax account on 8423, and tax-exempt
+  interest income on the tax account on 8314. In the tax return the non-deductible costs
+  are added and the tax-exempt income is subtracted. For a meal with customers the moms
+  may be deducted on at most 300 kronor excluding moms per person, and the rest of the
+  moms becomes part of the cost.
+nar: >-
+  The adjustments are made at the year-end closing, when the tax is calculated, and in the
+  income tax return. Costs for light refreshments at entertainment, at most 60 kronor per
+  person, may be deducted and need no adjustment when booked on 6071.
+regler: [il.1.7, il.16.2, skv.representation, il.skattekonto]
+forenkling: >-
+  The meals are food and non-alcoholic drinks only, at 12 percent moms, and the cost per
+  person is more than 300 kronor. The rule of thumb for moms when alcohol is served is not
+  included.
+sammanfattning:
+  - "The taxable result is the booked result plus non-deductible costs and minus tax-exempt income."
+  - "Meals at entertainment may not be deducted for tax and are booked on 6072."
+  - "Interest income on the tax account is tax-exempt, and interest charged on the tax account may not be deducted."
+exempel:
+  text: >-
+    The company treats customers and staff to lunch at a business meeting. The meal may not
+    be deducted for tax, and the moms may only be deducted on 300 kronor per person.
+  recept: representation_maltid
+  datum: 2026-10-14
+  parametrar: {personer: 4, pris_per_person_ore: 45000}
+  motivering:
+    6072: "The meal is entertainment that may not be deducted. The cost, with the moms that may not be deducted, increases in debet."
+    2641: "Moms may only be deducted up to a cap per person. The deductible part reduces the moms liability and is booked in debet."
+    1930: "The lunch was paid with the card on the business account. The asset decreases in kredit."
+ovningar:
+  - id: m9.l1.e1
+    typ: kontering
+    kompetens: H1
+    niva: medel
+    uppgift: "Book the receipt from the lunch with the customers."
+    recept: representation_maltid
+    regel: skv.representation
+    tips: "Work out the moms that may be deducted on 300 kronor per person. The rest of the moms belongs to the cost on 6072."
+  - id: m9.l1.e2
+    typ: berakning
+    kompetens: H1
+    niva: medel
+    uppgift: "Calculate how much moms may be deducted."
+    recept: representation_maltid
+    svar: avdragsgill_moms
+    regel: skv.representation
+    tips: "The basis is at most 300 kronor per person. The moms on the food is 12 percent."
+  - id: m9.l1.e3
+    typ: klassificering
+    kompetens: H1
+    niva: medel
+    uppgift: "State how the item is treated in the income tax return."
+    kategorier: ["Added back as a non-deductible cost", "Subtracted as tax-exempt income", "No adjustment"]
+    poster:
+      - {text: "Lunch with customers", kategori: "Added back as a non-deductible cost", konto: 6072}
+      - {text: "Interest charged on the tax account", kategori: "Added back as a non-deductible cost", konto: 8423}
+      - {text: "Late filing fee from Skatteverket", kategori: "Added back as a non-deductible cost"}
+      - {text: "Interest income on the tax account", kategori: "Subtracted as tax-exempt income", konto: 8314}
+      - {text: "Office supplies", kategori: "No adjustment", konto: 6110}
+      - {text: "Bank fees", kategori: "No adjustment", konto: 6570}
+    regel: il.1.7
+    tips: "Most costs of the business may be deducted. Look for entertainment, charges from Skatteverket and interest on the tax account."
+  - id: m9.l1.e4
+    typ: kontering
+    kompetens: H1
+    niva: grund
+    uppgift: "The tax account statement shows interest income. Book the interest."
+    recept: ranta_skattekonto
+    parametrar:
+      typ: [intaktsranta]
+    regel: il.skattekonto
+    tips: "The interest income increases the tax account and has its own account for tax-exempt interest income."
+  - id: m9.l1.e5
+    typ: resonemang
+    kompetens: H1
+    niva: medel
+    fraga: "Why is the company's own tax on the year's result added back in the income tax return?"
+    alternativ:
+      - "Swedish general taxes may not be deducted, so the tax may not reduce the surplus"
+      - "The tax is income for the company"
+      - "The tax has already been paid through the preliminary tax"
+    ratt: 0
+    forklaringar:
+      1: "The tax is a cost in the income statement, not income. It is added back because it may not be deducted."
+      2: "How much has been paid in advance makes no difference to the surplus. The tax is added back because taxes may not be deducted."
+    regel: il.1.7
+    tips: "The tax is calculated on the surplus. Can it then reduce the surplus?"
+kontroll:
+  - id: m9.l1.k1
+    typ: berakning
+    kompetens: H1
+    niva: medel
+    uppgift: "Calculate how much moms may be deducted."
+    recept: representation_maltid
+    svar: avdragsgill_moms
+    regel: skv.representation
+    tips: "The number of people times 300 kronor, times the moms rate."
+  - id: m9.l1.k2
+    typ: klassificering
+    kompetens: H1
+    niva: medel
+    uppgift: "State how the item is treated in the income tax return."
+    kategorier: ["Added back as a non-deductible cost", "Subtracted as tax-exempt income", "No adjustment"]
+    poster:
+      - {text: "Coffee and a bun for 40 kronor per person at a customer meeting, booked on 6071", kategori: "No adjustment", konto: 6071}
+      - {text: "Dinner with customers", kategori: "Added back as a non-deductible cost", konto: 6072}
+      - {text: "Tax surcharge (skattetillägg)", kategori: "Added back as a non-deductible cost"}
+      - {text: "Interest income on the tax account", kategori: "Subtracted as tax-exempt income", konto: 8314}
+    regel: il.1.7
+    tips: "Light refreshments under 60 kronor per person may be deducted. A meal may not."

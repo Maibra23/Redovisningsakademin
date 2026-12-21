@@ -1,0 +1,110 @@
+# Regler för kund- och leverantörsreskontra och kundförluster. Checked on 2026-12-19
+# against mervärdesskattelag (2023:200, ändrad t.o.m. SFS 2026:1918), räntelag (1975:635,
+# ändrad t.o.m. SFS 2013:55) and lag (1981:739) om ersättning för inkassokostnader m.m.
+# (ändrad t.o.m. SFS 2013:56) in riksdagen.se open data, Bokföringsnämndens vägledning
+# BFNAR 2016:10 (uppdaterad 2026-10-29) and Riksbanken's page on the referensränta; see
+# docs/METHODOLOGY.md section 5. Status utkast until a qualified reviewer has read them.
+regler:
+  - id: ml.kundforlust
+    namn: "Mervärdesskattelag (2023:200)"
+    lagrum: "7 kap. 43 och 44 §§ och 8 kap. 16 §"
+    normtyp: lag
+    titel: "Moms på en kundförlust"
+    forklaring: >-
+      Om säljaren förlorar en fordran på betalning för en vara eller tjänst
+      (kundförlust) får säljaren minska beskattningsunderlaget med förlusten. Den utgående
+      moms som redan har redovisats får då minskas med den del som hör till förlusten,
+      för den period då kundförlusten enligt god redovisningssed bokförs. Betalar kunden
+      senare ska momsen redovisas igen.
+    exempel: >-
+      En faktura på 10 000 kronor, varav 2 000 kronor moms, blir en konstaterad
+      kundförlust. Företaget minskar den utgående momsen med 2 000 kronor, och förlusten
+      i resultaträkningen blir 8 000 kronor.
+    i_praktiken: >-
+      Momsen minskas först när förlusten är konstaterad, till exempel efter ett besked
+      från konkursförvaltaren. En befarad förlust ändrar inte momsen.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: k2.13.4
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2016:10) om årsredovisning i mindre företag"
+    lagrum: "Punkt 13.4 och årsredovisningslagen 4 kap. 9 §"
+    normtyp: allmänt råd
+    titel: "Värdering av kundfordringar"
+    forklaring: >-
+      En kortfristig fordran får inte tas upp till ett högre belopp än vad som beräknas
+      komma in. Kundfordringar värderas till det lägsta av beloppet på fakturan och det
+      som beräknas betalas. En kundfordran som troligen inte blir betald skrivs därför ned
+      vid bokslutet.
+    exempel: >-
+      En kund har ansökt om rekonstruktion och betalar inte en faktura på 10 000 kronor,
+      varav 2 000 kronor moms. Vid bokslutet skrivs fordran ned med 8 000 kronor, eftersom
+      momsen kommer tillbaka från Skatteverket om förlusten konstateras.
+    i_praktiken: >-
+      Gå igenom kundreskontran vid bokslutet och leta efter fakturor som är långt
+      förfallna eller där kunden har problem att betala.
+    kalla: "https://www.bfn.se/wp-content/uploads/vl16-10-k2-kons-2026.pdf"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: rantelag.6
+    namn: "Räntelag (1975:635)"
+    lagrum: "1, 3, 6 och 9 §§"
+    normtyp: lag
+    titel: "Dröjsmålsränta"
+    forklaring: >-
+      Betalar en kund för sent och inget annat har avtalats, beräknas dröjsmålsräntan för
+      år efter en räntefot som är referensräntan med ett tillägg av åtta procentenheter.
+      Riksbanken fastställer referensräntan för varje kalenderhalvår. För båda halvåren
+      2026 är referensräntan 2,00 procent, så dröjsmålsräntan är 10 procent per år.
+    exempel: >-
+      En faktura betalas för sent under 2026. Om inget annat har avtalats är räntan 10
+      procent per år räknat på det obetalda beloppet för den tid betalningen är försenad.
+    i_praktiken: >-
+      Lagen gäller om inget annat har avtalats, så kontrollera avtalet och fakturan. Är
+      förfallodagen bestämd i förväg löper räntan från förfallodagen.
+    kalla: "https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: inkasso.4
+    namn: "Lag (1981:739) om ersättning för inkassokostnader m.m."
+    lagrum: "2, 4, 4 a och 5 §§"
+    normtyp: lag
+    titel: "Påminnelseavgift och förseningsersättning"
+    forklaring: >-
+      En gäldenär ska ersätta en skriftlig betalningspåminnelse bara om det har avtalats
+      senast när skulden uppkom, och med högst 60 kronor. Mellan näringsidkare har
+      borgenären, när den har rätt till dröjsmålsränta för en vara eller tjänst, också
+      rätt till en förseningsersättning på 450 kronor. Har borgenären rätt till
+      förseningsersättning ska gäldenären betala för påminnelser och krav bara till den del
+      de tillsammans överstiger förseningsersättningen.
+    exempel: >-
+      En företagskund betalar för sent. Nordvik har rätt till dröjsmålsränta och 450 kronor
+      i förseningsersättning, men kan inte också ta 60 kronor för en påminnelse, eftersom
+      avgiften ryms i förseningsersättningen. En privatkund betalar bara en avtalad
+      påminnelseavgift på högst 60 kronor.
+    i_praktiken: >-
+      Skicka en påminnelse när en faktura har förfallit och för in den i kundreskontran,
+      så att du ser vilka kunder som har fått påminnelse.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1981739-om-ersattning-for-inkassokostnader_sfs-1981-739/"
+    kontrollerad: 2026-12-20
+    status: utkast
+  - id: skv.moms.drojsmalsranta
+    namn: "Skatteverket, Rättslig vägledning"
+    lagrum: "Vad ska ingå i beskattningsunderlaget? (edition 2026.14)"
+    normtyp: myndighetsinformation
+    titel: "Ingen moms på dröjsmålsränta och påminnelseavgift"
+    forklaring: >-
+      Dröjsmålsränta ingår inte i beskattningsunderlaget för moms. Det gör inte heller
+      inkassoavgifter enligt lagen om ersättning för inkassokostnader, och det gäller hela
+      kedjan av kostnader från en betalningspåminnelse till rättegångskostnader. Sådana
+      betalningar är inte ersättning för en vara eller tjänst utan närmast av skadestånds-
+      eller sanktionskaraktär.
+    exempel: >-
+      Nordvik fakturerar en kund 60 kronor i påminnelseavgift och 410,96 kronor i
+      dröjsmålsränta. Ingen moms läggs på något av beloppen.
+    i_praktiken: >-
+      Ett högre pris om kunden betalar efter förfallodagen är något annat: en sådan
+      prishöjning ingår i beskattningsunderlaget.
+    kalla: "https://www4.skatteverket.se/rattsligvagledning/edition/2026.14/394224.html"
+    kontrollerad: 2026-12-20
+    status: utkast

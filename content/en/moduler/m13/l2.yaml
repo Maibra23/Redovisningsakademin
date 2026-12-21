@@ -1,0 +1,141 @@
+id: m13.l2
+modul: m13
+titel: "EC sales list, OSS, foreign currency and correction"
+status: utkast
+kompetenser: [M1]
+vad: >-
+  The EC sales list (periodisk sammanställning) shows sales without moms to businesses in
+  other EU countries per buyer's VAT number. OSS (One Stop Shop) is the way a Swedish
+  company can report moms on distance sales to private persons in other EU countries. An
+  invoice in foreign currency is converted to kronor, and an exchange difference arises
+  when payment comes in at another rate. A wrong VAT return is corrected.
+varfor: >-
+  Skatteverket compares the EC sales list with the buyer's figures in the other country.
+  Moms on distance sales belongs to the buyer's country, and an exchange difference is an
+  income or cost that must be booked for the receivable to become zero.
+hur: >-
+  Add up sales without moms to each VAT number and deduct credit notes. Book an OSS sale
+  with the receivable in debet, the sale on 3106 and the foreign moms on 2670 in kredit.
+  Book a payment in euro with the amount received on 1930, the whole receivable on 1510 and
+  the difference on 3960 as a gain or 7960 as a loss. Correct a VAT return for the period
+  where the error is.
+nar: >-
+  The EC sales list is filed by the 25th of the month after the period; goods every month,
+  services every quarter. OSS applies when distance sales exceed 10 000 euro a year, and
+  the OSS declaration is filed per quarter by the last day of the following month. A
+  receivable in foreign currency is valued at the balance sheet date's rate at year-end.
+regler: [skv.periodisk_sammanstallning, ml.22.oss, ml.7.21, skv.ratta_momsdeklaration]
+forenkling: >-
+  The OSS exercise concerns sales to Finland at Finland's general VAT rate. The rates are
+  given on the document. Correcting the VAT return is practised as reasoning.
+sammanfattning:
+  - "The EC sales list shows EU sales without moms per VAT number, goods every month and services every quarter."
+  - "With OSS the buyer country's moms on distance sales is reported in one declaration per quarter."
+  - "A payment in foreign currency at another rate gives an exchange gain on 3960 or loss on 7960."
+exempel:
+  text: >-
+    A customer in Finland pays an invoice in euro. The rate has changed since the invoice
+    day, so what comes into the account differs from the receivable.
+  recept: valutakursdifferens
+  datum: 2026-10-20
+  parametrar: {belopp_eur: 2000, kurs_faktura: "11.20", kurs_betalning: "11.35"}
+  motivering:
+    1930: "The amount received in kronor increases the business account. An asset increases in debet."
+    1510: "The whole receivable, booked at the invoice day's rate, is paid. The asset decreases in kredit."
+    3960: "The customer paid more in kronor than the receivable was booked at. The gain is income and increases in kredit."
+ovningar:
+  - id: m13.l2.e1
+    typ: berakning
+    kompetens: M1
+    niva: grund
+    uppgift: "Calculate the value for the customer's VAT number in the EC sales list."
+    recept: periodisk_sammanstallning
+    svar: ps_varde
+    regel: skv.periodisk_sammanstallning
+    tips: "Add the invoices and deduct the credit note."
+  - id: m13.l2.e2
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Book the OSS sale to the private customer in Finland."
+    recept: oss_forsaljning
+    regel: ml.22.oss
+    tips: "The Finnish moms is booked on its own account, because it is reported in OSS and not in the Swedish VAT return."
+  - id: m13.l2.e3
+    typ: berakning
+    kompetens: M1
+    niva: grund
+    uppgift: "Calculate the Finnish moms to report in OSS."
+    recept: oss_forsaljning
+    svar: moms
+    regel: ml.22.oss
+    tips: "Finland's VAT rate is on the invoice."
+  - id: m13.l2.e4
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Book the customer's payment in euro."
+    recept: valutakursdifferens
+    regel: ml.7.21
+    tips: "The whole receivable must leave 1510. The difference from the amount received is an exchange gain or loss."
+  - id: m13.l2.e5
+    typ: berakning
+    kompetens: M1
+    niva: medel
+    uppgift: "Calculate the exchange difference."
+    recept: valutakursdifferens
+    svar: kursdifferens
+    regel: ml.7.21
+    tips: "Compare the receivable in kronor with the amount received in kronor."
+  - id: m13.l2.e6
+    typ: resonemang
+    kompetens: M1
+    niva: medel
+    fraga: "In March Nordvik finds that a customer invoice from January is missing from January's VAT return. What is corrected?"
+    alternativ:
+      - "January's VAT return is corrected, and the invoice is booked with a new verifikation"
+      - "The invoice is included in March's VAT return and January is left as it is"
+      - "Nothing, because the return has already been filed"
+    ratt: 0
+    forklaringar:
+      1: "A VAT return is corrected for the period where the error is, not in a later period."
+      2: "A wrong return must be corrected. Skatteverket has an e-service for it."
+    regel: skv.ratta_momsdeklaration
+    tips: "Which period does the error concern?"
+  - id: m13.l2.e7
+    typ: klassificering
+    kompetens: M1
+    niva: medel
+    uppgift: "State where the sale is reported."
+    kategorier: ["Only in the VAT return", "In the VAT return and the EC sales list", "In the OSS declaration"]
+    poster:
+      - {text: "A sale with 25 percent moms to a Swedish customer", kategori: "Only in the VAT return"}
+      - {text: "A sale of goods without moms to a business in Germany", kategori: "In the VAT return and the EC sales list"}
+      - {text: "A sale of a service without moms to a business in Denmark under the main rule", kategori: "In the VAT return and the EC sales list"}
+      - {text: "A distance sale to a private person in Finland above the threshold", kategori: "In the OSS declaration"}
+    regel: skv.periodisk_sammanstallning
+    tips: "Sales without moms to EU businesses require an EC sales list. Foreign moms on distance sales goes in OSS."
+kontroll:
+  - id: m13.l2.k1
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Book the customer's payment in euro."
+    recept: valutakursdifferens
+    regel: ml.7.21
+    tips: "Three rows: the bank, the receivable and the exchange difference."
+  - id: m13.l2.k2
+    typ: resonemang
+    kompetens: M1
+    niva: grund
+    fraga: "When must the OSS declaration for the third quarter reach Skatteverket?"
+    alternativ:
+      - "By 31 October"
+      - "By 12 November"
+      - "By 25 October"
+    ratt: 0
+    forklaringar:
+      1: "The 12th of the second month applies to the ordinary quarterly VAT return, not OSS."
+      2: "The 25th applies to the EC sales list in the e-service."
+    regel: ml.22.oss
+    tips: "The last day of the month after the quarter."

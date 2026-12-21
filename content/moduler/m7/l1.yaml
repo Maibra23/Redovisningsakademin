@@ -1,0 +1,126 @@
+id: m7.l1
+modul: m7
+titel: "Avstämningar och lagerinventering"
+status: utkast
+kompetenser: [F1]
+vad: >-
+  Bokslutet (year-end closing) avslutar räkenskapsåret. Innan bokslutsposterna bokförs
+  stämmer du av kontona mot underlag utanför bokföringen: företagskontot mot
+  kontoutdraget, skattekontot mot Skatteverkets utdrag, kundfordringar och
+  leverantörsskulder mot reskontrorna och lagret mot en inventering (stock count).
+varfor: >-
+  Balansräkningen ska visa det som faktiskt finns på balansdagen. En skillnad mellan
+  kontot och underlaget är ett tecken på att något saknas eller är fel i bokföringen,
+  och den ska rättas innan årsredovisningen görs.
+hur: >-
+  Jämför saldot på varje balanskonto med sitt underlag och leta upp varje skillnad.
+  Lagret inventeras på balansdagen och värderas till det lägsta av anskaffningsvärdet och
+  nettoförsäljningsvärdet. Bokför skillnaden mot kontot för lagret som en
+  lagerförändring: ett större lager i debet på 1460 och i kredit på 4960, ett mindre
+  lager tvärtom. En ränta på skattekontot som inte är bokförd bokför du på 8423 eller
+  8314 mot 1630.
+nar: >-
+  Avstämningarna görs efter att december är bokförd och innan bokslutsposterna. Ett
+  företag som köper varor och bokför inköpen som kostnad direkt ändrar lagrets värde
+  först vid inventeringen.
+regler: [arl.4.9, bfl.5.1, skv.skattekonto, il.skattekonto]
+forenkling: >-
+  Lagret består av handelsvaror som värderas till anskaffningsvärde, och inga varor är
+  inkuransrisk. Schablonen på 97 procent av anskaffningsvärdet i K2 ingår inte.
+sammanfattning:
+  - "Före bokslutsposterna stäms varje balanskonto av mot ett underlag utanför bokföringen."
+  - "Lagret tas upp till det lägsta av anskaffningsvärdet och nettoförsäljningsvärdet på balansdagen."
+  - "Ett större lager vid inventeringen bokförs i debet på 1460 och i kredit på 4960 och minskar kostnaden för handelsvaror."
+exempel:
+  text: >-
+    Lagret enligt bokföringen är det belopp som fanns vid förra årets slut. Inventeringen
+    den 31 december visar ett större lager, så skillnaden bokförs som en lagerförändring.
+  recept: lagerforandring
+  datum: 2026-12-31
+  parametrar: {bokfort_ore: 8500000, skillnad_ore: 740000, riktning: okning}
+  motivering:
+    1460: "Lagret är en tillgång och ska visa det inventerade värdet. Tillgångar ökar i debet."
+    4960: "Ett större lager betyder att en del av årets inköp finns kvar. Kostnaden för handelsvaror minskar, och en kostnad minskar i kredit."
+ovningar:
+  - id: m7.l1.e1
+    typ: kontering
+    kompetens: F1
+    niva: grund
+    uppgift: "Bokför lagerförändringen efter inventeringen."
+    recept: lagerforandring
+    regel: arl.4.9
+    tips: "Jämför lagret enligt inventeringen med lagret enligt bokföringen. Är lagret större ska 1460 öka."
+  - id: m7.l1.e2
+    typ: berakning
+    kompetens: F1
+    niva: medel
+    uppgift: "Beräkna lagerförändringen."
+    recept: lagerforandring
+    svar: lagerforandring
+    regel: arl.4.9
+    tips: "Lagerförändringen är skillnaden mellan det inventerade lagret och lagret enligt bokföringen."
+  - id: m7.l1.e3
+    typ: klassificering
+    kompetens: F1
+    niva: grund
+    uppgift: "Ange vilket underlag kontot stäms av mot vid bokslutet."
+    kategorier: ["Kontoutdraget från banken", "Utdraget från skattekontot", "Kundreskontran", "Leverantörsreskontran", "Inventeringslistan"]
+    poster:
+      - {text: "1930 Företagskonto", kategori: "Kontoutdraget från banken", konto: 1930}
+      - {text: "1630 Avräkning för skatter och avgifter (skattekonto)", kategori: "Utdraget från skattekontot", konto: 1630}
+      - {text: "1510 Kundfordringar", kategori: "Kundreskontran", konto: 1510}
+      - {text: "2440 Leverantörsskulder", kategori: "Leverantörsreskontran", konto: 2440}
+      - {text: "1460 Lager av handelsvaror", kategori: "Inventeringslistan", konto: 1460}
+    regel: bfl.5.1
+    tips: "Fråga dig vem utanför företaget, eller vilken lista, som visar samma belopp som kontot."
+  - id: m7.l1.e4
+    typ: kontering
+    kompetens: F1
+    niva: medel
+    uppgift: "Utdraget från skattekontot visar en ränta som inte är bokförd. Bokför räntan."
+    recept: ranta_skattekonto
+    parametrar:
+      typ: [kostnadsranta]
+    regel: il.skattekonto
+    tips: "Kostnadsräntan minskar skattekontot. Den är en finansiell kostnad som inte får dras av, och den har ett eget konto i kontogrupp 84."
+  - id: m7.l1.e5
+    typ: resonemang
+    kompetens: F1
+    niva: medel
+    fraga: "Varorna i lagret kostade 50 000 kronor. Efter ett prisras på marknaden kan de bara säljas för 40 000 kronor. Vilket värde tas lagret upp till i bokslutet?"
+    alternativ:
+      - "40 000 kronor, eftersom det är lägre än anskaffningsvärdet"
+      - "50 000 kronor, anskaffningsvärdet"
+      - "45 000 kronor, ett medelvärde av de två"
+    ratt: 0
+    forklaringar:
+      1: "Anskaffningsvärdet gäller bara om varorna kan säljas för minst lika mycket. Här är nettoförsäljningsvärdet lägre, och då är det det värdet som gäller."
+      2: "Ett medelvärde finns inte i reglerna. Lagret tas upp till det lägsta av anskaffningsvärdet och nettoförsäljningsvärdet."
+    regel: arl.4.9
+    tips: "Tänk på lägsta värdets princip."
+kontroll:
+  - id: m7.l1.k1
+    typ: kontering
+    kompetens: F1
+    niva: medel
+    uppgift: "Inventeringen visar ett mindre lager än bokföringen. Bokför lagerförändringen."
+    recept: lagerforandring
+    parametrar:
+      riktning: [minskning]
+    regel: arl.4.9
+    tips: "Ett mindre lager betyder att mer av årets inköp har förbrukats. Kostnaden ökar."
+  - id: m7.l1.k2
+    typ: resonemang
+    kompetens: F1
+    niva: grund
+    fraga: "Kontot 1930 och kontoutdraget skiljer sig åt med 55 kronor på balansdagen. Vad gör du först?"
+    alternativ:
+      - "Letar upp vad skillnaden består av, till exempel en bankavgift som saknas i bokföringen"
+      - "Ändrar saldot på 1930 så att det stämmer med kontoutdraget"
+      - "Ingenting, en så liten skillnad spelar ingen roll"
+    ratt: 0
+    forklaringar:
+      1: "Ett saldo ändras aldrig direkt. Skillnaden ska förklaras och rättas med en verifikation för det som saknas eller är fel."
+      2: "Också små skillnader ska förklaras. De kan dölja ett fel som tar ut ett annat."
+    regel: bfl.5.1
+    tips: "En avstämning är klar först när varje skillnad är förklarad."

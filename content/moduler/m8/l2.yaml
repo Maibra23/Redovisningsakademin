@@ -1,0 +1,146 @@
+id: m8.l2
+modul: m8
+titel: "Förvaltningsberättelse, noter och resultatdisposition"
+status: utkast
+kompetenser: [G2]
+vad: >-
+  Förvaltningsberättelsen (directors' report) ger en översikt över verksamheten och året,
+  med en flerårsöversikt, en specifikation av förändringarna i eget kapital och styrelsens
+  förslag till resultatdisposition (appropriation of profits). Noterna förklarar
+  värderingsprinciperna och enskilda poster, till exempel inventarierna och medelantalet
+  anställda.
+varfor: >-
+  Siffrorna i resultaträkningen och balansräkningen räcker inte för att förstå
+  företaget. Förvaltningsberättelsen och noterna berättar hur siffrorna har tagits fram,
+  vad som har hänt och vad styrelsen föreslår att stämman gör med vinsten.
+hur: >-
+  Flerårsöversikten visar nettoomsättning, resultat efter finansiella poster och soliditet
+  för året och de tre föregående åren. Förslaget till resultatdisposition fördelar summan
+  av fritt eget kapital, alltså balanserat resultat och årets resultat, mellan utdelning
+  och det som balanseras i ny räkning. Noten om inventarier visar ingående och utgående
+  anskaffningsvärde, avyttringar, avskrivningar och det redovisade värdet.
+nar: >-
+  Förvaltningsberättelsen och noterna skrivs när resultaträkningen och balansräkningen
+  är klara, så att beloppen stämmer med dem. Soliditeten får avrundas till helt
+  procenttal.
+regler: [arl.6.1, arl.5.noter, bfnar.2016.10.k2, abl.7.10]
+forenkling: >-
+  Bolaget har bara balanserat resultat och årets resultat i fritt eget kapital, inga
+  fonder. Upplysningar om ställda säkerheter och eventualförpliktelser behövs inte,
+  eftersom bolaget inte har några.
+sammanfattning:
+  - "Förvaltningsberättelsen innehåller flerårsöversikt, förändringar i eget kapital och förslaget till resultatdisposition."
+  - "Resultatdispositionen fördelar summan av fritt eget kapital: balanserat resultat och årets resultat."
+  - "Noterna anger redovisningsprinciperna och förklarar poster som inventarierna, och medelantalet anställda ska alltid anges."
+exempel:
+  text: >-
+    Styrelsen föreslår att hela vinsten balanseras i ny räkning. Efter årsstämman bokförs
+    beslutet: årets resultat flyttas från 2099 till 2091.
+  recept: fritt_eget_kapital
+  datum: 2027-05-20
+  parametrar: {balanserat_ore: 30485000, vinst_ore: 11840000}
+  motivering:
+    2099: "Förra årets resultat ska inte längre stå som årets resultat. Eget kapital minskar på det kontot, i debet."
+    2091: "Vinsten balanseras och läggs till tidigare års resultat. Eget kapital ökar i kredit."
+ovningar:
+  - id: m8.l2.e1
+    typ: berakning
+    kompetens: G2
+    niva: grund
+    uppgift: "Beräkna summan av fritt eget kapital, som resultatdispositionen ska fördela."
+    recept: fritt_eget_kapital
+    svar: fritt_eget_kapital
+    regel: bfnar.2016.10.k2
+    tips: "Fritt eget kapital är här balanserat resultat plus årets resultat."
+  - id: m8.l2.e2
+    typ: kontering
+    kompetens: G2
+    niva: medel
+    uppgift: "Bokför årsstämmans beslut om vinsten enligt protokollet."
+    recept: resultatdisposition
+    regel: abl.7.10
+    tips: "Utdelningen blir en skuld tills den betalas ut. Resten balanseras."
+  - id: m8.l2.e3
+    typ: resonemang
+    kompetens: G2
+    niva: grund
+    fraga: "Vilka nyckeltal ska flerårsöversikten minst innehålla enligt K2?"
+    alternativ:
+      - "Nettoomsättning, resultat efter finansiella poster och soliditet"
+      - "Kassalikviditet, bruttomarginal och antal kunder"
+      - "Årets resultat, skatt och utdelning"
+    ratt: 0
+    forklaringar:
+      1: "Företaget får lägga till fler nyckeltal, men K2 kräver nettoomsättning, resultat efter finansiella poster och soliditet."
+      2: "Årets resultat och utdelningen finns på andra ställen i årsredovisningen. Flerårsöversikten ska visa nettoomsättning, resultat efter finansiella poster och soliditet."
+    regel: bfnar.2016.10.k2
+    tips: "Tre nyckeltal, för året och de tre föregående åren."
+  - id: m8.l2.e4
+    typ: resonemang
+    kompetens: G2
+    niva: grund
+    fraga: "Vilken upplysning ska alltid lämnas i noterna?"
+    alternativ:
+      - "Medelantalet anställda under räkenskapsåret"
+      - "Namnen på bolagets största kunder"
+      - "Budgeten för nästa år"
+    ratt: 0
+    forklaringar:
+      1: "Kunderna behöver inte namnges. Lagen kräver däremot en upplysning om medelantalet anställda."
+      2: "Årsredovisningen visar utfallet, inte budgeten. Medelantalet anställda ska alltid anges."
+    regel: arl.5.noter
+    tips: "Upplysningen gäller personalen."
+  - id: m8.l2.e5
+    typ: klassificering
+    kompetens: G2
+    niva: medel
+    uppgift: "Ange om uppgiften ska finnas i noten om inventarier."
+    kategorier: ["Ska finnas i noten", "Hör inte till noten"]
+    poster:
+      - {text: "Ingående och utgående anskaffningsvärde", kategori: "Ska finnas i noten"}
+      - {text: "Inventarier som har sålts under året", kategori: "Ska finnas i noten"}
+      - {text: "Årets avskrivningar", kategori: "Ska finnas i noten"}
+      - {text: "Vad inventarierna skulle kunna säljas för i dag", kategori: "Hör inte till noten"}
+      - {text: "Namnet på leverantören av möblerna", kategori: "Hör inte till noten"}
+    regel: arl.5.noter
+    tips: "Noten visar hur anskaffningsvärdet och avskrivningarna har förändrats under året."
+  - id: m8.l2.e6
+    typ: resonemang
+    kompetens: G2
+    niva: avancerad
+    fraga: "Eget kapital är 450 000 kronor, periodiseringsfonderna 100 000 kronor och balansomslutningen 1 000 000 kronor. Bolagsskatten är 20,6 procent. Vad är soliditeten?"
+    alternativ:
+      - "Cirka 53 procent"
+      - "45 procent"
+      - "55 procent"
+    ratt: 0
+    forklaringar:
+      1: "45 procent är bara eget kapital. I justerat eget kapital ingår också den del av periodiseringsfonderna som inte är skatt, 79,4 procent av dem."
+      2: "55 procent räknar med hela periodiseringsfonden. Skatten på den, 20,6 procent, ska dras ifrån: 450 000 plus 79 400 är 529 400 kronor."
+    regel: bfnar.2016.10.k2
+    tips: "Justerat eget kapital är eget kapital plus obeskattade reserver med avdrag för skatten på dem."
+kontroll:
+  - id: m8.l2.k1
+    typ: berakning
+    kompetens: G2
+    niva: grund
+    uppgift: "Beräkna summan av fritt eget kapital, som resultatdispositionen ska fördela."
+    recept: fritt_eget_kapital
+    svar: fritt_eget_kapital
+    regel: bfnar.2016.10.k2
+    tips: "Balanserat resultat plus årets resultat."
+  - id: m8.l2.k2
+    typ: resonemang
+    kompetens: G2
+    niva: grund
+    fraga: "Vad ska förslaget till resultatdisposition avse?"
+    alternativ:
+      - "Summan av fritt eget kapital"
+      - "Bara årets resultat"
+      - "Hela eget kapitalet, också aktiekapitalet"
+    ratt: 0
+    forklaringar:
+      1: "Också balanserat resultat från tidigare år står till stämmans förfogande. Förslaget ska avse summan av fritt eget kapital."
+      2: "Aktiekapitalet är bundet eget kapital och kan inte delas ut. Förslaget avser bara fritt eget kapital."
+    regel: bfnar.2016.10.k2
+    tips: "Skilj på bundet och fritt eget kapital."

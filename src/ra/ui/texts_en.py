@@ -1050,4 +1050,427 @@ EN: dict[str, str] = {
         "▼ {0} fewer than the week before",
     "✓ Dina rapporter och alla konton stämmer med facit.":
         "✓ Your reports and every account agree with the key.",
+    # Level names and the notice that levels are not a qualification
+    "Nivåer, rollmål och Kompetent är appens egen bedömning av vad du har övat. De är ingen "
+    "examen, certifiering eller behörighet.":
+        "Levels, role targets and Kompetent are the app's own assessment of what you have "
+        "practised. They are not a qualification, a certification or an authorisation.",
+    "Appen är en utbildnings- och övningsplattform. Nivåer, rollmål och märken är appens egen "
+    "bedömning och ingen examen, certifiering eller behörighet.":
+        "The app is an education and practice platform. Levels, role targets and badges are the "
+        "app's own assessment and not a qualification, a certification or an authorisation.",
+    "Praktikant":
+        "Praktikant (trainee)",
+    "Bokföringsbiträde":
+        "Bokföringsbiträde (bookkeeping clerk)",
+    "Ekonomiassistent":
+        "Ekonomiassistent (finance assistant)",
+    "Redovisningsassistent":
+        "Redovisningsassistent (accounting assistant)",
+    "Avancerad nivå":
+        "Advanced level",
+    # Account kind for periodiseringsfonder
+    "Obeskattad reserv":
+        "Untaxed reserve (obeskattad reserv)",
+    # Calculation chain: count and rounding steps
+    "Antal":
+        "Number",
+    "Avrundning":
+        "Rounding",
+    "Nedåt till hela tiotal kronor":
+        "Down to whole tens of kronor",
+    # Level name gated by the role target for bokslut, årsredovisning and skatt
+    "Redovisningsekonom":
+        "Redovisningsekonom (accountant)",
+    # Bokslut workspace: årsredovisning and INK2
+    "Aktiekapital":
+        "Share capital (aktiekapital)",
+    "Avstämning":
+        "Reconciliation",
+    "Balanseras i ny räkning":
+        "Carried forward",
+    "Balanseras i ny räkning, i hela kronor":
+        "Carried forward, in whole kronor",
+    "Balanserat resultat":
+        "Retained earnings (balanserat resultat)",
+    "Balanskontonas utgående balanser blir ingående balanser för 2027. Resultatkontona börjar om "
+    "från noll. Årets resultat står på 2099 tills årsstämman har beslutat om det.":
+        "The closing balances of the balance sheet accounts become the opening balances for 2027."
+        " The result accounts start again from zero. The year's result stays on 2099 until the "
+        "annual general meeting has decided on it.",
+    "Belopp i hela kronor":
+        "Amounts in whole kronor",
+    "Bokför det som behövs för att verifikationerna tillsammans ska bli rätt. Den första "
+    "verifikationen står kvar.":
+        "Book what is needed for the verifikationer together to be right. The first verifikation "
+        "stays.",
+    "Bokför posterna före den här först. Beloppen räknas fram ur din bokföring.":
+        "Book the entries before this one first. The amounts are worked out from your books.",
+    "Bokför rättelse":
+        "Book the correction",
+    "Bokslut och årsredovisning":
+        "Year-end closing and annual report",
+    "Bokslutspost":
+        "Year-end entry",
+    "Bokslutsposter":
+        "Year-end entries",
+    "Börja om bokslutet":
+        "Start the year-end closing again",
+    "Börja om bokslutet?":
+        "Start the year-end closing again?",
+    "Din verifikation":
+        "Your verifikation",
+    "Ditt belopp":
+        "Your amount",
+    "Enligt bokföringen":
+        "According to the books",
+    "Enligt underlaget":
+        "According to the document",
+    "Flerårsöversikt":
+        "Multi-year overview (flerårsöversikt)",
+    "Fyll i det som årsredovisningen behöver utöver bokföringen.":
+        "Fill in what the annual report needs beyond the books.",
+    "Fyll i själv":
+        "Fill in yourself",
+    "Fältnummer och fälttexter från Skatteverkets {0}. Beloppen i hela kronor.":
+        "Field numbers and field texts from Skatteverket's {0}. Amounts in whole kronor.",
+    "Förslag till resultatdisposition":
+        "Proposed appropriation of profits",
+    "Förvaltningsberättelse":
+        "Directors' report (förvaltningsberättelse)",
+    "Förändringar i eget kapital":
+        "Changes in equity",
+    "Gör bokslutet för Nordvik Kontorsmiljö AB 2026, från råbalansen till årsredovisningen och "
+    "deklarationen.":
+        "Do the year-end closing for Nordvik Kontorsmiljö AB 2026, from the trial balance to the "
+        "annual report and the tax return.",
+    "INK2R Räkenskapsschema":
+        "INK2R Accounts schedule",
+    "INK2S Skattemässiga justeringar":
+        "INK2S Tax adjustments",
+    "Ifyllt från din bokföring":
+        "Filled in from your books",
+    "Inga valda ännu":
+        "None chosen yet",
+    "Inte ifyllt":
+        "Not filled in",
+    "Kontroller":
+        "Checks",
+    "Kontrollera deklarationen":
+        "Check the tax return",
+    "Kronor":
+        "Kronor",
+    "Medelantalet anställda":
+        "Average number of employees",
+    "Nettoomsättning":
+        "Net sales (nettoomsättning)",
+    "Not 1 Redovisningsprinciper":
+        "Note 1 Accounting principles",
+    "Not 2 Medelantalet anställda":
+        "Note 2 Average number of employees",
+    "Not 3 Inventarier, verktyg och installationer":
+        "Note 3 Equipment (inventarier)",
+    "Noter":
+        "Notes",
+    "Nästa år":
+        "Next year",
+    "Nästa års ingående balanser visas när årets resultat är bokfört.":
+        "Next year's opening balances are shown when the year's result is booked.",
+    "Org.nr":
+        "Org. no.",
+    "Resultat före skatt":
+        "Result before tax",
+    "Räkenskapsåret":
+        "Financial year",
+    "Råbalans som den är bokförd nu":
+        "Trial balance as booked now",
+    "Skatt och INK2":
+        "Tax and INK2",
+    "Soliditet":
+        "Equity ratio (soliditet)",
+    "Spara uppgifterna":
+        "Save the information",
+    "Styrelsen föreslår en utdelning på {0} kronor.":
+        "The board proposes a dividend of {0} kronor.",
+    "Stäm av balanskontona mot underlagen utanför bokföringen. En skillnad visar en bokslutspost "
+    "som saknas.":
+        "Reconcile the balance sheet accounts against the documents outside the books. A "
+        "difference shows a year-end entry that is missing.",
+    "Stämmer":
+        "Agrees",
+    "Stämmer inte":
+        "Does not agree",
+    "Summa fritt eget kapital":
+        "Total free equity",
+    "Sundsvall":
+        "Sundsvall",
+    "Underskrifter":
+        "Signatures",
+    "Utdelning till aktieägarna":
+        "Dividend to the shareholders",
+    "Utkast: bokslutet och dess regler är inte granskade av en kvalificerad redovisningskonsult.":
+        "Draft: the year-end closing and its rules have not been reviewed by a qualified "
+        "accounting consultant.",
+    "Verifikationen balanserar inte: summa debet {0} och summa kredit {1} skiljer sig med {2}. "
+    "Ingenting har bokförts.":
+        "The verifikation does not balance: total debet {0} and total kredit {1} differ by {2}. "
+        "Nothing has been booked.",
+    "Vilka ska skriva under årsredovisningen?":
+        "Who must sign the annual report?",
+    "Välj bokslutspost":
+        "Choose a year-end entry",
+    "Väsentliga händelser under räkenskapsåret":
+        "Events of material importance during the financial year",
+    "{0} av {1} rätt bokförda":
+        "{0} of {1} booked correctly",
+    "{0} av {1} stämmer":
+        "{0} of {1} agree",
+    "Årets resultat":
+        "The year's result (årets resultat)",
+    "Årsredovisning":
+        "Annual report",
+    "Årsredovisning för":
+        "Annual report for",
+    "Överskottet i 4.15 flyttas till punkt 1.1 på huvudblanketten.":
+        "The surplus in 4.15 moves to item 1.1 of the main form.",
+    "Låst":
+        "Locked",
+    "Att bokföra":
+        "To book",
+    "Rätt":
+        "Right",
+    "Behöver rättas":
+        "Needs a correction",
+    "Alla bokslutsposter är bokförda.":
+        "Every year-end entry is booked.",
+    "Balansräkningen balanserar: summa tillgångar är lika med summa eget kapital och skulder.":
+        "The balance sheet balances: total assets equal total equity and liabilities.",
+    "Resultatkontona är avslutade mot 2099 Årets resultat.":
+        "The result accounts are closed against 2099 Årets resultat.",
+    "Årets resultat är samma belopp i resultaträkningen och balansräkningen.":
+        "The year's result is the same amount in the income statement and the balance sheet.",
+    "Jämförelsetalen är förra årets fastställda belopp och balanserar.":
+        "The comparative figures are last year's adopted amounts and they balance.",
+    "Noten om inventarier stämmer med balansräkningen.":
+        "The note on equipment agrees with the balance sheet.",
+    "Medelantalet anställda är rätt angivet i noterna.":
+        "The average number of employees is given correctly in the notes.",
+    "Alla styrelseledamöter och den verkställande direktören skriver under.":
+        "Every board member and the managing director sign.",
+    "Resultatdispositionen fördelar summan av fritt eget kapital.":
+        "The appropriation of profits distributes the total of free equity.",
+    "De skattemässiga justeringarna i INK2S stämmer med bokföringen.":
+        "The tax adjustments in INK2S agree with the books.",
+    # Simulator: kundreskontra and leverantörsreskontra
+    "Reskontra":
+        "Sales and purchase ledgers (reskontra)",
+    "Kundreskontra":
+        "Sales ledger (kundreskontra)",
+    "Leverantörsreskontra":
+        "Purchase ledger (leverantörsreskontra)",
+    "Fakturorna enligt underlagen du har bokfört, med det som är betalt eller krediterat och det "
+    "som återstår den {0}.":
+        "The invoices according to the documents you have booked, with what is paid or credited "
+        "and what remains on {0}.",
+    "Faktura":
+        "Invoice",
+    "Förfallodag":
+        "Due date",
+    "Reglerat":
+        "Settled",
+    "Kvar":
+        "Remaining",
+    "Summa i reskontran":
+        "Total in the ledger",
+    "{0}, {1} dagar":
+        "{0}, {1} days",
+    "Reskontran stämmer med {0} {1}: {2}.":
+        "The ledger agrees with {0} {1}: {2}.",
+    "Reskontran och {0} {1} skiljer sig med {2}. Huvudboken visar {3}. Leta efter en bokning som "
+    "inte följer underlaget.":
+        "The ledger and {0} {1} differ by {2}. The general ledger shows {3}. Look for a booking "
+        "that does not follow the document.",
+    "Betald":
+        "Paid",
+    "Delvis betald eller krediterad":
+        "Partly paid or credited",
+    "Förfallen":
+        "Overdue",
+    "Inte förfallen":
+        "Not yet due",
+    # Bokslut from the learner's own books (version 2.0, phase 2)
+    "Startpunkt: din egen bokföring från simulatorn":
+        "Starting point: your own books from the simulator",
+    "Startpunkt: scenariots råbalans":
+        "Starting point: the scenario's trial balance",
+    "Råbalans 31 december":
+        "Trial balance 31 December",
+    "Debet är positivt och kredit negativt.":
+        "Debet is positive and kredit negative.",
+    "Börja från scenariots råbalans":
+        "Start from the scenario's trial balance",
+    "Börja från scenariots råbalans?":
+        "Start from the scenario's trial balance?",
+    "Dina verifikationer i bokslutet lämnas och du börjar om från scenariots råbalans.":
+        "Your verifikationer in the year-end closing are left behind and you start again from the"
+        " scenario's trial balance.",
+    "Börja från min egen bokföring":
+        "Start from my own books",
+    "Börja från din egen bokföring?":
+        "Start from your own books?",
+    "Dina verifikationer i bokslutet lämnas och du börjar om från din egen bokföring i "
+    "simulatorn. Senare ändringar i simulatorn påverkar inte bokslutet.":
+        "Your verifikationer in the year-end closing are left behind and you start again from "
+        "your own books in the simulator. Later changes in the simulator do not affect the "
+        "year-end closing.",
+    "Bokför alla dokument och bankavstämningen i simulatorns månader först. Då kan bokslutet "
+    "börja från din egen bokföring.":
+        "Book every document and the bank reconciliation in the simulator's months first. Then "
+        "the year-end closing can start from your own books.",
+    "Dina verifikationer och uppgifter i bokslutet lämnas och du börjar om från samma startpunkt.":
+        "Your verifikationer and entries in the year-end closing are left behind and you start "
+        "again from the same starting point.",
+    # Calculation step in days (version 2.0, phase 2)
+    "Antal dagar":
+        "Number of days",
+    "{0} av 365 dagar":
+        "{0} of 365 days",
+    # Bokslut from the learner's own books with December (version 2.0, phase 2)
+    "Bokslutet kan börja från scenariots råbalans eller från din egen bokföring. Med din egen "
+    "bokföring är januari, februari och december det du har bokfört i simulatorn, och mars till "
+    "november är ett givet underlag. Ett fel som står kvar i simulatorn följer med in i "
+    "bokslutet.":
+        "The year-end closing can start from the scenario's trial balance or from your own books."
+        " With your own books, January, February and December are what you booked in the "
+        "simulator, and March to November is a given document. A mistake left in the simulator "
+        "carries into the year-end closing.",
+    "Egen bokföring i simulatorn":
+        "Own books in the simulator",
+    "Givet underlag mars–november":
+        "Given March–November",
+    # Key ratios and cash flow (version 2.0, phase 3)
+    "Nyckeltal och kassaflöde":
+        "Key ratios and cash flow",
+    "Nyckeltalen och kassaflödesanalysen visas när årets resultat är bokfört.":
+        "The key ratios and the cash flow statement are shown once the year's result is booked.",
+    "Nyckeltal":
+        "Key ratios",
+    "Värde":
+        "Value",
+    "Så räknas det":
+        "How it is calculated",
+    "Definitionerna följer SCB:s Nyckeltalshandbok. Justerat eget kapital är eget kapital plus "
+    "periodiseringsfonder efter uppskjuten skatt.":
+        "The definitions follow Statistics Sweden's key ratio handbook (Nyckeltalshandboken). "
+        "Adjusted equity is equity plus tax allocation reserves after deferred tax.",
+    "Kassaflödesanalys":
+        "Cash flow statement",
+    "Kassaflödet stämmer inte med förändringen av likvida medel.":
+        "The cash flow does not agree with the change in cash and bank.",
+    "Indirekt metod enligt K3 kapitel 7. Ett mindre företag som följer K2 behöver ingen "
+    "kassaflödesanalys, men den visar var pengarna kom ifrån och tog vägen.":
+        "Indirect method under K3 chapter 7. A smaller company that follows K2 needs no cash flow"
+        " statement, but it shows where the money came from and went.",
+    "Kassalikviditet":
+        "Quick ratio (kassalikviditet)",
+    "Omsättningstillgångar utom varulager i procent av kortfristiga skulder":
+        "Current assets except inventory as a percentage of current liabilities",
+    "Justerat eget kapital i procent av balansomslutningen":
+        "Adjusted equity as a percentage of total assets",
+    "Rörelsemarginal":
+        "Operating margin (rörelsemarginal)",
+    "Rörelseresultat i procent av nettoomsättningen":
+        "Operating result as a percentage of net sales",
+    "Avkastning på totalt kapital":
+        "Return on total capital",
+    "Rörelseresultat plus finansiella intäkter i procent av balansomslutningen":
+        "Operating result plus financial income as a percentage of total assets",
+    "Skuldsättningsgrad":
+        "Debt-to-equity ratio (skuldsättningsgrad)",
+    "Avsättningar och skulder med uppskjuten skatt i procent av justerat eget kapital":
+        "Provisions and liabilities with deferred tax as a percentage of adjusted equity",
+    "Avskrivningar":
+        "Depreciation",
+    "Förändring av periodiseringsfonder":
+        "Change in tax allocation reserves",
+    "Kassaflöde före förändring av rörelsekapital":
+        "Cash flow before changes in working capital",
+    "Förändring av varulager":
+        "Change in inventory",
+    "Förändring av kundfordringar":
+        "Change in customer receivables",
+    "Förändring av övriga rörelsefordringar":
+        "Change in other operating receivables",
+    "Förändring av leverantörsskulder":
+        "Change in supplier liabilities",
+    "Förändring av övriga rörelseskulder":
+        "Change in other operating liabilities",
+    "Kassaflöde från den löpande verksamheten":
+        "Cash flow from operating activities",
+    "Kassaflöde från investeringsverksamheten":
+        "Cash flow from investing activities",
+    "Kassaflöde från finansieringsverksamheten":
+        "Cash flow from financing activities",
+    "Årets kassaflöde":
+        "Cash flow for the year",
+    "Likvida medel vid årets början":
+        "Cash and bank at the start of the year",
+    "Likvida medel vid årets slut":
+        "Cash and bank at the end of the year",
+    # Employer declaration in the simulator (version 2.0, phase 2)
+    "Arbetsgivardeklaration":
+        "Employer declaration (arbetsgivardeklaration)",
+    "Månaden har ingen löneutbetalning, så arbetsgivardeklarationen har inga individuppgifter.":
+        "The month has no salary payment, so the employer declaration has no individual returns.",
+    "Individuppgifter för {0}: ruta 011 kontant bruttolön, 012 förmåner och 001 avdragen skatt. "
+    "Avgifterna räknas per person med {1} procent på 011 och 012. Deklarationen ska vara inlämnad"
+    " och betald senast den 12 i månaden efter.":
+        "Individual returns for {0}: box 011 cash gross pay, 012 benefits and 001 tax withheld. "
+        "The contributions are calculated per person at {1} percent on 011 and 012. The "
+        "declaration must be filed and paid by the 12th of the following month.",
+    "Anställd":
+        "Employee",
+    "Ruta 011":
+        "Box 011",
+    "Ruta 012":
+        "Box 012",
+    "Ruta 001":
+        "Box 001",
+    "Arbetsgivaravgifter":
+        "Employer's contributions",
+    "Summa skatteavdrag, ruta 497":
+        "Total tax withheld, box 497",
+    "Summa arbetsgivaravgifter, ruta 487":
+        "Total employer's contributions, box 487",
+    "Skatteavdraget på 2710 stämmer med deklarationen: {0}.":
+        "The tax withheld on 2710 agrees with the declaration: {0}.",
+    "Löneverifikationen har {0} på 2710 men deklarationen {1}.":
+        "The salary verifikation has {0} on 2710 but the declaration {1}.",
+    "Bokför lönerna för att jämföra skatteavdraget med deklarationen.":
+        "Book the salaries to compare the tax withheld with the declaration.",
+    "Arbetsgivaravgifterna på 2731 stämmer med deklarationen: {0}.":
+        "The employer's contributions on 2731 agree with the declaration: {0}.",
+    "Verifikationen har {0} på 2731 men deklarationen {1}.":
+        "The verifikation has {0} on 2731 but the declaration {1}.",
+    "Bokför arbetsgivaravgifterna för att jämföra dem med deklarationen.":
+        "Book the employer's contributions to compare them with the declaration.",
+    # Key ratios over two years (version 2.0, phase 3)
+    "I år":
+        "This year",
+    "Förra året":
+        "Last year",
+    "Räntetäckningsgrad":
+        "Interest coverage ratio (räntetäckningsgrad)",
+    "Rörelseresultat plus finansiella intäkter delat med finansiella kostnader":
+        "Operating result plus financial income divided by financial costs",
+    # SIE export (version 1.1 roadmap)
+    "Ladda ner bokföringen som SIE-fil":
+        "Download the books as an SIE file",
+    "SIE typ 4 med verifikationer, saldon och kontoplan, som kan läsas in i de flesta "
+    "bokföringsprogram.":
+        "SIE type 4 with verifikationer, balances and chart of accounts, which most accounting "
+        "programs can read.",
+    "Ladda ner bokslutet som SIE-fil":
+        "Download the year-end closing as an SIE file",
+    # SIE export (version 1.1 roadmap)
 }

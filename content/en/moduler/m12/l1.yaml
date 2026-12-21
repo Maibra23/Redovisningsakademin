@@ -1,0 +1,165 @@
+id: m12.l1
+modul: m12
+titel: "Key ratios and cash flow statement"
+status: utkast
+kompetenser: [N1]
+vad: >-
+  Key ratios (nyckeltal) make the annual report comparable: the quick ratio shows whether the
+  company can pay its current liabilities, the equity ratio how much of the assets is
+  financed by equity, and the operating margin how much of sales is left as operating
+  result. The cash flow statement (kassaflödesanalys) shows where the money came from and
+  where it went during the year.
+varfor: >-
+  A company can make a profit and still run out of money, for example when customers pay
+  late. The cash flow statement explains the difference between the result and the change
+  in the bank account, and the key ratios show strengths and weaknesses a single figure
+  hides.
+hur: >-
+  With the indirect method you start from the result for the year. Add the depreciation,
+  which is not a payment. Subtract the increase in inventory and customer receivables and
+  add the increase in supplier liabilities and other liabilities in the business. That is
+  the cash flow from operating activities. Buying and selling fixed assets is investing,
+  loans and dividends are financing. The total is the change in cash and bank.
+nar: >-
+  A larger company must include a cash flow statement in its annual report; a smaller
+  company under K2 needs none but may prepare one voluntarily. Key ratios are calculated at
+  every year-end closing and compared with earlier years. In the year-end workspace they
+  are calculated from your own books.
+regler: [scb.nyckeltal, k3.7]
+forenkling: >-
+  The cash flow from operating activities is calculated here only with depreciation,
+  customer receivables and supplier liabilities. A gain or loss on selling an asset stays
+  in the result in the workspace.
+sammanfattning:
+  - "Cash flow from operating activities: the result plus depreciation, minus increased receivables and inventory, plus increased liabilities in the business."
+  - "Buying and selling fixed assets is investing activity, loans and dividends financing activity."
+  - "The quick ratio, the equity ratio and the operating margin show ability to pay, stability and profitability."
+exempel:
+  text: >-
+    The result for the year, the depreciation and the change in customer receivables and
+    supplier liabilities give the cash flow from operating activities. The verifikation is
+    the year's depreciation, which is not a payment.
+  recept: kassaflode_lopande
+  datum: 2026-12-31
+  parametrar: {resultat_ore: 20000000, avskrivning_ore: 2000000, kundfordringar_okning_ore: 3000000, leverantorsskulder_okning_ore: 1000000}
+  motivering:
+    7832: "Depreciation is a cost that reduces the result but not the cash. Costs increase in debet."
+    1229: "Accumulated depreciation grows and reduces the value of the equipment. It increases in kredit."
+ovningar:
+  - id: m12.l1.e1
+    typ: berakning
+    kompetens: N1
+    niva: medel
+    uppgift: "Calculate the cash flow from operating activities."
+    recept: kassaflode_lopande
+    svar: lopande
+    regel: k3.7
+    tips: "Start with the result, add the depreciation, subtract the increase in customer receivables and add the increase in supplier liabilities."
+  - id: m12.l1.e2
+    typ: berakning
+    kompetens: N1
+    niva: grund
+    uppgift: "Calculate the cash flow before changes in working capital."
+    recept: kassaflode_lopande
+    svar: fore_rorelsekapital
+    regel: k3.7
+    tips: "Depreciation is not a payment, so it is added back to the result."
+  - id: m12.l1.e3
+    typ: klassificering
+    kompetens: N1
+    niva: medel
+    uppgift: "State where in the cash flow statement the event belongs."
+    kategorier: ["Operating activities", "Investing activities", "Financing activities"]
+    poster:
+      - {text: "Customer receivables have increased", kategori: "Operating activities"}
+      - {text: "Income tax paid", kategori: "Operating activities"}
+      - {text: "Purchase of new equipment", kategori: "Investing activities"}
+      - {text: "Dividend paid to the owners", kategori: "Financing activities"}
+      - {text: "A new bank loan", kategori: "Financing activities"}
+    regel: k3.7
+    tips: "The business's receivables, liabilities and tax belong to operating activities. Fixed assets are investments. Equity and loans are financing."
+  - id: m12.l1.e4
+    typ: resonemang
+    kompetens: N1
+    niva: grund
+    fraga: "Current assets except inventory are 300 000 kronor and current liabilities 200 000 kronor. What is the quick ratio?"
+    alternativ:
+      - "150 percent"
+      - "67 percent"
+      - "100 000 kronor"
+    ratt: 0
+    forklaringar:
+      1: "That is the ratio the wrong way round. The quick ratio is the assets as a percentage of the liabilities."
+      2: "The quick ratio is a percentage, not a difference in kronor."
+    regel: scb.nyckeltal
+    tips: "Divide current assets except inventory by current liabilities."
+  - id: m12.l1.e5
+    typ: resonemang
+    kompetens: N1
+    niva: medel
+    fraga: "Why is the result for the year not equal to the change in the bank account?"
+    alternativ:
+      - "The result contains items that are not payments, for example depreciation and invoices customers have not yet paid"
+      - "The result is always calculated without moms"
+      - "The bank account shows only card purchases"
+    ratt: 0
+    forklaringar:
+      1: "Moms affects the bank account but not the result, but that is not the whole explanation. Depreciation and unpaid invoices affect the result without money moving."
+      2: "All receipts and payments show in the bank account. The difference comes from what is in the result but is not a payment."
+    regel: k3.7
+    tips: "Think of what is a cost or income but not a payment."
+  - id: m12.l1.e6
+    typ: resonemang
+    kompetens: N1
+    niva: avancerad
+    fraga: "A company has equity of 600 000 kronor and a tax allocation reserve of 100 000 kronor. Corporate tax is 20,6 percent. What is the adjusted equity?"
+    alternativ:
+      - "679 400 kronor"
+      - "700 000 kronor"
+      - "600 000 kronor"
+    ratt: 0
+    forklaringar:
+      1: "The tax allocation reserve contains deferred tax. Only 79,4 percent of it counts as equity."
+      2: "A tax allocation reserve is mostly equity. Count the part left after deferred tax."
+    regel: scb.nyckeltal
+    tips: "600 000 plus the reserve times 1 minus the tax rate."
+  - id: m12.l1.e7
+    typ: resonemang
+    kompetens: N1
+    niva: medel
+    fraga: "Nordvik's equity ratio was 92 percent last year and is 68 percent this year, although equity has grown. What is the likely explanation?"
+    alternativ:
+      - "Total assets have grown more than equity, for example through larger receivables and liabilities"
+      - "The company has made a loss"
+      - "The equity ratio is calculated differently in different years"
+    ratt: 0
+    forklaringar:
+      1: "Equity has grown, so a loss does not explain it. It is the denominator, total assets, that has grown faster."
+      2: "The definition is the same every year; that is exactly why the figures can be compared."
+    regel: scb.nyckeltal
+    tips: "The equity ratio is a ratio. Look at both the numerator and the denominator."
+kontroll:
+  - id: m12.l1.k1
+    typ: berakning
+    kompetens: N1
+    niva: medel
+    uppgift: "Calculate the cash flow from operating activities."
+    recept: kassaflode_lopande
+    svar: lopande
+    regel: k3.7
+    tips: "Result plus depreciation, minus increased customer receivables, plus increased supplier liabilities."
+  - id: m12.l1.k2
+    typ: resonemang
+    kompetens: N1
+    niva: grund
+    fraga: "Where in the cash flow statement is a dividend paid reported?"
+    alternativ:
+      - "In financing activities"
+      - "In operating activities"
+      - "In investing activities"
+    ratt: 0
+    forklaringar:
+      1: "A dividend concerns the company's financing, not the business. K3 point 7.16 says financing activities."
+      2: "Investing activities concern fixed assets. A dividend is a payment to the owners."
+    regel: k3.7
+    tips: "A dividend is a payment to the owners."

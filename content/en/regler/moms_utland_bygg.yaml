@@ -1,0 +1,127 @@
+# English version of content/regler/moms_utland_bygg.yaml: explanations translated; ids,
+# sources and dates unchanged.
+regler:
+  - id: ml.export_import
+    namn: "Mervärdesskattelag (2023:200), the Swedish VAT Act"
+    lagrum: "10 kap. 64 § och 7 kap. 13, 27 och 41 §§"
+    normtyp: lag
+    titel: "Moms on export and import of goods outside the EU"
+    forklaring: >-
+      A supply of goods to a place outside the EU is exempt, so the invoice carries no moms;
+      the sale is reported in field 36. On import of goods from a country outside the EU a
+      VAT-registered company reports the moms itself: the taxable amount in field 50, the
+      output moms in field 60 and the same amount as input moms in field 48, for the period
+      in which Tullverket issued the customs bill or receipt.
+    exempel: >-
+      Nordvik buys chairs from the United Kingdom for 40 000 kronor. The moms on the import
+      is 10 000 kronor, reported both as output and as input moms.
+    i_praktiken: >-
+      The taxable amount on import is the customs value with duty, other state charges and
+      incidental costs such as transport. Keep proof of export, for example the consignment
+      note, for every sale without moms.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-12-20
+    status: utkast
+  - id: ml.16.13
+    namn: "Mervärdesskattelag (2023:200), the Swedish VAT Act"
+    lagrum: "16 kap. 13 §"
+    normtyp: lag
+    titel: "Reverse charge for construction services"
+    forklaring: >-
+      When a construction service, for example building work, construction cleaning or
+      supplying staff for such work, is sold to a company that itself sells construction
+      services more than occasionally, the buyer must pay the moms. The seller invoices
+      without moms and reports the sale in field 41. The buyer reports the purchase in field
+      24, the output moms in field 30 and the same amount as input moms in field 48.
+    exempel: >-
+      A construction company buys floor laying from a subcontractor for 50 000 kronor. The
+      buyer reports 12 500 kronor in output moms and deducts the same amount as input moms.
+    i_praktiken: >-
+      A company that does not itself sell construction services, for example Nordvik, which
+      sells office furniture, pays ordinary moms to the tradesman when it rebuilds its shop.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-12-20
+    status: utkast
+  - id: skv.periodisk_sammanstallning
+    namn: "Skatteverket, the Swedish Tax Agency"
+    lagrum: "Periodisk sammanställning för varor och tjänster"
+    normtyp: myndighetsinformation
+    titel: "EC sales list (periodisk sammanställning)"
+    forklaring: >-
+      A company that sells goods or services without moms to businesses in other EU
+      countries files an EC sales list with the value per buyer's VAT number, in whole kronor
+      with credit notes deducted. Goods are reported every calendar month, services every
+      calendar quarter, and goods and services together every calendar month. The list must
+      arrive by the 25th of the month after the period in the e-service, the 20th on paper,
+      regardless of when the VAT return is filed.
+    exempel: >-
+      Nordvik sells goods to a customer in Finland for 50 000 and 20 000 kronor and credits
+      4 000 kronor in the same month. The list shows 66 000 kronor on the customer's VAT
+      number.
+    i_praktiken: >-
+      Reconcile the list against fields 35 and 39 of the VAT return for the same period.
+    kalla: "https://www.skatteverket.se/foretag/moms/deklareramoms/periodisksammanstallningforvarorochtjanster.4.58d555751259e4d661680001093.html"
+    kontrollerad: 2026-12-21
+    status: utkast
+  - id: ml.22.oss
+    namn: "Mervärdesskattelag (2023:200) och Skatteverkets rättsliga vägledning, the VAT Act and the Tax Agency's legal guidance"
+    lagrum: "22 kap. 35, 43 och 44 §§"
+    normtyp: lag
+    titel: "Distance sales and OSS"
+    forklaring: >-
+      When a company sells goods at a distance to private persons in other EU countries for
+      more than the common EU threshold of 10 000 euro a year, 99 680 kronor, the moms is
+      charged in the buyer's country. Instead of registering in each country the company can
+      report the moms in OSS, the union scheme, with Skatteverket. The declaration covers a
+      calendar quarter and must arrive, and the moms be paid, by the last day of the month
+      after the quarter.
+    exempel: >-
+      Nordvik sells an office chair for 4 000 kronor to a private person in Finland. Finnish
+      moms at 25,5 percent, 1 020 kronor, is reported in the OSS declaration and not in the
+      Swedish VAT return.
+    i_praktiken: >-
+      Keep track of sales per country and rate, because the OSS declaration shows the moms
+      for each country.
+    kalla: "https://www4.skatteverket.se/rattsligvagledning/edition/2026.14/431046.html"
+    kontrollerad: 2026-12-21
+    status: utkast
+  - id: ml.7.21
+    namn: "Mervärdesskattelag (2023:200) och K2 (BFNAR 2016:10), the VAT Act and K2"
+    lagrum: "7 kap. 21 § och K2 punkt 13.5"
+    normtyp: lag
+    titel: "Invoices in foreign currency"
+    forklaring: >-
+      When the taxable amount is expressed in another currency it is converted to kronor at
+      the latest rate when the taxable event occurs, either the average rate on the Swedish
+      currency market or the European Central Bank's rate. When the payment comes in at
+      another rate, the difference is an exchange gain or loss. A short-term receivable in
+      foreign currency is valued at the balance sheet date's rate at the year-end closing.
+    exempel: >-
+      An invoice of 2 000 euro is booked at the rate 11,20, so 22 400 kronor. The customer
+      pays when the rate is 11,35, so 22 700 kronor comes in and 300 kronor is an exchange
+      gain.
+    i_praktiken: >-
+      Keep the rate used on the invoice day, so that the exchange difference can be
+      calculated when the payment arrives.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-12-21
+    status: utkast
+  - id: skv.ratta_momsdeklaration
+    namn: "Skatteverket, the Swedish Tax Agency"
+    lagrum: "Rätta en momsdeklaration"
+    normtyp: myndighetsinformation
+    titel: "Correcting a VAT return"
+    forklaring: >-
+      When a filed VAT return is wrong, the company corrects the return for the period where
+      the error is, in the e-service, in its accounting system, with a new paper return or
+      by letter. If more moms is due, the company is told the amount and the last day.
+    exempel: >-
+      In February Nordvik finds that a customer invoice from January was missing from the
+      VAT return. The January return is corrected, and the invoice is booked in February
+      with a correction in the books.
+    i_praktiken: >-
+      The correction in the books is made with a new verifikation, while the return is
+      corrected for the period the error concerns.
+    kalla: "https://www.skatteverket.se/foretag/moms/deklareramoms/rattaenmomsdeklaration.4.3684199413c956649b552c4.html"
+    kontrollerad: 2026-12-21
+    status: utkast

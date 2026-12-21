@@ -1,0 +1,129 @@
+id: m14.l1
+modul: m14
+titel: "K3: när det gäller, komponentavskrivning och uppskjuten skatt"
+status: utkast
+kompetenser: [K1]
+vad: >-
+  K3 är Bokföringsnämndens huvudregelverk för årsredovisningen. Ett större företag ska
+  följa K3, och ett mindre företag får välja det i stället för K2. K3 kräver bland annat
+  komponentavskrivning (component depreciation) när en tillgångs delar förbrukas olika
+  snabbt, och har regler om uppskjuten skatt (deferred tax).
+varfor: >-
+  K3 bygger på att årsredovisningen ska visa företagets ekonomi så rättvisande som möjligt,
+  även när det kräver bedömningar. Komponentavskrivning ger en avskrivning som följer hur
+  fort varje del av en byggnad faktiskt slits.
+hur: >-
+  Dela upp en byggnad i mark, som inte skrivs av, och betydande komponenter som stomme och
+  tak. Räkna avskrivningen för varje komponent över dess egen nyttjandeperiod och lägg ihop
+  dem. Bokför årets avskrivning i debet på 7821 Avskrivningar på byggnader och i kredit på
+  1119 Ackumulerade avskrivningar på byggnader.
+nar: >-
+  Komponentavskrivning används när skillnaden i förbrukning mellan komponenterna väntas
+  vara väsentlig. Avskrivningen börjar när tillgången kan tas i bruk. Byts en komponent ut
+  räknas utgiften in i tillgångens värde.
+regler: [k3.1.3, k3.17.4, k3.29, k3.7]
+forenkling: >-
+  Byggnaden har två komponenter, stomme och tak, som skrivs av linjärt hela året.
+  Restvärden och nedskrivningar ingår inte. Den här modulen är en introduktion till K3; den
+  ersätter inte en genomgång av hela regelverket.
+sammanfattning:
+  - "Ett större företag ska följa K3; K2 får bara tillämpas av mindre företag."
+  - "Med komponentavskrivning skrivs varje betydande komponent av över sin egen nyttjandeperiod, och marken skrivs inte av."
+  - "Uppskjuten skatt är skatt på framtida skattepliktiga resultat till följd av tidigare händelser."
+exempel:
+  text: >-
+    Företaget äger sin kontorsbyggnad och tillämpar K3. Stommen och taket skrivs av var för
+    sig enligt avskrivningsplanen.
+  recept: komponentavskrivning
+  datum: 2026-12-31
+  parametrar: {stomme_ore: 600000000, tak_ore: 60000000}
+  motivering:
+    7821: "Årets avskrivning på stommen och taket är en kostnad. Kostnader ökar i debet."
+    1119: "De ackumulerade avskrivningarna ökar och minskar byggnadens redovisade värde. De ökar i kredit."
+ovningar:
+  - id: m14.l1.e1
+    typ: kontering
+    kompetens: K1
+    niva: medel
+    uppgift: "Bokför årets avskrivning på byggnaden."
+    recept: komponentavskrivning
+    regel: k3.17.4
+    tips: "Räkna stommens och takets avskrivning var för sig och lägg ihop dem."
+  - id: m14.l1.e2
+    typ: berakning
+    kompetens: K1
+    niva: grund
+    uppgift: "Beräkna årets avskrivning på taket."
+    recept: komponentavskrivning
+    svar: avskrivning_tak
+    regel: k3.17.4
+    tips: "Takets anskaffningsvärde delat med dess nyttjandeperiod i år."
+  - id: m14.l1.e3
+    typ: resonemang
+    kompetens: K1
+    niva: grund
+    fraga: "Ett aktiebolag har vuxit och är nu ett större företag. Vilket regelverk ska det följa?"
+    alternativ:
+      - "K3"
+      - "K2, om det vill"
+      - "Inget, ett aktiebolag väljer fritt"
+    ratt: 0
+    forklaringar:
+      1: "K2 får bara tillämpas av mindre företag."
+      2: "Ett företag som följer årsredovisningslagen ska tillämpa K3 om det inte är ett IFRS-företag eller har valt K2, och K2 är bara för mindre företag."
+    regel: k3.1.3
+    tips: "Vilka företag får använda K2?"
+  - id: m14.l1.e4
+    typ: resonemang
+    kompetens: K1
+    niva: medel
+    fraga: "När ska en materiell anläggningstillgång delas upp i komponenter enligt K3?"
+    alternativ:
+      - "När skillnaden i förbrukning mellan betydande komponenter väntas vara väsentlig"
+      - "Alltid, för alla inventarier"
+      - "Bara när tillgången kostar mer än ett prisbasbelopp"
+    ratt: 0
+    forklaringar:
+      1: "Komponenter krävs bara när delarna förbrukas väsentligt olika, som stomme och tak i en byggnad."
+      2: "K3 sätter ingen beloppsgräns i kronor; det avgörande är om förbrukningen skiljer sig väsentligt."
+    regel: k3.17.4
+    tips: "Tänk på en byggnad där taket byts långt före stommen."
+  - id: m14.l1.e5
+    typ: resonemang
+    kompetens: K1
+    niva: avancerad
+    fraga: "Vad är en uppskjuten skatteskuld enligt K3?"
+    alternativ:
+      - "Inkomstskatt som hör till skattepliktiga temporära skillnader och som ska regleras i framtiden"
+      - "Årets skatt som ännu inte är betald till Skatteverket"
+      - "En skatt som Skatteverket har skjutit upp efter ansökan"
+    ratt: 0
+    forklaringar:
+      1: "Årets obetalda skatt är en vanlig skatteskuld. Uppskjuten skatt gäller framtida räkenskapsår."
+      2: "Uppskjuten skatt är ett redovisningsbegrepp för temporära skillnader, inte ett anstånd hos Skatteverket."
+    regel: k3.29
+    tips: "Ordet temporär är nyckeln."
+kontroll:
+  - id: m14.l1.k1
+    typ: kontering
+    kompetens: K1
+    niva: medel
+    uppgift: "Bokför årets avskrivning på byggnaden."
+    recept: komponentavskrivning
+    regel: k3.17.4
+    tips: "Två rader: avskrivningen och de ackumulerade avskrivningarna."
+  - id: m14.l1.k2
+    typ: resonemang
+    kompetens: K1
+    niva: grund
+    fraga: "Vilken del av en fastighet skrivs inte av?"
+    alternativ:
+      - "Marken"
+      - "Taket"
+      - "Stommen"
+    ratt: 0
+    forklaringar:
+      1: "Taket slits och byts, så det skrivs av över sin nyttjandeperiod."
+      2: "Stommen har en lång nyttjandeperiod men skrivs av. Marken förbrukas inte."
+    regel: k3.17.4
+    tips: "Vad förbrukas inte?"

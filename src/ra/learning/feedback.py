@@ -83,7 +83,10 @@ def _step_template(texts: FeedbackTexts, step: CalcStep) -> str:
         return phrases.steg_manader_avrundat if rounded else phrases.steg_manader
     return {Operation.PERCENT: phrases.steg_procent,
             Operation.VAT_IN_GROSS: phrases.steg_moms_i_brutto,
-            Operation.MINUS: phrases.steg_minus, Operation.PLUS: phrases.steg_plus}[step.operation]
+            Operation.MINUS: phrases.steg_minus, Operation.PLUS: phrases.steg_plus,
+            Operation.TIMES: phrases.steg_ganger,
+            Operation.ROUND_TENS: phrases.steg_tiotal,
+            Operation.DAYS: phrases.steg_dagar}[step.operation]
 
 
 def _named(texts: FeedbackTexts, name: str, value: str) -> str:

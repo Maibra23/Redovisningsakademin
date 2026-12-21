@@ -1,0 +1,44 @@
+# English version of content/regler/bokslutsmetoden.yaml: explanations translated; ids,
+# sources and dates unchanged.
+regler:
+  - id: bfl.5.2.bokslutsmetoden
+    namn: "Bokföringslag (1999:1078), the Bookkeeping Act"
+    lagrum: "5 kap. 2 § tredje stycket"
+    normtyp: lag
+    titel: "The cash method (bokslutsmetoden)"
+    forklaring: >-
+      A company whose annual net sales normally amount to at most three million kronor may
+      wait to book business events until payment is made. At the end of the financial year,
+      however, all receivables and liabilities then unpaid must be booked.
+    exempel: >-
+      Ljungdals Måleri sends an invoice in March and books it when the customer pays in
+      April. An invoice sent in November and still unpaid on 31 December is booked as a
+      customer receivable at the year end, and the payment in January is booked against it.
+    i_praktiken: >-
+      Keep unpaid invoices in a separate folder, so that they are easy to find at the
+      year-end closing.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/"
+    kontrollerad: 2026-12-21
+    status: utkast
+  - id: ml.7.16
+    namn: "Mervärdesskattelag (2023:200), the VAT Act"
+    lagrum: "7 kap. 16 och 33 §§"
+    normtyp: lag
+    titel: "Moms with the cash method"
+    forklaring: >-
+      A business whose annual turnover in Sweden normally amounts to at most 3 million
+      kronor may report output moms for the period in which payment comes in. The moms on
+      all receivables unpaid at the end of the tax year must, however, be reported for the
+      period in which the year ends. Input moms is deducted when payment is made, or at the
+      latest for the period in which the tax year ends.
+    exempel: >-
+      An invoice of 10 000 kronor plus 2 500 kronor moms is paid by the customer in March.
+      The moms is reported in March. If it is unpaid on 31 December, the moms is reported
+      for December.
+    i_praktiken: >-
+      The cash method and the moms follow each other: what is booked at payment gives moms
+      at payment, and what is booked at the year-end closing gives moms for the year's last
+      period.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-12-21
+    status: utkast

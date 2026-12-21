@@ -1,0 +1,114 @@
+id: m7.l2
+modul: m7
+titel: "Selling equipment"
+status: utkast
+kompetenser: [F2]
+vad: >-
+  When equipment is sold (avyttrad, disposal) it must leave the balance sheet. Both the
+  acquisition cost on 1220 and the depreciation made so far on 1229 are removed. The
+  difference between the sales price without moms and the book value is a gain or a loss.
+varfor: >-
+  The balance sheet must show only assets the company still has, and the note on
+  equipment must show what has been disposed of during the year. The gain or loss belongs
+  to the result of the year in which the sale takes place.
+hur: >-
+  Work out the book value: the acquisition cost less the accumulated depreciation. Book
+  the receivable from the buyer or the payment in debet, the accumulated depreciation in
+  debet on 1229, the acquisition cost in kredit on 1220 and the moms in kredit on 2611. A
+  gain is booked in kredit on 3973 and a loss in debet on 7973.
+nar: >-
+  The disposal is booked when the sale takes place. If depreciation is booked every month,
+  book the depreciation up to the sale before you book the disposal.
+regler: [arl.4.9, arl.5.noter, ml.9.2]
+forenkling: >-
+  The equipment is depreciated on a straight line over five years, and the sale happens at
+  a year boundary in the depreciation plan, so the accumulated depreciation is whole years.
+sammanfattning:
+  - "On a disposal both the acquisition cost on 1220 and the depreciation on 1229 are removed."
+  - "The book value is the acquisition cost less the accumulated depreciation."
+  - "A price without moms above the book value gives a gain on 3973, below it a loss on 7973."
+exempel:
+  text: >-
+    The company sells older display furniture in December. The buyer pays into the
+    business account. The price is lower than the book value, so the sale gives a loss.
+  recept: avyttring_inventarie
+  datum: 2026-12-30
+  parametrar: {anskaffning_ore: 2000000, avskrivna_ar: 2, pris_ore: 1000000, motkonto: bank}
+  motivering:
+    1930: "The buyer has paid the price with moms into the business account. The asset increases in debet."
+    1229: "The depreciation on the sold furniture is removed. The account has its balance in kredit and therefore decreases in debet."
+    1220: "The furniture is no longer there. The acquisition cost is removed, and an asset decreases in kredit."
+    2611: "The sale has moms, which is a liability to the state. Liabilities increase in kredit."
+    7973: "The price is lower than the book value. The difference is a loss, a cost in debet."
+ovningar:
+  - id: m7.l2.e1
+    typ: kontering
+    kompetens: F2
+    niva: medel
+    uppgift: "Book the sale of the display furniture."
+    recept: avyttring_inventarie
+    parametrar:
+      motkonto: [bank]
+    regel: arl.4.9
+    tips: "Remove both the acquisition cost and the depreciation. Then compare the price without moms with the book value."
+  - id: m7.l2.e2
+    typ: berakning
+    kompetens: F2
+    niva: grund
+    uppgift: "Calculate the book value of the furniture when it is sold."
+    recept: avyttring_inventarie
+    svar: bokfort_varde
+    regel: arl.4.9
+    tips: "The book value is the acquisition cost less the accumulated depreciation."
+  - id: m7.l2.e3
+    typ: berakning
+    kompetens: F2
+    niva: medel
+    uppgift: "Calculate the gain or loss on the sale, as a positive amount."
+    recept: avyttring_inventarie
+    svar: resultat_avyttring
+    regel: arl.4.9
+    tips: "First work out the book value. Compare it with the price without moms."
+  - id: m7.l2.e4
+    typ: kontering
+    kompetens: F2
+    niva: avancerad
+    uppgift: "The furniture is sold on invoice. Book the sale."
+    recept: avyttring_inventarie
+    parametrar:
+      motkonto: [kundfordran]
+    regel: arl.4.9
+    tips: "The buyer has not paid yet, so the invoice amount with moms is a customer receivable."
+  - id: m7.l2.e5
+    typ: resonemang
+    kompetens: F2
+    niva: grund
+    fraga: "Equipment is sold for more than its book value. Where is the gain booked?"
+    alternativ:
+      - "3973 Vinst vid avyttring av maskiner och inventarier"
+      - "3001 Försäljning inom Sverige, 25 % moms"
+      - "1220 Inventarier, verktyg och installationer"
+    ratt: 0
+    forklaringar:
+      1: "3001 is for the company's ordinary sales. Sold equipment does not belong to net sales but to other operating income."
+      2: "1220 is the asset, which is removed at the sale. The gain is income and is booked on an income account."
+    regel: arl.4.9
+    tips: "A gain on sold equipment is other operating income."
+kontroll:
+  - id: m7.l2.k1
+    typ: kontering
+    kompetens: F2
+    niva: medel
+    uppgift: "Book the sale of the display furniture."
+    recept: avyttring_inventarie
+    regel: arl.4.9
+    tips: "Four rows are always there: the payment or receivable, 1229, 1220 and the moms. The fifth row is the gain or the loss."
+  - id: m7.l2.k2
+    typ: berakning
+    kompetens: F2
+    niva: grund
+    uppgift: "Calculate the book value of the furniture when it is sold."
+    recept: avyttring_inventarie
+    svar: bokfort_varde
+    regel: arl.4.9
+    tips: "The acquisition cost less the accumulated depreciation."

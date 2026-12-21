@@ -23,13 +23,15 @@ class Kind(Enum):
     SKULD = "skuld"
     INTAKT = "intakt"
     KOSTNAD = "kostnad"
+    OBESKATTAD_RESERV = "obeskattad_reserv"
 
 
-# Which kinds each kontoklass may hold in BAS: 1 tillgångar, 2 eget kapital och
-# skulder, 3 rörelsens inkomster, 4 to 7 rörelsens kostnader, 8 finansiella poster.
+# Which kinds each kontoklass may hold in BAS: 1 tillgångar, 2 eget kapital,
+# obeskattade reserver och skulder, 3 rörelsens inkomster, 4 to 7 rörelsens kostnader,
+# 8 finansiella poster, bokslutsdispositioner, skatt och årets resultat.
 KINDS_BY_CLASS: dict[int, frozenset[Kind]] = {
     1: frozenset({Kind.TILLGANG}),
-    2: frozenset({Kind.EGET_KAPITAL, Kind.SKULD}),
+    2: frozenset({Kind.EGET_KAPITAL, Kind.OBESKATTAD_RESERV, Kind.SKULD}),
     3: frozenset({Kind.INTAKT}),
     4: frozenset({Kind.KOSTNAD}),
     5: frozenset({Kind.KOSTNAD}),
@@ -44,6 +46,8 @@ MOMS_ROLES = frozenset({
     "forsaljning_25", "forsaljning_12", "forsaljning_6", "forsaljning_momsfri",
     "forsaljning_eu_varor", "forsaljning_eu_tjanster",
     "inkop_eu_varor", "inkop_eu_tjanster",
+    "forsaljning_export", "forsaljning_omvand_sverige", "inkop_omvand_sverige",
+    "import_underlag", "utgaende_import_25",
 })
 
 REPORT_LINE_PREFIXES = ("rr.", "br.")

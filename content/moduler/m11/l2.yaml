@@ -1,0 +1,155 @@
+id: m11.l2
+modul: m11
+titel: "Arbetsgivaravgifter efter ålder, kostförmån och pension"
+status: utkast
+kompetenser: [J2]
+vad: >-
+  Arbetsgivaravgifterna beror på den anställdas födelseår. En förmån (benefit), till
+  exempel fri lunch, är en del av ersättningen och har ett förmånsvärde (taxable benefit
+  value) som Skatteverket bestämmer. När företaget betalar en pensionspremie (pension
+  premium) för en anställd betalas särskild löneskatt (special payroll tax) i stället för
+  arbetsgivaravgifter.
+varfor: >-
+  Fel avgift ger fel kostnad och fel belopp i arbetsgivardeklarationen. Förmåner och
+  pension är kostnader för företaget som inte syns som utbetald lön, så de måste bokföras
+  med sina avgifter för att personalkostnaderna ska bli rätt.
+hur: >-
+  Arbetsgivaravgifterna bokförs i debet på 7510 och i kredit på 2731 med den avgift som
+  gäller för födelseåret. Arbetsgivaravgifterna på ett förmånsvärde bokförs i debet på 7512.
+  En pensionspremie bokförs i debet på 7412, och den särskilda löneskatten i debet på 7533
+  och i kredit på 2514.
+nar: >-
+  Avgiften gäller efter födelseåret och utbetalningsdagen. Under 2026 är avgiften 31,42
+  procent för den som är född 1959 till 2002 och bara ålderspensionsavgiften, 10,21
+  procent, för den som är född 1938 till 1958. Från 1 april 2026 är avgiften tillfälligt
+  sänkt för den som är född 2003 till 2007.
+regler: [saf.2, skv.arbetsgivaravgifter.2026, skv.kostforman.2026, slp.1, skv.agi.individuppgift]
+forenkling: >-
+  Varje övning gäller en anställd och en månad. Förmånsvärdet bokförs bara med sina
+  arbetsgivaravgifter, och pensionspremien betalas direkt från företagskontot.
+sammanfattning:
+  - "Födelseåret avgör arbetsgivaravgiften: full avgift, tillfälligt sänkt för unga eller bara ålderspensionsavgift."
+  - "Ett förmånsvärde är avgiftspliktigt, och arbetsgivaravgifterna på det bokförs på 7512."
+  - "På en pensionspremie betalas särskild löneskatt med 24,26 procent, bokförd på 7533 och 2514."
+exempel:
+  text: >-
+    Företaget betalar en premie för en anställds tjänstepension från företagskontot. Den
+    särskilda löneskatten på premien bokförs samtidigt som en skuld.
+  recept: pensionspremie
+  datum: 2026-06-30
+  parametrar: {premie_ore: 200000}
+  motivering:
+    7412: "Premien för pensionen är en personalkostnad. Kostnader ökar i debet."
+    7533: "Den särskilda löneskatten på premien är också en kostnad. Kostnader ökar i debet."
+    1930: "Premien betalas från företagskontot. En tillgång minskar i kredit."
+    2514: "Löneskatten ska betalas till staten senare och är en skuld. Skulder ökar i kredit."
+ovningar:
+  - id: m11.l2.e1
+    typ: kontering
+    kompetens: J2
+    niva: grund
+    uppgift: "Bokför arbetsgivaravgifterna för den anställda."
+    recept: arbetsgivaravgifter_alder
+    regel: skv.arbetsgivaravgifter.2026
+    tips: "Titta på födelseåret och utbetalningsdagen innan du väljer avgift."
+  - id: m11.l2.e2
+    typ: berakning
+    kompetens: J2
+    niva: grund
+    uppgift: "Beräkna förmånsvärdet för den fria lunchen."
+    recept: kostforman_lunch
+    svar: formansvarde
+    regel: skv.kostforman.2026
+    tips: "Skatteverkets värde per dag gånger antalet dagar."
+  - id: m11.l2.e3
+    typ: kontering
+    kompetens: J2
+    niva: medel
+    uppgift: "Bokför arbetsgivaravgifterna på kostförmånen."
+    recept: kostforman_lunch
+    regel: saf.2
+    tips: "Räkna förmånsvärdet först. Avgifterna på en förmån har ett eget konto."
+  - id: m11.l2.e4
+    typ: berakning
+    kompetens: J2
+    niva: medel
+    uppgift: "Beräkna den särskilda löneskatten på pensionspremien."
+    recept: pensionspremie
+    svar: sarskild_loneskatt
+    regel: slp.1
+    tips: "24,26 procent av premien."
+  - id: m11.l2.e5
+    typ: kontering
+    kompetens: J2
+    niva: medel
+    uppgift: "Bokför pensionspremien och den särskilda löneskatten."
+    recept: pensionspremie
+    regel: slp.1
+    tips: "Premien och löneskatten är två kostnader. Premien betalas nu, löneskatten blir en skuld."
+  - id: m11.l2.e6
+    typ: resonemang
+    kompetens: J2
+    niva: medel
+    fraga: "En anställd är född 1958 och får lön i juni 2026. Vilken arbetsgivaravgift gäller?"
+    alternativ:
+      - "Bara ålderspensionsavgiften, 10,21 procent"
+      - "Full arbetsgivaravgift, 31,42 procent"
+      - "Ingen arbetsgivaravgift"
+    ratt: 0
+    forklaringar:
+      1: "Den anställda hade fyllt 67 år vid årets ingång. Då betalas bara ålderspensionsavgiften."
+      2: "Ingen avgift alls gäller bara den som är född 1937 eller tidigare."
+    regel: saf.2
+    tips: "Räkna ut hur gammal den anställda var vid årets ingång."
+  - id: m11.l2.e7
+    typ: klassificering
+    kompetens: J2
+    niva: medel
+    uppgift: "Ange vad som betalas på ersättningen."
+    kategorier: ["Arbetsgivaravgifter", "Särskild löneskatt"]
+    poster:
+      - {text: "Månadslön till en tjänsteman", kategori: "Arbetsgivaravgifter"}
+      - {text: "Förmånsvärdet för fri lunch", kategori: "Arbetsgivaravgifter"}
+      - {text: "En premie för den anställdas tjänstepension", kategori: "Särskild löneskatt"}
+      - {text: "Semestertillägg", kategori: "Arbetsgivaravgifter"}
+    regel: saf.2
+    tips: "Löner och förmåner är avgiftspliktiga, men inte pension."
+  - id: m11.l2.e8
+    typ: berakning
+    kompetens: J2
+    niva: medel
+    uppgift: "Beräkna arbetsgivaravgifterna i den anställdas individuppgift."
+    recept: agi_individuppgift
+    svar: arbetsgivaravgifter
+    regel: skv.agi.individuppgift
+    tips: "Lägg ihop ruta 011 och ruta 012 och använd avgiften för födelseåret."
+  - id: m11.l2.e9
+    typ: klassificering
+    kompetens: J2
+    niva: grund
+    uppgift: "Ange i vilken ruta i individuppgiften beloppet ska stå."
+    kategorier: ["Ruta 001 Avdragen preliminärskatt", "Ruta 011 Kontant bruttolön med mera", "Ruta 012 Övriga skattepliktiga förmåner"]
+    poster:
+      - {text: "Månadslönen", kategori: "Ruta 011 Kontant bruttolön med mera"}
+      - {text: "Värdet av fri lunch", kategori: "Ruta 012 Övriga skattepliktiga förmåner"}
+      - {text: "Värdet av fri parkering vid arbetsplatsen", kategori: "Ruta 012 Övriga skattepliktiga förmåner"}
+      - {text: "Skatteavdraget på lönen", kategori: "Ruta 001 Avdragen preliminärskatt"}
+    regel: skv.agi.individuppgift
+    tips: "Kontanter i ruta 011, förmåner i ruta 012, skatten i ruta 001."
+kontroll:
+  - id: m11.l2.k1
+    typ: kontering
+    kompetens: J2
+    niva: medel
+    uppgift: "Bokför pensionspremien och den särskilda löneskatten."
+    recept: pensionspremie
+    regel: slp.1
+    tips: "Fyra rader: premien, löneskatten, banken och skulden."
+  - id: m11.l2.k2
+    typ: kontering
+    kompetens: J2
+    niva: medel
+    uppgift: "Bokför arbetsgivaravgifterna för den anställda."
+    recept: arbetsgivaravgifter_alder
+    regel: skv.arbetsgivaravgifter.2026
+    tips: "Födelseåret och utbetalningsdagen avgör avgiften."

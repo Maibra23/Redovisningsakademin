@@ -1,0 +1,193 @@
+id: m10.l1
+modul: m10
+titel: "Kundreskontra, påminnelser och kundförluster"
+status: utkast
+kompetenser: [I1]
+vad: >-
+  Kundreskontran (sales ledger) visar varje obetald kundfaktura med kund, förfallodag och
+  belopp. När en kund betalar, eller får en kreditfaktura, minskar fakturans belopp i
+  reskontran. En faktura som inte blir betald är en kundförlust (bad debt): befarad när
+  det är troligt att den går förlorad, konstaterad när det är säkert.
+varfor: >-
+  Kundfordringar är pengar som företaget räknar med att få. Med reskontran ser du vem
+  som är skyldig vad och vilka fakturor som har förfallit, och avstämningen mot 1510
+  visar att bokföringen stämmer med fakturorna. I bokslutet får fordringarna inte tas upp
+  till mer än det som beräknas komma in.
+hur: >-
+  En delbetalning bokförs med det inbetalda beloppet i debet på 1930 och i kredit på
+  1510, och resten står kvar som obetald i reskontran. En befarad kundförlust bokförs i
+  bokslutet med beloppet utan moms i debet på 6352 och i kredit på 1519. En konstaterad
+  kundförlust tar bort hela fordran från 1510, minskar den utgående momsen på 2611 och
+  bokför resten på 6351. Påminnelser skickas när fakturan har förfallit. En avtalad
+  påminnelseavgift bokförs i debet på 1510 och i kredit på 3590 och dröjsmålsränta i
+  kredit på 8313, båda utan moms. Mellan företag fakturerar Nordvik i stället
+  förseningsersättning på 450 kronor, också på 3590 och utan moms.
+nar: >-
+  Stäm av kundreskontran mot 1510 varje månad och vid bokslutet. Momsen får minskas först
+  när förlusten är konstaterad, till exempel efter besked från en konkursförvaltare. Under
+  2026 är dröjsmålsräntan enligt räntelagen 10 procent per år om inget annat har avtalats.
+regler: [k2.13.4, ml.kundforlust, rantelag.6, inkasso.4, skv.moms.drojsmalsranta]
+forenkling: >-
+  Fakturorna har 25 procent moms. Dröjsmålsräntan räknas från förfallodagen till
+  betalningsdagen med 365 dagar på året. Påminnelseavgifterna gäller privatkunder som har
+  köpt på faktura i butiken. Återvunna kundförluster ingår inte.
+sammanfattning:
+  - "Kundreskontran visar varje obetald faktura och ska stämma med 1510 Kundfordringar."
+  - "En befarad kundförlust bokförs utan moms på 6352 och 1519, eftersom momsen inte får minskas förrän förlusten är konstaterad."
+  - "En konstaterad kundförlust tar bort hela fordran, minskar den utgående momsen och bokför resten på 6351."
+exempel:
+  text: >-
+    En kund har gått i konkurs och konkursförvaltaren meddelar att fakturan inte kommer att
+    betalas. Förlusten är konstaterad, så momsen minskas och resten blir en kostnad.
+  recept: konstaterad_kundforlust
+  datum: 2026-11-16
+  parametrar: {netto_ore: 800000}
+  motivering:
+    6351: "Det företaget förlorar är fakturans belopp utan moms. Det är en kostnad, och kostnader ökar i debet."
+    2611: "Momsen på förlusten får minskas. Skulden till staten minskar, och en skuld minskar i debet."
+    1510: "Fordran på kunden finns inte längre. Tillgången minskar i kredit med hela fakturans belopp."
+ovningar:
+  - id: m10.l1.e1
+    typ: kontering
+    kompetens: I1
+    niva: grund
+    uppgift: "Bokför kundens delbetalning."
+    recept: delbetalning_kund
+    regel: k2.13.4
+    tips: "Bokför bara det som har kommit in. Resten är fortfarande en kundfordran."
+  - id: m10.l1.e2
+    typ: berakning
+    kompetens: I1
+    niva: grund
+    uppgift: "Beräkna hur mycket som står kvar som obetalt på fakturan."
+    recept: delbetalning_kund
+    svar: kvar
+    regel: k2.13.4
+    tips: "Fakturans belopp minus det som kunden har betalat."
+  - id: m10.l1.e3
+    typ: kontering
+    kompetens: I1
+    niva: medel
+    uppgift: "Bokför den konstaterade kundförlusten."
+    recept: konstaterad_kundforlust
+    regel: ml.kundforlust
+    tips: "Hela fordran ska bort. Momsen får minskas och resten är en kostnad."
+  - id: m10.l1.e4
+    typ: berakning
+    kompetens: I1
+    niva: medel
+    uppgift: "Beräkna hur mycket den utgående momsen ska minskas med."
+    recept: konstaterad_kundforlust
+    svar: moms
+    regel: ml.kundforlust
+    tips: "Momsen ingår i fakturans belopp. Med 25 procent moms är momsen 25/125 av beloppet."
+  - id: m10.l1.e5
+    typ: kontering
+    kompetens: I1
+    niva: avancerad
+    uppgift: "Bokför den befarade kundförlusten i bokslutet."
+    recept: befarad_kundforlust
+    regel: k2.13.4
+    tips: "Förlusten är inte konstaterad, så momsen ändras inte. Skriv ned fordran med beloppet utan moms."
+  - id: m10.l1.e6
+    typ: resonemang
+    kompetens: I1
+    niva: medel
+    fraga: "En kund betalar en faktura för sent under 2026. Inget har avtalats om ränta. Vilken dröjsmålsränta gäller?"
+    alternativ:
+      - "10 procent per år, referensräntan 2,00 procent plus åtta procentenheter"
+      - "8 procent per år, alltid"
+      - "Ingen ränta, eftersom inget har avtalats"
+    ratt: 0
+    forklaringar:
+      1: "Åtta procentenheter är bara tillägget. Räntan är referensräntan plus åtta procentenheter, och referensräntan är 2,00 procent under 2026."
+      2: "Räntelagen gäller just när inget annat har avtalats. Då är räntan referensräntan plus åtta procentenheter."
+    regel: rantelag.6
+    tips: "Räntelagen gäller om inget annat har avtalats."
+  - id: m10.l1.e7
+    typ: kontering
+    kompetens: I1
+    niva: grund
+    uppgift: "Bokför påminnelseavgifterna."
+    recept: paminnelseavgifter
+    regel: inkasso.4
+    tips: "Avgifterna ökar kundfordringarna. De har ingen moms."
+  - id: m10.l1.e8
+    typ: berakning
+    kompetens: I1
+    niva: medel
+    uppgift: "Beräkna dröjsmålsräntan på räntefakturan."
+    recept: drojsmalsranta
+    svar: ranta
+    regel: rantelag.6
+    tips: "Räkna först räntan för ett helt år, sedan den del av året som betalningen var sen: dagarna delat med 365."
+  - id: m10.l1.e9
+    typ: kontering
+    kompetens: I1
+    niva: medel
+    uppgift: "Bokför räntefakturan."
+    recept: drojsmalsranta
+    regel: skv.moms.drojsmalsranta
+    tips: "Räntan är en finansiell intäkt och har ingen moms."
+  - id: m10.l1.e10
+    typ: resonemang
+    kompetens: I1
+    niva: medel
+    fraga: "Nordvik fakturerar en kund påminnelseavgift och dröjsmålsränta. Hur blir det med momsen?"
+    alternativ:
+      - "Ingen moms på något av beloppen"
+      - "25 procent moms på båda beloppen"
+      - "Moms på påminnelseavgiften men inte på räntan"
+    ratt: 0
+    forklaringar:
+      1: "Dröjsmålsränta och påminnelseavgift är inte ersättning för en vara eller tjänst, så de ingår inte i beskattningsunderlaget."
+      2: "Påminnelseavgiften hör till kostnaderna för att få betalt, som enligt Skatteverket inte ingår i beskattningsunderlaget, precis som räntan."
+    regel: skv.moms.drojsmalsranta
+    tips: "Fråga dig om beloppet är betalning för en vara eller tjänst."
+  - id: m10.l1.e11
+    typ: kontering
+    kompetens: I1
+    niva: medel
+    uppgift: "Bokför förseningsersättningen till företagskunderna."
+    recept: forseningsersattning
+    regel: inkasso.4
+    tips: "450 kronor per försenad faktura läggs på kundfordran, utan moms."
+  - id: m10.l1.e12
+    typ: resonemang
+    kompetens: I1
+    niva: avancerad
+    fraga: "En företagskund betalar för sent och Nordvik har rätt till förseningsersättning. Kan Nordvik också ta 60 kronor i påminnelseavgift?"
+    alternativ:
+      - "Nej, påminnelseavgiften ryms i förseningsersättningen på 450 kronor"
+      - "Ja, båda kan alltid tas ut"
+      - "Ja, om påminnelseavgiften var avtalad"
+    ratt: 0
+    forklaringar:
+      1: "Lagen säger att påminnelser och krav bara ersätts till den del de tillsammans överstiger förseningsersättningen."
+      2: "Ett avtal räcker inte här. Så länge avgifterna inte överstiger 450 kronor ryms de i förseningsersättningen."
+    regel: inkasso.4
+    tips: "Läs 5 § i lagen om ersättning för inkassokostnader."
+kontroll:
+  - id: m10.l1.k1
+    typ: kontering
+    kompetens: I1
+    niva: medel
+    uppgift: "Bokför den konstaterade kundförlusten."
+    recept: konstaterad_kundforlust
+    regel: ml.kundforlust
+    tips: "Tre rader: förlusten, momsen och kundfordran."
+  - id: m10.l1.k2
+    typ: resonemang
+    kompetens: I1
+    niva: grund
+    fraga: "När får en påminnelseavgift tas ut av en kund, och med hur mycket?"
+    alternativ:
+      - "Om den var avtalad senast när skulden uppkom, med högst 60 kronor"
+      - "Alltid, med det belopp företaget själv bestämmer"
+      - "Aldrig mellan företag"
+    ratt: 0
+    forklaringar:
+      1: "Avgiften måste vara avtalad i förväg, och lagen sätter ett tak på 60 kronor."
+      2: "Påminnelseavgift får tas ut också mellan företag, men bara om den var avtalad när skulden uppkom."
+    regel: inkasso.4
+    tips: "Lagen om ersättning för inkassokostnader sätter både villkor och tak."

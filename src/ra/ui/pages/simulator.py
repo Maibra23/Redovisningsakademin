@@ -600,11 +600,20 @@ def _reconciliation(learner_id: uuid.UUID, company: CompanyView, lang: str) -> N
 
 def _reports(learner_id: uuid.UUID) -> None:
     reports = simulator.reports(learner_id, get_lang())
+    # Reskontra and the arbetsgivardeklaration are version 2.0, phase 2, shown with the
+    # drafts until they are reviewed.
+    drafts = practice.show_drafts()
     tabs = st.tabs([t("Verifikationslista"), t("Huvudbok"), t("Råbalans"),
                     t("Resultaträkning"), t("Balansräkning"), t("Momsrapport"),
-                    t("Mot facit")])
+                    t("Mot facit"),
+                    *([t("Reskontra"), t("Arbetsgivardeklaration")] if drafts else [])])
     with tabs[0]:
         sim_reports.voucher_list(reports.vouchers)
+        name, data = simulator.sie_file(learner_id)
+        st.download_button(t("Ladda ner bokföringen som SIE-fil"), data, file_name=name,
+                           mime="text/plain", key="sim_sie")
+        st.caption(t("SIE typ 4 med verifikationer, saldon och kontoplan, som kan läsas in "
+                     "i de flesta bokföringsprogram."))
     with tabs[1]:
         accounts = {a.number: a for a in reports.ledger}
         default = list(accounts).index(BANK) if BANK in accounts else 0
@@ -623,6 +632,14 @@ def _reports(learner_id: uuid.UUID) -> None:
     with tabs[6]:
         if reports.comparison is not None:
             sim_reports.comparison(reports.comparison)
+    if drafts:
+        with tabs[7]:
+            customers, suppliers = simulator.reskontra(learner_id, get_lang())
+            sim_reports.subledger(customers)
+            sim_reports.subledger(suppliers)
+        with tabs[8]:
+            sim_reports.employer_declaration(simulator.employer_declaration(learner_id,
+                                                                             get_lang()))
 
 
 def _view_name(view: str, overview: SimOverviewView) -> str:

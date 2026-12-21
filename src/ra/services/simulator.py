@@ -26,12 +26,13 @@ from functools import lru_cache
 
 from sqlalchemy.orm import Session
 
+from ra.core import payroll, sie, vat
 from ra.core import reports as core_reports
-from ra.core import vat
+from ra.core import subledger as core_subledger
 from ra.core.ledger import Journal, ledger, open_journal, post, trial_balance
-from ra.core.money import Money
+from ra.core.money import Money, total
 from ra.core.voucher import IssueCode, Side, Voucher, VoucherKey, VoucherLine, validate
-from ra.learning import feedback
+from ra.learning import feedback, recipes
 from ra.learning.grading import Grade
 from ra.learning.loader import DRAFT
 from ra.learning.recipes import RecipeResult
@@ -40,6 +41,8 @@ from ra.paths import content_root
 from ra.services import accounts, practice
 from ra.services.formatting import format_date, format_ore, month_label
 from ra.services.views import (
+    AgiRowView,
+    AgiView,
     BalanceSheetView,
     CompanyView,
     CorrectionView,
@@ -65,6 +68,8 @@ from ra.services.views import (
     SimVoucherView,
     SkillAccuracyView,
     StatementLineView,
+    SubledgerRowView,
+    SubledgerView,
     TrialBalanceRowView,
     TrialBalanceView,
     VatReportView,
@@ -72,7 +77,8 @@ from ra.services.views import (
     feedback_view,
     voucher_view,
 )
-from ra.simulator import documents, evaluate
+from ra.simulator import documents, evaluate, own_books
+from ra.simulator import subledger as sim_subledger
 from ra.simulator.scenario import SCENARIO_DIR, Event, Month, Scenario, load_months, realise
 from ra.storage import queries
 from ra.storage.db import new_session
@@ -745,6 +751,9 @@ def _lines(lines: Sequence[core_reports.ReportLine]) -> tuple[ReportLineView, ..
                  for ln in lines)
 
 
+OPTIONAL_VAT_FIELDS = frozenset({"24", "36", "41", "50", "60"})
+
+
 def _vat_view(sc: Scenario, journal: Journal) -> VatReportView:
     month = vat.report(journal.chart, journal, sc.month_start, sc.month_end)
     rows = (
@@ -752,9 +761,15 @@ def _vat_view(sc: Scenario, journal: Journal) -> VatReportView:
         ("11", month.output_by_rate.get(12, Money.zero())),
         ("12", month.output_by_rate.get(6, Money.zero())),
         ("20", month.eu_goods_purchases), ("21", month.eu_services_purchases),
+        ("24", month.domestic_reverse_purchases),
         ("30", month.reverse_charge_output), ("35", month.eu_goods_sales),
-        ("39", month.eu_services_sales), ("48", month.input_vat),
+        ("36", month.export_sales), ("39", month.eu_services_sales),
+        ("41", month.domestic_reverse_sales), ("48", month.input_vat),
+        ("50", month.import_base), ("60", month.import_output),
     )
+    # The fält of version 2.0, phase 3 are shown only when the month uses them.
+    rows = tuple((code, amount) for code, amount in rows
+                 if amount.ore or code not in OPTIONAL_VAT_FIELDS)
     return VatReportView(tuple((code, format_ore(amount.ore)) for code, amount in rows),
                          format_ore(abs(month.net.ore)), month.net.ore >= 0,
                          format_ore(month.output_total.ore), format_ore(month.input_vat.ore),
@@ -873,3 +888,101 @@ def reports(learner_id: uuid.UUID, lang: str = "sv") -> SimReportsView:
         vat=_vat_view(sc, journal),
         balance_changes=_balance_changes(month, journal),
         comparison=_comparison(sc, month, stored, journal))
+
+
+def reskontra(learner_id: uuid.UUID, lang: str = "sv") -> tuple[SubledgerView, SubledgerView]:
+    """Kundreskontra and leverantörsreskontra for the month from the documents the learner
+    has booked, each with its avstämning against the learner's 1510 or 2440 at month end."""
+    sc, seed, stored = _run(learner_id)
+    month = _month(sc, seed)
+    journal = _journal(month, stored)
+    balances = ledger(journal)
+    booked = set(_groups(stored))
+    views = []
+    for kind in ("kund", "leverantor"):
+        book = sim_subledger.build(sc, month, booked, kind)
+        rows = core_subledger.statuses(book.items, book.movements, sc.month_end)
+        entry = balances.get(book.account)
+        balance = entry.closing if entry else Money.zero()
+        balance = balance if kind == "kund" else -balance
+        difference = core_subledger.difference(rows, balance)
+        views.append(SubledgerView(
+            kind, book.account, journal.chart[book.account].name,
+            tuple(SubledgerRowView(
+                row.item.reference, book.party_names.get(row.item.party, row.item.party),
+                format_date(row.item.invoice_date, lang), format_date(row.item.due_date, lang),
+                format_ore(row.item.amount.ore), format_ore(row.settled.ore),
+                format_ore(row.remaining.ore), row.state, row.days_overdue)
+                for row in rows),
+            format_ore(core_subledger.open_total(rows).ore), format_ore(balance.ore),
+            format_ore(difference.ore), difference.ore == 0, format_date(sc.month_end, lang)))
+    return views[0], views[1]
+
+def own_books_months(learner_id: uuid.UUID
+                     ) -> tuple[int, tuple[own_books.MonthBooks, ...]] | None:
+    """Each month of the current run with its opening, the learner's books and the reference
+    books, for the bokslut from the learner's own books (simulator.own_books). None until
+    every document and the bankavstämning of every month in the run is booked, right or
+    wrong: mistakes that are left carry into the bokslut."""
+    with new_session() as session, session.begin():
+        seed = _seed(session, learner_id)
+        stored = _stored(session, learner_id, seed)
+    months = []
+    for sc in all_months():
+        month, mine = _month(sc, seed), _of_month(sc, stored)
+        booked = set(_groups(mine))
+        if not {e.id for e in sc.events} | {sc.reconciliation_id} <= booked:
+            return None
+        months.append(own_books.MonthBooks(dict(month.journal.opening),
+                                           own_books.balances(_journal(month, mine)),
+                                           own_books.reference_closing(sc, month)))
+    return seed, tuple(months)
+
+def employer_declaration(learner_id: uuid.UUID, lang: str = "sv") -> AgiView:
+    """The month's arbetsgivardeklaration from the pay run: an individuppgift per employee
+    (ruta 011 bruttolön, 012 förmåner, 001 avdragen skatt) and the avgifter per person, as
+    Skatteverket's e-tjänst computes them, against what the learner booked on 2710 and 2731
+    for the month's salaries."""
+    sc, _, stored = _run(learner_id)
+    salary = next((e for e in sc.events if e.recept == "lon_manad"), None)
+    fee_event = next((e for e in sc.events if e.recept == "arbetsgivaravgifter_manad"), None)
+    period = month_label(sc.month_start, lang)
+    if salary is None:
+        return AgiView(False, period, (), "", "", "", "", False, False, "")
+    rate = practice.recipe_context().params.value_for(payroll.EMPLOYER_FEE_KEY, salary.datum)
+    rows, taxes, fees = [], [], []
+    for employee in sc.employees:
+        gross = Money(employee.bruttolon_ore)
+        tax = recipes.tax_withheld(gross, employee.skatt_procent)
+        fee = gross.percent(rate)
+        taxes.append(tax)
+        fees.append(fee)
+        rows.append(AgiRowView(employee.namn, _amount(gross), _amount(Money.zero()),
+                               _amount(tax), _amount(fee)))
+    groups = _groups(stored)
+
+    def credited(event: Event | None, account: int) -> Money | None:
+        if event is None or event.id not in groups:
+            return None
+        return total([ln.amount for item in groups[event.id] for ln in item.voucher.lines
+                      if ln.account == account and ln.side is Side.KREDIT])
+
+    booked_tax, booked_fees = credited(salary, 2710), credited(fee_event, 2731)
+    tax_total, fee_total = total(taxes), total(fees)
+    return AgiView(True, period, tuple(rows), _amount(tax_total), _amount(fee_total),
+                   _amount(booked_tax) if booked_tax is not None else "",
+                   _amount(booked_fees) if booked_fees is not None else "",
+                   booked_tax == tax_total, booked_fees == fee_total,
+                   recipes.percent_text(rate))
+
+def sie_file(learner_id: uuid.UUID) -> tuple[str, bytes]:
+    """The learner's books for the current month as an SIE 4E file, with its file name."""
+    sc, seed, stored = _run(learner_id)
+    journal = _journal(_month(sc, seed), stored)
+    closing = {n: a.closing for n, a in ledger(journal).items()}
+    year = sc.month_start.year
+    company = sie.SieCompany(sc.company.namn, dt.date(year, 1, 1), dt.date(year, 12, 31))
+    data = sie.export(journal.chart, company, journal.opening, journal.vouchers, closing,
+                      practice.today())
+    return f"nordvik_{sc.key}.se", data
+

@@ -1,0 +1,108 @@
+# English version of content/regler/reskontra.yaml: explanations translated. Law and
+# authority names and lagrum stay in Swedish with an English gloss; ids, sources and
+# dates are unchanged.
+regler:
+  - id: ml.kundforlust
+    namn: "Mervärdesskattelag (2023:200), the Swedish VAT Act"
+    lagrum: "7 kap. 43 och 44 §§ och 8 kap. 16 §"
+    normtyp: lag
+    titel: "Moms on a bad debt"
+    forklaring: >-
+      If the seller loses a claim for payment for goods or services (a bad debt,
+      kundförlust), the seller may reduce the taxable amount by the loss. The output moms
+      already reported may then be reduced by the part that belongs to the loss, for the
+      period in which the bad debt is booked under good accounting practice. If the
+      customer pays later, the moms must be reported again.
+    exempel: >-
+      An invoice of 10 000 kronor, of which 2 000 kronor is moms, becomes a confirmed bad
+      debt. The company reduces its output moms by 2 000 kronor, and the loss in the income
+      statement is 8 000 kronor.
+    i_praktiken: >-
+      The moms is reduced only when the loss is confirmed, for example after word from the
+      bankruptcy administrator. A doubtful debt does not change the moms.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: k2.13.4
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2016:10) om årsredovisning i mindre företag, the K2 general advice"
+    lagrum: "Punkt 13.4 och årsredovisningslagen 4 kap. 9 §"
+    normtyp: allmänt råd
+    titel: "Valuing customer receivables"
+    forklaring: >-
+      A short-term receivable may not be taken up at a higher amount than is expected to
+      come in. Customer receivables are valued at the lower of the invoice amount and what
+      is expected to be paid. A receivable that will probably not be paid is therefore
+      written down at the year-end closing.
+    exempel: >-
+      A customer has applied for reconstruction and does not pay an invoice of 10 000
+      kronor, of which 2 000 kronor is moms. At the year-end closing the receivable is
+      written down by 8 000 kronor, because the moms comes back from Skatteverket if the
+      loss is confirmed.
+    i_praktiken: >-
+      Go through the sales ledger at the year-end closing and look for invoices that are
+      long overdue or where the customer has trouble paying.
+    kalla: "https://www.bfn.se/wp-content/uploads/vl16-10-k2-kons-2026.pdf"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: rantelag.6
+    namn: "Räntelag (1975:635), the Swedish Interest Act"
+    lagrum: "1, 3, 6 och 9 §§"
+    normtyp: lag
+    titel: "Late payment interest (dröjsmålsränta)"
+    forklaring: >-
+      If a customer pays late and nothing else has been agreed, late payment interest is
+      calculated per year at a rate that is the reference rate plus eight percentage
+      points. Riksbanken sets the reference rate for every half year. For both halves of
+      2026 the reference rate is 2,00 percent, so late payment interest is 10 percent a
+      year.
+    exempel: >-
+      An invoice is paid late during 2026. Unless something else was agreed, the interest
+      is 10 percent a year on the unpaid amount for the time the payment is late.
+    i_praktiken: >-
+      The act applies unless something else has been agreed, so check the contract and the
+      invoice. If the due date was set in advance, interest runs from the due date.
+    kalla: "https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: inkasso.4
+    namn: "Lag (1981:739) om ersättning för inkassokostnader m.m., the Act on compensation for collection costs"
+    lagrum: "2, 4, 4 a och 5 §§"
+    normtyp: lag
+    titel: "Reminder fee and late payment compensation"
+    forklaring: >-
+      A debtor must pay for a written payment reminder only if that was agreed no later
+      than when the debt arose, and with at most 60 kronor. Between businesses, a creditor
+      that has a right to late payment interest for goods or services also has a right to
+      late payment compensation of 450 kronor. When the creditor has a right to the
+      compensation, the debtor pays for reminders and demands only to the extent that they
+      together exceed it.
+    exempel: >-
+      A business customer pays late. Nordvik has a right to late payment interest and 450
+      kronor in late payment compensation, but cannot also charge 60 kronor for a reminder,
+      because the fee is covered by the compensation. A private customer pays only an
+      agreed reminder fee of at most 60 kronor.
+    i_praktiken: >-
+      Send a reminder when an invoice is overdue and note it in the sales ledger, so that
+      you can see which customers have had a reminder.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1981739-om-ersattning-for-inkassokostnader_sfs-1981-739/"
+    kontrollerad: 2026-12-20
+    status: utkast
+  - id: skv.moms.drojsmalsranta
+    namn: "Skatteverket, Rättslig vägledning, the Swedish Tax Agency's legal guidance"
+    lagrum: "Vad ska ingå i beskattningsunderlaget? (edition 2026.14)"
+    normtyp: myndighetsinformation
+    titel: "No moms on late payment interest and reminder fees"
+    forklaring: >-
+      Late payment interest is not part of the taxable amount for moms. Neither are
+      collection fees under the Act on compensation for collection costs, and that covers
+      the whole chain of costs from a payment reminder to legal costs. Such payments are not
+      consideration for goods or services but rather of the nature of damages or a sanction.
+    exempel: >-
+      Nordvik invoices a customer 60 kronor as a reminder fee and 410,96 kronor as late
+      payment interest. No moms is added to either amount.
+    i_praktiken: >-
+      A higher price if the customer pays after the due date is something else: such a price
+      increase is part of the taxable amount.
+    kalla: "https://www4.skatteverket.se/rattsligvagledning/edition/2026.14/394224.html"
+    kontrollerad: 2026-12-20
+    status: utkast

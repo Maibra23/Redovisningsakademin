@@ -15,6 +15,7 @@ from html import escape
 import streamlit as st
 
 from ra.services.views import (
+    AgiView,
     BalanceSheetView,
     FacitComparisonView,
     IncomeStatementView,
@@ -22,6 +23,7 @@ from ra.services.views import (
     ReportChangeView,
     ReportLineView,
     SimVoucherView,
+    SubledgerView,
     TrialBalanceView,
     VatReportView,
 )
@@ -35,17 +37,23 @@ VAT_FIELDS = {
     "12": "Utgående moms 6 %",
     "20": "Inköp av varor från ett annat EU-land",
     "21": "Inköp av tjänster från ett annat EU-land",
-    "30": "Utgående moms 25 % på inköp från ett annat EU-land",
+    "24": "Övriga inköp av tjänster i Sverige som köparen är betalningsskyldig för",
+    "30": "Utgående moms 25 % på inköp i fält 20–24",
     "35": "Försäljning av varor till ett annat EU-land",
+    "36": "Försäljning av varor utanför EU",
     "39": "Försäljning av tjänster till ett annat EU-land enligt huvudregeln",
+    "41": "Försäljning när köparen är betalningsskyldig i Sverige",
     "48": "Ingående moms att dra av",
+    "50": "Beskattningsunderlag vid import",
+    "60": "Utgående moms 25 % på import",
 }
 # The momsdeklaration's own sections, in the order of the form
 VAT_SECTIONS = (
     ("Utgående moms på försäljning", ("10", "11", "12")),
-    ("Inköp med omvänd betalningsskyldighet", ("20", "21")),
+    ("Inköp med omvänd betalningsskyldighet", ("20", "21", "24")),
     ("Utgående moms på inköp", ("30",)),
-    ("Försäljning som är undantagen från moms", ("35", "39")),
+    ("Försäljning som är undantagen från moms", ("35", "36", "39", "41")),
+    ("Import", ("50", "60")),
     ("Ingående moms", ("48",)),
 )
 def _cell(text: str, amount: bool = False, css: str = "", colspan: int = 1) -> str:
@@ -249,3 +257,75 @@ def vat_report(view: VatReportView) -> None:
     rows += f'<tr class="ra-row-total">{_cell("49")}{_cell(net)}{_cell(view.net, True)}</tr>'
     _table(rows)
     st.caption(t("Momsrapporten gäller månadens verifikationer utom momsomföringen."))
+
+
+SUBLEDGER_STATES = {"betald": "Betald", "delvis_betald": "Delvis betald eller krediterad",
+                    "forfallen": "Förfallen", "ej_forfallen": "Inte förfallen"}
+
+
+def subledger(view: SubledgerView) -> None:
+    """A reskontra: every invoice with its due date and what remains, the open total, and
+    the avstämning against the huvudbok's account."""
+    title = t("Kundreskontra") if view.kind == "kund" else t("Leverantörsreskontra")
+    st.html(f'<h3 class="ra-report-title">{escape(title)}</h3>')
+    _about(t("Fakturorna enligt underlagen du har bokfört, med det som är betalt eller "
+             "krediterat och det som återstår den {0}.", view.as_of))
+    rows = _head("Faktura", "Motpart", "Förfallodag", "Status", "Belopp", "Reglerat", "Kvar",
+                 amounts=3)
+    for row in view.rows:
+        state = t(SUBLEDGER_STATES[row.state])
+        if row.state == "forfallen":
+            state = t("{0}, {1} dagar", state, row.days_overdue)
+        rows += ("<tr>" + _cell(row.reference) + _cell(row.party) + _cell(row.due_date)
+                 + _cell(state) + _cell(row.amount, True) + _cell(row.settled, True)
+                 + _cell(row.remaining, True) + "</tr>")
+    rows += ('<tr class="ra-row-total">' + _cell(t("Summa i reskontran"), colspan=6)
+             + _cell(view.open_total, True) + "</tr>")
+    _table(rows)
+    _check(view.agrees,
+           t("Reskontran stämmer med {0} {1}: {2}.", view.account, view.account_name,
+             view.ledger_balance),
+           t("Reskontran och {0} {1} skiljer sig med {2}. Huvudboken visar {3}. Leta efter "
+             "en bokning som inte följer underlaget.", view.account, view.account_name,
+             view.difference, view.ledger_balance))
+
+def employer_declaration(view: AgiView) -> None:
+    """The month's arbetsgivardeklaration: an individuppgift per employee and the totals,
+    checked against the bookings on 2710 and 2731."""
+    st.html(f'<h3 class="ra-report-title">{escape(t("Arbetsgivardeklaration"))}</h3>')
+    if not view.has_salaries:
+        _about(t("Månaden har ingen löneutbetalning, så arbetsgivardeklarationen har inga "
+                 "individuppgifter."))
+        return
+    _about(t("Individuppgifter för {0}: ruta 011 kontant bruttolön, 012 förmåner och 001 "
+             "avdragen skatt. Avgifterna räknas per person med {1} procent på 011 och 012. "
+             "Deklarationen ska vara inlämnad och betald senast den 12 i månaden efter.",
+             view.period, view.rate))
+    rows = _head("Anställd", "Ruta 011", "Ruta 012", "Ruta 001", "Arbetsgivaravgifter",
+                 amounts=4)
+    for row in view.rows:
+        rows += ("<tr>" + _cell(row.name) + _cell(row.ruta_011, True)
+                 + _cell(row.ruta_012, True) + _cell(row.ruta_001, True)
+                 + _cell(row.fees, True) + "</tr>")
+    rows += ('<tr class="ra-row-total">' + _cell(t("Summa skatteavdrag, ruta 497"), colspan=4)
+             + _cell(view.total_tax, True) + "</tr>")
+    rows += ('<tr class="ra-row-total">' + _cell(t("Summa arbetsgivaravgifter, ruta 487"),
+                                                  colspan=4)
+             + _cell(view.total_fees, True) + "</tr>")
+    _table(rows)
+    if view.booked_tax:
+        _check(view.tax_agrees,
+               t("Skatteavdraget på 2710 stämmer med deklarationen: {0}.", view.booked_tax),
+               t("Löneverifikationen har {0} på 2710 men deklarationen {1}.", view.booked_tax,
+                 view.total_tax))
+    else:
+        _about(t("Bokför lönerna för att jämföra skatteavdraget med deklarationen."))
+    if view.booked_fees:
+        _check(view.fees_agrees,
+               t("Arbetsgivaravgifterna på 2731 stämmer med deklarationen: {0}.",
+                 view.booked_fees),
+               t("Verifikationen har {0} på 2731 men deklarationen {1}.", view.booked_fees,
+                 view.total_fees))
+    else:
+        _about(t("Bokför arbetsgivaravgifterna för att jämföra dem med deklarationen."))
+

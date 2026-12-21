@@ -48,11 +48,13 @@ ParamSpec = RangeSpec | tuple[str | int, ...]
 
 
 class Skill(_Content):
-    """Kompetens, for example B2 Leverantörsfakturor."""
+    """Kompetens, for example B2 Leverantörsfakturor. A skill with status utkast is hidden
+    with the draft lessons that train it."""
 
     id: NonEmpty
     namn: NonEmpty
     modul: NonEmpty
+    status: Status = "publicerad"
 
 
 class RoleTarget(_Content):
@@ -61,6 +63,7 @@ class RoleTarget(_Content):
     id: NonEmpty
     namn: NonEmpty
     kompetenser: tuple[NonEmpty, ...] = Field(min_length=1)
+    status: Status = "publicerad"
 
 
 class SkillCatalogue(_Content):
@@ -74,6 +77,7 @@ class Module(_Content):
     id: NonEmpty
     titel: NonEmpty
     beskrivning: NonEmpty
+    status: Status = "publicerad"
 
 
 class ModuleFile(_Content):
@@ -360,6 +364,9 @@ class FeedbackPhrases(_Content):
     steg_manader_avrundat: NonEmpty
     steg_minus: NonEmpty
     steg_plus: NonEmpty
+    steg_ganger: NonEmpty
+    steg_tiotal: NonEmpty
+    steg_dagar: NonEmpty
     klass_antal: NonEmpty
     klass_ratt: NonEmpty
     klass_fel: NonEmpty

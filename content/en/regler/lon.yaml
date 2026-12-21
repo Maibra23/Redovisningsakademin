@@ -1,0 +1,162 @@
+# English version of content/regler/lon.yaml: explanations translated. Law and authority
+# names and lagrum stay in Swedish with an English gloss; ids, sources and dates are
+# unchanged.
+regler:
+  - id: semesterlag.16
+    namn: "Semesterlag (1977:480), the Annual Leave Act"
+    lagrum: "16 a och 16 b §§"
+    normtyp: lag
+    titel: "Holiday pay (semesterlön)"
+    forklaring: >-
+      Holiday pay is calculated by the same-salary rule (sammalöneregeln) or the percentage
+      rule (procentregeln). With the same-salary rule the employee keeps the usual monthly
+      salary during the holiday and receives a holiday supplement of 0,43 percent of the
+      monthly salary for every paid holiday day. With the percentage rule holiday pay is
+      twelve percent of the salary earned during the earning year.
+    exempel: >-
+      A salaried employee with a monthly salary of 35 000 kronor takes five holiday days.
+      The holiday supplement is 35 000 × 0,43 % × 5 = 752,50 kronor.
+    i_praktiken: >-
+      Many collective agreements have their own rules for holiday pay. Check which agreement
+      applies before you calculate.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: k2.17.10
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2016:10) om årsredovisning i mindre företag, the K2 general advice"
+    lagrum: "Punkt 17.10"
+    normtyp: allmänt råd
+    titel: "Holiday pay liability (semesterlöneskuld)"
+    forklaring: >-
+      Holiday days earned but not taken are reported as a holiday pay liability among
+      accrued expenses. The statutory employer's contributions must be included in the
+      liability. The liability is calculated for each employee.
+    exempel: >-
+      An employee has earned holiday on a salary of 400 000 kronor and has not taken it at
+      the year-end closing. By the percentage rule the liability is 48 000 kronor, and the
+      employer's contributions on it are booked as a liability too.
+    i_praktiken: >-
+      Take a list of each employee's saved and earned holiday days from the payroll system
+      and reconcile the liability against 2920 at the year-end closing.
+    kalla: "https://www.bfn.se/wp-content/uploads/vl16-10-k2-kons-2026.pdf"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: sjuklon.6
+    namn: "Lag (1991:1047) om sjuklön, the Sick Pay Act"
+    lagrum: "6 och 7 §§"
+    normtyp: lag
+    titel: "Sick pay and the qualifying day deduction"
+    forklaring: >-
+      During the sick pay period, the first day of sickness and the following thirteen
+      calendar days, the employer pays sick pay. Sick pay is 80 percent of the salary and
+      benefits the employee loses. A qualifying day deduction (karensavdrag) of 20 percent
+      of the sick pay for an average week is made from the sick pay.
+    exempel: >-
+      An employee with an average weekly salary of 8 100 kronor is sick for three days and
+      loses 4 860 kronor in salary. Sick pay is 3 888 kronor, the deduction 20 % × 80 % ×
+      8 100 = 1 296 kronor, and 2 592 kronor is paid.
+    i_praktiken: >-
+      How a sick day is valued for a monthly salaried employee follows the employment
+      contract or the collective agreement. The payroll system normally works out the
+      deductions.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-19911047-om-sjuklon_sfs-1991-1047/"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: saf.2
+    namn: "Socialavgiftslag (2000:980), the Social Security Contributions Act"
+    lagrum: "2 kap. 10 och 27 §§"
+    normtyp: lag
+    titel: "Pay subject to contributions and contributions by age"
+    forklaring: >-
+      Salaries, fees, benefits and other pay for work are subject to employer's
+      contributions, but pension is not. On pay to someone who had turned 67 at the start of
+      the year only the old-age pension contribution is paid.
+    exempel: >-
+      An employee gets free lunch. The benefit value is part of the pay, and the employer
+      pays employer's contributions on it.
+    i_praktiken: >-
+      Check each employee's year of birth in the payroll system, because it decides which
+      contribution applies.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/socialavgiftslag-2000980_sfs-2000-980/"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: skv.arbetsgivaravgifter.2026
+    namn: "Skatteverket, the Swedish Tax Agency"
+    lagrum: "Belopp och procent 2026, arbetsgivaravgift; lag (2026:100) 2 §"
+    normtyp: myndighetsinformation
+    titel: "Employer's contributions 2026 by year of birth"
+    forklaring: >-
+      For someone born 1959 to 2002 the employer's contribution is 31,42 percent. For
+      someone born 1938 to 1958 only the old-age pension contribution of 10,21 percent is
+      paid, and for someone born 1937 or earlier nothing is paid. From 1 April 2026 to 30
+      September 2027 the contribution is temporarily reduced under lag (2026:100) for
+      someone who at the start of the year has turned 18 but not 23, in 2026 those born
+      2003 to 2007 and in 2027 those born 2004 to 2008: 20,81 percent on pay up to 25 000
+      kronor a month and 31,42 percent on the part above.
+    exempel: >-
+      An employee born 2005 is paid 30 000 kronor in June 2026. The contribution is 25 000 ×
+      20,81 % + 5 000 × 31,42 % = 6 773,50 kronor.
+    i_praktiken: >-
+      The reduced contribution applies to pay paid out during the period, so it is the
+      payment date that decides.
+    kalla: "https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html"
+    kontrollerad: 2026-12-20
+    status: utkast
+  - id: skv.kostforman.2026
+    namn: "Skatteverket, the Swedish Tax Agency"
+    lagrum: "Belopp och procent 2026, kostförmån"
+    normtyp: myndighetsinformation
+    titel: "Meal benefit (kostförmån) 2026"
+    forklaring: >-
+      Free meals paid by the employer are a taxable benefit. During 2026 the value is 62
+      kronor a day for breakfast, 124 kronor a day for lunch or dinner and 310 kronor a day
+      for completely free meals, at least three meals.
+    exempel: >-
+      An employee eats a free lunch ten days in a month. The benefit value is 10 × 124 = 1
+      240 kronor.
+    i_praktiken: >-
+      The benefit value is part of the base for employer's contributions, because benefits
+      are subject to contributions under the Social Security Contributions Act. It is not
+      paid out to the employee.
+    kalla: "https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: slp.1
+    namn: "Lag (1991:687) om särskild löneskatt på pensionskostnader, the Act on special payroll tax on pension costs"
+    lagrum: "1 §"
+    normtyp: lag
+    titel: "Special payroll tax on pension costs"
+    forklaring: >-
+      Whoever has promised an occupational pension pays special payroll tax to the state of
+      24,26 percent of the cost of the pension promise. Pension is not subject to
+      employer's contributions under the Social Security Contributions Act, 2 kap. 10 §.
+    exempel: >-
+      The company pays a pension premium of 2 000 kronor for an employee. The special
+      payroll tax is 2 000 × 24,26 % = 485,20 kronor.
+    i_praktiken: >-
+      Book the payroll tax as an estimated liability on 2514 at the same time as the
+      premium, so that the cost falls in the right period.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1991687-om-sarskild-loneskatt-pa_sfs-1991-687/"
+    kontrollerad: 2026-12-19
+    status: utkast
+  - id: skv.agi.individuppgift
+    namn: "Skatteverket, the Swedish Tax Agency"
+    lagrum: "Så fyller du i arbetsgivardeklarationen – ruta för ruta; Lämna arbetsgivardeklaration"
+    normtyp: myndighetsinformation
+    titel: "The employer declaration per person"
+    forklaring: >-
+      In the employer declaration (arbetsgivardeklaration) the employer gives an individual
+      return (individuppgift) for every employee. Tax withheld goes in box 001, cash pay for
+      work, for example the gross salary, in box 011, and other taxable benefits, for example
+      free meals, in box 012. The employer's contributions are calculated for each person on
+      the sum of boxes 011 and 012, among others, at the rate that applies to the person.
+    exempel: >-
+      An employee born 1985 has a monthly salary of 30 000 kronor and free lunch on ten
+      days. Box 011 is 30 000 kronor and box 012 is 10 × 124 = 1 240 kronor. The employer's
+      contributions are 31 240 × 31,42 % = 9 815,61 kronor.
+    i_praktiken: >-
+      The payroll system creates the individual returns. Reconcile the total contributions
+      and tax withheld against 2731 and 2710 before the declaration is filed.
+    kalla: "https://www.skatteverket.se/foretag/arbetsgivare/lamnaarbetsgivardeklaration/safyllerduiarbetsgivardeklarationen.4.2cf1b5cd163796a5c8b66a8.html"
+    kontrollerad: 2026-12-20
+    status: utkast

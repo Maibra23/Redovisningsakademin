@@ -1,0 +1,132 @@
+id: m11.l1
+modul: m11
+titel: "Semesterlön, sjuklön och semesterlöneskuld"
+status: utkast
+kompetenser: [J1]
+vad: >-
+  Semesterlön (holiday pay) är lönen under semestern. För en månadsavlönad betalas den
+  vanliga månadslönen och ett semestertillägg (holiday supplement) för varje betald
+  semesterdag. Sjuklön (sick pay) betalar arbetsgivaren de första två veckorna av en
+  sjukperiod, med ett karensavdrag (qualifying day deduction). Semesterlöneskulden
+  (holiday pay liability) är semester som de anställda har tjänat in men inte tagit ut.
+varfor: >-
+  Semester och sjukdom ändrar lönen och kostnaderna, och lönespecifikationen måste stämma
+  med verifikationen. Den semester som är intjänad men inte uttagen är en kostnad för det
+  år då den tjänades in, så den ska bokföras som skuld i bokslutet.
+hur: >-
+  Semestertillägget bokförs i debet på 7285 Semesterlöner till tjänstemän, månadslönen som
+  vanligt på 7210. Vid sjukdom dras lönen för sjukdagarna av, och sjuklönen efter
+  karensavdraget bokförs i debet på 7281 Sjuklöner till tjänstemän. Semesterlöneskulden
+  bokförs i bokslutet i debet på 7290 och i kredit på 2920, och arbetsgivaravgifterna på
+  den i debet på 7519 och i kredit på 2940.
+nar: >-
+  Semestertillägget betalas med lönen för den månad då semestern tas. Sjuklönen gäller den
+  första sjukdagen och de följande tretton kalenderdagarna. Semesterlöneskulden räknas
+  vid varje bokslut, för varje anställd.
+regler: [semesterlag.16, sjuklon.6, k2.17.10, skv.arbetsgivardeklaration]
+forenkling: >-
+  Skatteavdraget är en given procent av bruttolönen. Vid sjukdom räknas veckolönen som
+  månadslönen × 12 / 52 och en sjukdag som en femtedel av veckolönen, och sjukdagarna
+  ligger i början av en sjukperiod. Semesterlöneskulden räknas med procentregeln. Kollektivavtal
+  ingår inte.
+sammanfattning:
+  - "Semestertillägget är 0,43 procent av månadslönen per betald semesterdag och bokförs på 7285."
+  - "Sjuklönen är 80 procent av den lön som går förlorad, minus ett karensavdrag på 20 procent av en veckas sjuklön."
+  - "Intjänad men inte uttagen semester bokförs som semesterlöneskuld på 2920, med arbetsgivaravgifterna på 2940."
+exempel:
+  text: >-
+    En tjänsteman med 35 100 kronor i månadslön är sjuk tre dagar i början av juni. Lönen
+    för dagarna dras av, sjuklön betalas och karensavdraget görs.
+  recept: sjuklon_manad
+  datum: 2026-06-25
+  parametrar: {manadslon_ore: 3510000, sjukdagar: 3, skatt_procent: 30}
+  motivering:
+    7210: "Lönen för de dagar som tjänstemannen arbetade är en kostnad. Kostnader ökar i debet."
+    7281: "Sjuklönen efter karensavdraget är också en kostnad, på ett eget konto. Kostnader ökar i debet."
+    2710: "Skatteavdraget räknas på hela bruttolönen och är en skuld till Skatteverket. Skulder ökar i kredit."
+    1930: "Nettolönen betalas ut från företagskontot. En tillgång minskar i kredit."
+ovningar:
+  - id: m11.l1.e1
+    typ: berakning
+    kompetens: J1
+    niva: grund
+    uppgift: "Beräkna semestertillägget för månaden."
+    recept: semestertillagg_lon
+    svar: semestertillagg
+    regel: semesterlag.16
+    tips: "0,43 procent av månadslönen för varje betald semesterdag."
+  - id: m11.l1.e2
+    typ: kontering
+    kompetens: J1
+    niva: grund
+    uppgift: "Bokför lönen med semestertillägget."
+    recept: semestertillagg_lon
+    regel: semesterlag.16
+    tips: "Månadslönen och semestertillägget på var sitt kostnadskonto, skatten och nettolönen i kredit."
+  - id: m11.l1.e3
+    typ: berakning
+    kompetens: J1
+    niva: medel
+    uppgift: "Beräkna sjuklönen efter karensavdraget."
+    recept: sjuklon_manad
+    svar: utbetald_sjuklon
+    regel: sjuklon.6
+    tips: "Räkna först sjuklönen, 80 procent av löneavdraget, och dra sedan av karensavdraget."
+  - id: m11.l1.e4
+    typ: kontering
+    kompetens: J1
+    niva: medel
+    uppgift: "Bokför lönen för månaden med sjukdagarna."
+    recept: sjuklon_manad
+    regel: sjuklon.6
+    tips: "Lönen för de arbetade dagarna på 7210 och sjuklönen efter karensavdraget på 7281."
+  - id: m11.l1.e5
+    typ: berakning
+    kompetens: J1
+    niva: medel
+    uppgift: "Beräkna semesterlöneskulden med procentregeln."
+    recept: semesterloneskuld
+    svar: semesterloneskuld
+    regel: semesterlag.16
+    tips: "Procentregeln ger tolv procent av den semesterlönegrundande lönen."
+  - id: m11.l1.e6
+    typ: kontering
+    kompetens: J1
+    niva: avancerad
+    uppgift: "Bokför semesterlöneskulden med arbetsgivaravgifterna i bokslutet."
+    recept: semesterloneskuld
+    regel: k2.17.10
+    tips: "Fyra rader: kostnaden och skulden för semesterlönen och för arbetsgivaravgifterna."
+  - id: m11.l1.e7
+    typ: resonemang
+    kompetens: J1
+    niva: medel
+    fraga: "Varför ska arbetsgivaravgifterna på semesterlöneskulden bokföras redan i bokslutet?"
+    alternativ:
+      - "De hör till semester som tjänades in under året, och K2 kräver att de ingår i skulden"
+      - "Arbetsgivaravgifterna ska betalas till Skatteverket den 31 december"
+      - "De ska inte bokföras förrän semestern tas ut"
+    ratt: 0
+    forklaringar:
+      1: "Avgifterna betalas när semesterlönen betalas ut. De bokförs i bokslutet för att kostnaden hör till året då semestern tjänades in."
+      2: "Enligt punkt 17.10 ska de lagstadgade arbetsgivaravgifterna ingå i semesterlöneskulden."
+    regel: k2.17.10
+    tips: "Tänk på vilket år kostnaden hör till."
+kontroll:
+  - id: m11.l1.k1
+    typ: kontering
+    kompetens: J1
+    niva: medel
+    uppgift: "Bokför lönen för månaden med sjukdagarna."
+    recept: sjuklon_manad
+    regel: sjuklon.6
+    tips: "Fyra rader: lönen, sjuklönen, skatten och nettolönen."
+  - id: m11.l1.k2
+    typ: berakning
+    kompetens: J1
+    niva: grund
+    uppgift: "Beräkna semestertillägget för månaden."
+    recept: semestertillagg_lon
+    svar: semestertillagg
+    regel: semesterlag.16
+    tips: "Semestertillägget per dag gånger antalet semesterdagar."

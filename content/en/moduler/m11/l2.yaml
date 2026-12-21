@@ -1,0 +1,158 @@
+id: m11.l2
+modul: m11
+titel: "Employer's contributions by age, meal benefits and pension"
+status: utkast
+kompetenser: [J2]
+vad: >-
+  The employer's contributions depend on the employee's year of birth. A benefit
+  (förmån), for example free lunch, is part of the pay and has a taxable benefit value
+  (förmånsvärde) set by Skatteverket. When the company pays a pension premium for an
+  employee, special payroll tax (särskild löneskatt) is paid instead of employer's
+  contributions.
+varfor: >-
+  The wrong contribution gives the wrong cost and the wrong amount in the employer
+  declaration. Benefits and pensions are costs for the company that do not show as salary
+  paid out, so they must be booked with their contributions for the personnel costs to be
+  right.
+hur: >-
+  The employer's contributions are booked in debet on 7510 and in kredit on 2731 with the
+  rate that applies for the year of birth. The contributions on a benefit value are
+  booked in debet on 7512. A pension premium is booked in debet on 7412, and the special
+  payroll tax in debet on 7533 and in kredit on 2514.
+nar: >-
+  The rate follows the year of birth and the payment date. During 2026 it is 31,42
+  percent for those born 1959 to 2002 and only the old-age pension contribution, 10,21
+  percent, for those born 1938 to 1958. From 1 April 2026 it is temporarily reduced for
+  those born 2003 to 2007.
+regler: [saf.2, skv.arbetsgivaravgifter.2026, skv.kostforman.2026, slp.1, skv.agi.individuppgift]
+forenkling: >-
+  Every exercise concerns one employee and one month. The benefit value is booked only
+  with its employer's contributions, and the pension premium is paid straight from the
+  business account.
+sammanfattning:
+  - "The year of birth decides the employer's contribution: full rate, temporarily reduced for young people or only the old-age pension contribution."
+  - "A benefit value is subject to contributions, and the contributions on it are booked on 7512."
+  - "Special payroll tax of 24,26 percent is paid on a pension premium, booked on 7533 and 2514."
+exempel:
+  text: >-
+    The company pays a premium for an employee's occupational pension from the business
+    account. The special payroll tax on the premium is booked at the same time as a
+    liability.
+  recept: pensionspremie
+  datum: 2026-06-30
+  parametrar: {premie_ore: 200000}
+  motivering:
+    7412: "The pension premium is a personnel cost. Costs increase in debet."
+    7533: "The special payroll tax on the premium is also a cost. Costs increase in debet."
+    1930: "The premium is paid from the business account. An asset decreases in kredit."
+    2514: "The payroll tax is paid to the state later and is a liability. Liabilities increase in kredit."
+ovningar:
+  - id: m11.l2.e1
+    typ: kontering
+    kompetens: J2
+    niva: grund
+    uppgift: "Book the employer's contributions for the employee."
+    recept: arbetsgivaravgifter_alder
+    regel: skv.arbetsgivaravgifter.2026
+    tips: "Look at the year of birth and the payment date before you choose the rate."
+  - id: m11.l2.e2
+    typ: berakning
+    kompetens: J2
+    niva: grund
+    uppgift: "Calculate the benefit value of the free lunch."
+    recept: kostforman_lunch
+    svar: formansvarde
+    regel: skv.kostforman.2026
+    tips: "Skatteverket's value per day times the number of days."
+  - id: m11.l2.e3
+    typ: kontering
+    kompetens: J2
+    niva: medel
+    uppgift: "Book the employer's contributions on the meal benefit."
+    recept: kostforman_lunch
+    regel: saf.2
+    tips: "Work out the benefit value first. Contributions on a benefit have their own account."
+  - id: m11.l2.e4
+    typ: berakning
+    kompetens: J2
+    niva: medel
+    uppgift: "Calculate the special payroll tax on the pension premium."
+    recept: pensionspremie
+    svar: sarskild_loneskatt
+    regel: slp.1
+    tips: "24,26 percent of the premium."
+  - id: m11.l2.e5
+    typ: kontering
+    kompetens: J2
+    niva: medel
+    uppgift: "Book the pension premium and the special payroll tax."
+    recept: pensionspremie
+    regel: slp.1
+    tips: "The premium and the payroll tax are two costs. The premium is paid now, the payroll tax becomes a liability."
+  - id: m11.l2.e6
+    typ: resonemang
+    kompetens: J2
+    niva: medel
+    fraga: "An employee born 1958 is paid in June 2026. Which employer's contribution applies?"
+    alternativ:
+      - "Only the old-age pension contribution, 10,21 percent"
+      - "The full employer's contribution, 31,42 percent"
+      - "No employer's contribution"
+    ratt: 0
+    forklaringar:
+      1: "The employee had turned 67 at the start of the year. Then only the old-age pension contribution is paid."
+      2: "No contribution at all applies only to those born 1937 or earlier."
+    regel: saf.2
+    tips: "Work out how old the employee was at the start of the year."
+  - id: m11.l2.e7
+    typ: klassificering
+    kompetens: J2
+    niva: medel
+    uppgift: "State what is paid on the pay."
+    kategorier: ["Employer's contributions", "Special payroll tax"]
+    poster:
+      - {text: "Monthly salary to a salaried employee", kategori: "Employer's contributions"}
+      - {text: "The benefit value of free lunch", kategori: "Employer's contributions"}
+      - {text: "A premium for the employee's occupational pension", kategori: "Special payroll tax"}
+      - {text: "Holiday supplement", kategori: "Employer's contributions"}
+    regel: saf.2
+    tips: "Salaries and benefits are subject to contributions, but pension is not."
+  - id: m11.l2.e8
+    typ: berakning
+    kompetens: J2
+    niva: medel
+    uppgift: "Calculate the employer's contributions in the employee's individual return."
+    recept: agi_individuppgift
+    svar: arbetsgivaravgifter
+    regel: skv.agi.individuppgift
+    tips: "Add box 011 and box 012 and use the rate for the year of birth."
+  - id: m11.l2.e9
+    typ: klassificering
+    kompetens: J2
+    niva: grund
+    uppgift: "State which box of the individual return the amount goes in."
+    kategorier: ["Box 001 Tax withheld", "Box 011 Cash gross pay etc.", "Box 012 Other taxable benefits"]
+    poster:
+      - {text: "The monthly salary", kategori: "Box 011 Cash gross pay etc."}
+      - {text: "The value of free lunch", kategori: "Box 012 Other taxable benefits"}
+      - {text: "The value of free parking at the workplace", kategori: "Box 012 Other taxable benefits"}
+      - {text: "The tax withheld from the salary", kategori: "Box 001 Tax withheld"}
+    regel: skv.agi.individuppgift
+    tips: "Cash in box 011, benefits in box 012, the tax in box 001."
+kontroll:
+  - id: m11.l2.k1
+    typ: kontering
+    kompetens: J2
+    niva: medel
+    uppgift: "Book the pension premium and the special payroll tax."
+    recept: pensionspremie
+    regel: slp.1
+    tips: "Four rows: the premium, the payroll tax, the bank and the liability."
+  - id: m11.l2.k2
+    typ: kontering
+    kompetens: J2
+    niva: medel
+    uppgift: "Book the employer's contributions for the employee."
+    recept: arbetsgivaravgifter_alder
+    regel: skv.arbetsgivaravgifter.2026
+    tips: "The year of birth and the payment date decide the rate."

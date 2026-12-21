@@ -1,0 +1,133 @@
+id: m13.l1
+modul: m13
+titel: "Export, import and reverse charge in the construction sector"
+status: utkast
+kompetenser: [M1]
+vad: >-
+  Export is a sale of goods taken out of the EU, and it carries no moms. Import is a
+  purchase of goods brought into the EU from a country outside, and a VAT-registered company
+  reports the import moms itself. Reverse charge (omvänd betalningsskyldighet) in the
+  construction sector means that the buyer of a construction service reports the moms
+  instead of the seller.
+varfor: >-
+  Wrong moms on an invoice becomes wrong in the VAT return. The moms on imports and on
+  construction services with reverse charge is reported both as output and input moms, so
+  it normally costs nothing, but it must be reported in the right field.
+hur: >-
+  Export: the receivable in debet and the sale on 3105 in kredit, without moms, field 36.
+  Import: the purchase on 4085 and the liability to the supplier, and the import moms in
+  kredit on 2615 and in debet on 2645, fields 50, 60 and 48. Construction service to a
+  construction company: the buyer books the purchase on 4425, the moms in kredit on 2614
+  and in debet on 2647, fields 24, 30 and 48; the seller books the sale on 3231 without
+  moms, field 41.
+nar: >-
+  Reverse charge for construction services applies only when the buyer itself sells
+  construction services more than occasionally. Import moms is reported for the period in
+  which Tullverket issued the customs bill or receipt.
+regler: [ml.export_import, ml.16.13]
+forenkling: >-
+  The import carries no duty, so the taxable amount is the invoice amount. All amounts are
+  in Swedish kronor and the moms is 25 percent.
+sammanfattning:
+  - "Export of goods outside the EU carries no moms and is reported in field 36."
+  - "On import the company reports the moms itself, both as output and input moms."
+  - "When a construction company buys a construction service the buyer reports the moms; the seller invoices without moms."
+exempel:
+  text: >-
+    Nordvik buys desk chairs from the United Kingdom. The supplier charges no Swedish moms, so
+    Nordvik reports the import moms itself.
+  recept: import_varor
+  datum: 2026-10-12
+  parametrar: {netto_ore: 4000000}
+  motivering:
+    4085: "The chairs will be resold and are a purchase of goods from a country outside the EU. Costs increase in debet."
+    2645: "The import moms may be deducted as input moms. It is booked in debet."
+    2615: "The company reports the output moms on the import itself. The liability to the state increases in kredit."
+    2440: "The invoice amount, without moms, is a liability to the supplier. Liabilities increase in kredit."
+ovningar:
+  - id: m13.l1.e1
+    typ: kontering
+    kompetens: M1
+    niva: grund
+    uppgift: "Book the export invoice."
+    recept: export_varor
+    regel: ml.export_import
+    tips: "The goods leave the EU, so the invoice carries no moms."
+  - id: m13.l1.e2
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Book the import with the import moms."
+    recept: import_varor
+    regel: ml.export_import
+    tips: "The supplier's invoice has no moms. The company reports the import moms as both output and input moms."
+  - id: m13.l1.e3
+    typ: berakning
+    kompetens: M1
+    niva: grund
+    uppgift: "Calculate the import moms to report in field 60."
+    recept: import_varor
+    svar: moms
+    regel: ml.export_import
+    tips: "25 percent of the taxable amount, here the invoice amount."
+  - id: m13.l1.e4
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Book the construction company's purchase of the construction service."
+    recept: byggtjanst_kop_omvand
+    regel: ml.16.13
+    tips: "The buyer is liable. Book the moms as both output and input moms."
+  - id: m13.l1.e5
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Book the subcontractor's invoice to the construction company."
+    recept: byggtjanst_forsaljning_omvand
+    regel: ml.16.13
+    tips: "The seller charges no moms when the buyer is liable."
+  - id: m13.l1.e6
+    typ: klassificering
+    kompetens: M1
+    niva: medel
+    uppgift: "State which field of the VAT return the amount is reported in."
+    kategorier: ["Field 36", "Field 41", "Field 50", "Field 24"]
+    poster:
+      - {text: "Sale of goods to a customer in Norway", kategori: "Field 36"}
+      - {text: "The seller's construction service to a construction company", kategori: "Field 41"}
+      - {text: "The taxable amount on an import from the United Kingdom", kategori: "Field 50"}
+      - {text: "The construction company's purchase of a construction service", kategori: "Field 24"}
+    regel: ml.16.13
+    tips: "Fields 36 and 41 are sales, fields 24 and 50 are purchases where the buyer reports the moms."
+  - id: m13.l1.e7
+    typ: resonemang
+    kompetens: M1
+    niva: avancerad
+    fraga: "Nordvik, which sells office furniture, has a painter repaint the shop. What about the moms?"
+    alternativ:
+      - "The painter charges ordinary moms, because Nordvik does not itself sell construction services"
+      - "Nordvik reports the moms under reverse charge"
+      - "The painting is exempt from moms"
+    ratt: 0
+    forklaringar:
+      1: "Reverse charge applies only when the buyer itself sells construction services more than occasionally. Nordvik does not."
+      2: "Painting is a construction service with moms. The only question is who reports it."
+    regel: ml.16.13
+    tips: "Look at what the buyer itself sells."
+kontroll:
+  - id: m13.l1.k1
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Book the import with the import moms."
+    recept: import_varor
+    regel: ml.export_import
+    tips: "Four rows: the purchase, the input and output import moms and the liability."
+  - id: m13.l1.k2
+    typ: kontering
+    kompetens: M1
+    niva: medel
+    uppgift: "Book the construction company's purchase of the construction service."
+    recept: byggtjanst_kop_omvand
+    regel: ml.16.13
+    tips: "Four rows: the purchase, the moms in debet and kredit and the liability."

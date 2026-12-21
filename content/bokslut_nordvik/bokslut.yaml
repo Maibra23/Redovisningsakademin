@@ -1,0 +1,196 @@
+# Bokslutet för Nordvik Kontorsmiljö AB, räkenskapsåret 2026: from the preliminary råbalans
+# on 31 December to the årsredovisning, the skatteberäkning and Inkomstdeklaration 2.
+# The company is the simulator's (content/scenario_nordvik/foretag.yaml). Amounts are whole
+# kronor, so the årsredovisning in hela kronor (K2 punkt 3.9) needs no rounding.
+#
+# raabalans: every account with its balance after December's bookkeeping and before the
+# bokslutsposter, debet positive. The result accounts hold the year so far. Hand calculated
+# in docs/METHODOLOGY.md section 4.5; content/scenario_nordvik/ingaende_balanser.yaml gives
+# the balansräkning for 2025 below.
+# uppgifter: the bokslutsposter in the order they are booked. A task with a recipe and
+# parameters has a fixed key. A task with "fran_bokforingen" gets its key from the
+# learner's own books, computed by the engine (simulator/year_end.py), so an earlier
+# mistake is not counted twice.
+status: utkast
+rakenskapsar: {fran: 2026-01-01, till: 2026-12-31}
+serie: "B"
+styrelse:
+  - {namn: "Elin Sandberg", roll: "Styrelseledamot och verkställande direktör", ska_skriva_under: true}
+  - {namn: "Karin Holmström", roll: "Styrelseledamot", ska_skriva_under: true}
+  - {namn: "Jonas Ekholm", roll: "Säljare, inte styrelseledamot", ska_skriva_under: false}
+underskriftsdatum: 2027-03-25
+medelantal_anstallda: 3
+avskrivning_inventarier_ar: 5
+styrelsens_forslag_utdelning: 60000
+vasentliga_handelser: >-
+  I december sålde bolaget äldre utställningsmöbler från butiken. Lönerna höjdes från
+  den 1 mars. Bolaget gjorde en avsättning till periodiseringsfond i bokslutet.
+redovisningsprinciper: >-
+  Årsredovisningen är upprättad i enlighet med årsredovisningslagen och
+  Bokföringsnämndens allmänna råd (BFNAR 2016:10) om årsredovisning i mindre företag.
+  Inventarier skrivs av linjärt över fem år. Varulagret är värderat till det lägsta av
+  anskaffningsvärdet och nettoförsäljningsvärdet.
+skattemassiga_justeringar:
+  ej_avdragsgilla_konton: [6072, 8423]
+  skattefria_konton: [8314]
+raabalans:
+  1220: 120000
+  1229: -46000
+  1460: 85000
+  1510: 312500
+  1630: 1250
+  1930: 656510
+  2081: -25000
+  2091: -423250
+  2440: -142000
+  2518: 24000
+  2611: -61250
+  2641: 18400
+  2650: -41300
+  2710: -33860
+  2731: -34562
+  2890: -12500
+  3001: -3881373
+  3108: -310000
+  4010: 1380000
+  4075: 95000
+  5010: 240500
+  5410: 31000
+  5460: 8400
+  5800: 18700
+  5910: 46000
+  6071: 3200
+  6072: 7800
+  6110: 21300
+  6212: 14400
+  6230: 7800
+  6530: 104500
+  6540: 61200
+  6570: 3600
+  7210: 1315000
+  7510: 413173
+  7832: 22000
+  8314: -186
+  8423: 48
+externa_underlag:
+  - {konto: 1930, text: "Kontoutdraget från banken, saldo 31 december", belopp: 656510}
+  - {konto: 1630, text: "Utdraget från skattekontot, saldo 31 december", belopp: 1138}
+  - {konto: 1510, text: "Kundreskontran, obetalda kundfakturor", belopp: 312500}
+  - {konto: 2440, text: "Leverantörsreskontran, obetalda leverantörsfakturor", belopp: 142000}
+  - {konto: 1460, text: "Inventeringslistan 31 december", belopp: 92400}
+  - {konto: 2890, text: "Ingen skuld finns kvar. Inbetalningen är köparens betalning för utställningsmöblerna.", belopp: 0}
+jamforelsetal:
+  # Årsredovisningen för 2025, as fastställd: resultaträkning and balansräkning by report line.
+  resultatrakning:
+    rr.nettoomsattning: 3620000
+    rr.handelsvaror: -1392000
+    rr.ovriga_externa_kostnader: -512300
+    rr.personalkostnader: -1542200
+    rr.avskrivningar: -24000
+    rr.skatt: -30797
+  balansrakning:
+    br.inventarier: 96000
+    br.varulager: 85000
+    br.kundfordringar: 46250
+    br.forutbetalda_upplupna: 18500
+    br.kassa_bank: 240000
+    br.aktiekapital: 25000
+    br.balanserat_resultat: 304547
+    br.arets_resultat: 118703
+    br.leverantorsskulder: 37500
+flerarsoversikt:
+  # Earlier years from the company's earlier årsredovisningar: nettoomsättning, resultat
+  # efter finansiella poster (kronor) and soliditet (percent, rounded to whole percent).
+  - {ar: 2025, nettoomsattning: 3620000, resultat_efter_finansiella_poster: 149500, soliditet: 92}
+  - {ar: 2024, nettoomsattning: 3410000, resultat_efter_finansiella_poster: 131200, soliditet: 90}
+  - {ar: 2023, nettoomsattning: 3120000, resultat_efter_finansiella_poster: 98400, soliditet: 89}
+inventarier_ingaende:
+  anskaffningsvarde: 120000
+  ackumulerade_avskrivningar: -24000
+uppgifter:
+  - id: b01
+    titel: "Avskrivning för december"
+    datum: 2026-12-31
+    recept: manadsavskrivning
+    parametrar: {anskaffning_ore: 12000000, ar: 5}
+    kompetens: F2
+    regel: arl.4.9
+    text: "Avskrivningarna för januari till november är bokförda. December saknas, och den ska bokföras innan möblerna i nästa uppgift tas bort ur bokföringen."
+    tips: "Samma avskrivning som varje månad: anskaffningsvärdet delat med 60 månader."
+  - id: b02
+    titel: "Oklar inbetalning: sålda utställningsmöbler"
+    datum: 2026-12-31
+    recept: avyttring_inventarie
+    parametrar: {anskaffning_ore: 2000000, avskrivna_ar: 2, pris_ore: 1000000, motkonto: oklar_inbetalning}
+    kompetens: F2
+    regel: arl.4.9
+    text: "Avstämningen visar 12 500 kronor på 2890 Övriga kortfristiga skulder. Det är köparens betalning för äldre utställningsmöbler som såldes den 30 december. Möblerna köptes i januari 2025 och har skrivits av i två år."
+    tips: "Inbetalningen ligger redan på banken. Flytta den från 2890 och ta bort möblerna med anskaffningsvärdet och avskrivningarna."
+  - id: b03
+    titel: "Lagret efter inventeringen"
+    datum: 2026-12-31
+    recept: lagerforandring
+    parametrar: {bokfort_ore: 8500000, skillnad_ore: 740000, riktning: okning}
+    kompetens: F1
+    regel: arl.4.9
+    text: "Inventeringen den 31 december visar ett lager på 92 400 kronor till anskaffningsvärde. Inga varor är skadade eller svårsålda."
+    tips: "Jämför inventeringen med 1460. Ett större lager minskar kostnaden för handelsvaror."
+  - id: b04
+    titel: "Ränta på skattekontot"
+    datum: 2026-12-31
+    recept: ranta_skattekonto
+    parametrar: {belopp_ore: 11200, typ: kostnadsranta}
+    kompetens: F1
+    regel: il.skattekonto
+    text: "Utdraget från skattekontot visar 1 138 kronor och 1630 visar 1 250 kronor. Skillnaden är kostnadsränta för december."
+    tips: "Kostnadsränta på skattekontot har ett eget konto och får inte dras av vid beskattningen."
+  - id: b05
+    titel: "Redovisningstjänster för december"
+    datum: 2026-12-31
+    recept: upplupen_kostnad
+    parametrar: {belopp_ore: 950000}
+    kompetens: D1
+    regel: arl.2.4
+    text: "Redovisningsbyrån fakturerar december först i januari. Kostnaden är 9 500 kronor utan moms, så den ska periodiseras."
+    tips: "Kostnaden hör till december. Momsen bokförs när fakturan kommer."
+  - id: b06
+    titel: "Hyran för januari 2027"
+    datum: 2026-12-31
+    recept: forutbetald_kostnad
+    parametrar: {belopp_ore: 1850000}
+    kompetens: D1
+    regel: arl.2.4
+    text: "Hyran för januari 2027 betalades den 30 december och bokfördes på 5010 Lokalhyra. Den hör till nästa räkenskapsår."
+    tips: "Flytta hyran från kostnaden till en tillgång."
+  - id: b07
+    titel: "Momsomföring för december"
+    datum: 2026-12-31
+    fran_bokforingen: momsomforing
+    kompetens: C3
+    regel: sfl.26.10
+    text: "För över decembers moms, också momsen på de sålda möblerna, till 2650 Redovisningskonto för moms. Beloppen kommer från din bokföring."
+    tips: "Nollställ 2611 och 2641 och för över skillnaden till 2650."
+  - id: b08
+    titel: "Avsättning till periodiseringsfond"
+    datum: 2026-12-31
+    fran_bokforingen: periodiseringsfond
+    kompetens: H2
+    regel: il.30
+    text: "Styrelsen vill sätta av så mycket som möjligt till periodiseringsfond, i hela kronor. Resultatet och justeringarna kommer från din bokföring."
+    tips: "Överskottet före avsättningen är resultatet plus 6072 och 8423 minus 8314. Avsättningen är högst 25 procent."
+  - id: b09
+    titel: "Beräknad skatt"
+    datum: 2026-12-31
+    fran_bokforingen: skatt
+    kompetens: H2
+    regel: il.65.10
+    text: "Beräkna och bokför skatten på årets resultat. Bolaget har inga periodiseringsfonder från tidigare år."
+    tips: "Avrunda överskottet nedåt till helt tiotal kronor och räkna 20,6 procent."
+  - id: b10
+    titel: "Årets resultat"
+    datum: 2026-12-31
+    fran_bokforingen: arets_resultat
+    kompetens: F3
+    regel: arl.6.1
+    text: "Alla andra bokslutsposter och skatten är bokförda. För årets resultat till eget kapital."
+    tips: "Vinst: debet 8999, kredit 2099."

@@ -123,6 +123,13 @@ def main() -> int:
         print(f"  Uppdrag {mission.title}: {mission.status} ({mission.done} av {mission.total})")
         if mission.status != simulator.MISSION_DONE:
             failures.append(f"uppdrag {mission.mission_id} is {mission.status}")
+    declaration = simulator.employer_declaration(learner_id, "sv")
+    if declaration.has_salaries:
+        print(f"Arbetsgivardeklaration {declaration.period}: skatteavdrag "
+              f"{declaration.total_tax}, avgifter {declaration.total_fees}; bokfört "
+              f"{declaration.booked_tax} och {declaration.booked_fees}")
+        if not (declaration.tax_agrees and declaration.fees_agrees):
+            failures.append("the arbetsgivardeklaration does not agree with 2710 and 2731")
     summary = simulator.month_summary(learner_id, "sv")
     print(f"Månaden avslutad: {summary.complete}; periodens resultat {summary.income.net_result}")
     for skill in summary.skills:

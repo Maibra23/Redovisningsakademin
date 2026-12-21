@@ -1,0 +1,120 @@
+id: m9.l2
+modul: m9
+titel: "Periodiseringsfond och bolagsskatt"
+status: utkast
+kompetenser: [H2]
+vad: >-
+  Bolagsskatten (corporate income tax) är 20,6 procent av den beskattningsbara inkomsten.
+  Innan skatten räknas får bolaget sätta av högst 25 procent av överskottet till en
+  periodiseringsfond (tax allocation reserve), en obeskattad reserv som skjuter upp en
+  del av skatten i högst sex år.
+varfor: >-
+  Skatten är en kostnad för året och ska finnas i bokslutet, även om den slutliga skatten
+  fastställs först efter deklarationen. Periodiseringsfonden låter bolaget jämna ut
+  skatten mellan bra och dåliga år.
+hur: >-
+  Räkna fram överskottet före avsättningen: resultatet före bokslutsdispositioner och skatt
+  plus ej avdragsgilla kostnader minus skattefria intäkter. Sätt av högst 25 procent, i
+  hela kronor, i debet på 8811 och i kredit på 2126. Räkna sedan om överskottet, avrunda
+  nedåt till helt tiotal kronor och beräkna skatten med 20,6 procent. Bokför skatten i
+  debet på 8910 och i kredit på 2512. Har bolaget periodiseringsfonder vid årets ingång
+  läggs en schablonintäkt till i deklarationen.
+nar: >-
+  Avsättningen och skatten är de sista bokslutsposterna före årets resultat. En avsättning
+  som görs för 2026 ska återföras senast 2032. För beskattningsår som går ut 2026 är
+  statslåneräntan för schablonintäkten 2,55 procent.
+regler: [il.30, il.65.10, il.1.7, skv.preliminarskatt]
+forenkling: >-
+  Bolaget har inga underskott från tidigare år och inga andra justeringar än de som står
+  på underlaget. Återföring av fonder ingår inte i övningarna.
+sammanfattning:
+  - "Avsättningen till periodiseringsfond är högst 25 procent av överskottet före avdraget och bokförs på 8811 och 2126."
+  - "Överskottet avrundas nedåt till helt tiotal kronor, och bolagsskatten är 20,6 procent av den beskattningsbara inkomsten."
+  - "Skatten bokförs i debet på 8910 och i kredit på 2512, och fonderna ger en schablonintäkt året efter."
+exempel:
+  text: >-
+    Alla bokslutsposter utom skatten är bokförda. Skatten räknas på resultatet före skatt
+    med de skattemässiga justeringarna, och den beräknade skatten bokförs som en skuld.
+  recept: beraknad_skatt
+  datum: 2026-12-31
+  parametrar: {resultat_ore: 30000000, ej_avdragsgilla_ore: 796000, skattefria_ore: 18600}
+  motivering:
+    8910: "Skatten på årets resultat är en kostnad för året. Kostnader ökar i debet."
+    2512: "Skatten är ännu inte slutligt fastställd och betald. Den beräknade skatten är en skuld, och skulder ökar i kredit."
+ovningar:
+  - id: m9.l2.e1
+    typ: berakning
+    kompetens: H2
+    niva: medel
+    uppgift: "Beräkna skatten på årets resultat."
+    recept: beraknad_skatt
+    svar: skatt
+    regel: il.65.10
+    tips: "Lägg till de ej avdragsgilla kostnaderna, dra av de skattefria intäkterna, avrunda nedåt till helt tiotal kronor och räkna 20,6 procent."
+  - id: m9.l2.e2
+    typ: kontering
+    kompetens: H2
+    niva: grund
+    uppgift: "Bokför den beräknade skatten."
+    recept: beraknad_skatt
+    regel: il.65.10
+    tips: "Skatten är en kostnad i kontoklass 8 och en skuld i kontogrupp 25."
+  - id: m9.l2.e3
+    typ: berakning
+    kompetens: H2
+    niva: avancerad
+    uppgift: "Beräkna den största avsättningen till periodiseringsfond, i hela kronor."
+    recept: avsattning_periodiseringsfond
+    svar: max_avsattning
+    regel: il.30
+    tips: "Räkna först fram överskottet före avsättningen. Avsättningen är högst 25 procent av det, avrundat nedåt till hela kronor."
+  - id: m9.l2.e4
+    typ: kontering
+    kompetens: H2
+    niva: medel
+    uppgift: "Bokför avsättningen till periodiseringsfond."
+    recept: avsattning_periodiseringsfond
+    regel: il.30
+    tips: "Avsättningen är en bokslutsdisposition i kontoklass 8, och fonden är en obeskattad reserv i kontogrupp 21."
+  - id: m9.l2.e5
+    typ: berakning
+    kompetens: H2
+    niva: medel
+    uppgift: "Beräkna schablonintäkten på periodiseringsfonderna."
+    recept: skatt_med_schablonintakt
+    svar: schablonintakt
+    regel: il.30
+    tips: "Fonderna vid årets ingång gånger statslåneräntan på underlaget."
+  - id: m9.l2.e6
+    typ: resonemang
+    kompetens: H2
+    niva: grund
+    fraga: "Ett aktiebolag gör en avsättning till periodiseringsfond i bokslutet för 2026. När ska den senast återföras?"
+    alternativ:
+      - "Senast 2032, det sjätte året efter avsättningsåret"
+      - "Senast 2027, året efter"
+      - "Den behöver aldrig återföras"
+    ratt: 0
+    forklaringar:
+      1: "Fonden får finnas kvar längre än ett år. Den ska återföras senast det sjätte beskattningsåret efter avsättningen."
+      2: "En periodiseringsfond skjuter bara upp skatten. Den ska återföras senast det sjätte året efter avsättningsåret."
+    regel: il.30
+    tips: "Räkna sex år efter avsättningsåret."
+kontroll:
+  - id: m9.l2.k1
+    typ: berakning
+    kompetens: H2
+    niva: medel
+    uppgift: "Beräkna skatten på årets resultat."
+    recept: beraknad_skatt
+    svar: skatt
+    regel: il.65.10
+    tips: "Överskott, avrundning till tiotal kronor, sedan 20,6 procent."
+  - id: m9.l2.k2
+    typ: kontering
+    kompetens: H2
+    niva: medel
+    uppgift: "Bokför avsättningen till periodiseringsfond."
+    recept: avsattning_periodiseringsfond
+    regel: il.30
+    tips: "8811 i debet och 2126 i kredit, med högst 25 procent av överskottet före avsättningen."

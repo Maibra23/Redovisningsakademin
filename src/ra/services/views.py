@@ -849,3 +849,232 @@ def feedback_view(chart: Chart, feedback: Feedback,
         calc_steps=calc_steps,
         account_mix=account_mix,
     )
+
+
+# --- Bokslut, årsredovisning and Inkomstdeklaration 2 ------------------------------------
+
+@dataclass(frozen=True)
+class BokslutTaskView:
+    """One bokslutspost: its status (last, ny, ratt or fel), the underlag once it is open
+    and the verifikationer booked for it."""
+
+    task_id: str
+    title: str
+    date: str
+    status: str
+    skill_name: str
+    tip: str
+    document: DocumentView | None
+    booked: tuple[VoucherView, ...]
+
+
+@dataclass(frozen=True)
+class OutsideRowView:
+    """A balance account against its underlag outside the books."""
+
+    account: int
+    name: str
+    text: str
+    document_amount: str
+    book_amount: str
+    difference: str
+    agrees: bool
+
+
+@dataclass(frozen=True)
+class BokslutOverviewView:
+    company: str
+    period: str
+    tasks: tuple[BokslutTaskView, ...]
+    done: int
+    total: int
+    next_task_id: str | None
+    outside: tuple[OutsideRowView, ...]
+    trial_balance: TrialBalanceView
+
+
+@dataclass(frozen=True)
+class AnnualReportLineView:
+    code: str
+    label: str
+    this_year: str
+    last_year: str
+
+
+@dataclass(frozen=True)
+class CheckView:
+    check_id: str
+    passed: bool
+
+
+@dataclass(frozen=True)
+class AnnualReportView:
+    """The årsredovisning in hela kronor, from the learner's books and inputs."""
+
+    company: str
+    orgnr: str
+    period: str
+    year: int
+    activity: str
+    events: str
+    multi_year: tuple[tuple[str, str, str, str], ...]
+    equity_changes: tuple[tuple[str, str, str, str], ...]
+    free_equity: str
+    retained: str
+    net_result: str
+    dividend: str
+    carried_forward: str
+    carried_value: int | None
+    income: tuple[AnnualReportLineView, ...]
+    operating_result: str
+    result_after_financial: str
+    result_before_tax: str
+    assets: tuple[AnnualReportLineView, ...]
+    equity_and_liabilities: tuple[AnnualReportLineView, ...]
+    total_assets: str
+    total_equity_and_liabilities: str
+    last_total: str
+    principles: str
+    average_employees: int | None
+    equipment: tuple[tuple[str, str], ...]
+    board: tuple[tuple[str, str], ...]
+    signers: tuple[str, ...]
+    signature_date: str
+    checks: tuple[CheckView, ...]
+
+
+@dataclass(frozen=True)
+class Ink2FieldView:
+    """One field of Inkomstdeklaration 2: from the books (amount), or as the learner filled
+    it in (entered) with whether it agrees with the books (ok)."""
+
+    number: str
+    code: int
+    text: str
+    amount: str | None
+    entered: int | None
+    ok: bool | None
+
+
+@dataclass(frozen=True)
+class Ink2View:
+    version: str
+    statement: tuple[Ink2FieldView, ...]
+    adjustments: tuple[Ink2FieldView, ...]
+    checked: bool
+    all_right: bool
+
+
+@dataclass(frozen=True)
+class OpeningRowView:
+    number: int
+    name: str
+    debet: str
+    kredit: str
+
+
+@dataclass(frozen=True)
+class StartRowView:
+    """One account of the bokslut's ingående råbalans from the learner's own books: what
+    the learner booked in the simulator's months (from January's ingående balanser), what is
+    given (March to November) and the sum. Amounts are signed, debet positive."""
+
+    number: int
+    name: str
+    own: str
+    given: str
+    raabalans: str
+
+
+@dataclass(frozen=True)
+class FigureRowView:
+    """One line of the kassaflödesanalys or one nyckeltal: its name and its value, with
+    the formula for a nyckeltal; ``total`` marks a sum line."""
+
+    label: str
+    value: str
+    formula: str = ""
+    total: bool = False
+    last_year: str = ""
+
+
+@dataclass(frozen=True)
+class KeyFiguresView:
+    """Nyckeltal and the kassaflödesanalys from the learner's bokslut, empty until årets
+    resultat is booked."""
+
+    ratios: tuple[FigureRowView, ...]
+    cash_flow: tuple[FigureRowView, ...]
+    reconciles: bool
+
+
+@dataclass(frozen=True)
+class BokslutStartView:
+    """Where the bokslut starts: the scenario's råbalans or the learner's own books, and
+    whether the learner's own books can be used yet."""
+
+    own_books: bool
+    available: bool
+    rows: tuple[StartRowView, ...]
+
+
+# --- Arbetsgivardeklaration (version 2.0, phase 2) ----------------------------------------
+
+@dataclass(frozen=True)
+class AgiRowView:
+    """One employee's individuppgift: ruta 011, 012 and 001 and the avgifter on 011 + 012."""
+
+    name: str
+    ruta_011: str
+    ruta_012: str
+    ruta_001: str
+    fees: str
+
+
+@dataclass(frozen=True)
+class AgiView:
+    """The month's arbetsgivardeklaration from the pay run, and whether the learner's
+    bookings on 2710 and 2731 agree with its totals (ruta 497 and 487)."""
+
+    has_salaries: bool
+    period: str
+    rows: tuple[AgiRowView, ...]
+    total_tax: str
+    total_fees: str
+    booked_tax: str
+    booked_fees: str
+    tax_agrees: bool
+    fees_agrees: bool
+    rate: str
+
+
+# --- Reskontra (version 2.0, phase 2) -----------------------------------------------------
+
+@dataclass(frozen=True)
+class SubledgerRowView:
+    """One invoice: its counterparty, dates, amount, what is settled and what remains."""
+
+    reference: str
+    party: str
+    invoice_date: str
+    due_date: str
+    amount: str
+    settled: str
+    remaining: str
+    state: str  # betald, delvis_betald, forfallen or ej_forfallen
+    days_overdue: int
+
+
+@dataclass(frozen=True)
+class SubledgerView:
+    """A kundreskontra or leverantörsreskontra and its avstämning against the huvudbok."""
+
+    kind: str
+    account: int
+    account_name: str
+    rows: tuple[SubledgerRowView, ...]
+    open_total: str
+    ledger_balance: str
+    difference: str
+    agrees: bool
+    as_of: str

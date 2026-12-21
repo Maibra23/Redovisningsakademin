@@ -1,0 +1,158 @@
+id: m8.l1
+modul: m8
+titel: "Årsredovisningens delar och form"
+status: utkast
+kompetenser: [G1]
+vad: >-
+  Ett aktiebolag avslutar varje räkenskapsår med en årsredovisning (annual report). Den
+  består av förvaltningsberättelse, resultaträkning, balansräkning och noter. Ett mindre
+  aktiebolag som följer K2 ställer upp den enligt Bokföringsnämndens allmänna råd BFNAR
+  2016:10.
+varfor: >-
+  Årsredovisningen är det som ägare, banker, leverantörer och Skatteverket läser.
+  Gemensamma regler för delarna och deras form gör att läsaren kan lita på siffrorna och
+  jämföra dem med förra året och med andra företag.
+hur: >-
+  Resultaträkningen och balansräkningen räknas fram ur bokföringen efter bokslutet.
+  Delarna presenteras i ordningen förvaltningsberättelse, resultaträkning, balansräkning
+  och noter, beloppen anges i hela kronor eller tusental kronor och varje post har
+  föregående års belopp bredvid sig. Alla styrelseledamöter och den verkställande
+  direktören skriver under och daterar årsredovisningen.
+nar: >-
+  Årsredovisningen läggs fram på årsstämman inom sex månader från räkenskapsårets
+  utgång. Efter att stämman har fastställt resultaträkningen och balansräkningen skickas
+  den till Bolagsverket inom en månad, och senast sju månader efter räkenskapsårets
+  utgång för att undvika förseningsavgift.
+regler: [arl.2.1, arl.3.1, arl.3.5, arl.2.7, bfnar.2016.10.k2, abl.7.10, arl.8.3]
+forenkling: >-
+  Bolaget har ingen revisor och ingen kassaflödesanalys, och årsredovisningen görs i hela
+  kronor. Revisionsberättelse och elektronisk inlämning ingår inte.
+sammanfattning:
+  - "Årsredovisningen består av förvaltningsberättelse, resultaträkning, balansräkning och noter, i den ordningen enligt K2."
+  - "Beloppen anges i hela kronor eller tusental kronor, och varje post har föregående års belopp bredvid sig."
+  - "Alla styrelseledamöter och den verkställande direktören skriver under, och stämman ska hållas inom sex månader."
+exempel:
+  text: >-
+    Årets resultat förs till eget kapital i bokslutet. Samma belopp står sedan som årets
+    resultat i både resultaträkningen och balansräkningen. Det är ett av sambanden som
+    håller ihop årsredovisningens delar.
+  recept: arets_resultat
+  datum: 2026-12-31
+  parametrar: {intakter_ore: 210000000, kostnader_ore: 190000000}
+  motivering:
+    8999: "Resultatkontona ska tillsammans bli noll när vinsten tas ut ur resultaträkningen. Det görs med en debetpost."
+    2099: "Vinsten står i eget kapital i balansräkningen. Eget kapital ökar i kredit."
+ovningar:
+  - id: m8.l1.e1
+    typ: klassificering
+    kompetens: G1
+    niva: grund
+    uppgift: "Ange i vilken del av årsredovisningen uppgiften finns."
+    kategorier: ["Förvaltningsberättelse", "Resultaträkning", "Balansräkning", "Noter"]
+    poster:
+      - {text: "Flerårsöversikt", kategori: "Förvaltningsberättelse"}
+      - {text: "Förslag till resultatdisposition", kategori: "Förvaltningsberättelse"}
+      - {text: "Bokslutsdispositioner", kategori: "Resultaträkning"}
+      - {text: "Periodiseringsfonder", kategori: "Balansräkning"}
+      - {text: "Medelantalet anställda", kategori: "Noter"}
+      - {text: "Redovisningsprinciper", kategori: "Noter"}
+    regel: bfnar.2016.10.k2
+    tips: "Resultaträkningen visar årets intäkter och kostnader, balansräkningen ställningen på balansdagen."
+  - id: m8.l1.e2
+    typ: resonemang
+    kompetens: G1
+    niva: grund
+    fraga: "I vilken ordning presenteras årsredovisningens delar enligt K2?"
+    alternativ:
+      - "Förvaltningsberättelse, resultaträkning, balansräkning, noter"
+      - "Balansräkning, resultaträkning, noter, förvaltningsberättelse"
+      - "Resultaträkning, balansräkning, förvaltningsberättelse, noter"
+    ratt: 0
+    forklaringar:
+      1: "Ordningen är fastställd i K2. Förvaltningsberättelsen kommer först och noterna sist."
+      2: "Förvaltningsberättelsen kommer först, före resultaträkningen, så att läsaren får översikten innan siffrorna."
+    regel: bfnar.2016.10.k2
+    tips: "Översikten först, sedan siffrorna och sist förklaringarna."
+  - id: m8.l1.e3
+    typ: resonemang
+    kompetens: G1
+    niva: medel
+    fraga: "Bolaget har två styrelseledamöter och en verkställande direktör som inte sitter i styrelsen. Vilka ska skriva under årsredovisningen?"
+    alternativ:
+      - "Båda styrelseledamöterna och den verkställande direktören"
+      - "Bara den verkställande direktören"
+      - "Bara styrelsens ordförande"
+    ratt: 0
+    forklaringar:
+      1: "Den verkställande direktören ska skriva under, men det räcker inte. Samtliga styrelseledamöter ska också skriva under."
+      2: "Alla styrelseledamöter ska skriva under, inte bara ordföranden, och den verkställande direktören också."
+    regel: arl.2.7
+    tips: "Lagen säger samtliga styrelseledamöter och, om en finns, den verkställande direktören."
+  - id: m8.l1.e4
+    typ: berakning
+    kompetens: G1
+    niva: medel
+    uppgift: "Räkna fram årets resultat ur balansräkningen."
+    recept: balansrakning_manad
+    svar: arets_resultat
+    regel: arl.3.1
+    tips: "Summa tillgångar är lika med summa eget kapital och skulder. Ta bort skulderna och aktiekapitalet från summa tillgångar."
+  - id: m8.l1.e5
+    typ: resonemang
+    kompetens: G1
+    niva: grund
+    fraga: "Räkenskapsåret slutar den 31 december 2026. När ska årsstämman senast hållas?"
+    alternativ:
+      - "Den 30 juni 2027"
+      - "Den 31 mars 2027"
+      - "Den 31 december 2027"
+    ratt: 0
+    forklaringar:
+      1: "Tre månader är kortare än vad lagen kräver. Stämman ska hållas inom sex månader från räkenskapsårets utgång."
+      2: "Ett helt år är för sent. Stämman ska hållas inom sex månader från räkenskapsårets utgång."
+    regel: abl.7.10
+    tips: "Räkna sex månader från räkenskapsårets sista dag."
+  - id: m8.l1.e6
+    typ: resonemang
+    kompetens: G1
+    niva: grund
+    fraga: "Hur anges beloppen i en årsredovisning enligt K2?"
+    alternativ:
+      - "I hela kronor eller tusental kronor"
+      - "I kronor och ören"
+      - "I tusental kronor i balansräkningen och i kronor och ören i noterna"
+    ratt: 0
+    forklaringar:
+      1: "Ören visas inte i årsredovisningen. K2 kräver hela kronor eller tusental kronor."
+      2: "Samma enhet gäller hela årsredovisningen, och den ska framgå. Ören används inte."
+    regel: bfnar.2016.10.k2
+    tips: "Ören hör till bokföringen men inte till årsredovisningen."
+kontroll:
+  - id: m8.l1.k1
+    typ: klassificering
+    kompetens: G1
+    niva: grund
+    uppgift: "Ange i vilken del av årsredovisningen uppgiften finns."
+    kategorier: ["Förvaltningsberättelse", "Resultaträkning", "Balansräkning", "Noter"]
+    poster:
+      - {text: "Nettoomsättning", kategori: "Resultaträkning"}
+      - {text: "Kundfordringar", kategori: "Balansräkning"}
+      - {text: "Väsentliga händelser under räkenskapsåret", kategori: "Förvaltningsberättelse"}
+      - {text: "Inventariernas anskaffningsvärde vid årets början och slut", kategori: "Noter"}
+    regel: bfnar.2016.10.k2
+    tips: "Noterna förklarar enskilda poster närmare."
+  - id: m8.l1.k2
+    typ: resonemang
+    kompetens: G1
+    niva: grund
+    fraga: "Vad ska stå bredvid varje post i resultaträkningen och balansräkningen?"
+    alternativ:
+      - "Beloppet för föregående räkenskapsår"
+      - "Budgeten för nästa år"
+      - "Kontonumret i BAS-kontoplanen"
+    ratt: 0
+    forklaringar:
+      1: "Årsredovisningen visar utfallet, inte planer. Jämförelsen görs med förra året."
+      2: "Kontonummer hör till bokföringen. Läsaren av årsredovisningen behöver förra årets belopp för att kunna jämföra."
+    regel: arl.3.5
+    tips: "Läsaren vill kunna jämföra med förra året."

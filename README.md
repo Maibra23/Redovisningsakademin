@@ -19,10 +19,42 @@ Redovisningsakademin is a free training app for Swedish financial accounting. Le
 * **Bokföringssimulatorn:** du är redovisningsansvarig för Nordvik Kontorsmiljö AB i januari och februari 2026. Du bokför underlagen, rättar fel med nya verifikationer, stämmer av banken och gör månadens avslut. I februari betalar du skatt och avgifter till skattekontot och rättar ett fel från januari. Huvudbok, råbalans, resultaträkning, balansräkning och momsrapport räknas fram ur dina egna verifikationer.
 * **Prov:** ett prov per modul och ett slutprov, utan ledtrådar. Godkänt kräver 80 procent.
 * **Placeringstest:** tio uppgifter från hela kursen föreslår vilken lektion du ska börja med. Testet ändrar inte din nivå.
-* **Regelbibliotek och kontoplan:** 22 regelposter med officiell källa och kontrolldatum, och 59 konton ur BAS-kontoplanen 2026, vart och ett med en mening om vad det används till.
+* **Regelbibliotek och kontoplan:** 22 regelposter med officiell källa och kontrolldatum, och 71 konton ur BAS-kontoplanen 2026, vart och ett med en mening om vad det används till.
 * **Konteringsguide och ordlista:** 21 vanliga affärshändelser, var och en med en verifikation som motorn räknar fram, och 94 begrepp med förklaring och engelsk term.
 * **Kompetensprofil:** 19 kompetenser mot två rollmål, ekonomiassistent och redovisningsassistent. En kompetens blir Kompetent först efter rättade försök, och repetition kommer tillbaka efter en, tre och sju dagar.
 * **Engelska som alternativt språk.** Kontonamn, underlag och svenska facktermer står kvar på svenska med en engelsk förklaring bredvid.
+
+### Version 2.0, fas 1: bokslut, årsredovisning och bolagsskatt (utkast)
+
+Den första delen av version 2.0 är byggd men har status utkast. Den visas bara när `RA_SHOW_DRAFTS=1` är satt, tills en kvalificerad redovisningskonsult har granskat den.
+
+* **Tre nya moduler och åtta lektioner:** M7 Bokslut, M8 Årsredovisning enligt K2 och M9 Bolagsskatt och inkomstdeklaration, med 61 övningar, tre prov och åtta nya färdigheter.
+* **Bokslut och årsredovisning:** en egen arbetsyta där du gör bokslutet för Nordvik 2026. Du stämmer av råbalansen mot underlagen, bokför tio bokslutsposter med rättelser som i simulatorn, ser årsredovisningen enligt K2 räknas fram ur din bokföring med tio kontroller, fyller i Inkomstdeklaration 2 och ser nästa års ingående balanser.
+* **Rollmålet Redovisningsekonom (K2):** kräver alla färdigheter i kursen på nivån Kompetent, 31 med fas 2, och nås aldrig med XP enbart.
+* **Källor:** bolagsskatt, periodiseringsfond, representation och avrundning från inkomstskattelagen, årsredovisningens delar från årsredovisningslagen och aktiebolagslagen, K2 från Bokföringsnämndens vägledning och fälten i Inkomstdeklaration 2 från Skatteverkets fältlistor, alla kontrollerade den 18 december 2026.
+
+### Version 2.0, fas 2: reskontror, lön och bokslut från egen bokföring (utkast)
+
+Fas 2 är byggd på grenen `expanding-phase` och har också status utkast. Den visas bara med `RA_SHOW_DRAFTS=1` och är inte granskad av en kvalificerad redovisningskonsult.
+
+* **M10 Kund- och leverantörsreskontra:** delbetalningar, kreditfakturor, befarade och konstaterade kundförluster, påminnelseavgifter och dröjsmålsränta utan moms. I simulatorn finns fliken Reskontra med varje obetald faktura, förfallodag och avstämning mot 1510 och 2440.
+* **M11 Lön: semester, sjukdom, förmåner och pension:** semestertillägg och semesterlöneskuld, sjuklön med karensavdrag, arbetsgivaravgifter efter födelseår, kostförmån, särskild löneskatt på pension och arbetsgivardeklarationen per person (ruta 001, 011 och 012). Skatteavdraget är fortfarande en given procent.
+* **Bokslut från din egen bokföring:** när alla dokument och bankavstämningar i simulatorn är bokförda kan bokslutet börja från din egen januari och februari, med mars till december som ett givet underlag. Ett fel som står kvar i simulatorn följer med in i bokslutet.
+* **Källor:** mervärdesskattelagen, räntelagen, lagen om ersättning för inkassokostnader, semesterlagen, lagen om sjuklön, socialavgiftslagen och lagen om särskild löneskatt från riksdagen.se, Riksbankens referensränta, K2 och Skatteverkets belopp för 2026, alla kontrollerade den 19 december 2026.
+
+### December och version 2.0, fas 3 (utkast)
+
+* **December 2026 i simulatorn:** månaden öppnar från bokslutets råbalans, så att januari, februari och december leder in i bokslutet från din egen bokföring.
+* **M12 Nyckeltal och kassaflödesanalys:** fem nyckeltal enligt SCB och kassaflödesanalys med indirekt metod enligt K3, också i bokslutets arbetsyta.
+* **M13 Moms vid export, import och i byggsektorn:** fälten 24, 30, 36, 41, 48, 50 och 60.
+* **M14 K3 för större företag:** när K3 gäller, komponentavskrivning och uppskjuten skatt.
+
+### Faserna 2 och 3 färdigbyggda (utkast)
+
+* **December med löner och handräkning**, arbetsgivardeklarationen per person i simulatorn och förseningsersättning i reskontran.
+* **Avancerad moms:** periodisk sammanställning, OSS, utländsk valuta, rättelse av momsdeklaration och alla fält för de transaktioner som stöds.
+* **Nyckeltal för två år**, **K3 som eget spår** med tre lektioner och **M15 Bokslutsmetoden** med ett andra företag, Ljungdals Måleri.
+* **SIE-export** av månaden och bokslutet, och `python scripts/cleanup_inactive_learners.py` för att ta bort elever som inte har synts på 18 månader.
 
 ## Arkitektur
 
@@ -105,9 +137,13 @@ Kontrollerna som CI kör vid varje push:
 pytest
 ruff check .
 python scripts/validate_content.py
+python scripts/simulate_month.py --manad 2026-02
+python scripts/simulate_month.py --manad 2026-12
+python scripts/simulate_year_end.py
+python scripts/simulate_own_books.py
 ```
 
-Utan `DATABASE_URL` sparar appen i en lokal SQLite-fil. Utan `HF_TOKEN` körs appen utan AI. Med `REPORT_EMAIL` visas också "Rapportera fel via e-post", en e-postlänk med sidan och övningen ifylld för den som saknar GitHub-konto. Inställningarna finns i `.streamlit/secrets.toml.example`. Innehåll med status utkast visas bara med `RA_SHOW_DRAFTS=1`. `python scripts/simulate_month.py` bokför simulatorns hela månad genom tjänstelagret och kontrollerar resultatet (`--manad 2026-02` för februari).
+Utan `DATABASE_URL` sparar appen i en lokal SQLite-fil. Utan `HF_TOKEN` körs appen utan AI. Med `REPORT_EMAIL` visas också "Rapportera fel via e-post", en e-postlänk med sidan och övningen ifylld för den som saknar GitHub-konto. Inställningarna finns i `.streamlit/secrets.toml.example`. Innehåll med status utkast visas bara med `RA_SHOW_DRAFTS=1`. `python scripts/simulate_month.py` bokför simulatorns hela månad genom tjänstelagret och kontrollerar resultatet (`--manad 2026-02` för februari). `python scripts/simulate_year_end.py` gör hela bokslutet för Nordvik 2026 på samma sätt och kontrollerar årsredovisningen och deklarationen. `python scripts/simulate_own_books.py` bokför simulatorns månader med ett fel kvar och gör bokslutet från den egna bokföringen.
 
 Felstatistik för ägaren: `python scripts/error_stats.py` läser alla sparade försök i databasen i `DATABASE_URL` (annars den lokala SQLite-filen) och skriver en tabell med antal försök, andel rätt och de vanligaste felkoderna per övning, de svåraste först. Skriptet läser varken elev-id, sparkod eller datum, och en övning med färre än fem försök visas inte, så att ingen enskild elev kan pekas ut. `--kontext ovning` begränsar till ett sammanhang (ovning, kontroll, repetition, utmaning, prov eller simulator), `--min` ändrar gränsen och `--koder` antalet felkoder per övning.
 
@@ -129,7 +165,7 @@ Dessutom [CHANGELOG.md](CHANGELOG.md) med ändringar per dag och version, och [D
 
 ## Ansvar och rättigheter
 
-Materialet är till för utbildning och är inte professionell rådgivning. Kontonummer och kontonamn kommer från BAS-kontoplanen 2026, och upphovsrätten till kontoplanen tillhör BAS. Kända luckor står i [metoddokumentets avsnitt 6](docs/METHODOLOGY.md#6-limitations). Har du hittat ett fel? [Rapportera det här](https://github.com/Maibra23/Redovisningsakademin/issues).
+Materialet är till för utbildning och är inte professionell rådgivning. Appen är en utbildnings- och övningsplattform: nivåer, rollmål och märken är appens egen bedömning och ingen examen, certifiering eller behörighet. Kontonummer och kontonamn kommer från BAS-kontoplanen 2026, och upphovsrätten till kontoplanen tillhör BAS. Kända luckor står i [metoddokumentets avsnitt 6](docs/METHODOLOGY.md#6-limitations). Har du hittat ett fel? [Rapportera det här](https://github.com/Maibra23/Redovisningsakademin/issues).
 
 ## Licens
 

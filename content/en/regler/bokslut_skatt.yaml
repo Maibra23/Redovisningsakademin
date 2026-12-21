@@ -1,0 +1,326 @@
+# English version of content/regler/bokslut_skatt.yaml: explanations translated. Law and
+# authority names and lagrum stay in Swedish with an English gloss; ids, sources and
+# dates are unchanged.
+regler:
+  - id: arl.4.9
+    namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
+    lagrum: "4 kap. 4 och 9 §§"
+    normtyp: lag
+    titel: "Valuing equipment and stock at the year-end closing"
+    forklaring: >-
+      Fixed assets with a limited useful life must be depreciated systematically over
+      that period. Current assets, such as stock, are valued at the lower of acquisition
+      cost and net realisable value on the balance sheet date. This is called the lower
+      of cost or market principle (lägsta värdets princip).
+    exempel: >-
+      The stock cost 92 400 kronor, and the goods can be sold for more. The stock is
+      valued at 92 400 kronor. Had some goods been saleable only for less than they cost,
+      they would have been given a lower value.
+    i_praktiken: >-
+      Count the stock on the balance sheet date and compare with the stock account. Check
+      the fixed asset register so that all equipment is still there and correctly
+      depreciated.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: arl.2.7
+    namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
+    lagrum: "2 kap. 7 §"
+    normtyp: lag
+    titel: "Signatures and date"
+    forklaring: >-
+      In an aktiebolag the annual report must be signed by every member of the board and,
+      if there is a managing director, by the managing director too. The annual report
+      must be dated and show the day it was signed.
+    exempel: >-
+      The company has two board members and a managing director who also sits on the
+      board. Both members sign, and the date is next to the signatures.
+    i_praktiken: >-
+      Check that everyone on the board and the managing director are among the
+      signatures before the annual report is presented.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: arl.3.5
+    namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
+    lagrum: "3 kap. 5 §"
+    normtyp: lag
+    titel: "Comparative figures"
+    forklaring: >-
+      For every item in the balance sheet and the income statement the amount for the
+      previous financial year must be given. The reader must be able to compare this
+      year's figures with last year's.
+    exempel: >-
+      Net sales for 2026 stand next to net sales for 2025. The figures for 2025 come from
+      last year's adopted annual report.
+    i_praktiken: >-
+      Check that the comparative figures are the same amounts as in last year's annual
+      report. An item with an amount only last year must still be shown.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: arl.5.noter
+    namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
+    lagrum: "5 kap. 1, 4, 8 och 20 §§"
+    normtyp: lag
+    titel: "Notes in a smaller company"
+    forklaring: >-
+      The notes explain and add to the figures. A smaller company must among other
+      things state its valuation principles, the basis of depreciation, for each kind of
+      fixed asset the acquisition cost, additions and disposals and the year's
+      depreciation, and the average number of employees during the financial year.
+    exempel: >-
+      The note on equipment shows the opening and closing acquisition cost, a disposal
+      during the year, the accumulated depreciation and the carrying amount. Another note
+      states that the average number of employees was three.
+    i_praktiken: >-
+      The note on equipment must agree with the balance sheet: the carrying amount in the
+      note is the same amount as the equipment item.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: arl.6.1
+    namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
+    lagrum: "6 kap. 1 och 2 §§"
+    normtyp: lag
+    titel: "The directors' report (förvaltningsberättelse)"
+    forklaring: >-
+      The directors' report must give a fair overview of the development of the
+      business, its position and result, and mention events of material importance
+      during the year. In an aktiebolag it must contain the proposal for the appropriation
+      of the profit or loss and a specification of the changes in equity compared with
+      the previous year's balance sheet.
+    exempel: >-
+      The directors' report describes the business, that the company sold older display
+      furniture in December, how equity has changed and the board's proposal to carry the
+      profit forward.
+    i_praktiken: >-
+      The figures in the directors' report must agree with the income statement and the
+      balance sheet, for example the year's result and the total of free equity.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: arl.8.3
+    namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
+    lagrum: "8 kap. 3 och 6 §§"
+    normtyp: lag
+    titel: "Filing the annual report with Bolagsverket"
+    forklaring: >-
+      An aktiebolag must send its annual report to Bolagsverket within one month after
+      the general meeting adopted the balance sheet and the income statement. The copy
+      must carry a certificate that they have been adopted and of the meeting's decision
+      on the profit or loss. If the documents have not arrived within seven months of
+      the end of the financial year, the company pays a late filing fee.
+    exempel: >-
+      The financial year ends on 31 December 2026. The meeting adopts the statements on
+      20 May 2027, so the annual report must arrive by 20 June 2027.
+    i_praktiken: >-
+      Plan the year-end closing so that the annual report can be signed, adopted at the
+      meeting and filed in time.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: abl.7.10
+    namn: "Aktiebolagslag (2005:551), the Swedish Companies Act"
+    lagrum: "7 kap. 10 och 11 §§"
+    normtyp: lag
+    titel: "The annual general meeting (årsstämma)"
+    forklaring: >-
+      Within six months of the end of the financial year the shareholders must hold an
+      annual general meeting, where the board presents the annual report. The meeting
+      decides on adopting the income statement and balance sheet, on the appropriation
+      of the profit or loss and on discharging the board and the managing director from
+      liability.
+    exempel: >-
+      The financial year ends on 31 December 2026. The meeting must be held by 30 June
+      2027 and decides there to carry the profit forward.
+    i_praktiken: >-
+      The meeting's decision on the profit is booked after the meeting: the year's result
+      moves from 2099 to 2091, and a dividend decided on becomes a liability on 2898.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: bfnar.2016.10.k2
+    namn: "Bokföringsnämndens allmänna råd (BFNAR 2016:10) om årsredovisning i mindre företag, the K2 general advice"
+    lagrum: "Punkterna 3.2, 3.9, 5.5, 5.8, 18.2 och 18.3"
+    normtyp: allmänt råd
+    titel: "Form and content of the annual report under K2"
+    forklaring: >-
+      The parts are presented in the order directors' report, income statement, balance
+      sheet and notes. Amounts are given in whole kronor or thousands of kronor. The
+      directors' report has a multi-year overview with net sales, result after financial
+      items and equity ratio for the financial year and the three previous years. The
+      proposal for the appropriation of profits covers the total of free equity. The
+      notes start with the accounting principles, stating that the company applies the
+      Annual Accounts Act and BFNAR 2016:10.
+    exempel: >-
+      The equity ratio (soliditet) is adjusted equity as a percentage of total assets.
+      Adjusted equity includes untaxed reserves less the tax on them, so with a corporate
+      tax of 20,6 percent it includes 79,4 percent of a periodiseringsfond.
+    i_praktiken: >-
+      Follow the K2 formats and check that the appropriation of profits distributes
+      exactly the total of retained earnings and the year's result.
+    kalla: "https://www.bfn.se/wp-content/uploads/vl16-10-k2-kons-2026.pdf"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: il.1.7
+    namn: "Inkomstskattelag (1999:1229), the Swedish Income Tax Act"
+    lagrum: "1 kap. 7 § och 9 kap. 4 §"
+    normtyp: lag
+    titel: "The company's taxable income"
+    forklaring: >-
+      An aktiebolag is taxed on the surplus of its business. That is the booked result
+      adjusted by the tax adjustments. Swedish general taxes may not be deducted, so the
+      company's own tax on the year's result is added back. The amount is rounded down to
+      whole tens of kronor and is the taxable income.
+    exempel: >-
+      The surplus is 307 774 kronor. The taxable income is 307 770 kronor.
+    i_praktiken: >-
+      Start with the result before tax, add costs that may not be deducted and subtract
+      income that is not taxed. Round last.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: il.65.10
+    namn: "Inkomstskattelag (1999:1229), the Swedish Income Tax Act"
+    lagrum: "65 kap. 10 §"
+    normtyp: lag
+    titel: "The corporate income tax"
+    forklaring: >-
+      For legal persons, such as aktiebolag, the state income tax is 20,6 percent of the
+      taxable income. The rate applies to tax years that begin after 31 December 2020.
+    exempel: >-
+      The taxable income is 307 770 kronor. The tax is 20,6 percent, that is 63 400,62
+      kronor.
+    i_praktiken: >-
+      At the year-end closing the estimated tax is booked in debet on 8910 and in kredit
+      on 2512 Beräknad inkomstskatt.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: il.30
+    namn: "Inkomstskattelag (1999:1229), the Swedish Income Tax Act"
+    lagrum: "30 kap. 5, 6 a och 7 §§"
+    normtyp: lag
+    titel: "Tax allocation reserve (periodiseringsfond)"
+    forklaring: >-
+      An aktiebolag may set aside at most 25 percent of the surplus before the deduction
+      to a periodiseringsfond and so defers part of the tax. The allocation must be
+      reversed no later than the sixth tax year after the year of the allocation. A
+      company with periodiseringsfonder at the start of the year must report a standard
+      income: the funds times the government borrowing rate at the end of November of
+      the year before the year in which the tax year ends, at least 0,5 percent.
+    exempel: >-
+      The surplus before the allocation is 420 119 kronor. The company may set aside at
+      most 105 029,75 kronor and books 105 029 kronor in debet on 8811 and in kredit on
+      2126.
+    i_praktiken: >-
+      Work out the surplus before the allocation, set aside at most 25 percent and then
+      calculate the tax on what remains. The standard income is not booked, only
+      reported in the tax return.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: il.16.2
+    namn: "Inkomstskattelag (1999:1229), the Swedish Income Tax Act"
+    lagrum: "16 kap. 2 §"
+    normtyp: lag
+    titel: "Entertainment (representation)"
+    forklaring: >-
+      Entertainment expenses may be deducted only if they are directly connected with the
+      business, for example to start or maintain business relations. Expenses for food
+      and drink may be deducted only for refreshments and other light snacks that are not
+      a meal and are of small value. A lunch or dinner with customers is therefore not
+      deductible for tax.
+    exempel: >-
+      A lunch with customers for 1 800 kronor excluding moms is booked on 6072
+      Representation, ej avdragsgill, and added back in the tax return.
+    i_praktiken: >-
+      Book meals at entertainment on 6072 and deductible light refreshments on 6071, so
+      that the adjustment in the tax return can be read from the books.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: skv.representation
+    namn: "Skatteverket, the Swedish Tax Agency"
+    lagrum: "Avdrag för moms vid representation"
+    normtyp: myndighetsinformation
+    titel: "Moms and deductible amounts for entertainment"
+    forklaring: >-
+      For a meal in connection with entertainment the company may deduct moms on a basis
+      of at most 300 kronor excluding moms per person and occasion. If the cost is only
+      food and non-alcoholic drinks at 12 percent moms, the deduction is at most 36
+      kronor per person. In the income tax return meals may not be deducted at all, and
+      light refreshments at most 60 kronor per person.
+    exempel: >-
+      A lunch for four people costs 1 800 kronor plus 216 kronor in moms. Moms may be
+      deducted on 4 times 300 kronor, that is 1 200 kronor: 144 kronor. The rest of the
+      moms, 72 kronor, becomes part of the cost.
+    i_praktiken: >-
+      Write on the receipt who took part and why. The number of people decides how much
+      moms may be deducted.
+    kalla: "https://www.skatteverket.se/foretag/moms/kopavarorochtjanster/avdragformomsvidrepresentation.4.15532c7b1442f256baec84b.html"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: il.skattekonto
+    namn: "Inkomstskattelag (1999:1229), the Swedish Income Tax Act"
+    lagrum: "8 kap. 7 § och 9 kap. 8 §"
+    normtyp: lag
+    titel: "Interest on the tax account"
+    forklaring: >-
+      Interest income on the tax account (skattekonto) is tax-exempt, and interest
+      charged on the tax account may not be deducted. Both are booked, but they are
+      adjusted in the income tax return.
+    exempel: >-
+      The company has received 186 kronor in interest income and paid 160 kronor in
+      interest charges. In the tax return 186 kronor is subtracted and 160 kronor added.
+    i_praktiken: >-
+      Book interest income on 8314 Skattefria ränteintäkter and interest charges on 8423
+      Räntekostnader för skatter och avgifter, so they are easy to find at the year-end
+      closing.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: skv.ink2
+    namn: "Skatteverket, the Swedish Tax Agency"
+    lagrum: "Inkomstdeklaration 2 (SKV 2002) och SKV 294"
+    normtyp: myndighetsinformation
+    titel: "Income tax return 2 (Inkomstdeklaration 2) for aktiebolag"
+    forklaring: >-
+      An aktiebolag files Inkomstdeklaration 2. It consists of the main form INK2, the
+      accounts schedule INK2R and the tax adjustments INK2S. In INK2R the income statement
+      and balance sheet are filled in, in whole kronor. INK2S starts with the year's result
+      and ends in the surplus or deficit, which moves to item 1.1 or 1.2 of the main form.
+      A company whose financial year ends in September to December 2026 must file by 2
+      August 2027.
+    exempel: >-
+      The year's result 236 599 kronor goes in item 4.1 and the tax 63 401 kronor in 4.3 a.
+      Non-deductible costs of 7 960 kronor are added in 4.3 c and tax-exempt interest of
+      186 kronor is subtracted in 4.5 c. The surplus in 4.15 is 307 774 kronor.
+    i_praktiken: >-
+      Fill in the accounts schedule from the adopted annual report and check that the
+      surplus in 4.15 is the same amount as the tax calculation at the year-end closing.
+    kalla: "https://www.skatteverket.se/foretag/inkomstdeklaration/deklareraatettaktiebolagellerenekonomiskforening.4.46ae6b26141980f1e2d1261.html"
+    kontrollerad: 2026-12-18
+    status: utkast
+  - id: skv.preliminarskatt
+    namn: "Skatteverket, the Swedish Tax Agency"
+    lagrum: "Preliminärskatt för företag och föreningar"
+    normtyp: myndighetsinformation
+    titel: "Preliminary tax charged and final tax"
+    forklaring: >-
+      An aktiebolag pays its preliminary tax during the year. It is called debiterad
+      preliminärskatt and is paid in equal amounts every month, usually by the 12th, to
+      the tax account. When the return has been filed, Skatteverket calculates the final
+      tax. If it is higher than the preliminary tax, the company pays the difference
+      (kvarskatt). If it is lower, the company gets the difference back.
+    exempel: >-
+      The company has paid 2 000 kronor a month, 24 000 kronor during the year, and
+      booked it on 2518 Betald F-skatt. The estimated tax on 2512 is higher, and the
+      difference shows roughly what remains to pay.
+    i_praktiken: >-
+      In the balance sheet 2512 and 2518 are shown together as a tax liability or a tax
+      receivable.
+    kalla: "https://www.skatteverket.se/foretag/skatterochavdrag/skattekontobetalaochfatillbaka/preliminarskattforforetagochforeningar.4.233f91f71260075abe8800010616.html"
+    kontrollerad: 2026-12-18
+    status: utkast

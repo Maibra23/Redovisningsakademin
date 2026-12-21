@@ -19,6 +19,22 @@ kompetenser:
   - {id: D2, namn: "Råbalans and finding errors", modul: m6}
   - {id: D3, namn: "Bank reconciliation", modul: m6}
   - {id: E1, namn: "Resultaträkning and balansräkning", modul: m6}
+  - {id: F1, namn: "Reconciliations and valuation at the year-end closing", modul: m7, status: utkast}
+  - {id: F2, namn: "Year-end entries", modul: m7, status: utkast}
+  - {id: F3, namn: "The year's result and the next financial year", modul: m7, status: utkast}
+  - {id: G1, namn: "Parts and form of the annual report", modul: m8, status: utkast}
+  - {id: G2, namn: "Directors' report, notes and appropriation of profits", modul: m8, status: utkast}
+  - {id: H1, namn: "Tax adjustments", modul: m9, status: utkast}
+  - {id: H2, namn: "Periodiseringsfond and corporate tax", modul: m9, status: utkast}
+  - {id: H3, namn: "Income tax return 2 (Inkomstdeklaration 2)", modul: m9, status: utkast}
+  - {id: I1, namn: "Sales ledger and bad debts", modul: m10, status: utkast}
+  - {id: I2, namn: "Purchase ledger", modul: m10, status: utkast}
+  - {id: J1, namn: "Holiday pay and sick pay", modul: m11, status: utkast}
+  - {id: J2, namn: "Employer's contributions, benefits and pension", modul: m11, status: utkast}
+  - {id: N1, namn: "Key ratios and cash flow statement", modul: m12, status: utkast}
+  - {id: M1, namn: "Moms on export, import and in construction", modul: m13, status: utkast}
+  - {id: K1, namn: "K3: component depreciation and deferred tax", modul: m14, status: utkast}
+  - {id: O1, namn: "The cash method", modul: m15, status: utkast}
 roller:
   - id: ekonomiassistent
     namn: "Ekonomiassistent (finance assistant)"
@@ -26,3 +42,7 @@ roller:
   - id: redovisningsassistent
     namn: "Redovisningsassistent (accounting assistant)"
     kompetenser: [A1, A2, A3, A4, B5, B1, B2, B3, B4, C1, C2, C3, C4, L1, L2, D1, D2, D3, E1]
+  - id: redovisningsekonom
+    namn: "Redovisningsekonom (K2), accountant for smaller aktiebolag"
+    kompetenser: [A1, A2, A3, A4, B5, B1, B2, B3, B4, C1, C2, C3, C4, L1, L2, D1, D2, D3, E1, F1, F2, F3, G1, G2, H1, H2, H3, I1, I2, J1, J2, N1, M1, K1, O1]
+    status: utkast

@@ -1,0 +1,123 @@
+id: m15.l1
+modul: m15
+titel: "Bokslutsmetoden hos Ljungdals Måleri"
+status: utkast
+kompetenser: [O1]
+vad: >-
+  Ljungdals Måleri är ett litet måleriföretag med en nettoomsättning under tre miljoner
+  kronor. Det tillämpar bokslutsmetoden (the cash method): fakturor bokförs när de betalas,
+  inte när de skickas eller kommer in. Vid räkenskapsårets slut bokförs alla fakturor som
+  fortfarande är obetalda.
+varfor: >-
+  Ett litet företag sparar arbete när det bara behöver bokföra en gång per faktura, vid
+  betalningen. Bokslutet ser ändå till att årets intäkter och kostnader och de obetalda
+  fordringarna och skulderna kommer med i årsbokslutet.
+hur: >-
+  När en kund betalar bokförs hela beloppet på 1930, försäljningen på 3001 och momsen på
+  2611. När företaget betalar en leverantör bokförs materialet på 4310, den ingående momsen
+  på 2641 och betalningen på 1930. Vid årets slut bokförs obetalda kundfakturor med 1510 och
+  obetalda leverantörsfakturor med 2440, med momsen.
+nar: >-
+  Bokslutsmetoden får användas av ett företag vars årliga nettoomsättning normalt är högst
+  tre miljoner kronor. Momsen följer samma tidpunkt: vid betalningen, eller för årets sista
+  period när fakturan är obetald vid årets slut.
+regler: [bfl.5.2.bokslutsmetoden, ml.7.16]
+forenkling: >-
+  Ljungdals Måleri är ett eget litet företag i övningarna, utan simulatorns månader.
+  Fakturorna har 25 procent moms och betalas i hela belopp.
+sammanfattning:
+  - "Med bokslutsmetoden bokförs fakturor när de betalas."
+  - "Vid årets slut bokförs alla obetalda kundfakturor och leverantörsfakturor."
+  - "Momsen redovisas vid betalningen, och för obetalda fakturor i årets sista period."
+exempel:
+  text: >-
+    En kund betalar fakturan för målning av ett radhus. Fakturan bokfördes inte när den
+    skickades, eftersom Ljungdals Måleri tillämpar bokslutsmetoden.
+  recept: bokslutsmetoden_kundbetalning
+  datum: 2026-03-12
+  parametrar: {netto_ore: 2000000}
+  motivering:
+    1930: "Pengarna kommer in på företagskontot. En tillgång ökar i debet."
+    3001: "Målningen är försäljning. Intäkter ökar i kredit."
+    2611: "Momsen på försäljningen är en skuld till staten. Skulder ökar i kredit."
+ovningar:
+  - id: m15.l1.e1
+    typ: kontering
+    kompetens: O1
+    niva: grund
+    uppgift: "Bokför kundens betalning."
+    recept: bokslutsmetoden_kundbetalning
+    regel: bfl.5.2.bokslutsmetoden
+    tips: "Fakturan bokförs nu, när den betalas. Ingen kundfordran behövs."
+  - id: m15.l1.e2
+    typ: kontering
+    kompetens: O1
+    niva: grund
+    uppgift: "Bokför betalningen av leverantörsfakturan."
+    recept: bokslutsmetoden_leverantorsbetalning
+    regel: ml.7.16
+    tips: "Materialet, den ingående momsen och betalningen bokförs samtidigt."
+  - id: m15.l1.e3
+    typ: berakning
+    kompetens: O1
+    niva: grund
+    uppgift: "Beräkna momsen på de obetalda kundfakturorna vid årets slut."
+    recept: bokslutsmetoden_obetalda_kundfakturor
+    svar: moms
+    regel: ml.7.16
+    tips: "25 procent av beloppet utan moms."
+  - id: m15.l1.e4
+    typ: kontering
+    kompetens: O1
+    niva: medel
+    uppgift: "Bokför de obetalda kundfakturorna vid årets slut."
+    recept: bokslutsmetoden_obetalda_kundfakturor
+    regel: bfl.5.2.bokslutsmetoden
+    tips: "Nu blir de kundfordringar, och momsen redovisas för årets sista period."
+  - id: m15.l1.e5
+    typ: kontering
+    kompetens: O1
+    niva: medel
+    uppgift: "Bokför de obetalda leverantörsfakturorna vid årets slut."
+    recept: bokslutsmetoden_obetalda_leverantorsfakturor
+    regel: bfl.5.2.bokslutsmetoden
+    tips: "De blir leverantörsskulder, och den ingående momsen dras av för årets sista period."
+  - id: m15.l1.e6
+    typ: resonemang
+    kompetens: O1
+    niva: medel
+    fraga: "Vilket företag får använda bokslutsmetoden?"
+    alternativ:
+      - "Ett företag vars årliga nettoomsättning normalt är högst tre miljoner kronor"
+      - "Alla aktiebolag"
+      - "Bara företag utan anställda"
+    ratt: 0
+    forklaringar:
+      1: "Bolagsformen avgör inte. Det är nettoomsättningen som gör det."
+      2: "Anställda spelar ingen roll för metoden. Gränsen är tre miljoner kronor i nettoomsättning."
+    regel: bfl.5.2.bokslutsmetoden
+    tips: "Läs 5 kap. 2 § tredje stycket i bokföringslagen."
+kontroll:
+  - id: m15.l1.k1
+    typ: kontering
+    kompetens: O1
+    niva: medel
+    uppgift: "Bokför de obetalda kundfakturorna vid årets slut."
+    recept: bokslutsmetoden_obetalda_kundfakturor
+    regel: bfl.5.2.bokslutsmetoden
+    tips: "Tre rader: kundfordran, försäljningen och momsen."
+  - id: m15.l1.k2
+    typ: resonemang
+    kompetens: O1
+    niva: grund
+    fraga: "En kund betalar i januari en faktura som skickades i november. Ljungdals Måleri tillämpar bokslutsmetoden. När bokförs fakturan?"
+    alternativ:
+      - "Som kundfordran vid årets slut, eftersom den var obetald den 31 december; betalningen i januari bokförs mot kundfordran"
+      - "Först i januari, när den betalas"
+      - "I november, när den skickades"
+    ratt: 0
+    forklaringar:
+      1: "Vid räkenskapsårets utgång ska alla obetalda fordringar bokföras, och fakturan var obetald den 31 december."
+      2: "Med bokslutsmetoden bokförs fakturan inte när den skickas, utan vid betalningen eller vid årets slut om den då är obetald."
+    regel: bfl.5.2.bokslutsmetoden
+    tips: "Tänk på om fakturan var obetald den 31 december."

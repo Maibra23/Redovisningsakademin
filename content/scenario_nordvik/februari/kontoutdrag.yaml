@@ -23,6 +23,7 @@ rader:
     planterad: true
     recept: inbetalning_kund
     parametrar: {belopp_ore: {fran: f05, figur: brutto}}
+    avser: f05
     forklaring: >-
       Tallbacka Fastighetsförvaltning har betalat kundfaktura 1050 före förfallodagen.
       Inbetalningen finns bara på kontoutdraget, så den saknas i bokföringen.

@@ -1,0 +1,133 @@
+id: m10.l2
+modul: m10
+titel: "Purchase ledger and reconciliation"
+status: utkast
+kompetenser: [I2]
+vad: >-
+  The purchase ledger (leverantörsreskontra) shows every unpaid supplier invoice with the
+  supplier, the invoice date, the due date and the amount. A payment or a credit note from
+  the supplier reduces the invoice amount. The ledger's total must equal the balance on
+  2440 Leverantörsskulder.
+varfor: >-
+  The ledger shows what the company owes and when it must be paid, so that invoices are
+  paid on time and not twice. A difference against 2440 means a booking does not follow
+  the document, for example a payment on the wrong account or with the wrong amount.
+hur: >-
+  A partial payment is booked with the amount paid in debet on 2440 and in kredit on 1930.
+  A credit note from the supplier reverses the purchase: the total in debet on 2440, the
+  amount without moms in kredit on the cost account and the moms in kredit on 2641. At the
+  reconciliation you compare the ledger's total with the balance on 2440 and find every
+  difference. When a supplier charges a reminder fee or late payment compensation, it is
+  booked on 6991 Övriga externa kostnader, avdragsgilla, without moms.
+nar: >-
+  Reconcile the purchase ledger against 2440 every month and at the year-end closing.
+  Between businesses, a creditor with a right to late payment interest also has a right to
+  450 kronor in late payment compensation, so late payments cost money.
+regler: [bfl.5.1, ml.13.6, rantelag.6, inkasso.4]
+forenkling: >-
+  The invoices carry 25 percent moms and are paid in Swedish kronor. The credit note is for
+  an invoice that has not yet been paid.
+sammanfattning:
+  - "The purchase ledger shows every unpaid supplier invoice and must agree with 2440."
+  - "A credit note from a supplier reverses the purchase, the input moms included."
+  - "A difference between the ledger and the general ledger shows a booking that does not follow the document."
+exempel:
+  text: >-
+    The supplier credits goods the company has returned. The invoice is booked but not
+    paid, so the liability falls by the credit note's amount.
+  recept: kreditfaktura_leverantor
+  datum: 2026-09-14
+  parametrar: {netto_ore: 400000, avser: handelsvaror}
+  motivering:
+    2440: "The company owes the supplier less. The liability decreases in debet by the whole credit note."
+    4010: "The purchase of goods for resale becomes smaller. The cost decreases in kredit."
+    2641: "The input moms deducted on the purchase must go back. It decreases in kredit."
+ovningar:
+  - id: m10.l2.e1
+    typ: kontering
+    kompetens: I2
+    niva: grund
+    uppgift: "Book the partial payment to the supplier."
+    recept: delbetalning_leverantor
+    regel: bfl.5.1
+    tips: "The liability falls only by what has been paid."
+  - id: m10.l2.e2
+    typ: berakning
+    kompetens: I2
+    niva: grund
+    uppgift: "Calculate how much is left to pay on the invoice."
+    recept: delbetalning_leverantor
+    svar: kvar
+    regel: bfl.5.1
+    tips: "The invoice amount minus what has been paid."
+  - id: m10.l2.e3
+    typ: kontering
+    kompetens: I2
+    niva: medel
+    uppgift: "Book the credit note from the supplier."
+    recept: kreditfaktura_leverantor
+    regel: ml.13.6
+    tips: "Do the opposite of when the invoice was booked: the liability falls, the cost and the input moms fall."
+  - id: m10.l2.e4
+    typ: berakning
+    kompetens: I2
+    niva: medel
+    uppgift: "Calculate how much the input moms falls with the credit note."
+    recept: kreditfaktura_leverantor
+    svar: moms
+    regel: ml.13.6
+    tips: "The moms is 25 percent of the amount without moms."
+  - id: m10.l2.e5
+    typ: resonemang
+    kompetens: I2
+    niva: medel
+    fraga: "The purchase ledger shows 45 625 kronor and 2440 shows 3 125 kronor more. What is the likely cause?"
+    alternativ:
+      - "A booking on 2440 does not follow the document, for example a payment booked on the wrong account"
+      - "The ledger is wrong and should be corrected to match the general ledger"
+      - "The difference is moms, which is never in the ledger"
+    ratt: 0
+    forklaringar:
+      1: "The ledger is built from the documents. When the general ledger differs, it is the books that must be checked against the documents."
+      2: "The ledger shows the invoices' whole amounts with moms, so moms causes no difference against 2440."
+    regel: bfl.5.1
+    tips: "Compare the verifikationer on 2440 with the invoices and payments in the ledger."
+  - id: m10.l2.e6
+    typ: klassificering
+    kompetens: I2
+    niva: medel
+    uppgift: "State how the event affects the purchase ledger."
+    kategorier: ["Increases what is unpaid", "Reduces what is unpaid", "Does not affect the ledger"]
+    poster:
+      - {text: "A new supplier invoice is booked", kategori: "Increases what is unpaid"}
+      - {text: "A partial payment to the supplier", kategori: "Reduces what is unpaid"}
+      - {text: "A credit note from the supplier", kategori: "Reduces what is unpaid"}
+      - {text: "A card purchase paid straight from the business account", kategori: "Does not affect the ledger"}
+    regel: bfl.5.1
+    tips: "Only what becomes a supplier liability goes into the ledger."
+  - id: m10.l2.e7
+    typ: kontering
+    kompetens: I2
+    niva: medel
+    uppgift: "Book the fee the supplier charges for the late payment."
+    recept: avgift_till_leverantor
+    regel: inkasso.4
+    tips: "The fee is a cost without moms and increases the liability to the supplier."
+kontroll:
+  - id: m10.l2.k1
+    typ: kontering
+    kompetens: I2
+    niva: medel
+    uppgift: "Book the credit note from the supplier."
+    recept: kreditfaktura_leverantor
+    regel: ml.13.6
+    tips: "Three rows: the liability, the cost and the input moms."
+  - id: m10.l2.k2
+    typ: berakning
+    kompetens: I2
+    niva: grund
+    uppgift: "Calculate how much is left to pay on the invoice."
+    recept: delbetalning_leverantor
+    svar: kvar
+    regel: bfl.5.1
+    tips: "The invoice amount minus the partial payment."

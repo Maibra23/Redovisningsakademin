@@ -1,0 +1,56 @@
+# Inkomstdeklaration 2 (INK2), blankett SKV 2002: the fields the app fills in.
+# Field numbers, field codes and texts are copied from Skatteverket's field lists
+# INK2_SKV2002-34-01-26-04, INK2R_SKV2002-34-01-26-04 and INK2S_SKV2002-34-01-26-04
+# in the file "Ändringar från och med 2026P4" on Skatteverket's page for teknisk
+# information om filöverföring (see docs/METHODOLOGY.md section 5). Only the fields an
+# aktiebolag like the app's companies uses are listed; the blankett has more.
+# rader: the report lines (core.reports) whose amounts an INK2R field holds.
+# tecken: + adds to and - subtracts from the result; * is entered as it stands.
+kalla:
+  blankett: "SKV 2002 utgåva 34 (fältlistor 2026P4)"
+  url: "https://www.skatteverket.se/download/18.5fb2fa71a0b0adb74a564b/1794382662598/_Nyheter_from_beskattningsperiod_2026P4.zip"
+  kontrollerad: "2026-12-18"
+huvudblankett:
+  - {falt: "1.1", kod: 7104, text: "Överskott av näringsverksamhet"}
+  - {falt: "1.2", kod: 7114, text: "Underskott av näringsverksamhet"}
+ink2r_balansrakning:
+  - {falt: "2.4", kod: 7215, text: "Maskiner, inventarier och övriga materiella anläggningstillgångar", rader: [br.inventarier]}
+  - {falt: "2.15", kod: 7243, text: "Färdiga varor och handelsvaror", rader: [br.varulager]}
+  - {falt: "2.19", kod: 7251, text: "Kundfordringar", rader: [br.kundfordringar]}
+  - {falt: "2.21", kod: 7261, text: "Fordringar hos övriga företag som det finns ett ägarintresse i och övriga fordringar", rader: [br.ovriga_fordringar]}
+  - {falt: "2.23", kod: 7263, text: "Förutbetalda kostnader och upplupna intäkter", rader: [br.forutbetalda_upplupna]}
+  - {falt: "2.26", kod: 7281, text: "Kassa, bank och redovisningsmedel", rader: [br.kassa_bank]}
+  - {falt: "2.27", kod: 7301, text: "Bundet eget kapital", rader: [br.aktiekapital]}
+  - {falt: "2.28", kod: 7302, text: "Fritt eget kapital", rader: [br.balanserat_resultat, br.arets_resultat]}
+  - {falt: "2.29", kod: 7321, text: "Periodiseringsfonder", rader: [br.periodiseringsfonder]}
+  - {falt: "2.37", kod: 7352, text: "Övriga skulder till kreditinstitut (långfristiga)", rader: [br.langfristiga_skulder]}
+  - {falt: "2.45", kod: 7365, text: "Leverantörsskulder", rader: [br.leverantorsskulder]}
+  - {falt: "2.48", kod: 7369, text: "Skulder till övriga företag som det finns ett ägarintresse i och övriga skulder", rader: [br.ovriga_kortfristiga_skulder]}
+  - {falt: "2.49", kod: 7368, text: "Skatteskulder", rader: [br.skatteskulder]}
+  - {falt: "2.50", kod: 7370, text: "Upplupna kostnader och förutbetalda intäkter", rader: [br.upplupna_forutbetalda]}
+ink2r_resultatrakning:
+  - {falt: "3.1", kod: 7410, text: "Nettoomsättning", tecken: "+", rader: [rr.nettoomsattning]}
+  - {falt: "3.4", kod: 7413, text: "Övriga rörelseintäkter", tecken: "+", rader: [rr.ovriga_rorelseintakter]}
+  - {falt: "3.5", kod: 7511, text: "Råvaror och förnödenheter", tecken: "-", rader: [rr.ravaror_fornodenheter]}
+  - {falt: "3.6", kod: 7512, text: "Handelsvaror", tecken: "-", rader: [rr.handelsvaror]}
+  - {falt: "3.7", kod: 7513, text: "Övriga externa kostnader", tecken: "-", rader: [rr.ovriga_externa_kostnader]}
+  - {falt: "3.8", kod: 7514, text: "Personalkostnader", tecken: "-", rader: [rr.personalkostnader]}
+  - {falt: "3.9", kod: 7515, text: "Av- och nedskrivningar av materiella och immateriella anläggningstillgångar", tecken: "-", rader: [rr.avskrivningar]}
+  - {falt: "3.11", kod: 7517, text: "Övriga rörelsekostnader", tecken: "-", rader: [rr.ovriga_rorelsekostnader]}
+  - {falt: "3.16", kod: 7417, text: "Övriga ränteintäkter och liknande resultatposter", tecken: "+", rader: [rr.ranteintakter]}
+  - {falt: "3.18", kod: 7522, text: "Räntekostnader och liknande resultatposter", tecken: "-", rader: [rr.rantekostnader]}
+  - {falt: "3.22", kod: 7525, text: "Avsättning till periodiseringsfond", tecken: "-", rader: [rr.bokslutsdispositioner]}
+  - {falt: "3.25", kod: 7528, text: "Skatt på årets resultat", tecken: "-", rader: [rr.skatt]}
+  - {falt: "3.26", kod: 7450, text: "Årets resultat, vinst", tecken: "+"}
+  - {falt: "3.27", kod: 7550, text: "Årets resultat, förlust", tecken: "-"}
+ink2s:
+  - {falt: "4.1", kod: 7650, text: "Årets resultat, vinst", tecken: "+"}
+  - {falt: "4.2", kod: 7750, text: "Årets resultat, förlust", tecken: "-"}
+  - {falt: "4.3a", kod: 7651, text: "Bokförda kostnader som inte ska dras av: skatt på årets resultat", tecken: "+"}
+  - {falt: "4.3c", kod: 7653, text: "Bokförda kostnader som inte ska dras av: andra bokförda kostnader", tecken: "+"}
+  - {falt: "4.5c", kod: 7754, text: "Bokförda intäkter som inte ska tas upp: andra bokförda intäkter", tecken: "-"}
+  - {falt: "4.6a", kod: 7654, text: "Intäkter som ska tas upp men som inte ingår i det redovisade resultatet: beräknad schablonintäkt på periodiseringsfonder vid beskattningsårets ingång", tecken: "+"}
+  - {falt: "4.13+", kod: 7663, text: "Andra skattemässiga justeringar av resultatet: +", tecken: "+"}
+  - {falt: "4.13-", kod: 7762, text: "Andra skattemässiga justeringar av resultatet: -", tecken: "-"}
+  - {falt: "4.15", kod: 7670, text: "Överskott (flyttas till p. 1.1 på sid. 1)", tecken: "+"}
+  - {falt: "4.16", kod: 7770, text: "Underskott (flyttas till p. 1.2 på sid. 1)", tecken: "-"}
