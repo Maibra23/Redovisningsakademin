@@ -254,6 +254,16 @@ CASES: list[tuple[str, dict[str, int | str], set[tuple[int, Side, int]]]] = [
     ("aktivering_utvecklingsutgifter", {"utgifter_ore": 30_000_000},
      {(1010, D, 30_000_000), (3870, K, 30_000_000), (2091, D, 30_000_000),
       (2089, K, 30_000_000)}),
+    # Bokslutsmetoden: a customer pays 20 000 + 25 % = 25 000 kr, booked only now.
+    ("bokslutsmetoden_kundbetalning", {"netto_ore": 2_000_000},
+     {(1930, D, 2_500_000), (3001, K, 2_000_000), (2611, K, 500_000)}),
+    ("bokslutsmetoden_leverantorsbetalning", {"netto_ore": 800_000},
+     {(4310, D, 800_000), (2641, D, 200_000), (1930, K, 1_000_000)}),
+    # Year end: unpaid customer invoices 40 000 + 10 000 moms, supplier 8 000 + 2 000.
+    ("bokslutsmetoden_obetalda_kundfakturor", {"netto_ore": 4_000_000},
+     {(1510, D, 5_000_000), (3001, K, 4_000_000), (2611, K, 1_000_000)}),
+    ("bokslutsmetoden_obetalda_leverantorsfakturor", {"netto_ore": 800_000},
+     {(4310, D, 800_000), (2641, D, 200_000), (2440, K, 1_000_000)}),
     # K3 komponenter: stomme 6 000 000 / 50 = 120 000, tak 600 000 / 25 = 24 000 kr a year.
     ("komponentavskrivning", {"stomme_ore": 600_000_000, "tak_ore": 60_000_000},
      {(7821, D, 14_400_000), (1119, K, 14_400_000)}),

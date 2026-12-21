@@ -1,0 +1,43 @@
+# Regler för bokslutsmetoden. Checked on 2026-12-21 against bokföringslag (1999:1078) and
+# mervärdesskattelag (2023:200) in riksdagen.se open data; see docs/METHODOLOGY.md
+# section 5. Status utkast until a qualified reviewer has read them.
+regler:
+  - id: bfl.5.2.bokslutsmetoden
+    namn: "Bokföringslag (1999:1078)"
+    lagrum: "5 kap. 2 § tredje stycket"
+    normtyp: lag
+    titel: "Bokslutsmetoden"
+    forklaring: >-
+      Ett företag vars årliga nettoomsättning normalt uppgår till högst tre miljoner kronor
+      får vänta med att bokföra affärshändelserna tills betalning sker. Vid räkenskapsårets
+      utgång ska dock alla då obetalda fordringar och skulder bokföras.
+    exempel: >-
+      Ljungdals Måleri skickar en faktura i mars och bokför den när kunden betalar i april.
+      En faktura som skickas i november och fortfarande är obetald den 31 december bokförs
+      som kundfordran vid årets slut, och betalningen i januari bokförs mot fordran.
+    i_praktiken: >-
+      Spara obetalda fakturor i en egen pärm eller mapp, så att de är lätta att hitta vid
+      bokslutet.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/"
+    kontrollerad: 2026-12-21
+    status: utkast
+  - id: ml.7.16
+    namn: "Mervärdesskattelag (2023:200)"
+    lagrum: "7 kap. 16 och 33 §§"
+    normtyp: lag
+    titel: "Moms med bokslutsmetoden"
+    forklaring: >-
+      Den som har en årlig omsättning i Sverige på normalt högst 3 miljoner kronor får
+      redovisa den utgående momsen för den period då betalningen kommer in. Momsen på alla
+      fordringar som är obetalda vid beskattningsårets utgång ska dock redovisas för den
+      period då året går ut. Den ingående momsen dras av när betalning görs, eller senast
+      för den period då beskattningsåret går ut.
+    exempel: >-
+      En faktura på 10 000 kronor plus 2 500 kronor moms betalas av kunden i mars. Momsen
+      redovisas i mars. Är den obetald den 31 december redovisas momsen för december.
+    i_praktiken: >-
+      Bokslutsmetoden och momsen följer varandra: det som bokförs vid betalning ger moms vid
+      betalning, och det som bokförs vid bokslutet ger moms för årets sista period.
+    kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
+    kontrollerad: 2026-12-21
+    status: utkast

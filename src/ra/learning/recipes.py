@@ -1849,3 +1849,74 @@ def capitalised_development(ctx: RecipeContext, on_date: dt.date,
                        (DEVELOPMENT, D, spent), (CAPITALISED_WORK, K, spent),
                        (RETAINED_EARNINGS, D, spent), (DEVELOPMENT_FUND, K, spent))
     return RecipeResult(MappingProxyType(figures), voucher)
+
+
+# --- Bokslutsmetoden: Ljungdals Måleri, a second company ---------------------------------
+
+PAINT_MATERIAL = 4310  # Inköp av råvaror och material i Sverige
+CASH_AMOUNT = RangeSpec(min=500_000, max=6_000_000, steg=10_000)
+
+
+def _cash_lines(ctx: RecipeContext, on_date: dt.date, net: Money) -> tuple[Money, Fraction,
+                                                                          CalcStep]:
+    amounts = ctx.vat.add(net, VAT_25, on_date)
+    rate = ctx.vat.rate_for(VAT_25, on_date)
+    return amounts.vat, rate, _vat_step(amounts, rate)
+
+
+@recipe("bokslutsmetoden_kundbetalning", netto_ore=CASH_AMOUNT)
+def cash_method_customer_payment(ctx: RecipeContext, on_date: dt.date,
+                                 p: Mapping[str, Any]) -> RecipeResult:
+    """With bokslutsmetoden a customer invoice is booked when it is paid, moms included
+    (BFL 5 kap. 2 §, ML 7 kap. 16 §): debet 1930, kredit 3001 and 2611."""
+    net = _amount(p, "netto_ore")
+    vat_amount, rate, step = _cash_lines(ctx, on_date, net)
+    figures = {"netto": net, "moms": vat_amount, "brutto": net + vat_amount,
+               "momssats": int(rate)}
+    voucher = _voucher(on_date, "Kunden har betalat fakturan", (BANK, D, net + vat_amount),
+                       (CONTRACT_SALES, K, net), (OUTPUT_VAT_25, K, vat_amount))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+@recipe("bokslutsmetoden_leverantorsbetalning", netto_ore=CASH_AMOUNT)
+def cash_method_supplier_payment(ctx: RecipeContext, on_date: dt.date,
+                                 p: Mapping[str, Any]) -> RecipeResult:
+    """A supplier invoice booked when it is paid, with the ingående moms then (ML 7 kap.
+    33 §): debet 4310 and 2641, kredit 1930."""
+    net = _amount(p, "netto_ore")
+    vat_amount, rate, step = _cash_lines(ctx, on_date, net)
+    figures = {"netto": net, "moms": vat_amount, "brutto": net + vat_amount,
+               "momssats": int(rate)}
+    voucher = _voucher(on_date, "Betald leverantörsfaktura", (PAINT_MATERIAL, D, net),
+                       (INPUT_VAT, D, vat_amount), (BANK, K, net + vat_amount))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+@recipe("bokslutsmetoden_obetalda_kundfakturor", netto_ore=CASH_AMOUNT)
+def cash_method_open_receivables(ctx: RecipeContext, on_date: dt.date,
+                                 p: Mapping[str, Any]) -> RecipeResult:
+    """At the year end every unpaid customer invoice is booked, and its utgående moms is
+    reported for the last period: debet 1510, kredit 3001 and 2611."""
+    net = _amount(p, "netto_ore")
+    vat_amount, rate, step = _cash_lines(ctx, on_date, net)
+    figures = {"netto": net, "moms": vat_amount, "brutto": net + vat_amount,
+               "momssats": int(rate)}
+    voucher = _voucher(on_date, "Obetalda kundfakturor vid årets slut",
+                       (CUSTOMERS, D, net + vat_amount), (CONTRACT_SALES, K, net),
+                       (OUTPUT_VAT_25, K, vat_amount))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+@recipe("bokslutsmetoden_obetalda_leverantorsfakturor", netto_ore=CASH_AMOUNT)
+def cash_method_open_payables(ctx: RecipeContext, on_date: dt.date,
+                              p: Mapping[str, Any]) -> RecipeResult:
+    """At the year end every unpaid supplier invoice is booked, and its ingående moms is
+    deducted for the last period: debet 4310 and 2641, kredit 2440."""
+    net = _amount(p, "netto_ore")
+    vat_amount, rate, step = _cash_lines(ctx, on_date, net)
+    figures = {"netto": net, "moms": vat_amount, "brutto": net + vat_amount,
+               "momssats": int(rate)}
+    voucher = _voucher(on_date, "Obetalda leverantörsfakturor vid årets slut",
+                       (PAINT_MATERIAL, D, net), (INPUT_VAT, D, vat_amount),
+                       (SUPPLIERS, K, net + vat_amount))
+    return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))

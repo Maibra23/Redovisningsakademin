@@ -68,6 +68,7 @@ konton:
   4010: "Varor som köps i Sverige för att säljas vidare."
   4075: "Varor som köps från ett annat EU-land för att säljas vidare, där köparen själv redovisar momsen."
   4085: "Inköp av handelsvaror från ett land utanför EU, där importmomsen är 25 procent."
+  4310: "Material som förbrukas i företagets egna tjänster, till exempel färg för en målare."
   4425: "Tjänster köpta i Sverige där köparen redovisar momsen, till exempel byggtjänster."
   4535: "Tjänster som köps från ett annat EU-land, där köparen själv redovisar momsen."
   4960: "Skillnaden mellan lagrets värde vid inventeringen och det bokförda värdet. Ett större lager minskar kostnaden för handelsvaror."

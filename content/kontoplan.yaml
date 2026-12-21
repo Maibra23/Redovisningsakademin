@@ -453,6 +453,13 @@ accounts:
     normal_side: debet
     report_line: rr.handelsvaror
     moms_role: import_underlag
+  - number: 4310
+    name: "Inköp av råvaror och material i Sverige"
+    class: 4
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.ravaror_fornodenheter
+    moms_role: null
   - number: 4425
     name: "Inköp av tjänster i Sverige, omvänd betalningsskyldighet, 25 % moms"
     class: 4

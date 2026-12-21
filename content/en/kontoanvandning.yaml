@@ -64,6 +64,7 @@ konton:
   4010: "Goods bought in Sweden to sell on."
   4075: "Goods bought from another EU country to sell on, where the buyer reports the VAT."
   4085: "Purchases of goods for resale from a country outside the EU, with import moms at 25 percent."
+  4310: "Material used up in the company's own services, for example paint for a painter."
   4425: "Services bought in Sweden where the buyer reports the moms, for example construction services."
   4535: "Services bought from another EU country, where the buyer reports the VAT."
   4960: "The difference between the stock's value at the count and its book value. A larger stock reduces the cost of goods for resale."

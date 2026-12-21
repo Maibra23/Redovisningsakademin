@@ -50,3 +50,7 @@ moduler:
     titel: "K3 for larger companies"
     beskrivning: "When K3 applies, component depreciation, income from contracts by percentage of completion, deferred tax and own development expenditure, as a separate pathway apart from K2."
     status: utkast
+  - id: m15
+    titel: "The cash method"
+    beskrivning: "A second company, Ljungdals Måleri, that books invoices at payment and books unpaid invoices at the year end."
+    status: utkast

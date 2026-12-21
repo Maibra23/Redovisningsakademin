@@ -1,0 +1,123 @@
+id: m15.l1
+modul: m15
+titel: "The cash method at Ljungdals Måleri"
+status: utkast
+kompetenser: [O1]
+vad: >-
+  Ljungdals Måleri is a small painting company with net sales under three million kronor.
+  It applies the cash method (bokslutsmetoden): invoices are booked when they are paid, not
+  when they are sent or received. At the end of the financial year all invoices still
+  unpaid are booked.
+varfor: >-
+  A small company saves work when it only needs to book each invoice once, at payment. The
+  year-end closing still makes sure the year's income and costs and the unpaid receivables
+  and liabilities are included in the annual accounts.
+hur: >-
+  When a customer pays, the whole amount is booked on 1930, the sale on 3001 and the moms on
+  2611. When the company pays a supplier, the material is booked on 4310, the input moms on
+  2641 and the payment on 1930. At the year end unpaid customer invoices are booked with
+  1510 and unpaid supplier invoices with 2440, with the moms.
+nar: >-
+  The cash method may be used by a company whose annual net sales normally amount to at most
+  three million kronor. The moms follows the same timing: at payment, or for the year's last
+  period when the invoice is unpaid at the year end.
+regler: [bfl.5.2.bokslutsmetoden, ml.7.16]
+forenkling: >-
+  Ljungdals Måleri is a small company of its own in the exercises, without the simulator's
+  months. The invoices carry 25 percent moms and are paid in full.
+sammanfattning:
+  - "With the cash method invoices are booked when they are paid."
+  - "At the year end all unpaid customer and supplier invoices are booked."
+  - "The moms is reported at payment, and for unpaid invoices in the year's last period."
+exempel:
+  text: >-
+    A customer pays the invoice for painting a terraced house. The invoice was not booked
+    when it was sent, because Ljungdals Måleri applies the cash method.
+  recept: bokslutsmetoden_kundbetalning
+  datum: 2026-03-12
+  parametrar: {netto_ore: 2000000}
+  motivering:
+    1930: "The money comes into the business account. An asset increases in debet."
+    3001: "The painting is a sale. Income increases in kredit."
+    2611: "The moms on the sale is a liability to the state. Liabilities increase in kredit."
+ovningar:
+  - id: m15.l1.e1
+    typ: kontering
+    kompetens: O1
+    niva: grund
+    uppgift: "Book the customer's payment."
+    recept: bokslutsmetoden_kundbetalning
+    regel: bfl.5.2.bokslutsmetoden
+    tips: "The invoice is booked now, when it is paid. No customer receivable is needed."
+  - id: m15.l1.e2
+    typ: kontering
+    kompetens: O1
+    niva: grund
+    uppgift: "Book the payment of the supplier invoice."
+    recept: bokslutsmetoden_leverantorsbetalning
+    regel: ml.7.16
+    tips: "The material, the input moms and the payment are booked together."
+  - id: m15.l1.e3
+    typ: berakning
+    kompetens: O1
+    niva: grund
+    uppgift: "Calculate the moms on the unpaid customer invoices at the year end."
+    recept: bokslutsmetoden_obetalda_kundfakturor
+    svar: moms
+    regel: ml.7.16
+    tips: "25 percent of the amount without moms."
+  - id: m15.l1.e4
+    typ: kontering
+    kompetens: O1
+    niva: medel
+    uppgift: "Book the unpaid customer invoices at the year end."
+    recept: bokslutsmetoden_obetalda_kundfakturor
+    regel: bfl.5.2.bokslutsmetoden
+    tips: "Now they become customer receivables, and the moms is reported for the year's last period."
+  - id: m15.l1.e5
+    typ: kontering
+    kompetens: O1
+    niva: medel
+    uppgift: "Book the unpaid supplier invoices at the year end."
+    recept: bokslutsmetoden_obetalda_leverantorsfakturor
+    regel: bfl.5.2.bokslutsmetoden
+    tips: "They become supplier liabilities, and the input moms is deducted for the year's last period."
+  - id: m15.l1.e6
+    typ: resonemang
+    kompetens: O1
+    niva: medel
+    fraga: "Which company may use the cash method?"
+    alternativ:
+      - "A company whose annual net sales normally amount to at most three million kronor"
+      - "Every limited company"
+      - "Only companies without employees"
+    ratt: 0
+    forklaringar:
+      1: "The legal form does not decide. Net sales do."
+      2: "Employees do not matter for the method. The limit is three million kronor in net sales."
+    regel: bfl.5.2.bokslutsmetoden
+    tips: "Read 5 kap. 2 § third paragraph of the Bookkeeping Act."
+kontroll:
+  - id: m15.l1.k1
+    typ: kontering
+    kompetens: O1
+    niva: medel
+    uppgift: "Book the unpaid customer invoices at the year end."
+    recept: bokslutsmetoden_obetalda_kundfakturor
+    regel: bfl.5.2.bokslutsmetoden
+    tips: "Three rows: the receivable, the sale and the moms."
+  - id: m15.l1.k2
+    typ: resonemang
+    kompetens: O1
+    niva: grund
+    fraga: "A customer pays in January an invoice sent in November. Ljungdals Måleri applies the cash method. When is the invoice booked?"
+    alternativ:
+      - "As a customer receivable at the year end, because it was unpaid on 31 December; the payment in January is booked against the receivable"
+      - "Only in January, when it is paid"
+      - "In November, when it was sent"
+    ratt: 0
+    forklaringar:
+      1: "At the end of the financial year all unpaid receivables must be booked, and the invoice was unpaid on 31 December."
+      2: "With the cash method the invoice is not booked when it is sent, but at payment or at the year end if it is then unpaid."
+    regel: bfl.5.2.bokslutsmetoden
+    tips: "Think about whether the invoice was unpaid on 31 December."

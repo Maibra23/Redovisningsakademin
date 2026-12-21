@@ -612,3 +612,39 @@ mallar:
     text: "Företaget tillämpar K3 och aktiveringsmodellen. Projektet att ta fram ett nytt system för kontorsbokning är i utvecklingsfasen och villkoren för att aktivera är uppfyllda. Lönerna för projektet är redan bokförda som kostnad. Motsvarande belopp förs till fonden för utvecklingsutgifter."
     rader:
       - {text: "Löner för utvecklingsarbetet under året", belopp: utgifter}
+  - id: bokslutsmetoden_kundbetalning
+    dokument: kontoutdrag
+    titel: "Kontoutdrag"
+    motpart: "Ljungdals Måleri, Banken"
+    text: "Ljungdals Måleri har en nettoomsättning under tre miljoner kronor och tillämpar bokslutsmetoden. En kund har betalat fakturan för målning av ett radhus. Fakturan är inte bokförd tidigare."
+    rader:
+      - {text: "Fakturans belopp utan moms", belopp: netto}
+      - {text: "Moms {momssats} %", belopp: moms}
+    summor:
+      - {text: "Inbetalt", belopp: brutto}
+  - id: bokslutsmetoden_leverantorsbetalning
+    dokument: leverantorsfaktura
+    titel: "Faktura, betald"
+    motpart: "Ljungdals Måleri"
+    text: "Ljungdals Måleri tillämpar bokslutsmetoden och har i dag betalat fakturan för färg och material. Fakturan är inte bokförd tidigare."
+    rader:
+      - {text: "Färg och material", belopp: netto}
+    summor:
+      - {text: "Moms {momssats} %", belopp: moms}
+      - {text: "Betalt", belopp: brutto}
+  - id: bokslutsmetoden_obetalda_kundfakturor
+    dokument: internt_underlag
+    titel: "Obetalda kundfakturor den 31 december"
+    motpart: "Ljungdals Måleri"
+    text: "Ljungdals Måleri tillämpar bokslutsmetoden. Vid räkenskapsårets slut finns kundfakturor som ännu inte är betalda och därför inte bokförda."
+    rader:
+      - {text: "Obetalda kundfakturor utan moms", belopp: netto}
+      - {text: "Moms {momssats} %", belopp: moms}
+  - id: bokslutsmetoden_obetalda_leverantorsfakturor
+    dokument: internt_underlag
+    titel: "Obetalda leverantörsfakturor den 31 december"
+    motpart: "Ljungdals Måleri"
+    text: "Ljungdals Måleri tillämpar bokslutsmetoden. Vid räkenskapsårets slut finns leverantörsfakturor för material som ännu inte är betalda och därför inte bokförda."
+    rader:
+      - {text: "Obetalda leverantörsfakturor utan moms", belopp: netto}
+      - {text: "Moms {momssats} %", belopp: moms}

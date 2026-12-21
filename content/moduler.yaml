@@ -50,3 +50,7 @@ moduler:
     titel: "K3 för större företag"
     beskrivning: "När K3 gäller, komponentavskrivning, intäkter från uppdrag med successiv vinstavräkning, uppskjuten skatt och egna utvecklingsutgifter, som ett eget spår skilt från K2."
     status: utkast
+  - id: m15
+    titel: "Bokslutsmetoden"
+    beskrivning: "Ett andra företag, Ljungdals Måleri, som bokför fakturor vid betalning och bokför obetalda fakturor vid årets slut."
+    status: utkast
