@@ -7,6 +7,9 @@ Notable changes, newest first, grouped by day and task.
 Changed
 * Version 2.0, phases 1 to 3, and the version 1.1 leftovers are published on the owner's decision: every lesson, rule, exam, skill, role target, the simulator's December, the Reskontra and Arbetsgivardeklaration tabs and the bokslut workspace are shown without `RA_SHOW_DRAFTS`. The content is checked against its sources but not reviewed by a qualified accountant; on the owner's decision this is stated in the documentation only, and the notice on the bokslut page is removed.
 
+Fixed
+* A `DATABASE_URL` that is a pasted placeholder, or a database that cannot be reached (for example a paused Supabase project), gives a readable message at start instead of a stack trace; the message never shows the password.
+
 ## Unreleased (phases 2 and 3 completed and the version 1.1 leftovers, status utkast)
 
 Built on the branch `expanding-phase` on 21 December 2026. Content has status utkast.
