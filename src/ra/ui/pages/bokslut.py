@@ -370,6 +370,9 @@ def _key_figures(learner_id: uuid.UUID) -> None:
 # --- 5 Nästa år -------------------------------------------------------------------------
 
 def _next_year(learner_id: uuid.UUID) -> None:
+    name, data = bokslut.sie_file(learner_id)
+    st.download_button(t("Ladda ner bokslutet som SIE-fil"), data, file_name=name,
+                       mime="text/plain", key="bokslut_sie")
     rows = bokslut.next_year(learner_id)
     if not rows:
         notice("info", t("Nästa års ingående balanser visas när årets resultat är bokfört."))

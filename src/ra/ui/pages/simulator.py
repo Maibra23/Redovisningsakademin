@@ -609,6 +609,11 @@ def _reports(learner_id: uuid.UUID) -> None:
                     *([t("Reskontra"), t("Arbetsgivardeklaration")] if drafts else [])])
     with tabs[0]:
         sim_reports.voucher_list(reports.vouchers)
+        name, data = simulator.sie_file(learner_id)
+        st.download_button(t("Ladda ner bokföringen som SIE-fil"), data, file_name=name,
+                           mime="text/plain", key="sim_sie")
+        st.caption(t("SIE typ 4 med verifikationer, saldon och kontoplan, som kan läsas in "
+                     "i de flesta bokföringsprogram."))
     with tabs[1]:
         accounts = {a.number: a for a in reports.ledger}
         default = list(accounts).index(BANK) if BANK in accounts else 0

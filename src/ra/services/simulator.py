@@ -26,7 +26,7 @@ from functools import lru_cache
 
 from sqlalchemy.orm import Session
 
-from ra.core import payroll, vat
+from ra.core import payroll, sie, vat
 from ra.core import reports as core_reports
 from ra.core import subledger as core_subledger
 from ra.core.ledger import Journal, ledger, open_journal, post, trial_balance
@@ -974,4 +974,15 @@ def employer_declaration(learner_id: uuid.UUID, lang: str = "sv") -> AgiView:
                    _amount(booked_fees) if booked_fees is not None else "",
                    booked_tax == tax_total, booked_fees == fee_total,
                    recipes.percent_text(rate))
+
+def sie_file(learner_id: uuid.UUID) -> tuple[str, bytes]:
+    """The learner's books for the current month as an SIE 4E file, with its file name."""
+    sc, seed, stored = _run(learner_id)
+    journal = _journal(_month(sc, seed), stored)
+    closing = {n: a.closing for n, a in ledger(journal).items()}
+    year = sc.month_start.year
+    company = sie.SieCompany(sc.company.namn, dt.date(year, 1, 1), dt.date(year, 12, 31))
+    data = sie.export(journal.chart, company, journal.opening, journal.vouchers, closing,
+                      practice.today())
+    return f"nordvik_{sc.key}.se", data
 

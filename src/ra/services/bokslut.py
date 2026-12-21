@@ -23,7 +23,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from ra.core import cashflow, reports
+from ra.core import cashflow, reports, sie
 from ra.core.ledger import Journal, ledger, post, trial_balance
 from ra.core.money import Money
 from ra.core.voucher import IssueCode, Side, Voucher, VoucherKey, VoucherLine, validate
@@ -641,4 +641,14 @@ def key_figures(learner_id: uuid.UUID) -> KeyFiguresView:
         row("Likvida medel vid årets slut", format_ore(flow.cash_closing.ore), total=True),
     )
     return KeyFiguresView(ratios, lines, True)
+
+def sie_file(learner_id: uuid.UUID) -> tuple[str, bytes]:
+    """The learner's bokslut as an SIE 4E file, with its file name."""
+    journal, _, _ = _state(learner_id)
+    closing = {n: a.closing for n, a in ledger(journal).items()}
+    year = scenario().rakenskapsar
+    company = sie.SieCompany("Nordvik Kontorsmiljö AB", year.fran, year.till)
+    data = sie.export(journal.chart, company, journal.opening, journal.vouchers, closing,
+                      practice.today())
+    return f"nordvik_bokslut_{year.till.year}.se", data
 

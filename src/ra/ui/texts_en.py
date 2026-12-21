@@ -1463,4 +1463,14 @@ EN: dict[str, str] = {
         "Interest coverage ratio (räntetäckningsgrad)",
     "Rörelseresultat plus finansiella intäkter delat med finansiella kostnader":
         "Operating result plus financial income divided by financial costs",
+    # SIE export (version 1.1 roadmap)
+    "Ladda ner bokföringen som SIE-fil":
+        "Download the books as an SIE file",
+    "SIE typ 4 med verifikationer, saldon och kontoplan, som kan läsas in i de flesta "
+    "bokföringsprogram.":
+        "SIE type 4 with verifikationer, balances and chart of accounts, which most accounting "
+        "programs can read.",
+    "Ladda ner bokslutet som SIE-fil":
+        "Download the year-end closing as an SIE file",
+    # SIE export (version 1.1 roadmap)
 }
