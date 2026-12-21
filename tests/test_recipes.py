@@ -205,6 +205,11 @@ CASES: list[tuple[str, dict[str, int | str], set[tuple[int, Side, int]]]] = [
      {(7412, D, 200_000), (7533, D, 48_520), (1930, K, 200_000), (2514, K, 48_520)}),
     # Three påminnelser at the legal maximum 60 kr = 180 kr, no moms.
     ("paminnelseavgifter", {"antal": 3}, {(1510, D, 18_000), (3590, K, 18_000)}),
+    # A supplier's påminnelseavgift of 60 kr and förseningsersättning of 450 kr, no moms.
+    ("avgift_till_leverantor", {"avgift": "paminnelseavgift"},
+     {(6991, D, 6_000), (2440, K, 6_000)}),
+    ("avgift_till_leverantor", {"avgift": "forseningsersattning"},
+     {(6991, D, 45_000), (2440, K, 45_000)}),
     # Two late business invoices: 2 x 450 kr förseningsersättning, no moms.
     ("forseningsersattning", {"antal": 2}, {(1510, D, 90_000), (3590, K, 90_000)}),
     # 50 000 kr paid 30 days late in May and June 2026: referensräntan 2,00 + 8 = 10 %;

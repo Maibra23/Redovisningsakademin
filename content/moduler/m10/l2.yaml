@@ -17,7 +17,8 @@ hur: >-
   En kreditfaktura från leverantören vänder inköpet: totalbeloppet i debet på 2440,
   beloppet utan moms i kredit på kostnadskontot och momsen i kredit på 2641. Vid
   avstämningen jämför du reskontrans summa med saldot på 2440 och letar upp varje
-  skillnad.
+  skillnad. Tar en leverantör ut påminnelseavgift eller förseningsersättning bokförs den
+  på 6991 Övriga externa kostnader, avdragsgilla, utan moms.
 nar: >-
   Stäm av leverantörsreskontran mot 2440 varje månad och vid bokslutet. Mellan företag har
   en borgenär som har rätt till dröjsmålsränta också rätt till 450 kronor i
@@ -104,6 +105,14 @@ ovningar:
       - {text: "Ett kortköp som betalas direkt från företagskontot", kategori: "Påverkar inte reskontran"}
     regel: bfl.5.1
     tips: "Bara det som blir en leverantörsskuld hamnar i reskontran."
+  - id: m10.l2.e7
+    typ: kontering
+    kompetens: I2
+    niva: medel
+    uppgift: "Bokför avgiften som leverantören tar ut för den sena betalningen."
+    recept: avgift_till_leverantor
+    regel: inkasso.4
+    tips: "Avgiften är en kostnad utan moms och ökar skulden till leverantören."
 kontroll:
   - id: m10.l2.k1
     typ: kontering

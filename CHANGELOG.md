@@ -14,11 +14,13 @@ Added
 * K3 as a pathway: M14 lessons on income from uppdrag by successiv vinstavräkning and on uppskjuten skatt and egna utvecklingsutgifter with the fond.
 * SIE export (type 4E) of the learner's month and bokslut; `scripts/cleanup_inactive_learners.py`; module M15 on bokslutsmetoden with a second company, Ljungdals Måleri.
 
+* A påminnelseavgift or förseningsersättning charged by a supplier, on 6991, with an exercise in M10 L2; 3590 for fees charged to customers is the owner's confirmed practice.
+
 Fixed
 * The rule on påminnelseavgift and förseningsersättning now follows lag 1981:739 5 §: between businesses the förseningsersättning covers the påminnelseavgift.
 
 Published
-* BAS accounts 1010, 1370, 1620, 2089, 2670, 3106, 3870, 3960, 4310, 7960 and 8940 on the Kontoplan page.
+* BAS accounts 1010, 1370, 1620, 2089, 2670, 3106, 3870, 3960, 4310, 6991, 7960 and 8940 on the Kontoplan page.
 
 ## Unreleased (December and version 2.0, phase 3, status utkast)
 

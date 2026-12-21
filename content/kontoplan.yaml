@@ -586,6 +586,13 @@ accounts:
     normal_side: debet
     report_line: rr.ovriga_externa_kostnader
     moms_role: null
+  - number: 6991
+    name: "Övriga externa kostnader, avdragsgilla"
+    class: 6
+    kind: kostnad
+    normal_side: debet
+    report_line: rr.ovriga_externa_kostnader
+    moms_role: null
   - number: 7010
     name: "Löner till kollektivanställda"
     class: 7

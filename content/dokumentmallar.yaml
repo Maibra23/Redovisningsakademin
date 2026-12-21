@@ -648,3 +648,10 @@ mallar:
     rader:
       - {text: "Obetalda leverantörsfakturor utan moms", belopp: netto}
       - {text: "Moms {momssats} %", belopp: moms}
+  - id: avgift_till_leverantor
+    dokument: leverantorsfaktura
+    titel: "Betalningspåminnelse"
+    motpart: "Sörby Möbelgrossist AB"
+    text: "Nordvik har betalat en faktura för sent. Leverantören tar ut en {avgiftstyp} enligt lagen om ersättning för inkassokostnader. Avgiften har ingen moms och läggs till skulden."
+    rader:
+      - {text: "{avgiftstyp}", belopp: avgift}

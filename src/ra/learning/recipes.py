@@ -1920,3 +1920,22 @@ def cash_method_open_payables(ctx: RecipeContext, on_date: dt.date,
                        (PAINT_MATERIAL, D, net), (INPUT_VAT, D, vat_amount),
                        (SUPPLIERS, K, net + vat_amount))
     return RecipeResult(MappingProxyType(figures), voucher, steps=_steps((step,)))
+
+
+OTHER_EXTERNAL_DEDUCTIBLE = 6991  # Övriga externa kostnader, avdragsgilla
+SUPPLIER_FEES = {"paminnelseavgift": REMINDER_FEE, "forseningsersattning": LATE_COMPENSATION}
+
+
+@recipe("avgift_till_leverantor", avgift=tuple(SUPPLIER_FEES))
+def fee_to_supplier(ctx: RecipeContext, on_date: dt.date, p: Mapping[str, Any]) -> RecipeResult:
+    """A supplier charges the company a påminnelseavgift or a förseningsersättning for a late
+    payment: an avdragsgill external cost without moms, debet 6991, kredit 2440. BAS has no
+    account of its own for these; 6991 (or 6990) is the practice the owner confirmed."""
+    kind = _choice(p, "avgift", {k: k for k in SUPPLIER_FEES})
+    fee = Money(int(ctx.params.value_for(SUPPLIER_FEES[kind], on_date) * 100))
+    names = {"paminnelseavgift": "Påminnelseavgift", "forseningsersattning":
+             "Förseningsersättning"}
+    figures = {"avgift": fee, "avgiftstyp": names[kind]}
+    voucher = _voucher(on_date, f"{names[kind]} från leverantör",
+                       (OTHER_EXTERNAL_DEDUCTIBLE, D, fee), (SUPPLIERS, K, fee))
+    return RecipeResult(MappingProxyType(figures), voucher)

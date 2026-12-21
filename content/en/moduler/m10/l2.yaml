@@ -17,7 +17,8 @@ hur: >-
   A credit note from the supplier reverses the purchase: the total in debet on 2440, the
   amount without moms in kredit on the cost account and the moms in kredit on 2641. At the
   reconciliation you compare the ledger's total with the balance on 2440 and find every
-  difference.
+  difference. When a supplier charges a reminder fee or late payment compensation, it is
+  booked on 6991 Övriga externa kostnader, avdragsgilla, without moms.
 nar: >-
   Reconcile the purchase ledger against 2440 every month and at the year-end closing.
   Between businesses, a creditor with a right to late payment interest also has a right to
@@ -104,6 +105,14 @@ ovningar:
       - {text: "A card purchase paid straight from the business account", kategori: "Does not affect the ledger"}
     regel: bfl.5.1
     tips: "Only what becomes a supplier liability goes into the ledger."
+  - id: m10.l2.e7
+    typ: kontering
+    kompetens: I2
+    niva: medel
+    uppgift: "Book the fee the supplier charges for the late payment."
+    recept: avgift_till_leverantor
+    regel: inkasso.4
+    tips: "The fee is a cost without moms and increases the liability to the supplier."
 kontroll:
   - id: m10.l2.k1
     typ: kontering
