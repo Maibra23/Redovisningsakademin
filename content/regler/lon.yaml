@@ -3,7 +3,7 @@
 # lag (1991:687) om särskild löneskatt på pensionskostnader (ändrad t.o.m. SFS 2019:874)
 # and socialavgiftslag (2000:980, ändrad t.o.m. SFS 2026:493) in riksdagen.se open data,
 # Skatteverket's page Belopp och procent 2026 and BFNAR 2016:10 punkt 17.10; see
-# docs/METHODOLOGY.md section 5. Status utkast until a qualified reviewer has read them.
+# docs/METHODOLOGY.md section 5. Published on the owner's decision on 21 December 2026; not reviewed by a qualified accountant.
 regler:
   - id: semesterlag.16
     namn: "Semesterlag (1977:480)"
@@ -23,7 +23,7 @@ regler:
       gäller innan du räknar.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/"
     kontrollerad: 2026-12-19
-    status: utkast
+    status: publicerad
   - id: k2.17.10
     namn: "Bokföringsnämndens allmänna råd (BFNAR 2016:10) om årsredovisning i mindre företag"
     lagrum: "Punkt 17.10"
@@ -42,7 +42,7 @@ regler:
       lönesystemet och stäm av skulden mot 2920 vid bokslutet.
     kalla: "https://www.bfn.se/wp-content/uploads/vl16-10-k2-kons-2026.pdf"
     kontrollerad: 2026-12-19
-    status: utkast
+    status: publicerad
   - id: sjuklon.6
     namn: "Lag (1991:1047) om sjuklön"
     lagrum: "6 och 7 §§"
@@ -62,7 +62,7 @@ regler:
       kollektivavtalet. Lönesystemet räknar normalt fram avdragen.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-19911047-om-sjuklon_sfs-1991-1047/"
     kontrollerad: 2026-12-19
-    status: utkast
+    status: publicerad
   - id: saf.2
     namn: "Socialavgiftslag (2000:980)"
     lagrum: "2 kap. 10 och 27 §§"
@@ -80,7 +80,7 @@ regler:
       avgift som gäller.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/socialavgiftslag-2000980_sfs-2000-980/"
     kontrollerad: 2026-12-19
-    status: utkast
+    status: publicerad
   - id: skv.arbetsgivaravgifter.2026
     namn: "Skatteverket"
     lagrum: "Belopp och procent 2026, arbetsgivaravgift; lag (2026:100) 2 §"
@@ -102,7 +102,7 @@ regler:
       utbetalningsdagen som avgör.
     kalla: "https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad
   - id: skv.kostforman.2026
     namn: "Skatteverket"
     lagrum: "Belopp och procent 2026, kostförmån"
@@ -120,7 +120,7 @@ regler:
       avgiftspliktiga enligt socialavgiftslagen. Det betalas inte ut till den anställda.
     kalla: "https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html"
     kontrollerad: 2026-12-19
-    status: utkast
+    status: publicerad
   - id: slp.1
     namn: "Lag (1991:687) om särskild löneskatt på pensionskostnader"
     lagrum: "1 §"
@@ -138,7 +138,7 @@ regler:
       kostnaden hamnar i rätt period.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1991687-om-sarskild-loneskatt-pa_sfs-1991-687/"
     kontrollerad: 2026-12-19
-    status: utkast
+    status: publicerad
   - id: skv.agi.individuppgift
     namn: "Skatteverket"
     lagrum: "Så fyller du i arbetsgivardeklarationen – ruta för ruta; Lämna arbetsgivardeklaration"
@@ -159,4 +159,4 @@ regler:
       mot 2731 och 2710 innan deklarationen lämnas.
     kalla: "https://www.skatteverket.se/foretag/arbetsgivare/lamnaarbetsgivardeklaration/safyllerduiarbetsgivardeklarationen.4.2cf1b5cd163796a5c8b66a8.html"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad

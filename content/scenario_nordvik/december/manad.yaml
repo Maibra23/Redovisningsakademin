@@ -15,7 +15,7 @@
 # The open kundfordringar and leverantörsskulder on 1 December are one item each in the
 # reskontra, invoice numbers 1188 and SM-21240.
 manad: 2026-12-01
-status: utkast
+status: publicerad
 ingaende:
   fran_raabalans: {kundfaktura: "1188", leverantorsfaktura: "SM-21240"}
 loner:

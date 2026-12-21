@@ -1,9 +1,9 @@
 # Prov för modul M10: 8 uppgifter dragna efter seed ur modulens färdigheter, jämnt
-# fördelade. Utkast så länge modulens lektioner är utkast.
+# fördelade.
 id: prov.m10
 titel: "Prov: Kund- och leverantörsreskontra"
 modul: m10
 antal: 8
 godkant_procent: 80
 kompetenser: [I1, I2]
-status: utkast
+status: publicerad

@@ -2,6 +2,11 @@
 
 Notable changes, newest first, grouped by day and task.
 
+## Published (21 December 2026)
+
+Changed
+* Version 2.0, phases 1 to 3, and the version 1.1 leftovers are published on the owner's decision: every lesson, rule, exam, skill, role target, the simulator's December, the Reskontra and Arbetsgivardeklaration tabs and the bokslut workspace are shown without `RA_SHOW_DRAFTS`. The content is checked against its sources but not reviewed by a qualified accountant, and the bokslut page says so.
+
 ## Unreleased (phases 2 and 3 completed and the version 1.1 leftovers, status utkast)
 
 Built on the branch `expanding-phase` on 21 December 2026. Content has status utkast.

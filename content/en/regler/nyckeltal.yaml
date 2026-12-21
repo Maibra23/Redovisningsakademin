@@ -22,7 +22,7 @@ regler:
       single figure says little unless it is set against something.
     kalla: "https://www.scb.se/contentassets/be571d7719744bec99a4c8e8a6ced2d3/nyckeltalshandboken.pdf"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad
   - id: k3.7
     namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) om årsredovisning och koncernredovisning (K3), the K3 general advice"
     lagrum: "Kapitel 7, punkterna 7.1, 7.4, 7.7, 7.9, 7.16 och 7.17"
@@ -44,4 +44,4 @@ regler:
       company needs none, but if it prepares one voluntarily chapter 7 applies.
     kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad

@@ -19,7 +19,7 @@ regler:
       property or deferred tax.
     kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad
   - id: k3.17.4
     namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) om årsredovisning och koncernredovisning (K3), the K3 general advice"
     lagrum: "Punkterna 17.4, 17.5 och 17.18"
@@ -41,7 +41,7 @@ regler:
       component instead of being expensed.
     kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad
   - id: k3.29
     namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) om årsredovisning och koncernredovisning (K3), the K3 general advice"
     lagrum: "Punkterna 29.11 till 29.13"
@@ -60,7 +60,7 @@ regler:
       the differences from K3.
     kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad
   - id: k3.23
     namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) om årsredovisning och koncernredovisning (K3), the K3 general advice"
     lagrum: "Punkterna 23.17, 23.18 och 23.31"
@@ -81,7 +81,7 @@ regler:
       when the income is recognised.
     kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
     kontrollerad: 2026-12-21
-    status: utkast
+    status: publicerad
   - id: k3.18
     namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) och årsredovisningslagen (1995:1554), K3 and the Annual Accounts Act"
     lagrum: "K3 punkterna 18.8 till 18.12 och ÅRL 4 kap. 2 §"
@@ -102,4 +102,4 @@ regler:
       asset.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-21
-    status: utkast
+    status: publicerad

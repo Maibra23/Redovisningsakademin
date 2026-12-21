@@ -67,8 +67,8 @@ RENDERS: dict[str, Render] = {
     "kompetensprofil": kompetensprofil.render, "prestationer": prestationer.render,
     "installningar": installningar.render, "bokslut": bokslut.render,
 }
-# Shown after the simulator only while the bokslut workspace is available (status utkast
-# until it is reviewed, so only when drafts are shown).
+# Shown after the simulator while the bokslut workspace is available: when its scenario is
+# published, or with drafts shown.
 YEAR_END_ENTRY = (PRACTICE, "bokslut", "Bokslut och årsredovisning")
 
 

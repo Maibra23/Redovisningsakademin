@@ -24,7 +24,7 @@ regler:
       tal säger lite om det inte ställs mot något.
     kalla: "https://www.scb.se/contentassets/be571d7719744bec99a4c8e8a6ced2d3/nyckeltalshandboken.pdf"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad
   - id: k3.7
     namn: "Bokföringsnämndens allmänna råd (BFNAR 2012:1) om årsredovisning och koncernredovisning (K3)"
     lagrum: "Kapitel 7, punkterna 7.1, 7.4, 7.7, 7.9, 7.16 och 7.17"
@@ -46,4 +46,4 @@ regler:
       företag behöver ingen, men om det gör en frivilligt ska kapitel 7 följas.
     kalla: "https://www.bfn.se/wp-content/uploads/vl12-1-k3-kons2026.pdf"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad

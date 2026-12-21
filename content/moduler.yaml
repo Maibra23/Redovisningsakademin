@@ -21,36 +21,36 @@ moduler:
   - id: m7
     titel: "Bokslut"
     beskrivning: "Avstämningar inför bokslutet, värdering av lager och inventarier, bokslutsposter, årets resultat och nästa räkenskapsår."
-    status: utkast
+    status: publicerad
   - id: m8
     titel: "Årsredovisning enligt K2"
     beskrivning: "Årsredovisningens delar och form, förvaltningsberättelse, noter, resultatdisposition och underskrifter."
-    status: utkast
+    status: publicerad
   - id: m9
     titel: "Bolagsskatt och inkomstdeklaration"
     beskrivning: "Skattemässiga justeringar, periodiseringsfond, bolagsskatt och Inkomstdeklaration 2."
-    status: utkast
+    status: publicerad
   - id: m10
     titel: "Kund- och leverantörsreskontra"
     beskrivning: "Obetalda fakturor per kund och leverantör, delbetalningar, kreditfakturor, påminnelser, kundförluster och avstämning mot huvudboken."
-    status: utkast
+    status: publicerad
   - id: m11
     titel: "Lön: semester, sjukdom, förmåner och pension"
     beskrivning: "Semesterlön och semesterlöneskuld, sjuklön och karensavdrag, arbetsgivaravgifter efter ålder, kostförmån och särskild löneskatt på pension."
-    status: utkast
+    status: publicerad
   - id: m12
     titel: "Nyckeltal och kassaflödesanalys"
     beskrivning: "Kassalikviditet, soliditet, rörelsemarginal och avkastning, och kassaflödesanalysen med indirekt metod."
-    status: utkast
+    status: publicerad
   - id: m13
     titel: "Moms vid export, import och i byggsektorn"
     beskrivning: "Export och import av varor utanför EU och omvänd betalningsskyldighet för byggtjänster, med fälten i momsdeklarationen."
-    status: utkast
+    status: publicerad
   - id: m14
     titel: "K3 för större företag"
     beskrivning: "När K3 gäller, komponentavskrivning, intäkter från uppdrag med successiv vinstavräkning, uppskjuten skatt och egna utvecklingsutgifter, som ett eget spår skilt från K2."
-    status: utkast
+    status: publicerad
   - id: m15
     titel: "Bokslutsmetoden"
     beskrivning: "Ett andra företag, Ljungdals Måleri, som bokför fakturor vid betalning och bokför obetalda fakturor vid årets slut."
-    status: utkast
+    status: publicerad

@@ -1208,9 +1208,10 @@ EN: dict[str, str] = {
         "Signatures",
     "Utdelning till aktieägarna":
         "Dividend to the shareholders",
-    "Utkast: bokslutet och dess regler är inte granskade av en kvalificerad redovisningskonsult.":
-        "Draft: the year-end closing and its rules have not been reviewed by a qualified "
-        "accounting consultant.",
+    "Bokslutet och dess regler är kontrollerade mot källorna men inte granskade av en "
+    "kvalificerad redovisningskonsult.":
+        "The year-end closing and its rules are checked against the sources but have not "
+        "been reviewed by a qualified accounting consultant.",
     "Verifikationen balanserar inte: summa debet {0} och summa kredit {1} skiljer sig med {2}. "
     "Ingenting har bokförts.":
         "The verifikation does not balance: total debet {0} and total kredit {1} differ by {2}. "

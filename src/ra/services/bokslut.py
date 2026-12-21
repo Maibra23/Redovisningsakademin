@@ -10,8 +10,7 @@ The bokslut opens from the scenario's råbalans, or, when the learner chooses it
 booking every document of the simulator's months, from the learner's own books plus the
 supplied rest of the year (simulator.own_books). That start is kept in the settings as a
 snapshot, so later changes in the simulator do not move it.
-The scenario has status utkast until it is reviewed, and the page is shown only when
-drafts are shown.
+The page is shown when the scenario is published, or with drafts shown while it is a draft.
 """
 
 import uuid

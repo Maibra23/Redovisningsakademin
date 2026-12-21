@@ -21,7 +21,7 @@ regler:
       note, for every sale without moms.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad
   - id: ml.16.13
     namn: "Mervärdesskattelag (2023:200), the Swedish VAT Act"
     lagrum: "16 kap. 13 §"
@@ -41,7 +41,7 @@ regler:
       sells office furniture, pays ordinary moms to the tradesman when it rebuilds its shop.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad
   - id: skv.periodisk_sammanstallning
     namn: "Skatteverket, the Swedish Tax Agency"
     lagrum: "Periodisk sammanställning för varor och tjänster"
@@ -62,7 +62,7 @@ regler:
       Reconcile the list against fields 35 and 39 of the VAT return for the same period.
     kalla: "https://www.skatteverket.se/foretag/moms/deklareramoms/periodisksammanstallningforvarorochtjanster.4.58d555751259e4d661680001093.html"
     kontrollerad: 2026-12-21
-    status: utkast
+    status: publicerad
   - id: ml.22.oss
     namn: "Mervärdesskattelag (2023:200) och Skatteverkets rättsliga vägledning, the VAT Act and the Tax Agency's legal guidance"
     lagrum: "22 kap. 35, 43 och 44 §§"
@@ -84,7 +84,7 @@ regler:
       for each country.
     kalla: "https://www4.skatteverket.se/rattsligvagledning/edition/2026.14/431046.html"
     kontrollerad: 2026-12-21
-    status: utkast
+    status: publicerad
   - id: ml.7.21
     namn: "Mervärdesskattelag (2023:200) och K2 (BFNAR 2016:10), the VAT Act and K2"
     lagrum: "7 kap. 21 § och K2 punkt 13.5"
@@ -105,7 +105,7 @@ regler:
       calculated when the payment arrives.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
     kontrollerad: 2026-12-21
-    status: utkast
+    status: publicerad
   - id: skv.ratta_momsdeklaration
     namn: "Skatteverket, the Swedish Tax Agency"
     lagrum: "Rätta en momsdeklaration"
@@ -124,4 +124,4 @@ regler:
       corrected for the period the error concerns.
     kalla: "https://www.skatteverket.se/foretag/moms/deklareramoms/rattaenmomsdeklaration.4.3684199413c956649b552c4.html"
     kontrollerad: 2026-12-21
-    status: utkast
+    status: publicerad

@@ -22,7 +22,7 @@ regler:
       depreciated.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: arl.2.7
     namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
     lagrum: "2 kap. 7 §"
@@ -40,7 +40,7 @@ regler:
       signatures before the annual report is presented.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: arl.3.5
     namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
     lagrum: "3 kap. 5 §"
@@ -58,7 +58,7 @@ regler:
       report. An item with an amount only last year must still be shown.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: arl.5.noter
     namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
     lagrum: "5 kap. 1, 4, 8 och 20 §§"
@@ -78,7 +78,7 @@ regler:
       note is the same amount as the equipment item.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: arl.6.1
     namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
     lagrum: "6 kap. 1 och 2 §§"
@@ -99,7 +99,7 @@ regler:
       balance sheet, for example the year's result and the total of free equity.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: arl.8.3
     namn: "Årsredovisningslag (1995:1554), the Swedish Annual Accounts Act"
     lagrum: "8 kap. 3 och 6 §§"
@@ -119,7 +119,7 @@ regler:
       meeting and filed in time.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: abl.7.10
     namn: "Aktiebolagslag (2005:551), the Swedish Companies Act"
     lagrum: "7 kap. 10 och 11 §§"
@@ -139,7 +139,7 @@ regler:
       moves from 2099 to 2091, and a dividend decided on becomes a liability on 2898.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: bfnar.2016.10.k2
     namn: "Bokföringsnämndens allmänna råd (BFNAR 2016:10) om årsredovisning i mindre företag, the K2 general advice"
     lagrum: "Punkterna 3.2, 3.9, 5.5, 5.8, 18.2 och 18.3"
@@ -162,7 +162,7 @@ regler:
       exactly the total of retained earnings and the year's result.
     kalla: "https://www.bfn.se/wp-content/uploads/vl16-10-k2-kons-2026.pdf"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: il.1.7
     namn: "Inkomstskattelag (1999:1229), the Swedish Income Tax Act"
     lagrum: "1 kap. 7 § och 9 kap. 4 §"
@@ -180,7 +180,7 @@ regler:
       income that is not taxed. Round last.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: il.65.10
     namn: "Inkomstskattelag (1999:1229), the Swedish Income Tax Act"
     lagrum: "65 kap. 10 §"
@@ -197,7 +197,7 @@ regler:
       on 2512 Beräknad inkomstskatt.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: il.30
     namn: "Inkomstskattelag (1999:1229), the Swedish Income Tax Act"
     lagrum: "30 kap. 5, 6 a och 7 §§"
@@ -220,7 +220,7 @@ regler:
       reported in the tax return.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: il.16.2
     namn: "Inkomstskattelag (1999:1229), the Swedish Income Tax Act"
     lagrum: "16 kap. 2 §"
@@ -240,7 +240,7 @@ regler:
       that the adjustment in the tax return can be read from the books.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: skv.representation
     namn: "Skatteverket, the Swedish Tax Agency"
     lagrum: "Avdrag för moms vid representation"
@@ -261,7 +261,7 @@ regler:
       moms may be deducted.
     kalla: "https://www.skatteverket.se/foretag/moms/kopavarorochtjanster/avdragformomsvidrepresentation.4.15532c7b1442f256baec84b.html"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: il.skattekonto
     namn: "Inkomstskattelag (1999:1229), the Swedish Income Tax Act"
     lagrum: "8 kap. 7 § och 9 kap. 8 §"
@@ -280,7 +280,7 @@ regler:
       closing.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: skv.ink2
     namn: "Skatteverket, the Swedish Tax Agency"
     lagrum: "Inkomstdeklaration 2 (SKV 2002) och SKV 294"
@@ -302,7 +302,7 @@ regler:
       surplus in 4.15 is the same amount as the tax calculation at the year-end closing.
     kalla: "https://www.skatteverket.se/foretag/inkomstdeklaration/deklareraatettaktiebolagellerenekonomiskforening.4.46ae6b26141980f1e2d1261.html"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: skv.preliminarskatt
     namn: "Skatteverket, the Swedish Tax Agency"
     lagrum: "Preliminärskatt för företag och föreningar"
@@ -323,4 +323,4 @@ regler:
       receivable.
     kalla: "https://www.skatteverket.se/foretag/skatterochavdrag/skattekontobetalaochfatillbaka/preliminarskattforforetagochforeningar.4.233f91f71260075abe8800010616.html"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad

@@ -22,7 +22,7 @@ regler:
       bankruptcy administrator. A doubtful debt does not change the moms.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
     kontrollerad: 2026-12-19
-    status: utkast
+    status: publicerad
   - id: k2.13.4
     namn: "Bokföringsnämndens allmänna råd (BFNAR 2016:10) om årsredovisning i mindre företag, the K2 general advice"
     lagrum: "Punkt 13.4 och årsredovisningslagen 4 kap. 9 §"
@@ -43,7 +43,7 @@ regler:
       long overdue or where the customer has trouble paying.
     kalla: "https://www.bfn.se/wp-content/uploads/vl16-10-k2-kons-2026.pdf"
     kontrollerad: 2026-12-19
-    status: utkast
+    status: publicerad
   - id: rantelag.6
     namn: "Räntelag (1975:635), the Swedish Interest Act"
     lagrum: "1, 3, 6 och 9 §§"
@@ -63,7 +63,7 @@ regler:
       invoice. If the due date was set in advance, interest runs from the due date.
     kalla: "https://www.riksbank.se/sv/statistik/rantor-och-valutakurser/referensranta/"
     kontrollerad: 2026-12-19
-    status: utkast
+    status: publicerad
   - id: inkasso.4
     namn: "Lag (1981:739) om ersättning för inkassokostnader m.m., the Act on compensation for collection costs"
     lagrum: "2, 4, 4 a och 5 §§"
@@ -86,7 +86,7 @@ regler:
       you can see which customers have had a reminder.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1981739-om-ersattning-for-inkassokostnader_sfs-1981-739/"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad
   - id: skv.moms.drojsmalsranta
     namn: "Skatteverket, Rättslig vägledning, the Swedish Tax Agency's legal guidance"
     lagrum: "Vad ska ingå i beskattningsunderlaget? (edition 2026.14)"
@@ -105,4 +105,4 @@ regler:
       increase is part of the taxable amount.
     kalla: "https://www4.skatteverket.se/rattsligvagledning/edition/2026.14/394224.html"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad

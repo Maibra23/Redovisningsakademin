@@ -11,7 +11,7 @@
 # parameters has a fixed key. A task with "fran_bokforingen" gets its key from the
 # learner's own books, computed by the engine (simulator/year_end.py), so an earlier
 # mistake is not counted twice.
-status: utkast
+status: publicerad
 rakenskapsar: {fran: 2026-01-01, till: 2026-12-31}
 serie: "B"
 styrelse:

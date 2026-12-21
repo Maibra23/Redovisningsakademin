@@ -24,32 +24,32 @@ Redovisningsakademin is a free training app for Swedish financial accounting. Le
 * **Kompetensprofil:** 19 kompetenser mot två rollmål, ekonomiassistent och redovisningsassistent. En kompetens blir Kompetent först efter rättade försök, och repetition kommer tillbaka efter en, tre och sju dagar.
 * **Engelska som alternativt språk.** Kontonamn, underlag och svenska facktermer står kvar på svenska med en engelsk förklaring bredvid.
 
-### Version 2.0, fas 1: bokslut, årsredovisning och bolagsskatt (utkast)
+### Version 2.0, fas 1: bokslut, årsredovisning och bolagsskatt
 
-Den första delen av version 2.0 är byggd men har status utkast. Den visas bara när `RA_SHOW_DRAFTS=1` är satt, tills en kvalificerad redovisningskonsult har granskat den.
+Den första delen av version 2.0 är publicerad. Innehållet är kontrollerat mot källorna men inte granskat av en kvalificerad redovisningskonsult.
 
 * **Tre nya moduler och åtta lektioner:** M7 Bokslut, M8 Årsredovisning enligt K2 och M9 Bolagsskatt och inkomstdeklaration, med 61 övningar, tre prov och åtta nya färdigheter.
 * **Bokslut och årsredovisning:** en egen arbetsyta där du gör bokslutet för Nordvik 2026. Du stämmer av råbalansen mot underlagen, bokför tio bokslutsposter med rättelser som i simulatorn, ser årsredovisningen enligt K2 räknas fram ur din bokföring med tio kontroller, fyller i Inkomstdeklaration 2 och ser nästa års ingående balanser.
 * **Rollmålet Redovisningsekonom (K2):** kräver alla färdigheter i kursen på nivån Kompetent, 31 med fas 2, och nås aldrig med XP enbart.
 * **Källor:** bolagsskatt, periodiseringsfond, representation och avrundning från inkomstskattelagen, årsredovisningens delar från årsredovisningslagen och aktiebolagslagen, K2 från Bokföringsnämndens vägledning och fälten i Inkomstdeklaration 2 från Skatteverkets fältlistor, alla kontrollerade den 18 december 2026.
 
-### Version 2.0, fas 2: reskontror, lön och bokslut från egen bokföring (utkast)
+### Version 2.0, fas 2: reskontror, lön och bokslut från egen bokföring
 
-Fas 2 är byggd på grenen `expanding-phase` och har också status utkast. Den visas bara med `RA_SHOW_DRAFTS=1` och är inte granskad av en kvalificerad redovisningskonsult.
+Fas 2 är publicerad på samma villkor.
 
 * **M10 Kund- och leverantörsreskontra:** delbetalningar, kreditfakturor, befarade och konstaterade kundförluster, påminnelseavgifter och dröjsmålsränta utan moms. I simulatorn finns fliken Reskontra med varje obetald faktura, förfallodag och avstämning mot 1510 och 2440.
 * **M11 Lön: semester, sjukdom, förmåner och pension:** semestertillägg och semesterlöneskuld, sjuklön med karensavdrag, arbetsgivaravgifter efter födelseår, kostförmån, särskild löneskatt på pension och arbetsgivardeklarationen per person (ruta 001, 011 och 012). Skatteavdraget är fortfarande en given procent.
 * **Bokslut från din egen bokföring:** när alla dokument och bankavstämningar i simulatorn är bokförda kan bokslutet börja från din egen januari och februari, med mars till december som ett givet underlag. Ett fel som står kvar i simulatorn följer med in i bokslutet.
 * **Källor:** mervärdesskattelagen, räntelagen, lagen om ersättning för inkassokostnader, semesterlagen, lagen om sjuklön, socialavgiftslagen och lagen om särskild löneskatt från riksdagen.se, Riksbankens referensränta, K2 och Skatteverkets belopp för 2026, alla kontrollerade den 19 december 2026.
 
-### December och version 2.0, fas 3 (utkast)
+### December och version 2.0, fas 3
 
 * **December 2026 i simulatorn:** månaden öppnar från bokslutets råbalans, så att januari, februari och december leder in i bokslutet från din egen bokföring.
 * **M12 Nyckeltal och kassaflödesanalys:** fem nyckeltal enligt SCB och kassaflödesanalys med indirekt metod enligt K3, också i bokslutets arbetsyta.
 * **M13 Moms vid export, import och i byggsektorn:** fälten 24, 30, 36, 41, 48, 50 och 60.
 * **M14 K3 för större företag:** när K3 gäller, komponentavskrivning och uppskjuten skatt.
 
-### Faserna 2 och 3 färdigbyggda (utkast)
+### Faserna 2 och 3 färdigbyggda
 
 * **December med löner och handräkning**, arbetsgivardeklarationen per person i simulatorn och förseningsersättning i reskontran.
 * **Avancerad moms:** periodisk sammanställning, OSS, utländsk valuta, rättelse av momsdeklaration och alla fält för de transaktioner som stöds.
