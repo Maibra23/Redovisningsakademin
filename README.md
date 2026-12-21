@@ -49,6 +49,13 @@ Fas 2 är byggd på grenen `expanding-phase` och har också status utkast. Den v
 * **M13 Moms vid export, import och i byggsektorn:** fälten 24, 30, 36, 41, 48, 50 och 60.
 * **M14 K3 för större företag:** när K3 gäller, komponentavskrivning och uppskjuten skatt.
 
+### Faserna 2 och 3 färdigbyggda (utkast)
+
+* **December med löner och handräkning**, arbetsgivardeklarationen per person i simulatorn och förseningsersättning i reskontran.
+* **Avancerad moms:** periodisk sammanställning, OSS, utländsk valuta, rättelse av momsdeklaration och alla fält för de transaktioner som stöds.
+* **Nyckeltal för två år**, **K3 som eget spår** med tre lektioner och **M15 Bokslutsmetoden** med ett andra företag, Ljungdals Måleri.
+* **SIE-export** av månaden och bokslutet, och `python scripts/cleanup_inactive_learners.py` för att ta bort elever som inte har synts på 18 månader.
+
 ## Arkitektur
 
 ```mermaid

@@ -2,12 +2,30 @@
 
 Notable changes, newest first, grouped by day and task.
 
+## Unreleased (phases 2 and 3 completed and the version 1.1 leftovers, status utkast)
+
+Built on the branch `expanding-phase` on 21 December 2026. Content has status utkast.
+
+Added
+* December's salary run and the payment of November's skatt and avgifter, meeting the råbalans; December hand calculated for run seed 3 (`docs/METHODOLOGY.md` section 4.6), with a test.
+* Förseningsersättning as a recipe; the simulator's arbetsgivardeklaration per person, checked against 2710 and 2731, also in `simulate_month.py`.
+* The momsrapport and momsomföring with fält 24, 36, 41, 50 and 60; M13 lesson 2 on the periodisk sammanställning, OSS, invoices in foreign currency and the rättelse of a momsdeklaration.
+* Nyckeltal for last year beside this year, and räntetäckningsgrad.
+* K3 as a pathway: M14 lessons on income from uppdrag by successiv vinstavräkning and on uppskjuten skatt and egna utvecklingsutgifter with the fond.
+* SIE export (type 4E) of the learner's month and bokslut; `scripts/cleanup_inactive_learners.py`; module M15 on bokslutsmetoden with a second company, Ljungdals Måleri.
+
+Fixed
+* The rule on påminnelseavgift and förseningsersättning now follows lag 1981:739 5 §: between businesses the förseningsersättning covers the påminnelseavgift.
+
+Published
+* BAS accounts 1010, 1370, 1620, 2089, 2670, 3106, 3870, 3960, 4310, 7960 and 8940 on the Kontoplan page.
+
 ## Unreleased (December and version 2.0, phase 3, status utkast)
 
 Built on the branch `expanding-phase` on 20 December 2026. Everything here has status utkast and is shown only with `RA_SHOW_DRAFTS=1`.
 
 Added
-* December 2026 in the simulator: eight documents and a bankavstämning, opening from the bokslut's råbalans minus December's bookings, so January, February and December lead into the bokslut from the learner's own books; in CI.
+* December 2026 in the simulator: documents and a bankavstämning, opening from the bokslut's råbalans minus December's bookings, so January, February and December lead into the bokslut from the learner's own books; in CI.
 * `core/cashflow.py`: the kassaflödesanalys by the indirect method (K3 kapitel 7) and five nyckeltal by SCB's definitions, in a new tab of the bokslut workspace; module M12 with a recipe, two rules, a lesson and an exam.
 * Module M13: moms at export and import outside the EU and omvänd betalningsskyldighet for byggtjänster, four recipes, two rules, a lesson and an exam.
 * Module M14: K3 as a separate pathway, when K3 applies, komponentavskrivning and uppskjuten skatt, a recipe, three rules, a lesson and an exam.
