@@ -1,9 +1,9 @@
 # Prov för modul M7: 8 uppgifter dragna efter seed ur modulens färdigheter, jämnt
-# fördelade. Utkast så länge modulens lektioner är utkast.
+# fördelade.
 id: prov.m7
 titel: "Prov: Bokslut"
 modul: m7
 antal: 8
 godkant_procent: 80
 kompetenser: [F1, F2, F3]
-status: utkast
+status: publicerad

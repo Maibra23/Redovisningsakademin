@@ -1,9 +1,9 @@
 # Prov för modul M9: 8 uppgifter dragna efter seed ur modulens färdigheter, jämnt
-# fördelade. Utkast så länge modulens lektioner är utkast.
+# fördelade.
 id: prov.m9
 titel: "Prov: Bolagsskatt och inkomstdeklaration"
 modul: m9
 antal: 8
 godkant_procent: 80
 kompetenser: [H1, H2, H3]
-status: utkast
+status: publicerad

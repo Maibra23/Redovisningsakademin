@@ -3,7 +3,7 @@
 # (1995:1554, ändrad t.o.m. SFS 2026:780) and aktiebolagslag (2005:551, ändrad t.o.m.
 # SFS 2026:783) in riksdagen.se open data, Bokföringsnämndens vägledning BFNAR 2016:10
 # (uppdaterad 2026-10-29) and Skatteverket's pages and SKV 294 utgåva 25; see
-# docs/METHODOLOGY.md section 5. Status utkast until a qualified reviewer has read them.
+# docs/METHODOLOGY.md section 5. Published on the owner's decision on 21 December 2026; not reviewed by a qualified accountant.
 regler:
   - id: arl.4.9
     namn: "Årsredovisningslag (1995:1554)"
@@ -24,7 +24,7 @@ regler:
       anläggningsregistret så att alla inventarier finns kvar och är rätt avskrivna.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: arl.2.7
     namn: "Årsredovisningslag (1995:1554)"
     lagrum: "2 kap. 7 §"
@@ -42,7 +42,7 @@ regler:
       med bland underskrifterna innan årsredovisningen läggs fram.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: arl.3.5
     namn: "Årsredovisningslag (1995:1554)"
     lagrum: "3 kap. 5 §"
@@ -60,7 +60,7 @@ regler:
       en post ett belopp bara förra året ska posten ändå finnas med.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: arl.5.noter
     namn: "Årsredovisningslag (1995:1554)"
     lagrum: "5 kap. 1, 4, 8 och 20 §§"
@@ -80,7 +80,7 @@ regler:
       är samma belopp som posten inventarier.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: arl.6.1
     namn: "Årsredovisningslag (1995:1554)"
     lagrum: "6 kap. 1 och 2 §§"
@@ -101,7 +101,7 @@ regler:
       balansräkningen, till exempel årets resultat och summan av fritt eget kapital.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: arl.8.3
     namn: "Årsredovisningslag (1995:1554)"
     lagrum: "8 kap. 3 och 6 §§"
@@ -121,7 +121,7 @@ regler:
       stämman och skickas in i tid.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: abl.7.10
     namn: "Aktiebolagslag (2005:551)"
     lagrum: "7 kap. 10 och 11 §§"
@@ -140,7 +140,7 @@ regler:
       till 2091, och en beslutad utdelning blir en skuld på 2898.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: bfnar.2016.10.k2
     namn: "Bokföringsnämndens allmänna råd (BFNAR 2016:10) om årsredovisning i mindre företag"
     lagrum: "Punkterna 3.2, 3.9, 5.5, 5.8, 18.2 och 18.3"
@@ -163,7 +163,7 @@ regler:
       exakt summan av balanserat resultat och årets resultat.
     kalla: "https://www.bfn.se/wp-content/uploads/vl16-10-k2-kons-2026.pdf"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: il.1.7
     namn: "Inkomstskattelag (1999:1229)"
     lagrum: "1 kap. 7 § och 9 kap. 4 §"
@@ -182,7 +182,7 @@ regler:
       ifrån intäkter som inte ska beskattas. Avrunda sist.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: il.65.10
     namn: "Inkomstskattelag (1999:1229)"
     lagrum: "65 kap. 10 §"
@@ -200,7 +200,7 @@ regler:
       Beräknad inkomstskatt.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: il.30
     namn: "Inkomstskattelag (1999:1229)"
     lagrum: "30 kap. 5, 6 a och 7 §§"
@@ -222,7 +222,7 @@ regler:
       deklarationen.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: il.16.2
     namn: "Inkomstskattelag (1999:1229)"
     lagrum: "16 kap. 2 §"
@@ -242,7 +242,7 @@ regler:
       6071, så att justeringen i deklarationen går att läsa ut ur bokföringen.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: skv.representation
     namn: "Skatteverket"
     lagrum: "Avdrag för moms vid representation"
@@ -263,7 +263,7 @@ regler:
       som får dras av.
     kalla: "https://www.skatteverket.se/foretag/moms/kopavarorochtjanster/avdragformomsvidrepresentation.4.15532c7b1442f256baec84b.html"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: il.skattekonto
     namn: "Inkomstskattelag (1999:1229)"
     lagrum: "8 kap. 7 § och 9 kap. 8 §"
@@ -280,7 +280,7 @@ regler:
       Räntekostnader för skatter och avgifter, så att de är lätta att hitta i bokslutet.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/inkomstskattelag-19991229_sfs-1999-1229/"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: skv.ink2
     namn: "Skatteverket"
     lagrum: "Inkomstdeklaration 2 (SKV 2002) och SKV 294"
@@ -302,7 +302,7 @@ regler:
       överskottet i 4.15 är samma belopp som skatteberäkningen i bokslutet.
     kalla: "https://www.skatteverket.se/foretag/inkomstdeklaration/deklareraatettaktiebolagellerenekonomiskforening.4.46ae6b26141980f1e2d1261.html"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad
   - id: skv.preliminarskatt
     namn: "Skatteverket"
     lagrum: "Preliminärskatt för företag och föreningar"
@@ -323,4 +323,4 @@ regler:
       skattefordran.
     kalla: "https://www.skatteverket.se/foretag/skatterochavdrag/skattekontobetalaochfatillbaka/preliminarskattforforetagochforeningar.4.233f91f71260075abe8800010616.html"
     kontrollerad: 2026-12-18
-    status: utkast
+    status: publicerad

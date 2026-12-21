@@ -1,7 +1,7 @@
 # Regler för moms vid export och import utanför EU och omvänd betalningsskyldighet i
 # byggsektorn. Checked on 2026-12-20 against mervärdesskattelag (2023:200) in riksdagen.se
 # open data and Skatteverket's "Fylla i momsdeklarationen"; see docs/METHODOLOGY.md
-# section 5. Status utkast until a qualified reviewer has read them.
+# section 5. Published on the owner's decision on 21 December 2026; not reviewed by a qualified accountant.
 regler:
   - id: ml.export_import
     namn: "Mervärdesskattelag (2023:200)"
@@ -24,7 +24,7 @@ regler:
       försäljning utan moms.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad
   - id: ml.16.13
     namn: "Mervärdesskattelag (2023:200)"
     lagrum: "16 kap. 13 §"
@@ -44,7 +44,7 @@ regler:
       kontorsmöbler, betalar vanlig moms till hantverkaren när det bygger om sin butik.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
     kontrollerad: 2026-12-20
-    status: utkast
+    status: publicerad
   - id: skv.periodisk_sammanstallning
     namn: "Skatteverket"
     lagrum: "Periodisk sammanställning för varor och tjänster"
@@ -65,7 +65,7 @@ regler:
       Stäm av sammanställningen mot fält 35 och 39 i momsdeklarationen för samma period.
     kalla: "https://www.skatteverket.se/foretag/moms/deklareramoms/periodisksammanstallningforvarorochtjanster.4.58d555751259e4d661680001093.html"
     kontrollerad: 2026-12-21
-    status: utkast
+    status: publicerad
   - id: ml.22.oss
     namn: "Mervärdesskattelag (2023:200) och Skatteverkets rättsliga vägledning"
     lagrum: "22 kap. 35, 43 och 44 §§"
@@ -87,7 +87,7 @@ regler:
       momsen för varje land.
     kalla: "https://www4.skatteverket.se/rattsligvagledning/edition/2026.14/431046.html"
     kontrollerad: 2026-12-21
-    status: utkast
+    status: publicerad
   - id: ml.7.21
     namn: "Mervärdesskattelag (2023:200) och K2 (BFNAR 2016:10)"
     lagrum: "7 kap. 21 § och K2 punkt 13.5"
@@ -108,7 +108,7 @@ regler:
       betalningen kommer.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
     kontrollerad: 2026-12-21
-    status: utkast
+    status: publicerad
   - id: skv.ratta_momsdeklaration
     namn: "Skatteverket"
     lagrum: "Rätta en momsdeklaration"
@@ -127,4 +127,4 @@ regler:
       period felet gäller.
     kalla: "https://www.skatteverket.se/foretag/moms/deklareramoms/rattaenmomsdeklaration.4.3684199413c956649b552c4.html"
     kontrollerad: 2026-12-21
-    status: utkast
+    status: publicerad

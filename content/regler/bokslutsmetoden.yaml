@@ -1,6 +1,6 @@
 # Regler för bokslutsmetoden. Checked on 2026-12-21 against bokföringslag (1999:1078) and
 # mervärdesskattelag (2023:200) in riksdagen.se open data; see docs/METHODOLOGY.md
-# section 5. Status utkast until a qualified reviewer has read them.
+# section 5. Published on the owner's decision on 21 December 2026; not reviewed by a qualified accountant.
 regler:
   - id: bfl.5.2.bokslutsmetoden
     namn: "Bokföringslag (1999:1078)"
@@ -20,7 +20,7 @@ regler:
       bokslutet.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/bokforingslag-19991078_sfs-1999-1078/"
     kontrollerad: 2026-12-21
-    status: utkast
+    status: publicerad
   - id: ml.7.16
     namn: "Mervärdesskattelag (2023:200)"
     lagrum: "7 kap. 16 och 33 §§"
@@ -40,4 +40,4 @@ regler:
       betalning, och det som bokförs vid bokslutet ger moms för årets sista period.
     kalla: "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/mervardesskattelag-2023200_sfs-2023-200/"
     kontrollerad: 2026-12-21
-    status: utkast
+    status: publicerad
