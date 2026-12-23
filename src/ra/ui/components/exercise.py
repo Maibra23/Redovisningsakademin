@@ -133,7 +133,7 @@ def show_result(result: SubmitResult, view: ExerciseView | None = None, lang: st
         st.warning(t(PROBLEM_TEXTS[problem]), icon=":material/edit:")
     if result.feedback is None:
         return
-    feedback_panel(result.feedback)
+    feedback_panel(result.feedback, result.attempt_no)
     if result.attempt_no > 1:
         st.caption(t("Försök {0} på samma uppgift ger ingen XP och räknas inte för din nivå.",
                      result.attempt_no))

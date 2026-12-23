@@ -18,6 +18,7 @@ import streamlit as st
 
 from ra.services import bokslut as bokslut_service
 from ra.services import report
+from ra.ui.components.rule_ref import PAGE_KEY as RULES_PAGE_KEY
 from ra.ui.i18n import render_language_switch, t
 from ra.ui.pages import (
     bokslut,
@@ -127,13 +128,17 @@ def _footer_links(selected: st.Page) -> None:
 def build_navigation() -> st.Page:
     """Register all pages, draw the top bar and return the selected page."""
     pages = build_pages()
+    st.session_state[RULES_PAGE_KEY] = pages["regelbibliotek"][1]
     sections: dict[str, list[st.Page]] = {HOME: [pages[path][1] for path in BAR]}
     for name in (LEARN, PRACTICE, PROGRESS):
         sections[t(name)] = []
     for path, (group, page, _) in pages.items():
         if path not in BAR:
             sections[t(group) if group else HOME].append(page)
-    return st.navigation(sections, position="top")
+    selected = st.navigation(sections, position="top")
+    # Only the root address, opened as the first page of a session, is a landing
+    st.session_state.setdefault(oversikt.LANDING_KEY, selected == pages["oversikt"][1])
+    return selected
 
 
 def render_footer(selected: st.Page) -> None:

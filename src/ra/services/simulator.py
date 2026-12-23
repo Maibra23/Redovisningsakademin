@@ -44,6 +44,7 @@ from ra.services.views import (
     AgiRowView,
     AgiView,
     BalanceSheetView,
+    ComingDocumentView,
     CompanyView,
     CorrectionView,
     DocumentView,
@@ -293,8 +294,12 @@ def _item(sc: Scenario, month: Month, event: Event, groups: dict[str, list[Store
 
 
 def inbox(learner_id: uuid.UUID, lang: str = "sv") -> InboxView:
-    """The documents that have arrived, in date order, with their status."""
-    sc, seed, stored = _run(learner_id)
+    """The documents that have arrived, in date order, with their status, and the date and
+    title of those still to come."""
+    with new_session() as session, session.begin():
+        sc, seed = _current(session, learner_id)
+        everything = _stored(session, learner_id, seed)
+    stored = _of_month(sc, everything)
     month = _month(sc, seed)
     groups = _groups(stored)
     shown = documents.visible(sc, set(groups))
@@ -302,7 +307,10 @@ def inbox(learner_id: uuid.UUID, lang: str = "sv") -> InboxView:
         current_day=format_date(documents.current_day(sc, set(groups)), lang),
         items=tuple(_item(sc, month, e, groups, stored, lang) for e in shown),
         waiting=len(sc.events) - len(shown),
-        done=all(e.id in groups for e in sc.events))
+        done=all(e.id in groups for e in sc.events),
+        coming=tuple(ComingDocumentView(e.datum.isoformat(), e.titel)
+                     for e in sorted(sc.events, key=lambda e: e.datum) if e not in shown),
+        next_label=f"{sc.company.serie} {_next_number(everything, sc.company.serie)}")
 
 
 def document(learner_id: uuid.UUID, event_id: str) -> DocumentView:

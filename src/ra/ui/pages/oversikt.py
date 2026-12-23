@@ -1,8 +1,10 @@
 """Översikt: one recommended next step as the only primary action, then repetitions,
 svit, nivå and XP, progress per module, the weakest skills with an action each, the
 last 30 days of activity and Dagens utmaning as an optional row. A new learner sees one
-recommended way in and the other ways as quieter links. Layout only; every figure
-comes from services.profile and services.lessons.
+recommended way in and the other ways as quieter links. A returning learner who opens the
+root address is passed on to the desk in the simulator; the link in the bar and a direct
+address show this page. Layout only; every figure comes from services.profile and
+services.lessons.
 """
 
 import uuid
@@ -22,6 +24,7 @@ from ra.ui.pages.lektioner import SELECTED_KEY as LESSON_KEY
 from ra.ui.pages.ovningar import SKILL_KEY
 from ra.ui.theme import hero_text, kpi_row, page_header, panel, section_heading
 
+LANDING_KEY = "startadress"  # True until the root address has been shown once
 CHALLENGE_KEY = "utmaning_aktuell"
 CHALLENGE_CONTEXT = "utmaning"
 
@@ -225,6 +228,10 @@ def render(pages: Mapping[str, st.Page]) -> None:
     lang = get_lang()
     learner_id = learner.get_or_create()
     view = profile.overview(learner_id, lang)
+    landing = st.session_state.get(LANDING_KEY, False)
+    st.session_state[LANDING_KEY] = False
+    if landing and view.has_history:
+        st.switch_page(pages["simulator"])
     if not view.has_history:
         page_header(t("Översikt"), t("Välkommen till Redovisningsakademin"),
                     t("Öva svensk bokföring med BAS-kontoplanen och få veta exakt vad som blev "

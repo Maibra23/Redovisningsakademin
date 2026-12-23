@@ -506,9 +506,9 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-equation-sign { font-size: 28px; color: var(--muted); }
 
 /* --- Totals footer under the verifikation grid. The grid gives the row marker 34px,
-   konto 400px and debet and kredit 200px each (less in the compact grid), and shares the
+   konto 400px and debet and kredit 200px each (less in the narrower grids), and shares the
    extra width equally, so the footer's columns follow the same rule; voucher.py sets the
-   columns of a compact grid inline. On a phone the grid scrolls sideways and the footer
+   columns of a narrower grid inline. On a phone the grid scrolls sideways and the footer
    is hidden; the balance sentence below still states both totals. --- */
 .ra-grid-totals { display: grid;
                   grid-template-columns: 34px calc(400px + (100% - 834px) / 3) 1fr 1fr;
@@ -519,7 +519,168 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-grid-totals .ra-amount { font-weight: 700; color: var(--ink); white-space: nowrap; }
 @media (max-width: 767.98px) { .ra-grid-totals { display: none; } }
 
-/* --- Simulator: overview strip, missions, booked verifikationer --- */
+/* --- Simulator: one bar with the name, the view switch and the help --- */
+.st-key-ra-simbar { gap: var(--s3) var(--s5); }
+.st-key-ra-simbar h1 { font-size: 20px; font-weight: 800; line-height: 1.3; margin: 0;
+                       padding: 0; color: var(--ink); }
+
+/* --- The desk: the tray, the document and the konteringsstämpel beside each other --- */
+[data-testid="stMainBlockContainer"]:has(.st-key-ra-desk) { max-width: none; }
+.st-key-ra-desk > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"],
+.st-key-ra-work > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {
+    display: grid;
+    gap: 20px;
+    align-items: start;
+}
+.st-key-ra-desk > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {
+    grid-template-columns: 270px minmax(0, 1fr);
+}
+.st-key-ra-work > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {
+    grid-template-columns: minmax(0, 1fr) 470px;
+}
+.st-key-ra-desk > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"]
+    > [data-testid="stColumn"],
+.st-key-ra-work > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"]
+    > [data-testid="stColumn"] { width: auto; min-width: 0; }
+/* The document stays in view while the reader works down a long slip beside it */
+@media (min-width: 1360px) {
+    .st-key-ra-work > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"]
+        > [data-testid="stColumn"]:first-child { position: sticky;
+                                                 top: calc(var(--bar) + 20px); }
+}
+@media (max-width: 1359.98px) {
+    .st-key-ra-work > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 899.98px) {
+    .st-key-ra-desk > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* The tray: a slip for each document that needs work, then those to come */
+.st-key-ra-tray { background: var(--inkorg); border-radius: 6px; padding: 14px; gap: var(--s2);
+                  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12); }
+.ra-tray-head { display: flex; justify-content: space-between; align-items: baseline;
+                gap: var(--s2); }
+.ra-tray-head h2, .ra-tray-serie { font-size: var(--fs-label); font-weight: 700; margin: 0;
+                                   padding: 0; text-transform: uppercase; line-height: 1.5;
+                                   letter-spacing: var(--caps); color: var(--ink); }
+.ra-tray-head span { font-family: var(--font-mono); font-size: 12px; color: var(--ink-inkorg); }
+.st-key-ra-tray [data-testid="stButton"] button {
+    justify-content: flex-start;
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--papper);
+    border: 1px solid var(--inkorg);
+    border-radius: 3px;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    transform: rotate(-0.6deg);
+}
+.st-key-ra-tray [data-testid="stElementContainer"]:nth-child(even) button {
+    transform: rotate(0.4deg);
+}
+.st-key-ra-tray [data-testid="stButton"] button > div { justify-content: flex-start; }
+.st-key-ra-tray [data-testid="stButton"] button:hover { border-color: var(--stampel); }
+.st-key-ra-tray [data-testid="stBaseButton-primary"] {
+    border-color: var(--stampel) !important;
+    box-shadow: 0 0 0 1px var(--stampel), var(--shadow) !important;
+}
+.st-key-ra-tray [data-testid="stButton"] code {
+    background: none;
+    color: var(--ink-2);
+    padding: 0 6px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+.st-key-ra-tray [data-testid="stButton"] strong { display: block; font-size: 14.5px;
+                                                  line-height: 1.35; }
+.ra-coming { list-style: none; margin: 0 !important; padding: 0 !important; display: grid;
+             gap: var(--s2); }
+.ra-coming li { margin: 0 !important; padding: 10px 12px; border-radius: 3px; font-size: 14.5px;
+                font-weight: 500; line-height: 1.35; color: var(--ink-inkorg);
+                background: color-mix(in srgb, var(--papper) 45%, var(--inkorg)); }
+.ra-coming li:nth-child(odd) { transform: rotate(-0.3deg); }
+.ra-coming li:nth-child(even) { transform: rotate(0.5deg); }
+.ra-slip-when { display: flex; justify-content: space-between; font-family: var(--font-mono);
+                font-size: 12px; }
+.ra-coming-more, .ra-tray-text, .ra-tray-count { font-size: 13px; line-height: 1.5; margin: 0;
+                                                 color: var(--ink-inkorg); }
+.ra-coming-more { margin-top: var(--s2); }
+.ra-tray-text { margin-top: var(--s3); padding-top: var(--s3);
+                border-top: 1px solid var(--streckad); }
+.ra-tray-serie { margin: var(--s4) 0 var(--s2) 0; }
+.ra-squares { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: var(--s2); }
+.ra-squares i { width: 13px; height: 13px; border-radius: 2px; box-sizing: border-box;
+                border: 1.5px solid var(--control-line); }
+.ra-squares i.on { background: var(--stampel); border-color: var(--stampel); }
+@media (max-width: 899.98px) { .ra-coming, .ra-coming-more { display: none; } }
+
+/* The document: a sheet torn along its perforated top edge */
+.ra-paper { background: radial-gradient(circle at 7px 0, var(--bg) 5px, transparent 5.5px)
+                        0 0 / 14px 12px repeat-x, var(--papper);
+            border-radius: 2px; box-shadow: var(--shadow-doc); padding: 30px 40px 36px 40px; }
+.ra-paper-head { display: flex; justify-content: space-between; gap: var(--s4); }
+.ra-paper-kind { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
+                 letter-spacing: var(--caps); color: var(--ink-2); }
+.ra-paper-date { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--ink-2);
+                 white-space: nowrap; }
+.ra-paper h2 { font-size: var(--fs-doc); font-weight: 800; line-height: 1.15; color: var(--ink);
+               margin: var(--s3) 0 var(--s4) 0; padding: 0; overflow-wrap: break-word; }
+.ra-paper-rows { width: 100%; border-collapse: collapse; }
+.ra-paper-rows td { padding: 14px 0; border: none; border-bottom: 1px dashed var(--inkorg);
+                    font-size: 18px; color: var(--ink); vertical-align: baseline; }
+.ra-paper-rows td.ra-amount { font-weight: 700; white-space: nowrap; padding-left: var(--s4); }
+.ra-paper-rows tr.ra-total td { font-weight: 700; }
+.ra-paper-text { font-size: var(--fs-read); line-height: 1.65; color: var(--ink-2);
+                 max-width: var(--read-width); margin: var(--s4) 0 0 0; }
+.ra-paper dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px var(--s4);
+               font-size: 15px; margin: var(--s4) 0 0 0; padding: 0; }
+.ra-paper dt { color: var(--ink-2); font-weight: 400; }
+.ra-paper dd { margin: 0; color: var(--ink); font-weight: 600; }
+.ra-stamp-area { display: flex; flex-direction: column; align-items: center; gap: var(--s3);
+                 justify-content: center; min-height: 120px; margin-top: var(--s5);
+                 padding: var(--s3); border: 1.5px dashed var(--streckad); border-radius: 6px;
+                 text-align: center; }
+.ra-stamp-area p { margin: 0; font-size: var(--fs-meta); color: var(--ink-2); }
+.ra-stamp { display: inline-flex; flex-direction: column; padding: 6px 18px; border-radius: 6px;
+            border: 3px solid var(--bokford); color: var(--bokford); transform: rotate(-7deg); }
+.ra-stamp.corrected { border-color: var(--stampel); color: var(--stampel); }
+.ra-stamp strong { font-size: 26px; font-weight: 800; letter-spacing: 3px; line-height: 1.2;
+                   text-transform: uppercase; }
+.ra-stamp span { font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+.ra-stamp.fresh { animation: ra-stamp 180ms ease-in; }
+@keyframes ra-stamp { from { transform: rotate(-7deg) scale(1.3); opacity: 0.2; }
+                      to { transform: rotate(-7deg) scale(1); opacity: 1; } }
+@media (max-width: 767.98px) {
+    .ra-paper { padding: 26px var(--s4) var(--s5) var(--s4); }
+    .ra-paper h2 { font-size: 26px; }
+    .ra-paper-rows td { font-size: 16px; padding: 10px 0; }
+}
+
+/* The konteringsstämpel: the frame, the headings and the column lines in stamp ink */
+[class*="st-key-ra-stampel"] { background: var(--papper); padding: 14px !important;
+                               border: 2px solid var(--stampel) !important;
+                               border-radius: 3px !important; gap: var(--s3); }
+.ra-stampel-head { display: flex; justify-content: space-between; align-items: baseline;
+                   gap: var(--s3); }
+.ra-stampel-head h2 { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
+                      letter-spacing: var(--caps); color: var(--stampel); margin: 0; padding: 0;
+                      line-height: 1.5; }
+.ra-stampel-head span { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2);
+                        white-space: nowrap; }
+.ra-stampel-text { font-size: var(--fs-ui); color: var(--ink); margin: 0; }
+[class*="st-key-ra-stampel"] .ra-table { margin-top: var(--s2); }
+[class*="st-key-ra-stampel"] .ra-table th { color: var(--stampel);
+                                            border-bottom: 1.5px solid var(--stampel); }
+[class*="st-key-ra-stampel"] .ra-table .ra-amount { border-left: 1.5px solid var(--stampel); }
+[class*="st-key-ra-stampel"] .ra-grid-totals { border-top-color: var(--stampel); }
+[class*="st-key-ra-stampel"] .ra-balance { margin-bottom: 0; }
+.st-key-ra-work [data-testid="stBaseButton-primary"] { min-height: 50px; border-radius: 6px; }
+
+/* --- Simulator: missions, booked verifikationer --- */
 .st-key-ra-simhead { background: var(--panel); }
 .st-key-ra-simhead .ra-stats { border-top: none; padding-top: 0; }
 .ra-mission { padding: var(--s2) 0; }
@@ -690,38 +851,52 @@ div[data-testid="stDecoration"] {display: none;}
            padding: var(--s2) var(--s3); border-radius: 0 var(--r1) var(--r1) 0; }
 .ra-rule-ref { color: var(--ink); font-weight: 700; margin-right: 6px; }
 .ra-rule-title { color: var(--ink); }
+.ra-rule-date { color: var(--ink-2); font-size: var(--fs-meta); margin-left: 6px; }
 .ra-rule a { color: var(--blue); font-size: var(--fs-meta); margin-left: 6px; }
 
-/* --- Feedback panel: five parts in fixed order, the first two weigh most --- */
-.ra-feedback {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--error);
-    border-radius: 0 var(--r2) var(--r2) 0;
-    padding: var(--s4) var(--s5);
-    margin: var(--s4) 0 var(--s5) 0;
+/* --- Feedback: the rättelselapp, five labelled parts in fixed order. The sheet is drawn on
+   Streamlit's container, so the link to the regelbibliotek lies on the slip too. --- */
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .ra-feedback) {
+    background: var(--lapp);
+    border: 1px solid var(--lapp-line);
+    border-left: 5px solid var(--rattelse);
+    border-radius: 3px;
+    padding: 14px var(--s4);
+    gap: var(--s2);
 }
-.ra-feedback.correct { border-left-color: var(--success); }
-.ra-feedback-heading { font-size: var(--fs-section);
-                       font-weight: 800; margin-bottom: var(--s2); }
-.ra-feedback.correct .ra-feedback-heading { color: var(--success); }
-.ra-feedback.wrong .ra-feedback-heading { color: var(--error); }
-.ra-feedback-part { margin-top: var(--s3); }
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .ra-feedback.correct) {
+    background: var(--bokford-ljus);
+    border-color: var(--bokford);
+}
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .ra-feedback)
+    [data-testid="stPageLink-NavLink"] { padding-left: 0; }
+.ra-feedback { container-type: inline-size; }
+.ra-feedback-slip { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
+                    letter-spacing: var(--caps); color: var(--rattelse); }
+.ra-feedback-heading { font-size: var(--fs-card); font-weight: 800; line-height: 1.35;
+                       margin: 2px 0 var(--s2) 0; }
+.ra-feedback.correct .ra-feedback-heading { color: var(--bokford); }
+.ra-feedback.wrong .ra-feedback-heading { color: var(--rattelse); }
+.ra-feedback-part { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 2px 12px;
+                    margin-top: 7px; }
+.ra-feedback-label { font-size: 14px; font-weight: 700; line-height: 1.55; color: var(--ink-2); }
+.ra-feedback-body { min-width: 0; }
+.ra-feedback p { font-size: 14.5px; line-height: 1.55; color: var(--ink); margin: 0;
+                 max-width: var(--read-width); }
 .ra-feedback-part.lead .ra-feedback-label { color: var(--ink); }
-.ra-feedback-part.lead p { font-size: 16px; font-weight: 700; }
-.ra-feedback-part.treatment { background: var(--bg); border-radius: var(--r1);
-                              padding: var(--s3) var(--s4); }
-.ra-feedback-part.tip p { color: var(--muted); }
-.ra-feedback-label {
-    font-size: var(--fs-label);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: var(--caps);
-    color: var(--muted);
-    margin-bottom: var(--s1);
-}
-.ra-feedback p { font-size: var(--fs-ui); line-height: 1.6; color: var(--ink); margin: 0; }
+.ra-feedback-part.lead p { font-weight: 700; }
+.ra-feedback-part.lead .ra-mix p { font-weight: 400; }
+.ra-feedback-part.tip p { color: var(--ink-2); }
 .ra-feedback a { color: var(--blue); }
+.ra-feedback .ra-rule { background: none; border: none; padding: 0; font-size: 14.5px;
+                        line-height: 1.55; }
+/* On a narrow slip the right treatment, with its tables, takes the full width */
+@container (max-width: 640px) {
+    .ra-feedback-part.treatment { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 380px) {
+    .ra-feedback-part { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* --- AI text: labelled, below the built in feedback --- */
 .ra-ai {
@@ -763,7 +938,7 @@ div[data-testid="stDecoration"] {display: none;}
 /* Inputs need a 3 to 1 edge (WCAG 1.4.11); config.toml's borderColor is the light line
    that cards and containers use. */
 [data-testid="stTextInputRootElement"], [data-testid="stNumberInputContainer"],
-.react-aria-ComboBox > div:has(input) {
+.react-aria-ComboBox > div:has(input), [data-testid="stDateInputField"] {
     border-color: var(--control-line) !important;
     background-color: var(--papper) !important;
 }
@@ -903,17 +1078,18 @@ div[data-testid="stDecoration"] {display: none;}
 /* --- Print: content only, black on white --- */
 @media print {
     [data-testid="stSidebar"], [data-testid="stHeader"], [data-testid="stToolbar"],
-    .st-key-ra-footer, .st-key-sim_manad_val,
+    .st-key-ra-footer, .st-key-sim_manad_val, .st-key-ra-tray,
+    [data-testid="stPopover"], [data-testid="stButtonGroup"],
     [data-testid="stButton"], [data-testid="stPageLink"], [data-testid="stLinkButton"],
     [data-testid="stExpander"] { display: none !important; }
     [data-testid="stApp"], [data-testid="stMain"] { background: white !important; }
     [data-testid="stMainBlockContainer"] { padding: 0 !important; max-width: none !important; }
-    .ra-doc, .ra-table, .ra-table td, .ra-table th, .ra-t, .ra-t-title, .ra-t-amount {
+    .ra-doc, .ra-paper, .ra-table, .ra-table td, .ra-table th, .ra-t, .ra-t-title, .ra-t-amount {
         color: black !important;
         background: white !important;
         box-shadow: none !important;
     }
-    .ra-table, .ra-doc, .ra-t, .ra-chart { break-inside: avoid; }
+    .ra-table, .ra-doc, .ra-paper, .ra-t, .ra-chart { break-inside: avoid; }
     [data-testid="stTabs"] [role="tablist"], [data-testid="stSegmentedControl"],
     [data-testid="stDataFrame"] { display: none !important; }
     .ra-table tr.ra-row-section td { background: white !important; color: black !important; }

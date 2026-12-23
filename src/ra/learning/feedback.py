@@ -8,6 +8,7 @@ Accepted alternative accounts are named in part 3 for right and wrong answers,
 and so are the calculation steps of a beräkning.
 """
 
+import datetime as dt
 from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
@@ -33,11 +34,14 @@ class Treatment:
 
 @dataclass(frozen=True)
 class RuleReference:
-    """Regel med källa: law or norm, chapter and section, title and the official link."""
+    """Regel med källa: law or norm, chapter and section, title, the official link,
+    the rule's id and the date the source was last checked."""
 
     title: str
     reference: str
     source_url: str
+    rule_id: str
+    checked: dt.date
 
 
 @dataclass(frozen=True)
@@ -166,7 +170,8 @@ def chain_treatment(texts: FeedbackTexts, chart: Chart, keys: tuple[RecipeResult
 
 def rule_reference(rule: Rule) -> RuleReference:
     return RuleReference(title=rule.titel, reference=f"{rule.namn} {rule.lagrum}",
-                         source_url=rule.kalla)
+                         source_url=rule.kalla,
+                         rule_id=rule.id, checked=rule.kontrollerad)
 
 
 def build(grade: Grade, exercise: Exercise, rule: Rule, texts: FeedbackTexts,

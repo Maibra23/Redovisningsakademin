@@ -21,7 +21,8 @@ EMPTY_ROWS = 1
 COLUMNS = ("konto", "debet", "kredit")
 ROW_MARKER = 34  # pixels the grid gives its row marker column
 WIDE = (400, 200)  # konto and each amount column, in pixels
-COMPACT = (260, 130)  # beside a document, as in the simulator
+COMPACT = (260, 130)  # beside a document or a list, as in the bokslut
+NARROW = (196, 104)  # in the konteringsstämpel on the desk
 MODE_KEY = "radinmatning"  # grid or form, chosen once for every grid in the session
 GRID, FORM = "tabell", "formular"
 MODE_LABELS = {GRID: "Tabell", FORM: "Formulär, en rad i taget"}
@@ -86,14 +87,13 @@ def _remember_mode(mode_key: str) -> None:
 
 
 def voucher_grid(key: str, options: Sequence[AccountOption],
-                 compact: bool = False) -> list[RowInput]:
+                 widths: tuple[int, int] = WIDE) -> list[RowInput]:
     """Editable verifikation with running totals; returns the rows as typed.
 
     The learner writes the rows in a grid or, on a narrow screen, in a form with one row
     at a time. Both give the same rows; the choice holds for every grid in the session.
-    ``compact`` gives narrower columns, for a grid that stands beside a document.
+    ``widths`` is WIDE, COMPACT or NARROW, for the room the grid stands in.
     """
-    widths = COMPACT if compact else WIDE
     mode_key = f"{key}_inmatning"
     st.session_state[mode_key] = st.session_state.get(MODE_KEY, GRID)
     mode = st.radio(t("Skriv raderna i"), (GRID, FORM), key=mode_key, horizontal=True,
@@ -139,7 +139,7 @@ def _form_rows(key: str, options: Sequence[AccountOption]) -> list[RowInput]:
     written counts too, so a learner who answers without adding it is graded on it."""
     added: list[RowInput] = st.session_state.setdefault(f"{key}_rader", [])
     for index, row in enumerate(added):
-        text, remove = st.columns([5, 1], vertical_alignment="center")
+        text, remove = st.columns([7, 3], vertical_alignment="center")
         with text:
             st.html(_row_html(index + 1, row))
         remove.button(t("Ta bort"), key=f"{key}_bort_{index}", on_click=_remove_row,

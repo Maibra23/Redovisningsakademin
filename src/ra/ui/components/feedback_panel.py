@@ -1,9 +1,9 @@
-"""Feedback panel: the five parts in fixed order.
+"""Feedback panel: the rättelselapp, a slip with five parts in fixed order.
 
 1 Vad som blev fel, 2 Varför, 3 Rätt hantering, 4 Regel med källa, 5 Tips.
-What went wrong weighs most, the treatment sits in its own box, the rule is the
-rule reference and the tip is quiet. A right answer shows a short
-confirmation, any note on accepted alternative accounts, the rule and the tip.
+The labels stand in a column of their own and what went wrong weighs most. The rule links
+to the official source and to its entry in the regelbibliotek. A right answer shows a
+short confirmation, any note on accepted alternative accounts, the rule and the tip.
 All text is escaped.
 """
 
@@ -13,7 +13,7 @@ import streamlit as st
 
 from ra.services.views import FeedbackView
 from ra.ui.components.calc_chain import chain_html
-from ra.ui.components.rule_ref import rule_reference_html
+from ra.ui.components.rule_ref import rule_page_link, rule_reference_html
 from ra.ui.components.t_account import t_accounts_html
 from ra.ui.components.voucher import voucher_table_html
 from ra.ui.i18n import t
@@ -22,7 +22,7 @@ from ra.ui.i18n import t
 def _part(label: str, body_html: str, kind: str = "") -> str:
     css = f"ra-feedback-part {kind}".strip()
     return (f'<div class="{css}"><div class="ra-feedback-label">{escape(label)}</div>'
-            f"{body_html}</div>")
+            f'<div class="ra-feedback-body">{body_html}</div></div>')
 
 
 def _paragraph(text: str) -> str:
@@ -62,10 +62,13 @@ def _what(view: FeedbackView) -> str:
 
 
 def _rule(view: FeedbackView) -> str:
-    return rule_reference_html(view.rule_reference, view.rule_title, view.rule_url)
+    return rule_reference_html(view.rule_reference, view.rule_title, view.rule_url,
+                               view.rule_checked)
 
 
-def feedback_panel(view: FeedbackView) -> None:
+def feedback_panel(view: FeedbackView, attempt: int = 0) -> None:
+    """The feedback on one answer; ``attempt`` numbers the slip where attempts are counted."""
+    slip = ""
     if view.correct:
         parts = [_notes(view)]
         parts += [_part(t("Regel"), _rule(view)), _part(t("Tips"), _paragraph(view.tip), "tip")]
@@ -81,5 +84,9 @@ def feedback_panel(view: FeedbackView) -> None:
         ]
         heading = f"✗ {view.heading}"
         css = "wrong"
-    st.html(f'<div class="ra-feedback {css}"><div class="ra-feedback-heading">'
-            f'{escape(heading)}</div>{"".join(parts)}</div>')
+        name = t("Rättelselapp · försök {0}", attempt) if attempt else t("Rättelselapp")
+        slip = f'<div class="ra-feedback-slip">{escape(name)}</div>'
+    with st.container():
+        st.html(f'<div class="ra-feedback {css}">{slip}<div class="ra-feedback-heading">'
+                f'{escape(heading)}</div>{"".join(parts)}</div>')
+        rule_page_link(view.rule_id)

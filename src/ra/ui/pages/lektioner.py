@@ -23,6 +23,7 @@ from ra.ui.components.equation import equation_html
 from ra.ui.components.exercise import exercise_body, forget_instance, stored_result
 from ra.ui.components.progress import progress_bar
 from ra.ui.components.report_effect import effect_table
+from ra.ui.components.rule_ref import RULE_PARAM
 from ra.ui.components.stepper import DONE_ICON, step_buttons, step_control
 from ra.ui.components.t_account import t_accounts
 from ra.ui.components.voucher import voucher_table
@@ -32,7 +33,6 @@ from ra.ui.theme import info_box, page_title, panel, section_heading
 
 SELECTED_KEY = "lektion_vald"
 SLOT_PREFIX = "lektion_instans_"
-RULE_PARAM = "regel"
 FIELDS = (("vad", "Vad"), ("varfor", "Varför"), ("hur", "Hur"), ("nar", "När"))
 SIDE_NAMES = {"debet": "debet", "kredit": "kredit"}
 STEP_PREFIX = "steg_"
