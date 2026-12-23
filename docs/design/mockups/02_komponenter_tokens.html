@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redovisningsakademin komponenter och tokens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&family=Atkinson+Hyperlegible+Mono:wght@400;700&display=swap">
+<style>
+body{margin:0}
+.n{font-variant-numeric:tabular-nums}
+.sw{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.sw i{display:block;height:44px;border-radius:3px;border:1px solid #C0C6CF}
+.h{font-size:19px;font-weight:700;margin:0 0 12px;font-family:'Atkinson Hyperlegible Next',sans-serif}
+</style>
+</head>
+<body>
+<!-- Static design mockup, designed at 1440 px wide. Visual target only, not production code. -->
+<div style="width:1440px;height:640px;box-sizing:border-box;padding:44px 56px;background:#D9DEE4;color:#161D29;font-family:'Atkinson Hyperlegible Next',sans-serif;display:flex;flex-direction:column;gap:30px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #161D29;padding-bottom:12px">
+<h1 style="margin:0;font-size:34px;font-weight:700;font-family:'Atkinson Hyperlegible Next',sans-serif">Skrivbordet, komponenter och tokens</h1>
+<span style="font-size:13px;color:#2E3642">Ersätter TOKENS i src/ra/ui/theme.py och .streamlit/config.toml</span>
+</div>
+<section><h2 class="h">Färg</h2><div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px"><div class="sw"><i style="background:#D9DEE4"></i><b>skrivbord</b><span class="n">#D9DEE4</span></div><div class="sw"><i style="background:#C9CED6"></i><b>inkorg</b><span class="n">#C9CED6</span></div><div class="sw"><i style="background:#FFFFFF"></i><b>papper</b><span class="n">#FFFFFF</span></div><div class="sw"><i style="background:#161D29"></i><b>toppfalt</b><span class="n">#161D29</span></div><div class="sw"><i style="background:#161D29"></i><b>ink</b><span class="n">#161D29</span></div><div class="sw"><i style="background:#444E5C"></i><b>ink_2</b><span class="n">#444E5C</span></div><div class="sw"><i style="background:#59626F"></i><b>ink_3</b><span class="n">#59626F</span></div><div class="sw"><i style="background:#2B3990"></i><b>stampel</b><span class="n">#2B3990</span></div><div class="sw"><i style="background:#A3302A"></i><b>rattelse</b><span class="n">#A3302A</span></div><div class="sw"><i style="background:#2C6A44"></i><b>bokford</b><span class="n">#2C6A44</span></div></div></section>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<section style="flex:1"><h2 class="h">Typografi</h2><div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;gap:16px"><span class="n" style="width:130px;flex:none;font-size:12px;color:#2E3642">dokumenttitel 34 Next 800</span><span style="font-size:30px;font-weight:800">Hyran för januari blir kostnad</span></div><div style="display:flex;align-items:baseline;gap:16px"><span class="n" style="width:130px;flex:none;font-size:12px;color:#2E3642">belopp Mono</span><span style="font-family:'Atkinson Hyperlegible Mono',monospace;font-size:22px">18 500,00 kr</span></div><div style="display:flex;align-items:baseline;gap:16px"><span class="n" style="width:130px;flex:none;font-size:12px;color:#2E3642">etikett versaler</span><span style="font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase">Konteringsstämpel · A1</span></div></div></section>
+<section style="flex:1"><h2 class="h">Inkorgen</h2><div style="background:#C9CED6;padding:8px;border-radius:6px"><div style="background:#FFF;border:2px solid #2B3990;padding:6px 8px;font-size:13px;font-weight:700;transform:rotate(-.6deg)">Hyran för januari</div><div style="background:#FFF;border:1px solid #9BA3AF;padding:6px 8px;font-size:13px;margin-top:6px;opacity:.75;transform:rotate(.5deg)">Leverantörsfaktura</div></div><div style="font-size:12px;color:#2E3642;margin-top:8px">Dokumenten ligger som papper i en låda. Nästa dokument glider in när det förra är bokfört.</div></section><section style="flex:1.2"><h2 class="h">Konteringsstämpel</h2><table style="width:100%;border:2px solid #2B3990;border-collapse:collapse;font-family:'Atkinson Hyperlegible Mono',monospace;font-size:13px;background:#FFF"><tr style="color:#2B3990;font-size:11.5px"><th style="text-align:left;padding:5px;border-bottom:1.5px solid #2B3990">Konto</th><th style="text-align:right;padding:5px;border-bottom:1.5px solid #2B3990;border-left:1.5px solid #2B3990">Debet</th><th style="text-align:right;padding:5px;border-bottom:1.5px solid #2B3990;border-left:1.5px solid #2B3990">Kredit</th></tr><tr><td style="padding:5px">5010</td><td style="text-align:right;padding:5px;border-left:1.5px solid #2B3990">18 500,00</td><td style="border-left:1.5px solid #2B3990"></td></tr></table><div style="font-size:12px;color:#2E3642;margin-top:8px">Ram och linjer i stämpelblått. Summaraden säger i ord om debet och kredit är lika.</div></section><section style="flex:1"><h2 class="h">Stämpeln landar</h2><div style="display:flex;gap:12px"><div style="transform:rotate(-7deg);border:3px solid #2C6A44;color:#2C6A44;padding:3px 10px;font-weight:800;letter-spacing:3px;border-radius:6px;background:#FFF">BOKFÖRD</div><div style="transform:rotate(-7deg);border:3px solid #A3302A;color:#A3302A;padding:3px 10px;font-weight:800;letter-spacing:3px;border-radius:6px;background:#FFF">RÄTTAD</div></div><div style="font-size:12px;color:#2E3642;margin-top:12px">Stämpeln slås på dokumentet med en kort rörelse, 180 ms. Utan rörelse vid minskad rörelse.</div></section>
+</div>
+</div>
+</body>
+</html>
