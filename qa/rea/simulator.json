@@ -6,6 +6,11 @@
       "click": ".st-key-sim_vy button:has-text(\"Inkorg\")"
     },
     {
+      "id": "alla_dokument",
+      "click": "[data-testid=\"stMainBlockContainer\"] summary:has-text(\"Alla dokument i månaden\")",
+      "only": "local"
+    },
+    {
       "id": "bokforda",
       "click": ".st-key-sim_filter button:has-text(\"Bokförda\")",
       "only": "local"

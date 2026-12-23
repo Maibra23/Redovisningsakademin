@@ -778,8 +778,10 @@ def render() -> None:
     if view == MISSIONS_VIEW:
         _missions(learner_id, company, overview, lang)
     elif view == RECONCILIATION_VIEW:
+        _from_previous(company)
         _reconciliation(learner_id, company, lang)
     elif view == REPORTS_VIEW:
+        _from_previous(company)
         _reports(learner_id)
     else:
         _desk(learner_id, company, overview, lang)

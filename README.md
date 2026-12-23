@@ -8,6 +8,18 @@ Redovisningsakademin är en gratis app på svenska för dig som vill lära dig e
 
 **Prova appen:** https://redovisningsakademin.streamlit.app/
 
+![Bokföringssimulatorn som ett skrivbord med inkorgen till vänster, underlaget i mitten och konteringsstämpeln till höger](docs/images/skrivbordet.png)
+
+*Skrivbordet i bokföringssimulatorn. Du öppnar ett dokument i inkorgen och bokför det i konteringsstämpeln.*
+
+![En rättelselapp under konteringsstämpeln som säger att kontot är fel, varför och hur den rätta verifikationen ser ut](docs/images/rattelselapp.png)
+
+*En rättelselapp när hyran har bokförts på fel konto.*
+
+![Steget Visa i en lektion med en kundfaktura](docs/images/lektion.png)
+
+*En lektion visar ett genomräknat exempel innan du övar själv.*
+
 ## In English
 
 Redovisningsakademin is a free training app for Swedish financial accounting. Learners book realistic documents for a fictional limited company using the official BAS chart of accounts, and get precise feedback in five parts: what was wrong, why, the correct entry, the rule with its official source, and a tip. A pure Python accounting engine computes every amount and every booking key, so the feedback is always consistent with the books; the keys of the fixed multiple choice and sorting questions are written in the content files and were reviewed by hand. An optional language model only rephrases feedback and writes story text, behind a guard that rejects any amount, account or legal reference the engine did not supply. The interface and lessons are also available in English. Version 1.0 was built in one week as a portfolio piece; version 1.1 added a second simulator month, a placement test, a konteringsguide, a glossary, exam review and more feedback. The test suite is small and targeted, every legal reference is checked against its official source, and the method behind it all is documented in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
@@ -159,7 +171,7 @@ Felstatistik för ägaren: `python scripts/error_stats.py` läser alla sparade f
 4. **Hur bokföringen kontrolleras:** recept, handräknade tester, innehållskontrollen och den handräknade februarimånaden.
 5. **Källkontroll:** logg över varje kontrollerad källa med datum, vad, var och resultat.
 6. **Begränsningar:** vad appen inte gör, förenklingar och risker.
-7. **Hur appen byggdes och granskades:** veckoplanen, version 1.1 och de fyra granskningarna.
+7. **Hur appen byggdes och granskades:** veckoplanen, version 1.1, granskningarna, version 2.0 och den nya formen i version 2.1.
 
 Dessutom [CHANGELOG.md](CHANGELOG.md) med ändringar per dag och version, och [DEVELOPMENT.md](DEVELOPMENT.md) med arbetsreglerna för koden och språket.
 

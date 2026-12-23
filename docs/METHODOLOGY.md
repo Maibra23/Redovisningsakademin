@@ -258,6 +258,8 @@ redovisningsakademin/
     docs/
         METHODOLOGY.md          this document
         design/                 mockups and palette of version 2.1
+        images/                 the screenshots in README.md
+    qa/                         page captures before and after version 2.1, and their report
     src/
         ra/
             core/
@@ -1011,3 +1013,13 @@ Built on 20 December 2026 on the branch `expanding-phase`, with the owner's perm
 ### 7.8 Completing phases 2 and 3 and the version 1.1 leftovers
 
 On 21 December 2026 the owner asked for every phase to be fully built, in the order December's hand calculation, advanced moms, nyckeltal, then the leftovers of version 1.1. December got its salary run (the raised salaries from March meet the råbalans to the krona) and was hand calculated (section 4.6). The remaining gaps of phase 2 were closed: förseningsersättning is booked, and reading lag 1981:739 again showed that it covers a påminnelseavgift between businesses, which corrected the rule's example; the simulator shows the arbetsgivardeklaration per person. Phase 3 was completed: the momsrapport has every field for the supported transactions, M13 got the periodisk sammanställning, OSS, currency and the rättelse of a momsdeklaration, nyckeltal compare two years, and K3 became a pathway of three lessons. The leftovers of version 1.1 were built: SIE export by SIE-Gruppen's format, the cleanup script and the bokslutsmetod with Ljungdals Måleri. Two mistakes were caught by checking: a question and an example on the bokslutsmetod said an invoice unpaid on 31 December is booked at payment in January, and a lesson account for paint was handelsvaror. Everything has status utkast until a qualified accountant has read it.
+
+### 7.9 Version 2.1, the desk
+
+On 23 December 2026 the interface was redesigned on the branch `release/v1` around one idea: the learner sits at an accountant's desk. The simulator shows the Inkorg, the open document and the konteringsstämpel side by side, a wrong booking gets a rättelselapp, and a right one gets a stamp on the document. The accounting engine, the grading, the content, the mastery rules, the database and the sparkod are unchanged; only how the pages look and are laid out was in scope.
+
+The work went in five tasks: captures of every page before any change, with the mockups and tokens; the foundation (tokens, typefaces, top bar, footer); the simulator's desk; the other pages; and captures again, compared pair by pair. `qa/BASELINE.md` and `qa/REPORT.md` have the figures and every visual difference. Lektioner became 70 percent shorter and Kompetensprofil 44 percent, by one expander per module.
+
+Decisions. A returning learner who opens the root address comes to the desk, a new learner to Översikt. The desk is the primary button for both, and a new learner is told that a lesson is an easier start. The stamp says BOKFÖRD or RÄTTAD only when the verifikation is right; a wrong one is booked, as in a real month, but gets no stamp. The stamp's animation plays once and never with reduced motion. The month tabs stand in the top bar from 1340 pixels and above the page below that, because the bar has no room for them earlier. Finished documents leave the tray and are found in the table with every document of the month.
+
+Found by the comparison and fixed: the notice about where a later month's opening balances come from had disappeared from Bankavstämning and Rapporter. Fixed on the way: "Nästa dokument" left the old document open. Known: in English mode the grid heading "Kredit (credit)" is slightly cut off in the stamp.
