@@ -233,7 +233,7 @@ EN: dict[str, str] = {
     # Verifikation component
     "Konto": "Account (konto)",
     "Kontonamn": "Account name (kontonamn)",
-    "Konto och kontonamn": "Account and account name",
+    "Konto och kontonamn": "Account (konto)",
     "Debet": "Debet (debit)",
     "Kredit": "Kredit (credit)",
     "Summa": "Total (summa)",

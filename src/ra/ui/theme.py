@@ -3,7 +3,9 @@
 Call apply_theme() right after st.set_page_config(). Every colour, font, size and
 space is a CSS variable in the :root block built from TOKENS; the rules below it
 use only var(--...), so no colour value appears outside TOKENS. The same palette
-is in .streamlit/config.toml for Streamlit's own widgets; change both together.
+is in .streamlit/config.toml for Streamlit's own widgets; change both together. The
+self-hosted fonts in static/fonts are registered there too, and only there: no third-party
+font request, so no visitor address leaves the app.
 Every component escapes its text before building HTML, so no text is ever
 rendered as markup. CSS classes use the "ra-" prefix.
 """
@@ -101,30 +103,6 @@ TOKENS: dict[str, str] = {
 KPI_VARIANTS = ("default", "success", "danger", "warning")
 NOTICE_KINDS = ("info", "success", "warning", "error")
 STATUS_KINDS = ("done", "mastered", "active", "open", "due", "error")
-
-_FONT_RANGE = (
-    "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, "
-    "U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, "
-    "U+2212, U+2215, U+FEFF, U+FFFD"
-)
-_FONTS = (("Atkinson Hyperlegible Next", 400), ("Atkinson Hyperlegible Next", 700),
-          ("Atkinson Hyperlegible Next", 800), ("Atkinson Hyperlegible Mono", 400),
-          ("Atkinson Hyperlegible Mono", 700))
-
-
-def _font_face(family: str, weight: int) -> str:
-    file_name = f"{family.replace(' ', '')}-{weight}.woff2"
-    return (
-        f"@font-face {{ font-family: '{family}'; font-style: normal; "
-        f"font-weight: {weight}; font-display: swap; "
-        f"src: url(/app/static/fonts/{file_name}) format('woff2'); "
-        f"unicode-range: {_FONT_RANGE}; }}"
-    )
-
-
-# Self-hosted fonts in static/fonts, served by Streamlit static serving:
-# no third-party font request, so no visitor address leaves the app.
-FONT_CSS: str = "\n".join(_font_face(family, weight) for family, weight in _FONTS)
 
 ROOT_CSS: str = ":root {\n" + "\n".join(
     f"    --{name}: {value};" for name, value in TOKENS.items()) + "\n}"
@@ -677,6 +655,10 @@ div[data-testid="stDecoration"] {display: none;}
 [class*="st-key-ra-stampel"] .ra-table { margin-top: var(--s2); }
 [class*="st-key-ra-stampel"] .ra-table th { color: var(--stampel);
                                             border-bottom: 1.5px solid var(--stampel); }
+/* Room for the English headings, which give both terms, beside amounts of six figures */
+[class*="st-key-ra-stampel"] .ra-table th { letter-spacing: 0.4px; }
+[class*="st-key-ra-stampel"] .ra-table :is(th, td) { padding-left: 6px; padding-right: 6px; }
+[class*="st-key-ra-stampel"] .ra-table th.ra-amount { white-space: normal; }
 [class*="st-key-ra-stampel"] .ra-table .ra-amount { border-left: 1.5px solid var(--stampel); }
 [class*="st-key-ra-stampel"] .ra-grid-totals { border-top-color: var(--stampel); }
 [class*="st-key-ra-stampel"] .ra-balance { margin-bottom: 0; }
@@ -1114,8 +1096,8 @@ div[data-testid="stDecoration"] {display: none;}
 
 
 def apply_theme() -> None:
-    """Inject fonts, tokens and global CSS. Call right after st.set_page_config()."""
-    st.html(f"<style>{FONT_CSS}{ROOT_CSS}{GLOBAL_CSS}</style>")
+    """Inject tokens and global CSS. Call right after st.set_page_config()."""
+    st.html(f"<style>{ROOT_CSS}{GLOBAL_CSS}</style>")
 
 
 def page_header(eyebrow: str, title: str, lead: str = "",

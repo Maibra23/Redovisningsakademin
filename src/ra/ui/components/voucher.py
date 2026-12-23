@@ -17,7 +17,7 @@ import streamlit as st
 
 from ra.services import practice
 from ra.services.views import AccountOption, RowInput, VoucherView
-from ra.ui.i18n import t
+from ra.ui.i18n import get_lang, t
 
 EMPTY_ROWS = 1
 COLUMNS = ("konto", "debet", "kredit")
@@ -25,6 +25,7 @@ ROW_MARKER = 34  # pixels the grid gives its row marker column
 WIDE = (400, 200)  # konto and each amount column, in pixels
 COMPACT = (260, 130)  # beside a document or a list, as in the bokslut
 NARROW = (196, 104)  # in the konteringsstämpel
+NARROW_EN = (152, 126)  # the same room; the English headings give both terms
 MODE_KEY = "radinmatning"  # grid or form, chosen once for every grid in the session
 GRID, FORM = "tabell", "formular"
 MODE_LABELS = {GRID: "Tabell", FORM: "Formulär, en rad i taget"}
@@ -102,6 +103,8 @@ def voucher_grid(key: str, options: Sequence[AccountOption],
     at a time. Both give the same rows; the choice holds for every grid in the session.
     ``widths`` is WIDE, COMPACT or NARROW, for the room the grid stands in.
     """
+    if widths == NARROW and get_lang() == "en":
+        widths = NARROW_EN
     mode_key = f"{key}_inmatning"
     st.session_state[mode_key] = st.session_state.get(MODE_KEY, GRID)
     mode = st.radio(t("Skriv raderna i"), (GRID, FORM), key=mode_key, horizontal=True,

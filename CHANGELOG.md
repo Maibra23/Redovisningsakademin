@@ -2,6 +2,12 @@
 
 Notable changes, newest first, grouped by day and task.
 
+## After 2.1.0 (23 December 2026)
+
+Fixed
+* In English mode the grid headings in the konteringsstämpel were cut off. The amount columns are wider and the account column is headed "Account (konto)". The booked verifikation in the stamp shows its headings and amounts whole too.
+* The typefaces were requested twice, and the second request failed on the live app. They are registered in `.streamlit/config.toml` only.
+
 ## 2.1.0 (23 December 2026)
 
 A new look and layout, "Skrivbordet". The accounting engine, grading, content, progress and sparkod are unchanged.

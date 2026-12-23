@@ -62,6 +62,15 @@ def test_streamlit_config_uses_the_palette() -> None:
     assert theme["sidebar"]["backgroundColor"] == PALETTE["toppfalt"]
 
 
+def test_fonts_are_registered_once_in_the_config() -> None:
+    config = tomllib.loads((ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
+    faces = config["theme"]["fontFaces"]
+    assert all((ROOT / face["url"].removeprefix("app/")).is_file() for face in faces)
+    families = {re.match(r'"([^"]+)"', TOKENS[name])[1] for name in ("font-sans", "font-mono")}
+    assert {face["family"] for face in faces} == families
+    assert "@font-face" not in (ROOT / "src/ra/ui/theme.py").read_text(encoding="utf-8")
+
+
 def test_design_reference_has_the_same_palette() -> None:
     reference = json.loads((ROOT / "docs/design/tokens.json").read_text(encoding="utf-8"))
     assert {name.replace("_", "-"): value for name, value in reference["colors"].items()} \
