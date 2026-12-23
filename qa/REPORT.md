@@ -2,7 +2,7 @@
 
 Captured 23 December 2026 on the local app with the learner from `qa/seed_learner.py`: 16 pages at 1440 x 900 and 390 x 844, label `before` on commit 8fb056e and label `after` on the finished branch `release/v1`. All 64 runs completed every step. Each pair was compared with REA's capture comparison: 30 pairs have the same steps, and the simulator's two pairs have one step more, because the month's document table is now opened with a click. Every screenshot and accessibility tree differs, as a redesign of every page must; the differences are sorted below.
 
-The live app has captures from before only (label `before_live`). The same run after the release completes the comparison.
+The live app was captured before the release (label `before_live`) and after it (label `after_live`), both times as a learner without answers. All 32 pairs have the same steps, there are no page errors and no controls without a name, and nothing is missing beyond what is described below. The console also shows failed font requests, 111 before and 132 after: `src/ra/ui/theme.py` asks for the typefaces a second time at an address the hosting does not serve inside the app's frame. The typefaces load all the same, from `.streamlit/config.toml`.
 
 ## Page by page
 
