@@ -1,71 +1,69 @@
 # The palette mirrors TOKENS in src/ra/ui/theme.py; change both together.
+# backgroundColor is the paper: Streamlit draws grids, menus and dialogs on it. The desk
+# behind the page is set in the CSS.
 [theme]
-primaryColor = "#2C5F8A"
-backgroundColor = "#FAF7F2"
-secondaryBackgroundColor = "#F1ECE4"
-textColor = "#1A2332"
-linkColor = "#2C5F8A"
-borderColor = "#E5E0D8"
+primaryColor = "#2B3990"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#E5E8EC"
+textColor = "#161D29"
+linkColor = "#2B3990"
+borderColor = "#C9CED6"
 baseRadius = "6px"
-baseFontSize = 15
-font = "Inter, sans-serif"
-headingFont = "'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif"
-headingFontSizes = ["1.75rem", "1.375rem", "1.125rem", "1rem", "1rem", "0.9375rem"]
-headingFontWeights = [600, 600, 600, 600, 600, 600]
-codeFont = "'IBM Plex Mono', monospace"
-greenColor = "#2E7D4F"
-greenTextColor = "#2E7D4F"
-greenBackgroundColor = "#F1F7F3"
-redColor = "#B3402A"
-redTextColor = "#B3402A"
-redBackgroundColor = "#FBEDEA"
-yellowColor = "#8A6914"
-yellowTextColor = "#8A6914"
+baseFontSize = 16
+font = "'Atkinson Hyperlegible Next', system-ui, sans-serif"
+headingFont = "'Atkinson Hyperlegible Next', system-ui, sans-serif"
+headingFontSizes = ["1.875rem", "1.375rem", "1.125rem", "1rem", "1rem", "1rem"]
+headingFontWeights = [800, 800, 800, 700, 700, 700]
+codeFont = "'Atkinson Hyperlegible Mono', ui-monospace, monospace"
+greenColor = "#2C6A44"
+greenTextColor = "#2C6A44"
+greenBackgroundColor = "#EFF5F1"
+redColor = "#A3302A"
+redTextColor = "#A3302A"
+redBackgroundColor = "#FFF8F6"
+yellowColor = "#6F5410"
+yellowTextColor = "#6F5410"
 yellowBackgroundColor = "#FFF8E1"
-orangeColor = "#8A6914"
-orangeTextColor = "#8A6914"
+orangeColor = "#6F5410"
+orangeTextColor = "#6F5410"
 orangeBackgroundColor = "#FFF8E1"
-blueColor = "#2C5F8A"
-blueTextColor = "#2C5F8A"
-blueBackgroundColor = "#EAF1F7"
+blueColor = "#2B3990"
+blueTextColor = "#2B3990"
+blueBackgroundColor = "#E9EBF5"
 
+# On a phone the menu is a drawer, in the colour of the top bar.
 [theme.sidebar]
-backgroundColor = "#0B1F3F"
-secondaryBackgroundColor = "#16305A"
+backgroundColor = "#161D29"
+secondaryBackgroundColor = "#3A4352"
 textColor = "#FFFFFF"
 linkColor = "#FFFFFF"
 primaryColor = "#FFFFFF"
-borderColor = "#94A3BB"
+borderColor = "#AEB5C0"
 
 [[theme.fontFaces]]
-family = "Inter"
-url = "app/static/fonts/Inter-300.woff2"
-weight = 300
-
-[[theme.fontFaces]]
-family = "Inter"
-url = "app/static/fonts/Inter-400.woff2"
+family = "Atkinson Hyperlegible Next"
+url = "app/static/fonts/AtkinsonHyperlegibleNext-400.woff2"
 weight = 400
 
 [[theme.fontFaces]]
-family = "Inter"
-url = "app/static/fonts/Inter-600.woff2"
-weight = 600
-
-[[theme.fontFaces]]
-family = "Inter"
-url = "app/static/fonts/Inter-700.woff2"
+family = "Atkinson Hyperlegible Next"
+url = "app/static/fonts/AtkinsonHyperlegibleNext-700.woff2"
 weight = 700
 
 [[theme.fontFaces]]
-family = "IBM Plex Mono"
-url = "app/static/fonts/IBMPlexMono-400.woff2"
+family = "Atkinson Hyperlegible Next"
+url = "app/static/fonts/AtkinsonHyperlegibleNext-800.woff2"
+weight = 800
+
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible Mono"
+url = "app/static/fonts/AtkinsonHyperlegibleMono-400.woff2"
 weight = 400
 
 [[theme.fontFaces]]
-family = "IBM Plex Mono"
-url = "app/static/fonts/IBMPlexMono-500.woff2"
-weight = 500
+family = "Atkinson Hyperlegible Mono"
+url = "app/static/fonts/AtkinsonHyperlegibleMono-700.woff2"
+weight = 700
 
 [server]
 headless = true

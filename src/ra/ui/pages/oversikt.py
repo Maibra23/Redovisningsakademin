@@ -1,8 +1,10 @@
-"""Översikt: one recommended next step as the only primary action, then repetitions,
-svit, nivå and XP, progress per module, the weakest skills with an action each, the
-last 30 days of activity and Dagens utmaning as an optional row. A new learner sees one
-recommended way in and the other ways as quieter links. Layout only; every figure
-comes from services.profile and services.lessons.
+"""Översikt: the desk in the simulator as the only primary action, then the ways in. A new
+learner sees three of them side by side; a returning learner sees the recommended next step
+beside the desk and the ways as a row of links, then repetitions, svit, nivå and XP,
+progress per module, the last 30 days of activity, the weakest skills with an action each
+and Dagens utmaning as an optional row. A returning learner who opens the root address is
+passed on to the desk; the link in the bar and a direct address show this page. Layout
+only; every figure comes from services.profile and services.lessons.
 """
 
 import uuid
@@ -22,6 +24,7 @@ from ra.ui.pages.lektioner import SELECTED_KEY as LESSON_KEY
 from ra.ui.pages.ovningar import SKILL_KEY
 from ra.ui.theme import hero_text, kpi_row, page_header, panel, section_heading
 
+LANDING_KEY = "startadress"  # True until the root address has been shown once
 CHALLENGE_KEY = "utmaning_aktuell"
 CHALLENGE_CONTEXT = "utmaning"
 
@@ -37,46 +40,53 @@ def _count(number: int, one: str, many: str) -> str:
     return t(one, number) if number == 1 else t(many, number)
 
 
+def _desk(pages: Mapping[str, st.Page], text: str) -> None:
+    """The way to the desk, with the page's only primary button."""
+    with panel("ra-hero", "stretch"):
+        hero_text(t("Bokföringssimulatorn"), t("Skrivbordet"), text)
+        if st.button(t("Till skrivbordet"), type="primary", key="till_skrivbordet"):
+            _go(pages["simulator"])
+
+
 def _way_in(title: str, text: str, target: st.Page, link_label: str) -> None:
     st.markdown(f"**{t(title)}**")
     st.write(t(text))
     st.page_link(target, label=t(link_label), icon=":material/arrow_forward:")
 
 
-def _start_hero(pages: Mapping[str, st.Page], modules: tuple[ModuleView, ...],
-                start: tuple[str, str] | None) -> None:
-    """The one recommended way in: the placeringstest's lesson, or the first lesson."""
-    with panel("ra-hero"):
-        if start is not None:
-            hero_text(t("Din startpunkt"), start[1],
-                      t("Placeringstestet föreslår att du börjar med lektionen {0}.", start[1]))
-            if st.button(t("Öppna lektionen"), type="primary", key="startpunkt_oppna"):
-                _go(pages["lektioner"], LESSON_KEY, start[0])
-            return
-        first = modules[0].lessons[0] if modules and modules[0].lessons else None
-        if first is None:
-            hero_text(t("Jag är ny"), t("Börja med grunderna"),
-                      t("Börja med grunderna. Lektionerna förklarar varje moment med ett "
-                        "exempel."))
-            if st.button(t("Till lektionerna"), type="primary", key="forsta_lektion"):
-                _go(pages["lektioner"])
-            return
-        hero_text(t("Jag är ny"), t("Börja med grunderna"),
-                  t("Lektionerna förklarar varje moment med ett exempel. Den första lektionen "
-                    "heter ”{0}”.", first.title))
-        if st.button(t("Börja med första lektionen"), type="primary", key="forsta_lektion"):
-            _go(pages["lektioner"], LESSON_KEY, first.lesson_id)
+def _beginner(pages: Mapping[str, st.Page], modules: tuple[ModuleView, ...],
+              start: tuple[str, str] | None) -> None:
+    """The way in for a beginner: the placeringstest's lesson, or the first lesson."""
+    if start is not None:
+        st.markdown(f"**{t('Din startpunkt')}**")
+        st.write(t("Placeringstestet föreslår att du börjar med lektionen {0}.", start[1]))
+        if st.button(t("Öppna lektionen"), key="startpunkt_oppna"):
+            _go(pages["lektioner"], LESSON_KEY, start[0])
+        return
+    first = modules[0].lessons[0] if modules and modules[0].lessons else None
+    if first is None:
+        _way_in("Jag är ny", "Börja med grunderna. Lektionerna förklarar varje moment med ett "
+                "exempel.", pages["lektioner"], "Till lektionerna")
+        return
+    st.markdown(f"**{t('Jag är ny')}**")
+    st.write(t("Lektionerna förklarar varje moment med ett exempel. Den första lektionen "
+               "heter ”{0}”.", first.title))
+    if st.button(t("Börja med första lektionen"), key="forsta_lektion"):
+        _go(pages["lektioner"], LESSON_KEY, first.lesson_id)
 
 
 def _welcome(pages: Mapping[str, st.Page], learner_id: uuid.UUID, lang: str) -> None:
     start = placement.start_lesson(learner_id, lang)
-    _start_hero(pages, lessons.modules(learner_id, lang), start)
+    _desk(pages, t("Bokför Nordviks dokument ett i taget och få en rättelselapp när något blir "
+                   "fel. Är du ny på bokföring är det lättare att börja med en lektion."))
     section_heading(t("Andra vägar in"))
-    experienced_col, unsure_col = st.columns(2, gap="large")
-    with experienced_col:
+    beginner_col, experienced_col, unsure_col = st.columns(3)
+    with beginner_col, panel("ra-panel-way-1", "stretch"):
+        _beginner(pages, lessons.modules(learner_id, lang), start)
+    with experienced_col, panel("ra-panel-way-2", "stretch"):
         _way_in("Jag har erfarenhet", "Gå direkt till övningarna och träna det du behöver.",
                 pages["ovningar"], "Till övningarna")
-    with unsure_col:
+    with unsure_col, panel("ra-panel-way-3", "stretch"):
         if start is None:
             _way_in("Osäker på var du ska börja?",
                     "Gör placeringstestet. Tio uppgifter visar vilken lektion du ska börja med.",
@@ -89,9 +99,23 @@ def _welcome(pages: Mapping[str, st.Page], learner_id: uuid.UUID, lang: str) -> 
                  "fylls i när du svarar på dina första övningar."))
 
 
+def _lead(view: OverviewView, pages: Mapping[str, st.Page]) -> None:
+    """A returning learner: the desk, the recommended next step beside it and the ways in."""
+    desk_col, step_col = st.columns(2)
+    with desk_col:
+        _desk(pages, t("Bokför Nordviks dokument ett i taget och få en rättelselapp när något "
+                       "blir fel."))
+    with step_col:
+        _next_step(view.next_step, view.due_count, pages)
+    with st.container(horizontal=True, gap="medium", key="ra-ways"):
+        for page, label in (("lektioner", "Till lektionerna"), ("ovningar", "Till övningarna"),
+                            ("placeringstest", "Till placeringstestet")):
+            st.page_link(pages[page], label=t(label), icon=":material/arrow_forward:")
+
+
 def _next_step(step: NextStepView, due_count: int, pages: Mapping[str, st.Page]) -> None:
-    """Fortsätt där du slutade: the next step with the page's only primary button."""
-    with panel("ra-hero"):
+    """Fortsätt där du slutade: the recommended next step."""
+    with panel("ra-panel-step", "stretch"):
         label = t("Fortsätt där du slutade")
         if step.kind is NextStep.REPETITION:
             hero_text(label, step.title,
@@ -99,22 +123,22 @@ def _next_step(step: NextStepView, due_count: int, pages: Mapping[str, st.Page])
                       if due_count == 1 else
                       t("Du har {0} färdigheter att repetera i dag. Börja med {1}.", due_count,
                         step.title))
-            if st.button(t("Till repetitionen"), type="primary"):
+            if st.button(t("Till repetitionen")):
                 _go(pages["repetition"])
         elif step.kind is NextStep.SKILL:
             hero_text(label, step.title,
                       t("Din svagaste färdighet just nu är {0}. Öva på den med nya siffror.",
                         step.title))
-            if st.button(t("Öva på {0}", step.title), type="primary"):
+            if st.button(t("Öva på {0}", step.title)):
                 _go(pages["ovningar"], SKILL_KEY, step.target_id)
         elif step.kind is NextStep.LESSON:
             hero_text(label, step.title, t("Nästa lektion är {0}.", step.title))
-            if st.button(t("Till lektionen"), type="primary"):
+            if st.button(t("Till lektionen")):
                 _go(pages["lektioner"], LESSON_KEY, step.target_id)
         else:
             hero_text(label, t("Bokföringssimulatorn"),
                       t("Du har gått igenom lektionerna. Bokför en hel månad i simulatorn."))
-            if st.button(t("Till simulatorn"), type="primary"):
+            if st.button(t("Till simulatorn")):
                 _go(pages["simulator"])
 
 
@@ -225,6 +249,10 @@ def render(pages: Mapping[str, st.Page]) -> None:
     lang = get_lang()
     learner_id = learner.get_or_create()
     view = profile.overview(learner_id, lang)
+    landing = st.session_state.get(LANDING_KEY, False)
+    st.session_state[LANDING_KEY] = False
+    if landing and view.has_history:
+        st.switch_page(pages["simulator"])
     if not view.has_history:
         page_header(t("Översikt"), t("Välkommen till Redovisningsakademin"),
                     t("Öva svensk bokföring med BAS-kontoplanen och få veta exakt vad som blev "
@@ -234,7 +262,7 @@ def render(pages: Mapping[str, st.Page]) -> None:
         return
     page_header(t("Översikt"), t("Välkommen tillbaka"),
                 t("Här ser du ditt nästa steg, dina repetitioner och hur det går."))
-    _next_step(view.next_step, view.due_count, pages)
+    _lead(view, pages)
     _tiles(view)
     modules_col, activity_col = st.columns([3, 2], gap="large")
     with modules_col:

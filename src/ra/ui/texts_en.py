@@ -6,7 +6,7 @@ terms stay in Swedish, with the English explanation beside them.
 """
 
 EN: dict[str, str] = {
-    # Sidebar
+    # Top bar and footer
     "Språk": "Language",
     "Rapportera fel": "Report an error",
     # Shared components
@@ -76,7 +76,6 @@ EN: dict[str, str] = {
     "Här ser du ditt nästa steg, dina repetitioner och hur det går.":
         "Here you see your next step, your reviews and how you are doing.",
     "Fortsätt där du slutade": "Pick up where you left off",
-    "Börja med grunderna": "Start with the basics",
     "Lektionerna förklarar varje moment med ett exempel. Den första lektionen heter ”{0}”.":
         "The lessons explain each topic with an example. The first lesson is called “{0}”.",
     "Börja med första lektionen": "Start the first lesson",
@@ -100,6 +99,15 @@ EN: dict[str, str] = {
     "Börja med grunderna. Lektionerna förklarar varje moment med ett exempel.":
         "Start with the basics. The lessons explain each topic with an example.",
     "Till lektionerna": "Go to the lessons",
+    "Skrivbordet": "The desk",
+    "Till skrivbordet": "Go to the desk",
+    "Bokför Nordviks dokument ett i taget och få en rättelselapp när något blir fel.":
+        "Book Nordvik's documents one at a time and get a correction slip when something "
+        "goes wrong.",
+    "Bokför Nordviks dokument ett i taget och få en rättelselapp när något blir fel. Är du ny på "
+    "bokföring är det lättare att börja med en lektion.":
+        "Book Nordvik's documents one at a time and get a correction slip when something "
+        "goes wrong. If you are new to bookkeeping, a lesson is an easier start.",
     "Jag har erfarenhet": "I have experience",
     "Gå direkt till övningarna och träna det du behöver.":
         "Go straight to the exercises and practise what you need.",
@@ -158,6 +166,8 @@ EN: dict[str, str] = {
     "Övar": "Practising (övar)",
     "Kompetent": "Competent (kompetent)",
     "Befäst": "Consolidated (befäst)",
+    "{0} av {1} Kompetent eller Befäst":
+        "{0} of {1} Kompetent or Befäst",
     "Rätt bland de senaste": "Correct among the latest",
     "{0} % av {1} försök": "{0} % of {1} attempts",
     "Inga försök ännu": "No attempts yet",
@@ -387,10 +397,6 @@ EN: dict[str, str] = {
     "Rättelser ger ingen XP. Totalt har du {0} XP.":
         "Corrections give no XP. You have {0} XP in total.",
     "Serie": "Series",
-    "Simulatorns datum: {0}. Nya dokument kommer när du har bokfört alla dokument fram till dess. "
-    "{1} dokument har inte kommit än.":
-        "Simulator date: {0}. New documents arrive when you have booked every document up to "
-        "that date. {1} documents have not arrived yet.",
     "Verifikation att rätta": "Voucher to correct",
     "Verifikation {0}": "Voucher (verifikation) {0}",
     "Verifikationen balanserar inte: summa debet {0} och summa kredit {1} skiljer sig med {2}. Ett "
@@ -767,8 +773,6 @@ EN: dict[str, str] = {
         "Bank account 1930 in the huvudbok",
     "Bokför en rättelse":
         "Book a rättelse",
-    "Bokfört":
-        "Booked",
     "Börja om med nya siffror?":
         "Start again with new figures?",
     "Delsumma":
@@ -820,16 +824,12 @@ EN: dict[str, str] = {
         "(VAT return).",
     "Månadens resultat":
         "The month's result",
-    "Ny rättelse":
-        "New rättelse",
     "Period":
         "Period",
     "Periodens intäkter minus kostnader, steg för steg ned till periodens resultat.":
         "The period's revenue minus costs, step by step down to the result for the period.",
     "Rätt bokfört":
         "Booked right",
-    "Rätta verifikationen":
-        "Correct the verifikation",
     "Rättelser":
         "Rättelser (corrections)",
     "Rörelsens intäkter och kostnader":
@@ -899,16 +899,17 @@ EN: dict[str, str] = {
         "Booked ({0})",
     "Rättade ({0})":
         "Corrected ({0})",
-    "Börja i Uppdrag. Knappen överst leder alltid till nästa steg i månaden.":
-        "Start in Missions. The button at the top always leads to the next step in the month.",
-    "I Inkorgen väljer du en rad för att öppna dokumentet. Filtren visar nya, bokförda eller "
-    "rättade dokument.":
-        "In the Inbox, choose a row to open the document. The filters show new, booked or "
-        "corrected documents.",
-    "Bokför dokumentet i verifikationen bredvid. En verifikation som inte balanserar tas inte "
-    "emot, precis som i ett bokföringsprogram.":
-        "Book the document in the verifikation beside it. A verifikation that does not balance is"
-        " not accepted, just as in accounting software.",
+    "I Inkorgen ligger dokumenten som väntar på dig. Välj en lapp för att lägga dokumentet på "
+    "skrivbordet. Alla dokument i månaden finns i tabellen längst ned.":
+        "The inbox holds the documents that wait for you. Choose a slip to lay its document on "
+        "the desk. Every document of the month is in the table at the bottom.",
+    "Uppdrag visar månadens steg i ordning. Knappen överst leder alltid till nästa steg.":
+        "Missions shows the steps of the month in order. The button at the top always leads to "
+        "the next one.",
+    "Bokför dokumentet i konteringsstämpeln bredvid. En verifikation som inte balanserar tas "
+    "inte emot, precis som i ett bokföringsprogram.":
+        "Book the document in the posting stamp (konteringsstämpel) beside it. A verifikation "
+        "that does not balance is not accepted, just as in accounting software.",
     "En bokförd verifikation kan inte ändras. Du rättar den med en ny verifikation, en rättelse, "
     "som hänvisar till den gamla.":
         "A booked verifikation cannot be changed. You correct it with a new verifikation, a "
@@ -1477,4 +1478,29 @@ EN: dict[str, str] = {
      "återställs det under Supabase, Project, Restore. Prova sedan igen."):
         ("The app cannot reach its database right now. If the Supabase project is paused, "
          "restore it under Supabase, Project, Restore. Then try again."),
+    # The desk in the simulator and the rättelselapp
+    "1 ny · {0} kommer": "1 new · {0} to come",
+    "{0} nya · {1} kommer": "{0} new · {1} to come",
+    "Alla dokument i månaden": "Every document of the month",
+    "Bokförd som {0}, men inte rätt ännu": "Booked as {0}, but not right yet",
+    "Inkorgen": "Inbox",
+    "Konteringsstämpel": "Posting stamp (konteringsstämpel)",
+    "Konteringsstämpel · {0}": "Posting stamp (konteringsstämpel) · {0}",
+    "Ny rättelse · {0}": "New correction (rättelse) · {0}",
+    "Nya dokument kommer när du har bokfört allt fram till simulatorns datum, {0}.":
+        "New documents arrive when you have booked everything up to the simulator date, {0}.",
+    "Rätt efter rättelsen": "Right after the correction",
+    "Rätta med en ny verifikation": "Correct with a new voucher",
+    "Rättelselapp": "Correction slip",
+    "Rättelselapp · försök {0}": "Correction slip · attempt {0}",
+    "Serie A": "Series A",
+    "Stämpeln hamnar här när verifikationen är bokförd och rätt":
+        "The stamp lands here when the voucher is booked and right",
+    "Verifikationerna står under dokumentet.": "The vouchers are shown below the document.",
+    "kommer": "to come",
+    "kontrollerad {0}": "checked {0}",
+    "och {0} till senare i månaden": "and {0} more later in the month",
+    "{0} av {1} bokförda · {2} av {3} uppdrag": "{0} of {1} booked · {2} of {3} missions",
+    "Regeln i regelbiblioteket": "The rule in the rule library",
+    "öppen": "open",
 }

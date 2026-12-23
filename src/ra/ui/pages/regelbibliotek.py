@@ -1,5 +1,5 @@
 """Regelbibliotek: the rule entries with search, a filter by type of norm and each entry
-in full: the gold rule reference, the source, the type of norm and the date it was last
+in full: the rule reference, the source, the type of norm and the date it was last
 checked in one line, then the explanation, an example and what it means in practice.
 
 A lesson links to an entry with ?regel=<id>; that entry opens expanded.
@@ -11,11 +11,10 @@ import streamlit as st
 from ra.services import reference
 from ra.services.reference import RuleView
 from ra.ui.components.reference_entry import fields_html, meta_html
-from ra.ui.components.rule_ref import rule_reference_html
+from ra.ui.components.rule_ref import RULE_PARAM, rule_reference_html
 from ra.ui.i18n import get_lang, t
 from ra.ui.theme import notice, page_header
 
-RULE_PARAM = "regel"
 NORM_NAMES = {
     "lag": "Lag",
     "förordning": "Förordning",

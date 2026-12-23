@@ -12,9 +12,9 @@ import streamlit as st
 
 from ra.services import reference
 from ra.services.reference import GuideEntryView
+from ra.ui.components.rule_ref import RULE_PARAM
 from ra.ui.components.voucher import voucher_table
 from ra.ui.i18n import get_lang, t
-from ra.ui.pages.lektioner import RULE_PARAM
 from ra.ui.pages.lektioner import SELECTED_KEY as LESSON_KEY
 from ra.ui.theme import notice, page_header, region_label, section_heading
 

@@ -1,0 +1,25 @@
+{
+  "path": "bokslut",
+  "steps": [
+    {
+      "id": "bokslutsposter",
+      "click": "[role=\"tab\"]:has-text(\"Bokslutsposter\")"
+    },
+    {
+      "id": "arsredovisning",
+      "click": "[role=\"tab\"]:has-text(\"Årsredovisning\")"
+    },
+    {
+      "id": "skatt",
+      "click": "[role=\"tab\"]:has-text(\"Skatt och INK2\")"
+    },
+    {
+      "id": "nasta_ar",
+      "click": "[role=\"tab\"]:has-text(\"Nästa år\")"
+    },
+    {
+      "id": "nyckeltal",
+      "click": "[role=\"tab\"]:has-text(\"Nyckeltal och kassaflöde\")"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "path": "ovningar",
+  "steps": [
+    {
+      "id": "niva_medel",
+      "click": "[class*=\"st-key-ovning_niva_\"] label:has-text(\"Medel\")"
+    },
+    {
+      "id": "tips",
+      "click": "[class*=\"st-key-tips_\"] button"
+    },
+    {
+      "id": "ny_uppgift",
+      "click": "[class*=\"st-key-ny_\"] button"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "path": "konteringsguide",
+  "steps": [
+    {
+      "id": "oppna_handelse",
+      "click": ":nth-match([data-testid=\"stMainBlockContainer\"] [data-testid=\"stExpander\"] summary, 1)"
+    }
+  ]
+}

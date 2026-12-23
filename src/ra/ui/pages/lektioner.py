@@ -1,13 +1,13 @@
 """Lektioner: the module list with progress, and one lesson in four steps.
 
-The list shows each module with a progress bar and its lessons as one compact row
-each. A lesson shows one step at a time, chosen in a step control that marks the done
-steps: Förklara (the four fields and the rules), Visa (worked example with underlag,
-verifikation, reasons, T-konton, the accounting equation and the effect on the
-reports), Gör (exercises with new numbers and tips) and Kontroll (a short check
-without tips). Exercises answered right are marked, and a finished lesson leads on to
-the next lesson and to Övningar. Layout and widgets only; the content and the progress
-come from services.lessons.
+The list has one expander per module, with its progress in the label and its lessons as
+one compact row each; the module with the next lesson to do is open. A lesson shows one
+step at a time, chosen in a step control that marks the done steps: Förklara (the four
+fields and the rules), Visa (worked example with underlag, verifikation, reasons,
+T-konton, the accounting equation and the effect on the reports), Gör (exercises with new
+numbers and tips) and Kontroll (a short check without tips). Exercises answered right are
+marked, and a finished lesson leads on to the next lesson and to Övningar. Layout and
+widgets only; the content and the progress come from services.lessons.
 """
 
 import uuid
@@ -23,16 +23,16 @@ from ra.ui.components.equation import equation_html
 from ra.ui.components.exercise import exercise_body, forget_instance, stored_result
 from ra.ui.components.progress import progress_bar
 from ra.ui.components.report_effect import effect_table
+from ra.ui.components.rule_ref import RULE_PARAM
 from ra.ui.components.stepper import DONE_ICON, step_buttons, step_control
 from ra.ui.components.t_account import t_accounts
 from ra.ui.components.voucher import voucher_table
 from ra.ui.i18n import get_lang, t
 from ra.ui.pages.ovningar import SKILL_KEY
-from ra.ui.theme import info_box, page_title, section_heading
+from ra.ui.theme import info_box, page_title, panel, section_heading
 
 SELECTED_KEY = "lektion_vald"
 SLOT_PREFIX = "lektion_instans_"
-RULE_PARAM = "regel"
 FIELDS = (("vad", "Vad"), ("varfor", "Varför"), ("hur", "Hur"), ("nar", "När"))
 SIDE_NAMES = {"debet": "debet", "kredit": "kredit"}
 STEP_PREFIX = "steg_"
@@ -52,21 +52,22 @@ def _open(lesson_id: str | None) -> None:
         st.session_state[SELECTED_KEY] = lesson_id
 
 
-def _module(view: ModuleView) -> None:
+def _module(view: ModuleView, current: bool) -> None:
     """A module with its progress and one row per lesson: the whole row opens the lesson,
     so it stays one row on a phone too."""
-    section_heading(f"{view.module_id.upper()} {view.title}")
-    st.html(f'<p class="ra-lead">{escape(view.description)}</p>')
     total = len(view.lessons)
-    progress_bar(view.done_count, total, t("Lektioner klara"),
-                 t("{0} av {1} lektioner klara", view.done_count, total))
-    with st.container(key=f"ra-lessonlist-{view.module_id}"):
-        for summary in view.lessons:
-            state = t("Klar") if summary.done else t("Inte klar")
-            st.button(f"{summary.title} · {state}", key=f"oppna_{summary.lesson_id}",
-                      type="tertiary", width="stretch", on_click=_open,
-                      args=(summary.lesson_id,),
-                      icon=DONE_ICON if summary.done else ":material/radio_button_unchecked:")
+    progress = t("{0} av {1} lektioner klara", view.done_count, total)
+    with st.expander(f"**{view.module_id.upper()} {view.title}** · {progress}",
+                     expanded=current, icon=DONE_ICON if view.done_count == total else None):
+        st.html(f'<p class="ra-lead">{escape(view.description)}</p>')
+        progress_bar(view.done_count, total, t("Lektioner klara"), progress)
+        with st.container(key=f"ra-lessonlist-{view.module_id}"):
+            for summary in view.lessons:
+                state = t("Klar") if summary.done else t("Inte klar")
+                st.button(f"{summary.title} · {state}", key=f"oppna_{summary.lesson_id}",
+                          type="tertiary", width="stretch", on_click=_open,
+                          args=(summary.lesson_id,), icon=DONE_ICON if summary.done
+                          else ":material/radio_button_unchecked:")
 
 
 def _overview(learner_id: uuid.UUID, lang: str) -> None:
@@ -77,8 +78,9 @@ def _overview(learner_id: uuid.UUID, lang: str) -> None:
     if not modules:
         info_box(t("Det finns inga publicerade lektioner ännu."))
         return
+    current = next((m.module_id for m in modules if m.done_count < len(m.lessons)), None)
     for view in modules:
-        _module(view)
+        _module(view, view.module_id == current)
 
 
 def _simplification(view: LessonView) -> None:
@@ -177,7 +179,7 @@ def _practise(learner_id: uuid.UUID, lang: str, view: LessonView) -> None:
 
 
 def _next_steps(view: LessonView, practice_page: st.Page) -> None:
-    with st.container(border=True):
+    with panel("ra-panel-next"):
         st.subheader(t("Lektionen är klar"), anchor=False)
         if view.next_lesson is not None:
             st.write(t("Nästa lektion är {0}.", view.next_lesson.title))
@@ -203,7 +205,7 @@ def _check(learner_id: uuid.UUID, lang: str, view: LessonView, practice_page: st
             st.subheader(_mark(t("Fråga {0}", number), right), anchor=False)
         _slot(learner_id, lang, exercise_id, False, lessons.KONTROLL, right)
     if view.key_points:
-        with st.container(border=True):
+        with panel("ra-panel-points"):
             st.subheader(t("Det viktigaste i lektionen"), anchor=False)
             st.html('<ul class="ra-reasons">'
                     + "".join(f"<li>{escape(point)}</li>" for point in view.key_points)

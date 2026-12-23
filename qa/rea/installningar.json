@@ -1,0 +1,13 @@
+{
+  "path": "installningar",
+  "steps": [
+    {
+      "id": "engelska",
+      "click": ".st-key-installning_sprak label:has-text(\"English\")"
+    },
+    {
+      "id": "svenska",
+      "click": ".st-key-installning_sprak label:has-text(\"Svenska\")"
+    }
+  ]
+}

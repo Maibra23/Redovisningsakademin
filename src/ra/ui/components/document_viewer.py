@@ -11,6 +11,8 @@ import streamlit as st
 from ra.services.views import DocumentView
 from ra.ui.i18n import t
 
+STAMP_BOOKED, STAMP_CORRECTED = "Bokförd", "Rättad"
+
 KIND_NAMES: dict[str, str] = {
     "kundfaktura": "Kundfaktura",
     "kreditfaktura": "Kreditfaktura",
@@ -49,4 +51,34 @@ def document_viewer(view: DocumentView) -> None:
         f"</div>"
         f'<table class="ra-table">{_rows(view.rows)}{_rows(view.totals, total=True)}</table>'
         f"{text}</div>"
+    )
+
+
+def stamp_html(word: str, label: str, detail: str, fresh: bool = False) -> str:
+    """The stamp on a booked document: a word, the verifikation's number and what it means.
+    ``fresh`` is set only on the run after a booking, so the stamp lands once."""
+    css = "ra-stamp fresh" if fresh else "ra-stamp"
+    kind = "corrected" if word == STAMP_CORRECTED else "booked"
+    return (f'<div class="{css} {kind}"><strong>{escape(t(word))}</strong>'
+            f"<span>{escape(label)}</span></div>"
+            f'<p class="ra-stamp-text">{escape(detail)}</p>')
+
+
+def desk_document(view: DocumentView, title: str, stamp: str) -> None:
+    """The open document on the desk: a sheet with a perforated top edge under the same
+    ``title`` as its slip in the tray, the rows, the counterparty and the type, and the area
+    where the stamp lands. ``stamp`` is HTML from stamp_html or an escaped sentence."""
+    kind = KIND_NAMES.get(view.kind, view.kind)
+    head = t(kind) if view.title == kind else f"{t(kind)} · {view.title}"
+    text = f'<p class="ra-paper-text">{escape(view.text)}</p>' if view.text else ""
+    st.html(
+        f'<section class="ra-paper" aria-label="{escape(t("Underlag"), quote=True)}">'
+        f'<div class="ra-paper-head"><span class="ra-paper-kind">{escape(head)}</span>'
+        f'<span class="ra-paper-date">{escape(view.date)}</span></div>'
+        f"<h2>{escape(title)}</h2>"
+        f'<table class="ra-paper-rows">{_rows(view.rows)}{_rows(view.totals, total=True)}'
+        f"</table>{text}"
+        f"<dl><dt>{escape(t('Motpart'))}</dt><dd>{escape(view.counterparty)}</dd>"
+        f"<dt>{escape(t('Typ'))}</dt><dd>{escape(t(kind))}</dd></dl>"
+        f'<div class="ra-stamp-area">{stamp}</div></section>'
     )

@@ -216,6 +216,8 @@ class FeedbackView:
     rule_title: str
     rule_reference: str
     rule_url: str
+    rule_id: str
+    rule_checked: str  # the date the source was last checked
     tip: str
     codes: tuple[str, ...]
     treatment_steps: tuple[tuple[str, VoucherView], ...] = ()  # kedja: title and verifikation
@@ -550,11 +552,21 @@ class SimOverviewView:
 
 
 @dataclass(frozen=True)
+class ComingDocumentView:
+    """A document that has not arrived: its date and title, and no way to open it."""
+
+    date: str
+    title: str
+
+
+@dataclass(frozen=True)
 class InboxView:
     current_day: str
     items: tuple[InboxItemView, ...]
     waiting: int
     done: bool
+    coming: tuple[ComingDocumentView, ...]  # the documents that wait, in date order
+    next_label: str  # the number the next verifikation gets
 
 
 @dataclass(frozen=True)
@@ -842,6 +854,8 @@ def feedback_view(chart: Chart, feedback: Feedback,
         rule_title=feedback.rule.title,
         rule_reference=feedback.rule.reference,
         rule_url=feedback.rule.source_url,
+        rule_id=feedback.rule.rule_id,
+        rule_checked=feedback.rule.checked.isoformat(),
         tip=feedback.tip,
         codes=feedback.codes,
         treatment_steps=tuple((title, voucher_view(chart, step_lines))

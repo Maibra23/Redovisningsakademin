@@ -22,7 +22,7 @@ from ra.ui.components.document_viewer import document_viewer
 from ra.ui.components.feedback_panel import feedback_panel
 from ra.ui.components.progress import progress_bar
 from ra.ui.components.states import confirm_dialog
-from ra.ui.components.voucher import voucher_grid, voucher_table
+from ra.ui.components.voucher import COMPACT, voucher_grid, voucher_table
 from ra.ui.i18n import get_lang, t
 from ra.ui.labels import SIM_PROBLEM_TEXTS
 from ra.ui.theme import notice, page_header, section_heading, status_mark_html
@@ -153,7 +153,7 @@ def _show_problems(result: SimSubmitResult) -> None:
 
 def _book(learner_id: uuid.UUID, task: BokslutTaskView, lang: str, correcting: bool) -> None:
     key = f"bokslut_{task.task_id}_{'r' if correcting else 'b'}_{_round()}"
-    rows = voucher_grid(f"{key}_grid", practice.account_options(), compact=True)
+    rows = voucher_grid(f"{key}_grid", practice.account_options(), widths=COMPACT)
     label = t("Bokför rättelse") if correcting else t("Bokför")
     if st.button(label, type="primary", key=f"{key}_knapp"):
         action = bokslut.correct if correcting else bokslut.submit
@@ -389,7 +389,7 @@ def _next_year(learner_id: uuid.UUID) -> None:
 def render() -> None:
     lang = get_lang()
     learner_id = learner.get_or_create()
-    page_header(t("Öva"), t("Bokslut och årsredovisning"),
+    page_header(t("Praktik"), t("Bokslut och årsredovisning"),
                 t("Gör bokslutet för Nordvik Kontorsmiljö AB 2026, från råbalansen till "
                   "årsredovisningen och deklarationen."), [t(p) for p in HELP])
     _start(learner_id)

@@ -2,6 +2,25 @@
 
 Notable changes, newest first, grouped by day and task.
 
+## 2.1.0 (23 December 2026)
+
+A new look and layout, "Skrivbordet". The accounting engine, grading, content, progress and sparkod are unchanged.
+
+Added
+* The simulator as a desk: the Inkorg, the open document and the konteringsstämpel side by side, a rättelselapp for a wrong booking and the stamp BOKFÖRD or RÄTTAD on the document for a right one (T3).
+* Mockups and palette in `docs/design/`, screenshots in the README, and page captures before and after with their report in `qa/` (T1, T5).
+
+Changed
+* New palette and the typefaces Atkinson Hyperlegible Next and Mono, served by the app; Inter and IBM Plex Mono are removed (T2).
+* A top bar with menus instead of the sidebar on wide windows, and a footer with the language, Om appen and Rapportera fel (T2).
+* The root address takes a returning learner to the desk. Översikt leads with the desk, with the next step and the other ways in beside or below it (T3, T4).
+* Exercises with a verifikation have the underlag and the konteringsstämpel beside each other (T4).
+* Lektioner and Kompetensprofil have one expander per module and are 70 and 44 percent shorter (T4).
+* A report tab in the simulator stays selected when the month is changed (T3).
+
+Fixed
+* "Nästa dokument" left the old document open (T3).
+
 ## Published (21 December 2026)
 
 Changed

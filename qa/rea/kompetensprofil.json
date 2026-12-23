@@ -1,0 +1,9 @@
+{
+  "path": "kompetensprofil",
+  "steps": [
+    {
+      "id": "hjalp",
+      "click": ":nth-match([data-testid=\"stMainBlockContainer\"] [data-testid=\"stExpander\"] summary, 1)"
+    }
+  ]
+}

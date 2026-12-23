@@ -1,0 +1,10 @@
+{
+  "path": "repetition",
+  "steps": [
+    {
+      "id": "starta",
+      "click": "[data-testid=\"stMainBlockContainer\"] button:has-text(\"Starta repetitionen\")",
+      "only": "local"
+    }
+  ]
+}

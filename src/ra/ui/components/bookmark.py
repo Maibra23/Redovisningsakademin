@@ -7,12 +7,13 @@ import streamlit as st
 
 from ra.services import learner
 from ra.ui.i18n import t
+from ra.ui.theme import panel
 
 
 def bookmark_notice(learner_id: uuid.UUID) -> None:
     if not learner.show_bookmark_notice(learner_id):
         return
-    with st.container(border=True):
+    with panel("ra-panel-bookmark"):
         st.markdown(f":material/bookmark: **{t('Spara din progression')}**")
         st.write(t("Det du gör sparas i adressen till den här sidan. Spara sidan som bokmärke "
                    "nu, annars hittar du inte tillbaka till din progression. Länken finns också "

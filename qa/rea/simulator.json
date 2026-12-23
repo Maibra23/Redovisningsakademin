@@ -1,0 +1,75 @@
+{
+  "path": "simulator",
+  "steps": [
+    {
+      "id": "inkorg",
+      "click": ".st-key-sim_vy button:has-text(\"Inkorg\")"
+    },
+    {
+      "id": "alla_dokument",
+      "click": "[data-testid=\"stMainBlockContainer\"] summary:has-text(\"Alla dokument i månaden\")",
+      "only": "local"
+    },
+    {
+      "id": "bokforda",
+      "click": ".st-key-sim_filter button:has-text(\"Bokförda\")",
+      "only": "local"
+    },
+    {
+      "id": "bankavstamning",
+      "click": ".st-key-sim_vy button:has-text(\"Bankavstämning\")"
+    },
+    {
+      "id": "rapporter",
+      "click": ".st-key-sim_vy button:has-text(\"Rapporter\")"
+    },
+    {
+      "id": "huvudbok",
+      "click": "[role=\"tab\"]:has-text(\"Huvudbok\")"
+    },
+    {
+      "id": "rabalans",
+      "click": "[role=\"tab\"]:has-text(\"Råbalans\")"
+    },
+    {
+      "id": "resultatrakning",
+      "click": "[role=\"tab\"]:has-text(\"Resultaträkning\")"
+    },
+    {
+      "id": "balansrakning",
+      "click": "[role=\"tab\"]:has-text(\"Balansräkning\")"
+    },
+    {
+      "id": "momsrapport",
+      "click": "[role=\"tab\"]:has-text(\"Momsrapport\")"
+    },
+    {
+      "id": "mot_facit",
+      "click": "[role=\"tab\"]:has-text(\"Mot facit\")"
+    },
+    {
+      "id": "reskontra",
+      "click": "[role=\"tab\"]:has-text(\"Reskontra\")"
+    },
+    {
+      "id": "arbetsgivardeklaration",
+      "click": "[role=\"tab\"]:has-text(\"Arbetsgivardeklaration\")"
+    },
+    {
+      "id": "februari",
+      "click": ".st-key-sim_manad_val label:has-text(\"februari\")"
+    },
+    {
+      "id": "januari",
+      "click": ".st-key-sim_manad_val label:has-text(\"januari\")"
+    },
+    {
+      "id": "uppdrag",
+      "click": ".st-key-sim_vy button:has-text(\"Uppdrag\")"
+    },
+    {
+      "id": "dokument",
+      "click": "[data-testid=\"stMainBlockContainer\"] button:has-text(\"Öppna dokumentet\")"
+    }
+  ]
+}

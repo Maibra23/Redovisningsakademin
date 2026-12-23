@@ -1,0 +1,21 @@
+{
+  "path": "lektioner",
+  "steps": [
+    {
+      "id": "oppna_lektion",
+      "click": ".st-key-oppna_m1-l1 button"
+    },
+    {
+      "id": "visa",
+      "click": "[class*=\"_framat_0\"] button"
+    },
+    {
+      "id": "gor",
+      "click": "[class*=\"_framat_1\"] button"
+    },
+    {
+      "id": "kontroll",
+      "click": "[class*=\"_framat_2\"] button"
+    }
+  ]
+}

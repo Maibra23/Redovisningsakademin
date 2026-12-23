@@ -6,7 +6,19 @@
 
 Redovisningsakademin är en gratis app på svenska för dig som vill lära dig extern redovisning. Du bokför verklighetstrogna underlag för ett påhittat aktiebolag. Appen säger exakt vad som blev fel, varför det blev fel och vilken regel som gäller. Du behöver ingen inloggning, och appen sparar inga personuppgifter.
 
-**Prova appen:** adressen läggs in vid lanseringen.
+**Prova appen:** https://redovisningsakademin.streamlit.app/
+
+![Bokföringssimulatorn som ett skrivbord med inkorgen till vänster, underlaget i mitten och konteringsstämpeln till höger](docs/images/skrivbordet.png)
+
+*Skrivbordet i bokföringssimulatorn. Du öppnar ett dokument i inkorgen och bokför det i konteringsstämpeln.*
+
+![En rättelselapp under konteringsstämpeln som säger att kontot är fel, varför och hur den rätta verifikationen ser ut](docs/images/rattelselapp.png)
+
+*En rättelselapp när hyran har bokförts på fel konto.*
+
+![Steget Visa i en lektion med en kundfaktura](docs/images/lektion.png)
+
+*En lektion visar ett genomräknat exempel innan du övar själv.*
 
 ## In English
 
@@ -159,7 +171,7 @@ Felstatistik för ägaren: `python scripts/error_stats.py` läser alla sparade f
 4. **Hur bokföringen kontrolleras:** recept, handräknade tester, innehållskontrollen och den handräknade februarimånaden.
 5. **Källkontroll:** logg över varje kontrollerad källa med datum, vad, var och resultat.
 6. **Begränsningar:** vad appen inte gör, förenklingar och risker.
-7. **Hur appen byggdes och granskades:** veckoplanen, version 1.1 och de fyra granskningarna.
+7. **Hur appen byggdes och granskades:** veckoplanen, version 1.1, granskningarna, version 2.0 och den nya formen i version 2.1.
 
 Dessutom [CHANGELOG.md](CHANGELOG.md) med ändringar per dag och version, och [DEVELOPMENT.md](DEVELOPMENT.md) med arbetsreglerna för koden och språket.
 

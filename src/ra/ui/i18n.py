@@ -59,18 +59,17 @@ def _sync_lang_param() -> None:
 
 
 def render_language_switch() -> None:
-    """Svenska / English switch in the sidebar.
+    """Svenska / English switch, drawn in the page footer.
 
     The widget key is the session key that get_lang() reads, so the whole
     page renders in the new language on the run after a click.
     """
     get_lang()
-    with st.sidebar:
-        st.radio(
-            t("Språk"),
-            options=list(LANGUAGES),
-            format_func=LANGUAGES.__getitem__,
-            key=LANG_KEY,
-            horizontal=True,
-        )
+    st.radio(
+        t("Språk"),
+        options=list(LANGUAGES),
+        format_func=LANGUAGES.__getitem__,
+        key=LANG_KEY,
+        horizontal=True,
+    )
     _sync_lang_param()
