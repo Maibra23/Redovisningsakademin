@@ -59,6 +59,7 @@ from ra.ui.components.tutor import booking_explanation
 from ra.ui.components.voucher import (
     COMPACT,
     NARROW,
+    stamp_head,
     voucher_grid,
     voucher_table,
     voucher_table_html,
@@ -469,11 +470,6 @@ def _entry_fields(prefix: str, default_date: dt.date, default_text: str,
     return on_date, entry_text, field_slot
 
 
-def _stamp_head(heading: str, date: str = "") -> None:
-    st.html(f'<div class="ra-stampel-head"><h2>{escape(heading)}</h2>'
-            f"<span>{escape(date)}</span></div>")
-
-
 def _entry(prefix: str, default_date: dt.date, default_text: str, company: CompanyView,
            widths: tuple[int, int]) -> tuple[dt.date, str, list, DeltaGenerator,
                                              DeltaGenerator]:
@@ -497,7 +493,7 @@ def _book(learner_id: uuid.UUID, item: InboxItemView, next_label: str, company: 
           lang: str) -> None:
     prefix = f"sim_{item.event_id}_{_round()}"
     with panel("ra-stampel"):
-        _stamp_head(t("Konteringsstämpel · {0}", next_label), item.date)
+        stamp_head(t("Konteringsstämpel · {0}", next_label), item.date)
         on_date, text, rows, field_slot, rows_slot = _entry(prefix, item.on, item.title,
                                                             company, NARROW)
     if st.button(t("Bokför"), type="primary", key=f"{prefix}_bokfor", width="stretch"):
@@ -550,7 +546,7 @@ def _correct_form(learner_id: uuid.UUID, item: InboxItemView, booked: list[SimVo
                   next_label: str, company: CompanyView, lang: str) -> None:
     prefix = f"sim_{item.event_id}_ratt_{_round()}"
     with panel("ra-stampel-ratt"):
-        _stamp_head(t("Ny rättelse · {0}", next_label), item.date)
+        stamp_head(t("Ny rättelse · {0}", next_label), item.date)
         st.caption(t("Du kan vända den felaktiga verifikationen och bokföra rätt, eller bokföra "
                      "bara skillnaden. Båda sätten godtas."))
         labels = {v.voucher_id: v.label for v in booked if v.voucher_id is not None}
@@ -587,7 +583,7 @@ def _booked_stamp(item: InboxItemView, booked: list[SimVoucherView]) -> None:
     """The verifikation of a booked document, to read. With rättelser there are several,
     and they stand below the desk."""
     with panel("ra-stampel"):
-        _stamp_head(t("Konteringsstämpel · {0}", ", ".join(item.vouchers)), booked[0].date)
+        stamp_head(t("Konteringsstämpel · {0}", ", ".join(item.vouchers)), booked[0].date)
         mark = (status_mark_html("done", t("Rätt bokfört")) if item.correct
                 else status_mark_html("error", t("Inte rätt ännu")))
         if len(booked) == 1:
@@ -697,7 +693,7 @@ def _reconciliation(learner_id: uuid.UUID, company: CompanyView, lang: str) -> N
     section_heading(t("Bokför avstämningen"))
     prefix = f"sim_avst_{_round()}"
     with panel("ra-stampel"):
-        _stamp_head(t("Konteringsstämpel"))
+        stamp_head(t("Konteringsstämpel"))
         on_date, text, rows, field_slot, rows_slot = _entry(
             prefix, view.last_on, t("Bankavstämning"), company, COMPACT)
     if st.button(t("Bokför avstämningen"), type="primary", key=f"{prefix}_bokfor"):

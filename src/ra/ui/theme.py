@@ -240,6 +240,7 @@ div[data-testid="stDecoration"] {display: none;}
 /* --- Hero: the one recommended next step --- */
 .st-key-ra-hero { background: var(--panel); border-left: 3px solid var(--blue) !important;
                   box-shadow: var(--shadow); }
+.st-key-ra-ways { margin-bottom: var(--s3); }
 .ra-hero-label { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
                  letter-spacing: var(--caps); color: var(--blue); margin-bottom: var(--s1); }
 .ra-hero h2 { font-size: var(--fs-section); font-weight: 800;
@@ -388,6 +389,7 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-table > tbody, .ra-table > thead { display: table; width: 100%; border-collapse: collapse; }
 @media (max-width: 767.98px) {
     .ra-doc { padding: var(--s3); }
+    .ra-doc-meta { text-align: left; }
     .ra-table { font-size: 13px; }
     .ra-table th, .ra-table td { padding: 6px 4px; }
 }
@@ -678,6 +680,20 @@ div[data-testid="stDecoration"] {display: none;}
 [class*="st-key-ra-stampel"] .ra-table .ra-amount { border-left: 1.5px solid var(--stampel); }
 [class*="st-key-ra-stampel"] .ra-grid-totals { border-top-color: var(--stampel); }
 [class*="st-key-ra-stampel"] .ra-balance { margin-bottom: 0; }
+/* An exercise with a verifikation: the underlag and the stamp beside each other */
+[class*="st-key-ra-kontering"] > [data-testid="stLayoutWrapper"]
+    > [data-testid="stHorizontalBlock"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 500px;
+    gap: 20px;
+    align-items: start;
+}
+[class*="st-key-ra-kontering"] > [data-testid="stLayoutWrapper"]
+    > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: auto; min-width: 0; }
+@media (max-width: 1099.98px) {
+    [class*="st-key-ra-kontering"] > [data-testid="stLayoutWrapper"]
+        > [data-testid="stHorizontalBlock"] { grid-template-columns: minmax(0, 1fr); }
+}
 .st-key-ra-work [data-testid="stBaseButton-primary"] { min-height: 50px; border-radius: 6px; }
 
 /* --- Simulator: missions, booked verifikationer --- */
@@ -1129,10 +1145,11 @@ def section_heading(title: str, meta: str = "") -> None:
     st.html(f'<div class="ra-section"><h2>{escape(title)}</h2>{meta_html}</div>')
 
 
-def panel(key: str) -> DeltaGenerator:
+def panel(key: str, height: str = "content") -> DeltaGenerator:
     """A sheet of paper for one part of a page; use it as a context manager. A key that
-    starts with ra-panel gets the plain sheet, any other its own rule in the CSS."""
-    return st.container(border=True, key=key)
+    starts with ra-panel gets the plain sheet, any other its own rule in the CSS. Sheets
+    side by side in columns are equally tall with height "stretch"."""
+    return st.container(border=True, key=key, height=height)
 
 
 def region_label(text: str) -> None:

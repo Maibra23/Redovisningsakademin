@@ -389,7 +389,7 @@ def _next_year(learner_id: uuid.UUID) -> None:
 def render() -> None:
     lang = get_lang()
     learner_id = learner.get_or_create()
-    page_header(t("Öva"), t("Bokslut och årsredovisning"),
+    page_header(t("Praktik"), t("Bokslut och årsredovisning"),
                 t("Gör bokslutet för Nordvik Kontorsmiljö AB 2026, från råbalansen till "
                   "årsredovisningen och deklarationen."), [t(p) for p in HELP])
     _start(learner_id)

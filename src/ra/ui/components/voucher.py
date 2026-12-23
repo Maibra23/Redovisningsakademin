@@ -4,6 +4,8 @@
 form with one row at a time; the account field offers every account as
 "1930 Företagskonto", so the learner can search by number or by name. Amounts
 are typed as text and read by the service.
+``stamp_head`` is the heading of the konteringsstämpel, the frame around a grid; the frame
+itself is a panel with a key that starts with ra-stampel.
 ``voucher_table_html`` renders a verifikation read only. All text is escaped.
 """
 
@@ -22,7 +24,7 @@ COLUMNS = ("konto", "debet", "kredit")
 ROW_MARKER = 34  # pixels the grid gives its row marker column
 WIDE = (400, 200)  # konto and each amount column, in pixels
 COMPACT = (260, 130)  # beside a document or a list, as in the bokslut
-NARROW = (196, 104)  # in the konteringsstämpel on the desk
+NARROW = (196, 104)  # in the konteringsstämpel
 MODE_KEY = "radinmatning"  # grid or form, chosen once for every grid in the session
 GRID, FORM = "tabell", "formular"
 MODE_LABELS = {GRID: "Tabell", FORM: "Formulär, en rad i taget"}
@@ -84,6 +86,12 @@ def _text(value: Any) -> str:
 
 def _remember_mode(mode_key: str) -> None:
     st.session_state[MODE_KEY] = st.session_state[mode_key]
+
+
+def stamp_head(heading: str, date: str = "") -> None:
+    """The heading of the konteringsstämpel, with the date at the right where there is one."""
+    st.html(f'<div class="ra-stampel-head"><h2>{escape(heading)}</h2>'
+            f"<span>{escape(date)}</span></div>")
 
 
 def voucher_grid(key: str, options: Sequence[AccountOption],

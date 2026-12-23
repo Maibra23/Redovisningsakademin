@@ -1,6 +1,7 @@
-"""Kompetensprofil: progress toward the two role targets first, then every skill grouped by
-module with its state as a shape and a word, its share right as a bar, its attempts, the
-day it was last practised and the next repetition, and the passed exams.
+"""Kompetensprofil: progress toward the role targets first, then every skill in one expander
+per module with a summary in the label: its state as a shape and a word, its share right as
+a bar, its attempts, the day it was last practised and the next repetition, and the passed
+exams.
 
 Layout only; every figure comes from services.profile.
 """
@@ -79,14 +80,23 @@ def _matrix(skills: Sequence[ProfileSkillView]) -> str:
     return f'<table class="ra-table ra-matrix"><tr>{head}</tr>{rows}</table>'
 
 
+def _summary(title: str, skills: Sequence[ProfileSkillView]) -> str:
+    done = sum(skill.state in profile.COMPETENT for skill in skills)
+    return f"**{title}** · " + t("{0} av {1} Kompetent eller Befäst", done, len(skills))
+
+
 def _skills(view: ProfileView) -> None:
-    """The skills grouped by module, in the order of the course."""
+    """The skills grouped by module, in the order of the course. The first module with a
+    practised skill still below Kompetent is open."""
     section_heading(t("Färdigheter"))
     modules: dict[str, list[ProfileSkillView]] = {}
     for skill in view.skills:
         modules.setdefault(skill.module_title, []).append(skill)
+    current = next((s.module_title for s in view.skills
+                    if s.total and s.state not in profile.COMPETENT), None)
     for title, skills in modules.items():
-        st.html(f'<h3 class="ra-subheading">{escape(title)}</h3>{_matrix(skills)}')
+        with st.expander(_summary(title, skills), expanded=title == current):
+            st.html(_matrix(skills))
 
 
 def _exams(view: ProfileView) -> None:

@@ -76,7 +76,6 @@ EN: dict[str, str] = {
     "Här ser du ditt nästa steg, dina repetitioner och hur det går.":
         "Here you see your next step, your reviews and how you are doing.",
     "Fortsätt där du slutade": "Pick up where you left off",
-    "Börja med grunderna": "Start with the basics",
     "Lektionerna förklarar varje moment med ett exempel. Den första lektionen heter ”{0}”.":
         "The lessons explain each topic with an example. The first lesson is called “{0}”.",
     "Börja med första lektionen": "Start the first lesson",
@@ -100,6 +99,15 @@ EN: dict[str, str] = {
     "Börja med grunderna. Lektionerna förklarar varje moment med ett exempel.":
         "Start with the basics. The lessons explain each topic with an example.",
     "Till lektionerna": "Go to the lessons",
+    "Skrivbordet": "The desk",
+    "Till skrivbordet": "Go to the desk",
+    "Bokför Nordviks dokument ett i taget och få en rättelselapp när något blir fel.":
+        "Book Nordvik's documents one at a time and get a correction slip when something "
+        "goes wrong.",
+    "Bokför Nordviks dokument ett i taget och få en rättelselapp när något blir fel. Är du ny på "
+    "bokföring är det lättare att börja med en lektion.":
+        "Book Nordvik's documents one at a time and get a correction slip when something "
+        "goes wrong. If you are new to bookkeeping, a lesson is an easier start.",
     "Jag har erfarenhet": "I have experience",
     "Gå direkt till övningarna och träna det du behöver.":
         "Go straight to the exercises and practise what you need.",
@@ -158,6 +166,8 @@ EN: dict[str, str] = {
     "Övar": "Practising (övar)",
     "Kompetent": "Competent (kompetent)",
     "Befäst": "Consolidated (befäst)",
+    "{0} av {1} Kompetent eller Befäst":
+        "{0} of {1} Kompetent or Befäst",
     "Rätt bland de senaste": "Correct among the latest",
     "{0} % av {1} försök": "{0} % of {1} attempts",
     "Inga försök ännu": "No attempts yet",

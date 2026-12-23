@@ -1,13 +1,13 @@
 """Lektioner: the module list with progress, and one lesson in four steps.
 
-The list shows each module with a progress bar and its lessons as one compact row
-each. A lesson shows one step at a time, chosen in a step control that marks the done
-steps: Förklara (the four fields and the rules), Visa (worked example with underlag,
-verifikation, reasons, T-konton, the accounting equation and the effect on the
-reports), Gör (exercises with new numbers and tips) and Kontroll (a short check
-without tips). Exercises answered right are marked, and a finished lesson leads on to
-the next lesson and to Övningar. Layout and widgets only; the content and the progress
-come from services.lessons.
+The list has one expander per module, with its progress in the label and its lessons as
+one compact row each; the module with the next lesson to do is open. A lesson shows one
+step at a time, chosen in a step control that marks the done steps: Förklara (the four
+fields and the rules), Visa (worked example with underlag, verifikation, reasons,
+T-konton, the accounting equation and the effect on the reports), Gör (exercises with new
+numbers and tips) and Kontroll (a short check without tips). Exercises answered right are
+marked, and a finished lesson leads on to the next lesson and to Övningar. Layout and
+widgets only; the content and the progress come from services.lessons.
 """
 
 import uuid
@@ -52,21 +52,22 @@ def _open(lesson_id: str | None) -> None:
         st.session_state[SELECTED_KEY] = lesson_id
 
 
-def _module(view: ModuleView) -> None:
+def _module(view: ModuleView, current: bool) -> None:
     """A module with its progress and one row per lesson: the whole row opens the lesson,
     so it stays one row on a phone too."""
-    section_heading(f"{view.module_id.upper()} {view.title}")
-    st.html(f'<p class="ra-lead">{escape(view.description)}</p>')
     total = len(view.lessons)
-    progress_bar(view.done_count, total, t("Lektioner klara"),
-                 t("{0} av {1} lektioner klara", view.done_count, total))
-    with st.container(key=f"ra-lessonlist-{view.module_id}"):
-        for summary in view.lessons:
-            state = t("Klar") if summary.done else t("Inte klar")
-            st.button(f"{summary.title} · {state}", key=f"oppna_{summary.lesson_id}",
-                      type="tertiary", width="stretch", on_click=_open,
-                      args=(summary.lesson_id,),
-                      icon=DONE_ICON if summary.done else ":material/radio_button_unchecked:")
+    progress = t("{0} av {1} lektioner klara", view.done_count, total)
+    with st.expander(f"**{view.module_id.upper()} {view.title}** · {progress}",
+                     expanded=current, icon=DONE_ICON if view.done_count == total else None):
+        st.html(f'<p class="ra-lead">{escape(view.description)}</p>')
+        progress_bar(view.done_count, total, t("Lektioner klara"), progress)
+        with st.container(key=f"ra-lessonlist-{view.module_id}"):
+            for summary in view.lessons:
+                state = t("Klar") if summary.done else t("Inte klar")
+                st.button(f"{summary.title} · {state}", key=f"oppna_{summary.lesson_id}",
+                          type="tertiary", width="stretch", on_click=_open,
+                          args=(summary.lesson_id,), icon=DONE_ICON if summary.done
+                          else ":material/radio_button_unchecked:")
 
 
 def _overview(learner_id: uuid.UUID, lang: str) -> None:
@@ -77,8 +78,9 @@ def _overview(learner_id: uuid.UUID, lang: str) -> None:
     if not modules:
         info_box(t("Det finns inga publicerade lektioner ännu."))
         return
+    current = next((m.module_id for m in modules if m.done_count < len(m.lessons)), None)
     for view in modules:
-        _module(view)
+        _module(view, view.module_id == current)
 
 
 def _simplification(view: LessonView) -> None:

@@ -1,5 +1,6 @@
 """One exercise instance in a workspace with fixed regions: the task, the underlag, the
-answer, then the tip and the buttons, and the feedback.
+answer, then the tip and the buttons, and the feedback. A verifikation is written in the
+konteringsstämpel, beside its underlag as on the simulator's desk.
 
 Shared by Övningar, the Gör and Kontroll steps of a lesson, and Repetition.
 Layout and widgets only; grading happens in services.practice. The result
@@ -16,8 +17,10 @@ import streamlit as st
 from ra.services import practice, report
 from ra.services.views import (
     AvstamningInput,
+    DocumentView,
     ExerciseView,
     KedjaInput,
+    RowInput,
     SubmitResult,
 )
 from ra.ui.components.document_viewer import document_viewer
@@ -25,10 +28,10 @@ from ra.ui.components.feedback_panel import feedback_panel
 from ra.ui.components.hint import hint_button
 from ra.ui.components.statement import statement_marker, statement_table
 from ra.ui.components.tutor import state_key, tutor_controls
-from ra.ui.components.voucher import voucher_grid, voucher_table
+from ra.ui.components.voucher import NARROW, stamp_head, voucher_grid, voucher_table
 from ra.ui.i18n import t
 from ra.ui.labels import PROBLEM_TEXTS
-from ra.ui.theme import region_label
+from ra.ui.theme import panel, region_label
 
 RESULT_PREFIX = "resultat_"
 STORY_LABEL = ("Sammanhanget i underlaget är skrivet av AI. Belopp och konton kommer från "
@@ -68,8 +71,33 @@ def forget_instance(exercise_id: str, seed: int) -> None:
     practice.forget_story(exercise_id, seed)
 
 
+def _stamp(key: str, heading: str) -> list[RowInput]:
+    """A verifikation to write, in the same frame as on the desk."""
+    with panel(f"ra-stampel-{key}"):
+        stamp_head(heading)
+        return voucher_grid(f"grid_{key}", practice.account_options(), NARROW)
+
+
+def _underlag(view: ExerciseView, document: DocumentView) -> None:
+    document_viewer(document)
+    if view.story_by_ai:
+        st.caption(t(STORY_LABEL))
+
+
+def _beside(view: ExerciseView, document: DocumentView, key: str) -> list[RowInput]:
+    """The underlag to the left and the stamp to the right, or below it on a narrow screen."""
+    with st.container(key=f"ra-kontering-{key}"):
+        document_col, stamp_col = st.columns(2, gap="medium")
+        with document_col:
+            _underlag(view, document)
+        with stamp_col:
+            return _stamp(key, t("Konteringsstämpel"))
+
+
 def _answer_kontering(view: ExerciseView, key: str) -> object:
-    return voucher_grid(f"grid_{key}", practice.account_options())
+    if view.document is None:
+        return _stamp(key, t("Konteringsstämpel"))
+    return _beside(view, view.document, key)
 
 
 def _answer_berakning(view: ExerciseView, key: str) -> object:
@@ -93,8 +121,7 @@ def _answer_hitta_felet(view: ExerciseView, key: str) -> object:
     st.subheader(t("Bokförd verifikation"), anchor=False)
     if view.booked:
         voucher_table(view.booked)
-    st.subheader(t("Din rättelseverifikation"), anchor=False)
-    return voucher_grid(f"grid_{key}", practice.account_options())
+    return _stamp(key, t("Din rättelseverifikation"))
 
 
 def _answer_avstamning(view: ExerciseView, key: str) -> object:
@@ -102,8 +129,7 @@ def _answer_avstamning(view: ExerciseView, key: str) -> object:
     marked = statement_marker(f"utdrag_{key}", view.statement)
     st.subheader(t("Bankkontot i huvudboken"), anchor=False)
     statement_table(view.ledger)
-    st.subheader(t("Dina verifikationer"), anchor=False)
-    rows = voucher_grid(f"grid_{key}", practice.account_options())
+    rows = _stamp(key, t("Dina verifikationer"))
     return AvstamningInput(marked, tuple(rows))
 
 
@@ -111,8 +137,7 @@ def _answer_kedja(view: ExerciseView, key: str) -> object:
     steps = []
     for number, document in enumerate(view.chain_documents, start=1):
         st.subheader(t("Händelse {0}", number), anchor=False)
-        document_viewer(document)
-        steps.append(tuple(voucher_grid(f"grid_{key}_{number}", practice.account_options())))
+        steps.append(tuple(_beside(view, document, f"{key}_{number}")))
     return KedjaInput(tuple(steps))
 
 
@@ -160,11 +185,10 @@ def exercise_question(view: ExerciseView) -> object:
     region_label(t("Uppgift"))
     instruction = view.instruction or t(DEFAULT_INSTRUCTIONS[view.typ])
     st.html(f'<p class="ra-task">{escape(instruction)}</p>')
-    if view.document:
-        document_viewer(view.document)
-        if view.story_by_ai:
-            st.caption(t(STORY_LABEL))
-    region_label(t("Ditt svar"))
+    if view.typ != "kontering":  # there the underlag and the answer stand side by side
+        if view.document:
+            _underlag(view, view.document)
+        region_label(t("Ditt svar"))
     return ANSWER_WIDGETS[view.typ](view, instance_key(view))
 
 
