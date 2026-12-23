@@ -1,0 +1,9 @@
+{
+  "path": "kontoplan",
+  "steps": [
+    {
+      "id": "klass_1",
+      "click": ".st-key-konto_klass button:has(:text-is(\"1\"))"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "path": "ordlista",
+  "steps": [
+    {
+      "id": "sok",
+      "fill": ".st-key-ordlista_sok input",
+      "text": "moms"
+    }
+  ]
+}

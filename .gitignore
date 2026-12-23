@@ -24,3 +24,6 @@ dist/
 # Local development settings
 .cursor/
 .claude/
+
+# Evidence from qa/capture.py
+qa/out/

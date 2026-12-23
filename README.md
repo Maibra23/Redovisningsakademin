@@ -6,7 +6,7 @@
 
 Redovisningsakademin är en gratis app på svenska för dig som vill lära dig extern redovisning. Du bokför verklighetstrogna underlag för ett påhittat aktiebolag. Appen säger exakt vad som blev fel, varför det blev fel och vilken regel som gäller. Du behöver ingen inloggning, och appen sparar inga personuppgifter.
 
-**Prova appen:** adressen läggs in vid lanseringen.
+**Prova appen:** https://redovisningsakademin.streamlit.app/
 
 ## In English
 

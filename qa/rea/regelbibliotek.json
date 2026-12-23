@@ -1,0 +1,13 @@
+{
+  "path": "regelbibliotek",
+  "steps": [
+    {
+      "id": "oppna_regel",
+      "click": ":nth-match([data-testid=\"stMainBlockContainer\"] [data-testid=\"stExpander\"] summary, 1)"
+    },
+    {
+      "id": "lag",
+      "click": ".st-key-regel_normtyp button:has(:text-is(\"Lag\"))"
+    }
+  ]
+}

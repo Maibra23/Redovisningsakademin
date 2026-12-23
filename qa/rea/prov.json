@@ -1,0 +1,28 @@
+{
+  "path": "prov",
+  "steps": [
+    {
+      "id": "oppna",
+      "click": ".st-key-oppna_prov_prov-m1 button"
+    },
+    {
+      "id": "granska",
+      "click": "[class*=\"st-key-granska_\"] button",
+      "only": "local"
+    },
+    {
+      "id": "tillbaka",
+      "click": ".st-key-tillbaka_overst button",
+      "only": "local"
+    },
+    {
+      "id": "oppna_igen",
+      "click": ".st-key-oppna_prov_prov-m1 button",
+      "only": "local"
+    },
+    {
+      "id": "starta",
+      "click": ".st-key-starta_prov-m1 button"
+    }
+  ]
+}

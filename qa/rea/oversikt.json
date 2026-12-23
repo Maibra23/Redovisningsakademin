@@ -1,0 +1,9 @@
+{
+  "path": "",
+  "steps": [
+    {
+      "id": "dagens_utmaning",
+      "click": "[data-testid=\"stMainBlockContainer\"] button:has-text(\"Starta dagens utmaning\")"
+    }
+  ]
+}
