@@ -17,54 +17,72 @@ from streamlit.delta_generator import DeltaGenerator
 from ra.ui.i18n import t
 
 # Contrast against the background they are used on is in docs/METHODOLOGY.md
-# section 2.8; every text colour is 4.5 to 1 or more.
+# section 2.8; tests/test_design_tokens.py checks that every text colour is 4.5 to 1 or
+# more. docs/design/tokens.json holds the same colours for the mockups.
 TOKENS: dict[str, str] = {
-    # Colour
-    "bg": "#FAF7F2",
-    "panel": "#FFFFFF",
-    "sunken": "#F1ECE4",
-    "ink": "#1A2332",
-    "muted": "#6B6459",
-    "blue": "#2C5F8A",
-    "blue-bg": "#EAF1F7",
-    "gold": "#B8860B",
-    "gold-text": "#8A6608",
-    "line": "#E5E0D8",
-    "control-line": "#8F877A",
-    "success": "#2E7D4F",
-    "success-bg": "#F1F7F3",
-    "warning": "#8A6914",
-    "warning-bg": "#FFF8E1",
-    "error": "#B3402A",
-    "error-bg": "#FBEDEA",
-    "sidebar": "#0B1F3F",
-    "sidebar-ink": "#FFFFFF",
-    "sidebar-muted": "#94A3BB",
-    "sidebar-active": "#16305A",
-    "sidebar-line": "#2A4470",
+    # The desk: surfaces, ink and the three colours that mean something
+    "skrivbord": "#D9DEE4",
+    "inkorg": "#C9CED6",
+    "papper": "#FFFFFF",
+    "toppfalt": "#161D29",
+    "toppfalt-ink": "#E5E8EC",
+    "toppfalt-muted": "#AEB5C0",
+    "flik": "#3A4352",
+    "ink": "#161D29",
+    "ink-2": "#444E5C",
+    "ink-3": "#59626F",
+    "ink-inkorg": "#2E3642",
+    "stampel": "#2B3990",
+    "stampel-ljus": "#E9EBF5",
+    "rattelse": "#A3302A",
+    "lapp": "#FFF8F6",
+    "lapp-line": "#E3C3BE",
+    "bokford": "#2C6A44",
+    "bokford-ljus": "#EFF5F1",
+    "varning": "#6F5410",
+    "varning-ljus": "#FFF8E1",
+    "streckad": "#9BA3AF",
+    "tabell-line": "#D8DCE2",
+    # What the rules below use, named after the use
+    "bg": "var(--skrivbord)",
+    "panel": "var(--papper)",
+    "sunken": "var(--toppfalt-ink)",
+    "muted": "var(--ink-3)",
+    "blue": "var(--stampel)",
+    "blue-bg": "var(--stampel-ljus)",
+    "line": "var(--inkorg)",
+    "control-line": "#6B7380",
+    "success": "var(--bokford)",
+    "success-bg": "var(--bokford-ljus)",
+    "warning": "var(--varning)",
+    "warning-bg": "var(--varning-ljus)",
+    "error": "var(--rattelse)",
+    "error-bg": "var(--lapp)",
     # Activity heatmap: more answers, darker blue; the text summary carries the figures
-    "heat-0": "#E5E0D8",
-    "heat-1": "#C5D7E8",
-    "heat-2": "#7FA3C3",
-    "heat-3": "#2C5F8A",
-    # Charts: blue lifts a result, warm grey lowers it, ink is a subtotal; every bar has
+    "heat-0": "var(--papper)",
+    "heat-1": "#B9BFDF",
+    "heat-2": "#7480BC",
+    "heat-3": "var(--stampel)",
+    # Charts: blue lifts a result, grey lowers it, ink is a subtotal; every bar has
     # its amount in text beside it, so colour is never the only signal
-    "chart-up": "#2C5F8A",
-    "chart-down": "#8F877A",
-    "chart-total": "#1A2332",
+    "chart-up": "var(--stampel)",
+    "chart-down": "var(--control-line)",
+    "chart-total": "var(--ink)",
     # Type
-    "font-serif": '"Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif',
-    "font-sans": '"Inter", system-ui, sans-serif',
-    "font-mono": '"IBM Plex Mono", ui-monospace, monospace',
-    "fs-title": "28px",
+    "font-sans": '"Atkinson Hyperlegible Next", system-ui, sans-serif',
+    "font-mono": '"Atkinson Hyperlegible Mono", ui-monospace, monospace',
+    "fs-doc": "34px",
+    "fs-title": "30px",
     "fs-section": "22px",
     "fs-card": "18px",
-    "fs-read": "17px",
-    "fs-ui": "15px",
-    "fs-meta": "13px",
+    "fs-read": "16.5px",
+    "fs-ui": "16px",
+    "fs-meta": "14px",
     "fs-label": "12px",
+    "caps": "1.2px",
     "read-width": "46rem",
-    # Space, radius, shadow
+    # Space, radius (paper has almost none), the top bar's height, the room kept free for
+    # Streamlit Cloud's own links, shadow
     "s1": "4px",
     "s2": "8px",
     "s3": "12px",
@@ -73,8 +91,11 @@ TOKENS: dict[str, str] = {
     "s6": "32px",
     "s7": "48px",
     "r1": "6px",
-    "r2": "10px",
-    "shadow": "0 1px 2px rgba(26, 35, 50, 0.06), 0 2px 8px rgba(26, 35, 50, 0.04)",
+    "r2": "2px",
+    "bar": "56px",
+    "cloud": "130px",
+    "shadow": "0 1px 2px rgba(22, 29, 41, 0.10)",
+    "shadow-doc": "0 18px 40px rgba(22, 29, 41, 0.18)",
 }
 
 KPI_VARIANTS = ("default", "success", "danger", "warning")
@@ -86,8 +107,9 @@ _FONT_RANGE = (
     "U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, "
     "U+2212, U+2215, U+FEFF, U+FFFD"
 )
-_FONTS = (("Inter", 300), ("Inter", 400), ("Inter", 600), ("Inter", 700),
-          ("IBM Plex Mono", 400), ("IBM Plex Mono", 500))
+_FONTS = (("Atkinson Hyperlegible Next", 400), ("Atkinson Hyperlegible Next", 700),
+          ("Atkinson Hyperlegible Next", 800), ("Atkinson Hyperlegible Mono", 400),
+          ("Atkinson Hyperlegible Mono", 700))
 
 
 def _font_face(family: str, weight: int) -> str:
@@ -101,8 +123,7 @@ def _font_face(family: str, weight: int) -> str:
 
 
 # Self-hosted fonts in static/fonts, served by Streamlit static serving:
-# no third-party font request, so no visitor address leaves the app. The serif
-# is a system font stack, so it needs no file.
+# no third-party font request, so no visitor address leaves the app.
 FONT_CSS: str = "\n".join(_font_face(family, weight) for family, weight in _FONTS)
 
 ROOT_CSS: str = ":root {\n" + "\n".join(
@@ -124,21 +145,20 @@ div[data-testid="stDecoration"] {display: none;}
     }
 }
 
-/* --- Page header: eyebrow, serif title, lead --- */
+/* --- Page header: eyebrow, title, lead --- */
 .ra-header { margin: 0 0 var(--s5) 0; }
 .ra-eyebrow {
     font-family: var(--font-sans);
     font-size: var(--fs-label);
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: var(--caps);
     color: var(--blue);
     margin-bottom: var(--s1);
 }
 .ra-header h1 {
-    font-family: var(--font-serif);
     font-size: var(--fs-title);
-    font-weight: 600;
+    font-weight: 800;
     line-height: 1.25;
     color: var(--ink);
     margin: 0 0 var(--s2) 0;
@@ -153,9 +173,8 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-section { display: flex; align-items: baseline; justify-content: space-between;
               gap: var(--s3); flex-wrap: wrap; margin: var(--s6) 0 var(--s3) 0; }
 .ra-section h2 {
-    font-family: var(--font-serif);
     font-size: var(--fs-section);
-    font-weight: 600;
+    font-weight: 800;
     line-height: 1.3;
     color: var(--ink);
     margin: 0;
@@ -172,9 +191,8 @@ div[data-testid="stDecoration"] {display: none;}
     margin-bottom: var(--s5);
 }
 .ra-card h3 {
-    font-family: var(--font-serif);
     font-size: var(--fs-card);
-    font-weight: 600;
+    font-weight: 800;
     color: var(--ink);
     margin: 0 0 var(--s2) 0;
     padding: 0;
@@ -194,15 +212,15 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-kpi.variant-warning { border-left: 3px solid var(--warning); }
 .ra-kpi-label {
     font-size: var(--fs-label);
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--caps);
     color: var(--muted);
     margin-bottom: var(--s1);
 }
 .ra-kpi-value {
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--ink);
     line-height: 1.25;
     overflow-wrap: anywhere;
@@ -215,14 +233,16 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-kpi-row.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 767.98px) {
     .ra-kpi-row, .ra-kpi-row.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ra-kpi-value { font-size: 17px; hyphens: auto; }
+    .ra-kpi-row .ra-kpi { padding: var(--s3); }
 }
 
 /* --- Hero: the one recommended next step --- */
 .st-key-ra-hero { background: var(--panel); border-left: 3px solid var(--blue) !important;
                   box-shadow: var(--shadow); }
-.ra-hero-label { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
-                 letter-spacing: 0.12em; color: var(--blue); margin-bottom: var(--s1); }
-.ra-hero h2 { font-family: var(--font-serif); font-size: var(--fs-section); font-weight: 600;
+.ra-hero-label { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
+                 letter-spacing: var(--caps); color: var(--blue); margin-bottom: var(--s1); }
+.ra-hero h2 { font-size: var(--fs-section); font-weight: 800;
               line-height: 1.3; color: var(--ink); margin: 0 0 var(--s2) 0; padding: 0; }
 .ra-hero p { font-size: 16px; line-height: 1.55; color: var(--ink); margin: 0;
              max-width: var(--read-width); }
@@ -250,9 +270,9 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-stats { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6);
             padding: var(--s3) 0; border-top: 1px solid var(--line); }
 .ra-stat { display: flex; flex-direction: column; min-width: 8rem; }
-.ra-stat-label { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
-                 letter-spacing: 0.06em; color: var(--muted); }
-.ra-stat-value { font-size: var(--fs-ui); font-weight: 600; color: var(--ink); }
+.ra-stat-label { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
+                 letter-spacing: var(--caps); color: var(--muted); }
+.ra-stat-value { font-size: var(--fs-ui); font-weight: 700; color: var(--ink); }
 
 /* --- Amounts: tabular figures, right aligned --- */
 .ra-amount {
@@ -311,13 +331,12 @@ div[data-testid="stDecoration"] {display: none;}
 /* --- Empty state --- */
 .ra-empty { border: 1px dashed var(--control-line); border-radius: var(--r2);
             padding: var(--s5); margin-bottom: var(--s4); background: var(--panel); }
-.ra-empty h3 { font-family: var(--font-serif); font-size: var(--fs-card); font-weight: 600;
+.ra-empty h3 { font-size: var(--fs-card); font-weight: 800;
                color: var(--ink); margin: 0 0 var(--s1) 0; padding: 0; }
 .ra-empty p { font-size: var(--fs-ui); color: var(--muted); margin: 0; }
 
 /* --- Reading text and muted notes --- */
 .ra-lesson-text {
-    font-family: var(--font-serif);
     font-size: var(--fs-read);
     line-height: 1.65;
     color: var(--ink);
@@ -338,30 +357,30 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-doc-head { display: flex; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; }
 .ra-doc-kind {
     font-size: var(--fs-label);
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--caps);
     color: var(--muted);
 }
-.ra-doc-title { font-family: var(--font-serif); font-size: var(--fs-card); font-weight: 600;
+.ra-doc-title { font-size: var(--fs-card); font-weight: 800;
                 color: var(--ink); }
 .ra-doc-meta { font-size: var(--fs-meta); color: var(--muted); text-align: right; }
 .ra-doc-text { font-size: var(--fs-meta); color: var(--muted); margin: var(--s3) 0 0 0; }
 
 /* --- Tables: verifikation, document rows, kontoutdrag --- */
 .ra-table { width: 100%; border-collapse: collapse; margin-top: var(--s3);
-            font-size: 14px; }
+            font-size: 14px; background: var(--papper); }
 .ra-table th {
     text-align: left;
     font-size: var(--fs-label);
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--caps);
     color: var(--muted);
     border-bottom: 1px solid var(--control-line);
     padding: 6px 8px;
 }
-.ra-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.ra-table td { padding: 6px 8px; border-bottom: 1px solid var(--tabell-line); color: var(--ink); }
 .ra-table th.ra-amount, .ra-table td.ra-amount { text-align: right; white-space: nowrap; }
 /* A wide table scrolls inside its own box instead of widening the page: the table is a
    scrolling block and the body the browser always inserts lays out the rows. */
@@ -372,13 +391,13 @@ div[data-testid="stDecoration"] {display: none;}
     .ra-table { font-size: 13px; }
     .ra-table th, .ra-table td { padding: 6px 4px; }
 }
-.ra-table tr.ra-total td { font-weight: 600; border-bottom: none; }
-.ra-hidden-amount { color: var(--warning); font-weight: 600; }
+.ra-table tr.ra-total td { font-weight: 700; border-bottom: none; }
+.ra-hidden-amount { color: var(--warning); font-weight: 700; }
 
 /* --- Balance indicator: colour always with text and a sign --- */
 .ra-balance {
     font-size: var(--fs-meta);
-    font-weight: 600;
+    font-weight: 700;
     padding: var(--s2) var(--s3);
     border-radius: 0 var(--r1) var(--r1) 0;
     margin: var(--s2) 0 var(--s4) 0;
@@ -401,31 +420,31 @@ div[data-testid="stDecoration"] {display: none;}
              margin: var(--s3) 0 var(--s4) 0; }
 .ra-t { flex: 1 1 220px; max-width: 320px; font-size: 14px; }
 .ra-t-title {
-    text-align: center; font-weight: 600; padding-bottom: var(--s1);
+    text-align: center; font-weight: 700; padding-bottom: var(--s1);
     border-bottom: 2px solid var(--ink); color: var(--ink);
 }
 .ra-t-body { display: flex; min-height: 48px; }
 .ra-t-side { flex: 1; padding: var(--s1) var(--s2); }
 .ra-t-right { border-left: 2px solid var(--ink); }
-.ra-t-label { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em;
+.ra-t-label { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: var(--caps);
               color: var(--muted); }
 .ra-t-right .ra-t-label { text-align: right; }
 .ra-t-amount { text-align: right; white-space: nowrap; font-family: var(--font-mono);
                color: var(--ink); }
-.ra-t-sum { border-top: 1px solid var(--line); font-weight: 600; margin-top: 2px; }
+.ra-t-sum { border-top: 1px solid var(--line); font-weight: 700; margin-top: 2px; }
 
 /* --- Exercise workspace: task, source, answer, support, actions, feedback --- */
 .ra-region {
     font-size: var(--fs-label);
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--caps);
     color: var(--muted);
     border-top: 1px solid var(--line);
     padding-top: var(--s3);
     margin-top: var(--s3);
 }
-.ra-task { font-family: var(--font-serif); font-size: var(--fs-read); line-height: 1.6;
+.ra-task { font-size: var(--fs-read); line-height: 1.6;
            color: var(--ink); max-width: var(--read-width); margin: 0; }
 
 /* --- Lesson list: one row per lesson, the whole row opens it --- */
@@ -453,16 +472,16 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-qnav a { display: inline-flex; align-items: center; justify-content: center;
              min-width: 36px; height: 36px; border: 1px solid var(--control-line);
              border-radius: var(--r1); background: var(--panel); color: var(--blue);
-             font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
+             font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; }
 .ra-qnav a:hover { background: var(--blue-bg); }
-.ra-qitem { font-family: var(--font-serif); font-size: var(--fs-card); font-weight: 600;
-            color: var(--ink); scroll-margin-top: calc(3.75rem + var(--s4)); }
+.ra-qitem { font-size: var(--fs-card); font-weight: 800;
+            color: var(--ink); scroll-margin-top: calc(var(--bar) + var(--s4)); }
 
 /* --- Repetition planner: today, then a timeline of the next six days --- */
 .ra-plan { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .ra-plan-day { display: grid; grid-template-columns: 11rem 1fr; gap: var(--s3);
                padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
-.ra-plan-date { font-weight: 600; color: var(--ink); }
+.ra-plan-date { font-weight: 700; color: var(--ink); }
 .ra-plan-day .ra-muted { margin: 0; }
 .ra-plan-list { list-style: none; margin: var(--s2) 0 0 0; padding: 0; }
 .ra-plan-day .ra-plan-list { margin: 0; }
@@ -481,10 +500,10 @@ div[data-testid="stDecoration"] {display: none;}
                background: var(--panel); border: 1px solid var(--line);
                border-radius: var(--r2); padding: var(--s3) var(--s4); margin: var(--s2) 0; }
 .ra-equation-side { display: flex; flex-direction: column; gap: 2px; }
-.ra-equation-label { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
-                     letter-spacing: 0.06em; color: var(--muted); }
-.ra-equation .ra-amount { font-size: 18px; font-weight: 600; color: var(--ink); text-align: left; }
-.ra-equation-sign { font-family: var(--font-serif); font-size: 28px; color: var(--muted); }
+.ra-equation-label { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
+                     letter-spacing: var(--caps); color: var(--muted); }
+.ra-equation .ra-amount { font-size: 18px; font-weight: 700; color: var(--ink); text-align: left; }
+.ra-equation-sign { font-size: 28px; color: var(--muted); }
 
 /* --- Totals footer under the verifikation grid. The grid gives the row marker 34px,
    konto 400px and debet and kredit 200px each (less in the compact grid), and shares the
@@ -496,8 +515,8 @@ div[data-testid="stDecoration"] {display: none;}
                   border: 1px solid var(--line); border-top: 2px solid var(--ink);
                   background: var(--panel); font-size: 14px; margin-top: -8px; }
 .ra-grid-totals > span { padding: 6px 8px; }
-.ra-grid-totals .ra-grid-totals-label { font-weight: 600; color: var(--ink); }
-.ra-grid-totals .ra-amount { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.ra-grid-totals .ra-grid-totals-label { font-weight: 700; color: var(--ink); }
+.ra-grid-totals .ra-amount { font-weight: 700; color: var(--ink); white-space: nowrap; }
 @media (max-width: 767.98px) { .ra-grid-totals { display: none; } }
 
 /* --- Simulator: overview strip, missions, booked verifikationer --- */
@@ -508,35 +527,35 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-mission-no { display: inline-flex; align-items: center; justify-content: center;
                  width: 26px; height: 26px; border-radius: 50%; flex: none;
                  border: 1px solid var(--control-line); font-size: var(--fs-meta);
-                 font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+                 font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 .ra-mission .ra-muted { margin: var(--s1) 0 0 38px; }
 .ra-voucher-head { margin-top: var(--s3); }
 .ra-voucher-head p { margin: var(--s1) 0 0 0; font-size: var(--fs-ui); color: var(--ink); }
 .ra-voucher-head p.ra-voucher-link { font-size: var(--fs-meta); color: var(--blue);
-                                     font-weight: 600; }
+                                     font-weight: 700; }
 
 /* --- Reports: a sentence on what each is for, section, subtotal and total rows --- */
 .ra-report-about { font-size: var(--fs-ui); color: var(--muted); margin: var(--s2) 0 0 0;
                    max-width: var(--read-width); }
-.ra-table tr.ra-row-section td { font-size: var(--fs-label); font-weight: 600;
-                                 text-transform: uppercase; letter-spacing: 0.06em;
+.ra-table tr.ra-row-section td { font-size: var(--fs-label); font-weight: 700;
+                                 text-transform: uppercase; letter-spacing: var(--caps);
                                  color: var(--muted); background: var(--sunken);
                                  border-bottom: 1px solid var(--line); }
-.ra-table tr.ra-row-head td { font-weight: 600; background: var(--sunken); }
+.ra-table tr.ra-row-head td { font-weight: 700; background: var(--sunken); }
 .ra-table tr.ra-row-head td:nth-child(-n+2) { white-space: nowrap; }
-.ra-table tr.ra-row-subtotal td { font-weight: 600; border-top: 1px solid var(--control-line); }
+.ra-table tr.ra-row-subtotal td { font-weight: 700; border-top: 1px solid var(--control-line); }
 .ra-table tr.ra-row-total td { font-weight: 700; border-top: 2px solid var(--ink);
                                border-bottom: 3px double var(--ink); }
 
 /* --- Charts: one row per post, a bar on a common scale, the amount in text --- */
 .ra-chart { margin: var(--s4) 0; padding: var(--s4); background: var(--panel);
             border: 1px solid var(--line); border-radius: var(--r2); }
-.ra-chart figcaption { font-family: var(--font-serif); font-size: var(--fs-card);
-                       font-weight: 600; color: var(--ink); margin-bottom: var(--s3); }
+.ra-chart figcaption { font-size: var(--fs-card);
+                       font-weight: 800; color: var(--ink); margin-bottom: var(--s3); }
 .ra-bar-row { display: grid; grid-template-columns: minmax(9rem, 15rem) 1fr minmax(8rem, auto);
               align-items: center; gap: var(--s3); padding: 3px 0; font-size: 14px; }
 .ra-bar-label { color: var(--ink); }
-.ra-bar-row.total .ra-bar-label, .ra-bar-row.total .ra-bar-amount { font-weight: 600; }
+.ra-bar-row.total .ra-bar-label, .ra-bar-row.total .ra-bar-amount { font-weight: 700; }
 .ra-bar-track { position: relative; height: 18px; }
 .ra-bar-zero { position: absolute; top: -3px; bottom: -3px; width: 1px;
                background: var(--control-line); }
@@ -563,8 +582,8 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
 .ra-role { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r2);
            padding: var(--s4); }
-.ra-role h3, .ra-subheading { font-family: var(--font-serif); font-size: var(--fs-card);
-                              font-weight: 600; color: var(--ink); margin: 0 0 var(--s3) 0;
+.ra-role h3, .ra-subheading { font-size: var(--fs-card);
+                              font-weight: 800; color: var(--ink); margin: 0 0 var(--s3) 0;
                               padding: 0; }
 .ra-subheading { margin-top: var(--s5); }
 .ra-role .ra-muted { margin: 0; }
@@ -602,11 +621,11 @@ div[data-testid="stDecoration"] {display: none;}
 /* --- Reference pages: facts, fields, letter index, account numbers --- */
 .ra-meta { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); margin: var(--s3) 0;
            font-size: var(--fs-meta); color: var(--ink); }
-.ra-meta-label { color: var(--muted); font-weight: 600; text-transform: uppercase;
-                 font-size: var(--fs-label); letter-spacing: 0.06em; }
+.ra-meta-label { color: var(--muted); font-weight: 700; text-transform: uppercase;
+                 font-size: var(--fs-label); letter-spacing: var(--caps); }
 .ra-fields { margin: 0 !important; padding: 0 !important; }
-.ra-fields dt { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
-                letter-spacing: 0.06em; color: var(--muted); margin-top: var(--s3); }
+.ra-fields dt { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
+                letter-spacing: var(--caps); color: var(--muted); margin-top: var(--s3); }
 .ra-fields dd { margin: var(--s1) 0 0 0; font-size: var(--fs-ui); line-height: 1.6;
                 color: var(--ink); max-width: var(--read-width); }
 .ra-glossary dt { font-size: var(--fs-ui); text-transform: none; letter-spacing: 0;
@@ -614,11 +633,11 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-term-en { font-weight: 400; color: var(--muted); font-size: var(--fs-meta); }
 .ra-term-en::before { content: "("; }
 .ra-term-en::after { content: ")"; }
-.ra-letter { font-family: var(--font-serif); font-size: var(--fs-section); font-weight: 600;
+.ra-letter { font-size: var(--fs-section); font-weight: 800;
              color: var(--ink); margin: var(--s6) 0 0 0; padding: 0 0 var(--s1) 0;
              border-bottom: 1px solid var(--line);
-             scroll-margin-top: calc(3.75rem + var(--s4)); }
-.ra-index { position: sticky; top: 3.75rem; z-index: 2; background: var(--bg);
+             scroll-margin-top: calc(var(--bar) + var(--s4)); }
+.ra-index { position: sticky; top: var(--bar); z-index: 2; background: var(--bg);
             padding: var(--s2) 0; }
 .ra-index a { min-width: 32px; height: 32px; }
 .ra-account { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
@@ -628,10 +647,10 @@ div[data-testid="stDecoration"] {display: none;}
 
 /* --- Calculation chain in beräkning feedback: boxes, operations, the result --- */
 .ra-chain { margin: var(--s3) 0 0 0; }
-.ra-chain figcaption { font-size: var(--fs-label); font-weight: 600; text-transform: uppercase;
-                       letter-spacing: 0.06em; color: var(--muted); margin-bottom: var(--s2); }
+.ra-chain figcaption { font-size: var(--fs-label); font-weight: 700; text-transform: uppercase;
+                       letter-spacing: var(--caps); color: var(--muted); margin-bottom: var(--s2); }
 .ra-chain-row { margin-bottom: var(--s3); }
-.ra-chain-title { font-size: var(--fs-meta); font-weight: 600; color: var(--ink);
+.ra-chain-title { font-size: var(--fs-meta); font-weight: 700; color: var(--ink);
                   margin-bottom: var(--s1); }
 .ra-chain-items { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
 .ra-chain-box { display: inline-flex; flex-direction: column; padding: 6px var(--s3);
@@ -640,7 +659,7 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-chain-box.total { border: 2px solid var(--blue); }
 .ra-chain-label { font-size: var(--fs-label); color: var(--muted); }
 .ra-chain-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-                  font-weight: 600; color: var(--ink); white-space: nowrap; }
+                  font-weight: 700; color: var(--ink); white-space: nowrap; }
 .ra-chain-op { font-size: 20px; color: var(--muted); }
 .ra-chain-note { display: block; font-size: var(--fs-meta); color: var(--muted);
                  margin-top: var(--s1); }
@@ -666,10 +685,10 @@ div[data-testid="stDecoration"] {display: none;}
 .ra-diff-bar.right { left: 50%; background: var(--chart-up); }
 .ra-diff-bar.left { right: 50%; background: var(--chart-down); }
 
-/* --- Rule reference: gold means a rule or legal reference, and nothing else --- */
-.ra-rule { border-left: 3px solid var(--gold); background: var(--panel);
+/* --- Rule reference: the section number in bold, then what the rule says --- */
+.ra-rule { border-left: 3px solid var(--control-line); background: var(--panel);
            padding: var(--s2) var(--s3); border-radius: 0 var(--r1) var(--r1) 0; }
-.ra-rule-ref { color: var(--gold-text); font-weight: 600; margin-right: 6px; }
+.ra-rule-ref { color: var(--ink); font-weight: 700; margin-right: 6px; }
 .ra-rule-title { color: var(--ink); }
 .ra-rule a { color: var(--blue); font-size: var(--fs-meta); margin-left: 6px; }
 
@@ -683,21 +702,21 @@ div[data-testid="stDecoration"] {display: none;}
     margin: var(--s4) 0 var(--s5) 0;
 }
 .ra-feedback.correct { border-left-color: var(--success); }
-.ra-feedback-heading { font-family: var(--font-serif); font-size: var(--fs-section);
-                       font-weight: 600; margin-bottom: var(--s2); }
+.ra-feedback-heading { font-size: var(--fs-section);
+                       font-weight: 800; margin-bottom: var(--s2); }
 .ra-feedback.correct .ra-feedback-heading { color: var(--success); }
 .ra-feedback.wrong .ra-feedback-heading { color: var(--error); }
 .ra-feedback-part { margin-top: var(--s3); }
 .ra-feedback-part.lead .ra-feedback-label { color: var(--ink); }
-.ra-feedback-part.lead p { font-size: 16px; font-weight: 600; }
+.ra-feedback-part.lead p { font-size: 16px; font-weight: 700; }
 .ra-feedback-part.treatment { background: var(--bg); border-radius: var(--r1);
                               padding: var(--s3) var(--s4); }
 .ra-feedback-part.tip p { color: var(--muted); }
 .ra-feedback-label {
     font-size: var(--fs-label);
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--caps);
     color: var(--muted);
     margin-bottom: var(--s1);
 }
@@ -722,91 +741,169 @@ div[data-testid="stDecoration"] {display: none;}
    break when Streamlit changes. Streamlit is pinned to 1.68 for this reason;
    check every page after an upgrade.
    ========================================================================= */
-/* The top padding clears Streamlit's fixed header (3.75rem), which holds the sidebar
-   button on a phone. */
+/* The desk behind every page. The top padding clears Streamlit's fixed header, the top
+   bar, which is --bar high. */
+[data-testid="stApp"] { background: var(--bg); }
 [data-testid="stMainBlockContainer"] {
-    padding: calc(3.75rem + var(--s2)) var(--s6) var(--s7) var(--s6);
+    padding: calc(var(--bar) + var(--s5)) var(--s5) var(--s5) var(--s5);
     max-width: 1200px;
 }
 @media (max-width: 767.98px) {
     [data-testid="stMainBlockContainer"] {
-        padding: calc(3.75rem + var(--s1)) var(--s4) var(--s6) var(--s4);
+        padding: calc(var(--bar) + var(--s4)) var(--s4) var(--s5) var(--s4);
     }
 }
 
+/* Paper: bordered regions, expanders, forms and grids stand on the desk as sheets */
+[class*="st-key-ra-panel"], [data-testid="stForm"], [data-testid="stExpander"] details,
+[data-testid="stDataFrame"] { background: var(--papper); }
+[class*="st-key-ra-panel"] { border-radius: var(--r2) !important; }
+.st-key-ra-panel-bookmark { margin-bottom: var(--s4); }
+
 /* Inputs need a 3 to 1 edge (WCAG 1.4.11); config.toml's borderColor is the light line
    that cards and containers use. */
-[data-baseweb="input"], [data-baseweb="select"] > div, [data-baseweb="textarea"],
-[data-testid="stNumberInputContainer"] { border-color: var(--control-line) !important; }
-[data-testid="stCheckbox"] label:not([data-selected]) > span + div,
-[data-testid="stRadioOption"]:not([data-selected]) > span + div {
+[data-testid="stTextInputRootElement"], [data-testid="stNumberInputContainer"],
+.react-aria-ComboBox > div:has(input) {
     border-color: var(--control-line) !important;
+    background-color: var(--papper) !important;
 }
-[data-testid="stSidebar"] [data-testid="stRadioOption"]:not([data-selected]) > span + div {
-    border-color: var(--sidebar-muted) !important;
+[data-testid="stNumberInputContainer"] button { background-color: var(--papper) !important; }
+[data-testid="stCheckbox"] label:not([data-selected]) > span + div,
+[data-testid="stRadioOption"]:not([data-selected]) > span + div > div:first-child {
+    border: 1px solid var(--control-line) !important;
+    box-sizing: border-box;
 }
-[data-testid="stSidebar"] [data-baseweb="input"],
-[data-testid="stSidebar"] [data-baseweb="select"] > div {
-    border-color: var(--sidebar-muted) !important;
+[data-testid="stBaseButton-secondary"], [data-testid="stBaseButton-segmented_control"],
+[data-testid="stBaseLinkButton-secondary"] {
+    background: var(--papper);
+    border-color: var(--control-line);
 }
+[data-testid="stBaseButton-primary"] { font-weight: 700; }
 
-/* Sidebar: wordmark, group labels, active page, footer */
-[data-testid="stSidebar"] :focus-visible { outline-color: var(--sidebar-ink); }
+/* The top bar: wordmark, links and menus. Streamlit Cloud adds its own links at the right
+   end, so nothing of ours is placed in the last --cloud pixels. */
+[data-testid="stHeader"] { background: var(--toppfalt); height: var(--bar);
+                           min-height: var(--bar); color: var(--papper); }
+[data-testid="stHeader"] :focus-visible { outline-color: var(--papper); }
+[data-testid="stToolbar"] > div > div:first-child { display: flex; align-items: center;
+                                                    flex: none; }
+[data-testid="stToolbar"] > div > div:first-child::after {
+    content: "Redovisningsakademin";
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--papper);
+    margin: 0 var(--s4) 0 var(--s2);
+}
+[data-testid="stTopNavLink"], [data-testid="stTopNavSection"] {
+    background: transparent;
+    border-radius: 0;
+    height: var(--bar);
+    border-bottom: 3px solid transparent;
+}
+[data-testid="stTopNavLink"] p, [data-testid="stTopNavSection"] p,
+[data-testid="stTopNavSection"] svg { color: var(--toppfalt-ink); }
+[data-testid="stTopNavLink"]:hover, [data-testid="stTopNavSection"]:hover,
+[data-testid="stTopNavSection"][aria-expanded="true"] { background: var(--flik); }
+[data-testid="stTopNavLink"][aria-current="page"] { border-bottom-color: var(--papper); }
+[data-testid="stTopNavLink"][aria-current="page"] p { color: var(--papper); font-weight: 700; }
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] * { color: var(--papper); }
+
+/* The drawer on a phone */
+[data-testid="stSidebar"] :focus-visible { outline-color: var(--papper); }
 [data-testid="stSidebarHeader"]::before {
     content: "Redovisningsakademin";
-    font-family: var(--font-serif);
     font-size: 19px;
-    font-weight: 600;
-    color: var(--sidebar-ink);
+    font-weight: 800;
+    color: var(--papper);
     align-self: center;
     margin-right: auto;
 }
-[data-testid="stNavSectionHeader"] { margin-top: var(--s4); }
 [data-testid="stSidebarNavSeparator"] { display: none; }
+[data-testid="stNavSectionHeader"] { margin-top: var(--s4); }
 [data-testid="stNavSectionHeader"] p {
-    font-family: var(--font-sans);
-    font-size: 11.5px;
-    font-weight: 600;
+    font-size: var(--fs-label);
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--sidebar-muted);
+    letter-spacing: var(--caps);
+    color: var(--toppfalt-muted);
 }
 [data-testid="stSidebarNavLink"] {
     border-left: 3px solid transparent;
     border-radius: 0 var(--r1) var(--r1) 0;
 }
-[data-testid="stSidebarNavLink"]:hover { background: var(--sidebar-active); }
+[data-testid="stSidebarNavLink"]:hover { background: var(--flik); }
 [data-testid="stSidebarNavLink"][aria-current="page"] {
-    background: var(--sidebar-active);
-    border-left-color: var(--sidebar-ink);
+    background: var(--flik);
+    border-left-color: var(--papper);
 }
-[data-testid="stSidebarNavLink"][aria-current="page"] p { font-weight: 600; }
-[data-testid="stSidebarUserContent"] {
-    border-top: 1px solid var(--sidebar-line);
-    margin-top: var(--s3);
-    padding-top: var(--s4);
+[data-testid="stSidebarNavLink"][aria-current="page"] p { font-weight: 700; }
+
+/* The simulator's months: the page's own radio, drawn as tabs that rise from the desk into
+   the top bar. Where the bar has no room for them it stands in the page. */
+.st-key-sim_manad_val [data-testid="stRadioOption"] > span + div > div:first-child {
+    display: none;
 }
-[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
-    font-size: 11.5px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--sidebar-muted);
+.st-key-sim_manad_val [data-testid="stWidgetLabel"] { display: none; }
+.st-key-sim_manad_val [data-testid="stRadioGroup"] { gap: 2px; align-items: flex-end; }
+.st-key-sim_manad_val [data-testid="stRadioOption"] {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    margin: 0;
+    padding: 0 14px;
+    border-radius: 5px 5px 0 0;
+    background: var(--flik);
 }
-[data-testid="stSidebarUserContent"] [data-testid="stPageLink-NavLink"] {
-    padding-left: 0;
-    padding-right: 0;
+.st-key-sim_manad_val [data-testid="stRadioOption"] p { color: var(--toppfalt-ink);
+                                                        white-space: nowrap; }
+.st-key-sim_manad_val [data-testid="stRadioOption"] p::first-letter { text-transform: uppercase; }
+.st-key-sim_manad_val [data-testid="stRadioOption"][data-selected] {
+    height: 40px;
+    padding: 0 16px;
+    background: var(--bg);
 }
-[data-testid="stSidebarUserContent"] [data-testid="stPageLink-NavLink"] p {
-    font-size: var(--fs-meta);
+.st-key-sim_manad_val [data-testid="stRadioOption"][data-selected] p { color: var(--ink);
+                                                                      font-weight: 700; }
+.st-key-sim_manad_val [data-testid="stRadioOption"]:has(:focus-visible) {
+    outline: 2px solid var(--papper);
+    outline-offset: -4px;
 }
-.ra-sidebar-links { font-size: var(--fs-meta); color: var(--sidebar-muted); margin: 0; }
-.ra-sidebar-links a { color: var(--sidebar-ink); text-decoration: underline;
-                      text-underline-offset: 2px; }
+.st-key-sim_manad_val [data-testid="stRadioOption"][data-selected]:has(:focus-visible) {
+    outline-color: var(--blue);
+}
+@media (min-width: 1340px) {
+    .st-key-sim_manad_val { position: fixed; top: calc(var(--bar) - 40px); z-index: 999991;
+                            right: var(--cloud); height: 40px; }
+}
+@media (max-width: 1339.98px) {
+    .st-key-sim_manad_val [data-testid="stRadioGroup"] { border-bottom: 1px solid var(--flik); }
+    .st-key-sim_manad_val [data-testid="stRadioOption"][data-selected] {
+        background: var(--papper);
+    }
+}
+@media (max-width: 767.98px) {
+    .st-key-sim_manad_val [data-testid="stRadioOption"],
+    .st-key-sim_manad_val [data-testid="stRadioOption"][data-selected] {
+        padding: 0 var(--s2);
+    }
+    .st-key-sim_manad_val [data-testid="stRadioOption"] p { font-size: 14px; }
+}
+
+/* The page footer; the room at the right end is for Streamlit Cloud's badge */
+.st-key-ra-footer { border-top: 1px solid var(--control-line); margin-top: var(--s6);
+                    padding: var(--s3) var(--cloud) 0 0; row-gap: var(--s2);
+                    column-gap: var(--s5); }
+.st-key-ra-footer .stRadio { display: flex; align-items: center; gap: var(--s3); }
+.st-key-ra-footer [data-testid="stWidgetLabel"] { margin: 0; min-height: 0; }
+.st-key-ra-footer [data-testid="stPageLink-NavLink"] { padding: 0; }
+.st-key-ra-footer p, .st-key-ra-footer a { font-size: var(--fs-meta); color: var(--ink-2); }
+.st-key-ra-footer a { text-decoration: underline; text-underline-offset: 2px; }
+.ra-footer-links { margin: 0; }
 
 /* --- Print: content only, black on white --- */
 @media print {
     [data-testid="stSidebar"], [data-testid="stHeader"], [data-testid="stToolbar"],
+    .st-key-ra-footer, .st-key-sim_manad_val,
     [data-testid="stButton"], [data-testid="stPageLink"], [data-testid="stLinkButton"],
     [data-testid="stExpander"] { display: none !important; }
     [data-testid="stApp"], [data-testid="stMain"] { background: white !important; }
@@ -831,7 +928,7 @@ def apply_theme() -> None:
 
 def page_header(eyebrow: str, title: str, lead: str = "",
                 help_points: Sequence[str] = ()) -> None:
-    """Page header: eyebrow, serif title, a lead of at most two lines and, on pages
+    """Page header: eyebrow, title, a lead of at most two lines and, on pages
     whose controls need it, a collapsed "Så använder du sidan" with a few points."""
     lead_html = f'<div class="ra-lead">{escape(lead)}</div>' if lead else ""
     st.html(
@@ -851,13 +948,14 @@ def page_title(eyebrow: str, title: str, subtitle: str = "") -> None:
 
 
 def section_heading(title: str, meta: str = "") -> None:
-    """Second level heading in serif, with an optional muted note on the right."""
+    """Second level heading, with an optional muted note on the right."""
     meta_html = f'<span class="ra-section-meta">{escape(meta)}</span>' if meta else ""
     st.html(f'<div class="ra-section"><h2>{escape(title)}</h2>{meta_html}</div>')
 
 
-def panel(key: str | None = None) -> DeltaGenerator:
-    """A bordered region for one part of a workspace; use it as a context manager."""
+def panel(key: str) -> DeltaGenerator:
+    """A sheet of paper for one part of a page; use it as a context manager. A key that
+    starts with ra-panel gets the plain sheet, any other its own rule in the CSS."""
     return st.container(border=True, key=key)
 
 

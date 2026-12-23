@@ -6,7 +6,7 @@ terms stay in Swedish, with the English explanation beside them.
 """
 
 EN: dict[str, str] = {
-    # Sidebar
+    # Top bar and footer
     "Språk": "Language",
     "Rapportera fel": "Report an error",
     # Shared components

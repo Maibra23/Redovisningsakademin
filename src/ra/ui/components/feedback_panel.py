@@ -2,7 +2,7 @@
 
 1 Vad som blev fel, 2 Varför, 3 Rätt hantering, 4 Regel med källa, 5 Tips.
 What went wrong weighs most, the treatment sits in its own box, the rule is the
-gold rule reference and the tip is quiet. A right answer shows a short
+rule reference and the tip is quiet. A right answer shows a short
 confirmation, any note on accepted alternative accounts, the rule and the tip.
 All text is escaped.
 """

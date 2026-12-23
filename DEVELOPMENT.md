@@ -90,7 +90,7 @@ All learner facing text is Swedish and must read as written by a careful native 
 
 Testing is deliberately limited in this project. Do not expand it on your own initiative.
 
-* Write tests only for `core` and for recipes, plus the one content validation test and the one smoke test described in section 3.11 of `docs/METHODOLOGY.md`.
+* Write tests only for `core` and for recipes, plus the one content validation test and the one smoke test described in section 3.11 of `docs/METHODOLOGY.md`. The one exception for the interface is `tests/test_design_tokens.py`, which checks the palette's contrast and that `config.toml` has the same colours.
 * One clear test per behaviour is enough. No test first requirement, no coverage target, no property based tests, no tests for pages, components, services, queries or model wording.
 * A recipe test contains hand calculated figures with the arithmetic in a comment.
 * When fixing an accounting bug in `core`, add one test that would have caught it.
@@ -102,8 +102,8 @@ Testing is deliberately limited in this project. Do not expand it on your own in
 * One main action per screen. All labels are Swedish strings passed through `t()`.
 * Verifikationer always in the shared component: konto, kontonamn, debet, kredit, totals and a balance indicator.
 * Amounts right aligned in the tabular font.
-* Colour only for meaning, always with text or an icon.
-* No animation beyond progress indicators.
+* Colour only for meaning, always with text or an icon. Every colour is a token in `src/ra/ui/theme.py`, with the same value in `docs/design/tokens.json`.
+* No animation beyond progress indicators and the one stamp that lands on a document when it is booked right. It plays once and is off with reduced motion.
 * Feedback always in the feedback panel with the five parts in fixed order.
 * `st.fragment` around exercise interaction.
 * Learner text is never rendered as HTML.

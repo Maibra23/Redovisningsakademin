@@ -22,6 +22,7 @@ from ra.ui.theme import (
     info_box,
     kpi_row,
     page_header,
+    panel,
     section_heading,
     stat_strip,
     status_mark_html,
@@ -62,7 +63,7 @@ def _status(view: ExamSummaryView) -> str:
 def _row(view: ExamSummaryView) -> None:
     """One exam in the list: title, size and state, and a button to its start screen."""
     facts = escape(t("{0} uppgifter. Godkänt från {1} %.", view.items, view.pass_percent))
-    with st.container(border=True):
+    with panel(f"ra-panel-{view.exam_id}"):
         text_col, action_col = st.columns([4, 1], vertical_alignment="center")
         with text_col:
             st.markdown(f"**{view.title}**")

@@ -1,4 +1,5 @@
-"""Entry point for Redovisningsakademin: page config, sparkod, navigation, bookmark notice."""
+"""Entry point for Redovisningsakademin: page config, sparkod, navigation, bookmark notice,
+the page and its footer."""
 
 import logging
 
@@ -8,8 +9,8 @@ from sqlalchemy.exc import OperationalError
 from ra.services import learner
 from ra.storage.db import DatabaseUrlError
 from ra.ui.components.bookmark import bookmark_notice
-from ra.ui.i18n import render_language_switch, t
-from ra.ui.navigation import build_navigation
+from ra.ui.i18n import t
+from ra.ui.navigation import build_navigation, render_footer
 from ra.ui.theme import apply_theme
 
 APP_NAME = "Redovisningsakademin"
@@ -30,6 +31,7 @@ except OperationalError as error:
     logging.getLogger(__name__).error("Database unreachable: %s", error)
     st.error(t(DATABASE_DOWN))
     st.stop()
-page = build_navigation(before_footer=render_language_switch)
+page = build_navigation()
 bookmark_notice(learner_id)
 page.run()
+render_footer(page)

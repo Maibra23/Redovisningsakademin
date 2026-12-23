@@ -1,5 +1,5 @@
 """Regelbibliotek: the rule entries with search, a filter by type of norm and each entry
-in full: the gold rule reference, the source, the type of norm and the date it was last
+in full: the rule reference, the source, the type of norm and the date it was last
 checked in one line, then the explanation, an example and what it means in practice.
 
 A lesson links to an entry with ?regel=<id>; that entry opens expanded.

@@ -16,7 +16,7 @@ from ra.ui.components.feedback_panel import feedback_panel
 from ra.ui.components.progress import progress_bar
 from ra.ui.i18n import t
 from ra.ui.labels import PROBLEM_TEXTS
-from ra.ui.theme import section_heading
+from ra.ui.theme import panel, section_heading
 
 ANCHOR = "uppgift-{0}"
 
@@ -32,7 +32,7 @@ def exam_items(items: Sequence[ExerciseView]) -> list[object]:
     _navigator(len(items))
     answers = []
     for number, item in enumerate(items, start=1):
-        with st.container(border=True):
+        with panel(f"ra-panel-item-{number}"):
             st.html(f'<div id="{ANCHOR.format(number)}" class="ra-qitem">'
                     f'{escape(t("Uppgift {0} av {1}", number, len(items)))}</div>')
             answers.append(exercise_question(item))

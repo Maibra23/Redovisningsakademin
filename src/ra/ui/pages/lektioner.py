@@ -28,7 +28,7 @@ from ra.ui.components.t_account import t_accounts
 from ra.ui.components.voucher import voucher_table
 from ra.ui.i18n import get_lang, t
 from ra.ui.pages.ovningar import SKILL_KEY
-from ra.ui.theme import info_box, page_title, section_heading
+from ra.ui.theme import info_box, page_title, panel, section_heading
 
 SELECTED_KEY = "lektion_vald"
 SLOT_PREFIX = "lektion_instans_"
@@ -177,7 +177,7 @@ def _practise(learner_id: uuid.UUID, lang: str, view: LessonView) -> None:
 
 
 def _next_steps(view: LessonView, practice_page: st.Page) -> None:
-    with st.container(border=True):
+    with panel("ra-panel-next"):
         st.subheader(t("Lektionen är klar"), anchor=False)
         if view.next_lesson is not None:
             st.write(t("Nästa lektion är {0}.", view.next_lesson.title))
@@ -203,7 +203,7 @@ def _check(learner_id: uuid.UUID, lang: str, view: LessonView, practice_page: st
             st.subheader(_mark(t("Fråga {0}", number), right), anchor=False)
         _slot(learner_id, lang, exercise_id, False, lessons.KONTROLL, right)
     if view.key_points:
-        with st.container(border=True):
+        with panel("ra-panel-points"):
             st.subheader(t("Det viktigaste i lektionen"), anchor=False)
             st.html('<ul class="ra-reasons">'
                     + "".join(f"<li>{escape(point)}</li>" for point in view.key_points)
